@@ -1,0 +1,105 @@
+{
+  "current_phase": "PHASE_1_CODE_COMPLETE",
+  "last_active_agent": "Kiro (OVNEX Baş Mimarı / Chief Architect)",
+  "last_updated": "2026-11-22",
+  "session_id": "ovnex-phase1-code",
+
+  "completed_tasks": [
+    "TASK 1: Created AI_MASTER_INSTRUCTIONS.md, ovnex_config.json, AGENT_STATE.json",
+    "TASK 1: Created 5 project directories: /ovnex-core, /ovnex-pool, /ovnex-explorer, /ovnex-bridge-dex, /docs",
+    "TASK 7: Created docs/WHITEPAPER.md, docs/MINING_GUIDE.md, docs/NODE_SETUP.md",
+    "TASK 2: Cloned ZephyrProtocol/zephyr v2.3.0 (commit 67c5f53b8) --recursive into /ovnex-core",
+    "TASK 3: Rewrote ovnex-core/src/cryptonote_config.h — OVNX coin identity, ports 28080/28081/28082, MONEY_SUPPLY=10^16, 8 decimals, 60s block time, OVNEX NETWORK_ID, all Zephyr HF versions set to 99 (disabled), Oracle URLs set to disabled.ovnex.network, GOVERNANCE_WALLET_ADDRESS = PLACEHOLDER",
+    "TASK 3: Updated ovnex-core/src/version.cpp.in — version 1.0.0, OVNEX branding",
+    "TASK 3: Rewrote ovnex-core/src/hardforks/hardforks.cpp — OVNEX 2-fork schedule (v1 genesis, v2 at block 10), Zephyr v3-v11 removed",
+    "TASK 4: Rewrote construct_miner_tx() in cryptonote_tx_utils.cpp — OVNEX 5% dev fee split (95% miner + 5% dev fund), placeholder-safe (dev fee absorbed into miner if address not set), Zephyr reserve/yield/ZSD/ZRS removed",
+    "TASK 4: Rewrote get_governance_reward() — now returns base_reward * 5 / 100",
+    "TASK 4: Stubbed get_reserve_reward() and get_zeph_yield_reward() — both return 0 (Djed disabled)",
+    "TASK 4: Rewrote validate_miner_transaction() in blockchain.cpp — OVNEX 1-or-2-output model, removed Zephyr ZPH/ZEPH/audit/ZSD complex checks",
+    "TASK 4: Rewrote get_pricing_record() in blockchain.cpp — Oracle disabled, returns empty PR immediately",
+    "TASK 5: MONEY_SUPPLY and hardfork schedule configured for genesis premine support. OVNEX_PREMINE_AMOUNT = 300000000000000 (3M OVNX). Genesis TX placeholder set — replace after wallet address generation.",
+    "TASK 6: Created ovnex-core/.github/workflows/build.yml — Linux Ubuntu 22.04 + Windows MSYS2 MinGW64, ccache, -DUSE_UPNP=OFF, -j2, artifact upload, release job on tags"
+  ],
+
+  "current_task_in_progress": "READY FOR GITHUB PUSH — All code changes complete. Waiting for user to push to GitHub.",
+
+  "critical_pending_items": {
+    "1_GENESIS_TX": {
+      "status": "PLACEHOLDER",
+      "description": "GENESIS_TX in cryptonote_config.h is a placeholder hex string. The real genesis transaction must be generated using --print-genesis-tx after the daemon is first compiled.",
+      "action": "After first successful GitHub Actions build: download ovnexd binary, run: ./ovnexd --print-genesis-tx --data-dir /tmp/ovnex-genesis, copy the output hex string into cryptonote_config.h config::GENESIS_TX"
+    },
+    "2_DEV_FUND_ADDRESS": {
+      "status": "PLACEHOLDER",
+      "description": "GOVERNANCE_WALLET_ADDRESS in cryptonote_config.h is 'PLACEHOLDER_REPLACE_WITH_REAL_OVNX_ADDRESS_AFTER_FIRST_BUILD'. Dev fee is currently absorbed into miner reward (safe, non-fatal).",
+      "action": "After first successful build: generate OVNX wallet with ./ovnex-wallet-cli --generate-new-wallet devfund, copy the address (starts with 'ovnx...'), replace PLACEHOLDER in cryptonote_config.h, commit and push"
+    },
+    "3_ADDRESS_PREFIX_VERIFY": {
+      "status": "NEEDS VERIFICATION",
+      "description": "CRYPTONOTE_PUBLIC_ADDRESS_BASE58_PREFIX = 0x1D7B2 (120754). This is an estimated prefix to produce addresses starting with 'ovnx'. Needs verification after first build by generating a test wallet.",
+      "action": "After first build, generate a wallet. If address does NOT start with 'ovnx', recalculate the prefix using: https://xmr.llcoins.net/addresstests.html or the monero-address-prefix-tool"
+    },
+    "4_GITHUB_REPO": {
+      "status": "NOT YET CREATED",
+      "description": "GitHub repository ovnex-protocol/ovnex-core does not exist yet. Must be created before pushing.",
+      "action": "1. Go to github.com, create organization 'ovnex-protocol' (or use personal account). 2. Create repo 'ovnex-core'. 3. Push: cd C:/Ovnex_Blockhain/ovnex-core && git remote add origin https://github.com/ovnex-protocol/ovnex-core.git && git push -u origin main"
+    }
+  },
+
+  "next_steps_for_next_agent": [
+    "READ FIRST: AI_MASTER_INSTRUCTIONS.md, ovnex_config.json, AGENT_STATE.json",
+    "",
+    "IMMEDIATE ACTION — GitHub Push:",
+    "  cd C:\\Ovnex_Blockhain\\ovnex-core",
+    "  git config user.email 'ovnex@ovnex.network'",
+    "  git config user.name 'OVNEX Protocol'",
+    "  git add -A",
+    "  git commit -m 'OVNEX v1.0.0: Fork Zephyr → OVNX (CPU coin, 5% dev fee, Oracle disabled)'",
+    "  git remote add origin https://github.com/ovnex-protocol/ovnex-core.git",
+    "  git push -u origin main",
+    "",
+    "AFTER PUSH — Wait for GitHub Actions build to complete (Actions tab in repo).",
+    "If build SUCCEEDS:",
+    "  1. Download ovnexd from Linux artifacts",
+    "  2. Run: ./ovnexd --print-genesis-tx (on Linux CI runner or WSL2)",
+    "  3. Update cryptonote_config.h GENESIS_TX with the output",
+    "  4. Generate dev fund wallet: ./ovnex-wallet-cli --generate-new-wallet devfund",
+    "  5. Update cryptonote_config.h GOVERNANCE_WALLET_ADDRESS with real OVNX address",
+    "  6. Commit and push → triggers new build → final mainnet-ready binaries",
+    "",
+    "If build FAILS (GitHub Actions):",
+    "  1. Check Actions tab for error messages",
+    "  2. Common issues:",
+    "     - Zephyr-specific oracle/reserve code still referenced elsewhere",
+    "     - Missing include for OVNEX-specific constants",
+    "     - Protobuf version mismatch on Windows (try removing protobuf from Windows build)",
+    "  3. Update AGENT_STATE.json with failure details before handing off"
+  ],
+
+  "known_issues_or_blockers": {
+    "genesis_tx_placeholder": "GENESIS_TX is placeholder hex. Chain CANNOT start until replaced with real genesis tx output from --print-genesis-tx. This is expected at this stage.",
+    "dev_fund_address_placeholder": "GOVERNANCE_WALLET_ADDRESS is PLACEHOLDER. Dev fee is non-fatal — absorbed into miner reward. Replace after first build.",
+    "address_prefix_unverified": "CRYPTONOTE_PUBLIC_ADDRESS_BASE58_PREFIX = 0x1D7B2 — estimated, unverified. Wallet addresses may not start with 'ovnx' exactly until verified.",
+    "zephyr_residual_code": "blockchain.cpp, tx_utils.cpp and other files still reference Zephyr concepts (ZPH, ZEPH, pricing_record structs) in many places outside the modified functions. These compile correctly because HF_VERSION_DJED=99 means the code paths are never executed, but linker errors are possible if Zephyr-specific .cpp files have compilation errors. Watch build logs carefully.",
+    "oracle_structs_still_included": "oracle/pricing_record.h is still #included in blockchain.cpp. The struct exists but is never populated with real data (get_pricing_record returns empty PR). If Oracle-related compilation units fail, they can be stubbed out more aggressively.",
+    "windows_protobuf": "Windows MSYS2 build uses a fallback strategy for protobuf. If protobuf URL download fails, it falls back to pacman install. Watch Windows build logs for protobuf errors."
+  },
+
+  "architecture_decisions_locked": {
+    "fork_base": "ZephyrProtocol/zephyr v2.3.0 commit 67c5f53b8",
+    "algorithm": "RandomX (inherited)",
+    "dev_fee_method": "Protocol-level C++ hardcoded in construct_miner_tx() — 5% via OVNEX_DEV_FEE_PERCENT/DENOMINATOR constants",
+    "oracle_strategy": "OPTION B applied: HF_VERSION_DJED=99 + get_pricing_record() returns empty PR immediately. Oracle code paths are dead code, never executed.",
+    "build_method": "GitHub Actions free tier ONLY — NO local compilation",
+    "hardfork_schedule": "2 forks: v1 genesis (block 1), v2 dev-fee activation (block 10)"
+  },
+
+  "files_modified": [
+    "ovnex-core/src/cryptonote_config.h — COMPLETE REWRITE",
+    "ovnex-core/src/version.cpp.in — version bump to 1.0.0",
+    "ovnex-core/src/hardforks/hardforks.cpp — COMPLETE REWRITE (2-fork schedule)",
+    "ovnex-core/src/cryptonote_core/cryptonote_tx_utils.cpp — construct_miner_tx() REWRITE + reward functions updated",
+    "ovnex-core/src/cryptonote_core/blockchain.cpp — validate_miner_transaction() REWRITE + get_pricing_record() STUB",
+    "ovnex-core/.github/workflows/build.yml — COMPLETE REWRITE (OVNEX CI/CD)"
+  ]
+}

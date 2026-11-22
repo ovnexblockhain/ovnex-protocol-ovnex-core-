@@ -1,0 +1,53 @@
+{
+  "project_name": "OVNEX",
+  "ticker": "OVNX",
+  "algorithm": "RandomX (CPU-Only, ASIC-Resistant)",
+  "fork_base": "ZephyrProtocol/zephyr",
+  "fork_base_url": "https://github.com/ZephyrProtocol/zephyr",
+  "max_supply": 100000000,
+  "max_supply_atomic_units": 10000000000000000,
+  "decimal_places": 8,
+  "atomic_unit_name": "ovnx-atom",
+  "block_time_seconds": 60,
+  "premine_percentage": 3,
+  "premine_amount_ovnx": 3000000,
+  "premine_amount_atomic": 300000000000000,
+  "premine_purpose": "Liquidity provisioning + Bridge seed capital + Founder operations",
+  "dev_fee_percentage": 5,
+  "dev_fee_mechanism": "Protocol-level hardcoded in C++ daemon coinbase transaction. Cannot be bypassed by miners or pools.",
+  "network_ports": {
+    "p2p_port": 28080,
+    "rpc_port": 28081,
+    "zmq_port": 28082
+  },
+  "address_prefix": "ovnx",
+  "address_prefix_note": "Will be encoded as Base58 prefix in cryptonote_config.h — exact numeric prefix TBD during Task 3",
+  "build_strategy": "GitHub Actions CI/CD (Ubuntu 22.04 + Windows MSYS2 + macOS)",
+  "build_flags": {
+    "cmake_flags": "-DUSE_UPNP=OFF -DBUILD_TESTS=OFF -DCMAKE_BUILD_TYPE=Release",
+    "make_jobs": "-j2",
+    "cache": "ccache (mandatory for warm builds)",
+    "note": "NO local compilation. All builds run on GitHub Actions free tier."
+  },
+  "node_strategy": "Local Windows Seed Node + Free Tier Cloud Nodes (Oracle/Render/Fly.io) + DDNS",
+  "oracle_strategy": {
+    "status": "DISABLED",
+    "method": "Remove Djed/ZSD/ZRS stablecoin mechanism from Zephyr fork OR set ORACLE_FORK_HEIGHT=99999999",
+    "reason": "OVNEX is a pure standalone CPU coin. No external oracle dependency. Zero budget cannot sustain oracle infrastructure."
+  },
+  "dex_bridge": {
+    "phase": 4,
+    "wrapped_token": "wOVNX",
+    "target_chains": ["BSC (BEP-20)", "Solana (SPL)"],
+    "target_dex": ["PancakeSwap", "Raydium"],
+    "cost": "Zero — smart contract deployment only"
+  },
+  "github": {
+    "org": "ovnex-protocol",
+    "repo": "ovnex-core",
+    "full_url": "https://github.com/ovnex-protocol/ovnex-core"
+  },
+  "VERSION": "1.0.0",
+  "config_locked": true,
+  "config_note": "THIS FILE IS IMMUTABLE. No AI agent may change max_supply, ticker, dev_fee_percentage, premine_percentage, or network_ports without explicit user approval. See AI_MASTER_INSTRUCTIONS.md Rule 2."
+}
