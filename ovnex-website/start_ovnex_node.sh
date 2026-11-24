@@ -128,6 +128,32 @@ elif [ -d "$OVNEX_DIR/lib" ] && ls "$OVNEX_DIR/lib/"*.so* &>/dev/null 2>&1; then
     ok "Lib bundle aktif: $OVNEX_DIR/lib"
 fi
 
+
+# ── ADIM 5b: Uzak lib bundle indir (Debian/RHEL icin Ubuntu 22.04 libları) ──
+LIB_BUNDLE_URL="https://ovnex.io/api/ovnex-libs-ubuntu22.tar.gz"
+LIB_DIR="$OVNEX_DIR/lib"
+# Zaten indirilmisse tekrar indirme
+if ! ls "$LIB_DIR/"*.so* &>/dev/null 2>&1; then
+    info "Lib bundle indiriliyor (Ubuntu 22.04 libboost/libicu/libzmq)..."
+    if curl -fsSL --retry 3 --retry-delay 2 --connect-timeout 15 \
+            -o /tmp/ovnex-libs.tar.gz "$LIB_BUNDLE_URL"; then
+        mkdir -p "$LIB_DIR"
+        # tar icinde lib/ dizini var
+        tar -xzf /tmp/ovnex-libs.tar.gz -C "$OVNEX_DIR/" 2>/dev/null || \
+        tar -xzf /tmp/ovnex-libs.tar.gz -C "$LIB_DIR/" --strip-components=1 2>/dev/null || true
+        rm -f /tmp/ovnex-libs.tar.gz
+        LIB_COUNT=$(ls "$LIB_DIR/"*.so* 2>/dev/null | wc -l)
+        ok "Lib bundle indirildi ($LIB_COUNT dosya)"
+    else
+        warn "Lib bundle indirilemedi, sistem kutuphaneleri kullanilacak"
+    fi
+fi
+# LD_LIBRARY_PATH guncelle
+if ls "$LIB_DIR/"*.so* &>/dev/null 2>&1; then
+    export LD_LIBRARY_PATH="$LIB_DIR:${LD_LIBRARY_PATH:-}"
+    ok "LD_LIBRARY_PATH aktif: $LIB_DIR"
+fi
+
 # ldd testi
 LDD_OUT=$(ldd "$BIN_DIR/ovnexd" 2>&1)
 MISSING=$(echo "$LDD_OUT" | grep "not found" || true)
@@ -200,6 +226,7 @@ nohup env ${LD_LIBRARY_PATH_CMD}${BIN_DIR}/ovnexd \
     --rpc-bind-port $RPC_PORT \
     --p2p-bind-port $P2P_PORT \
     --non-interactive \
+    --offline \
     --start-mining "$FOUNDER_ADDR" \
     --mining-threads $MINING_THREADS \
     --detach \
