@@ -1,112 +1,81 @@
-﻿{
-  "current_phase": "PHASE_5_MAINNET_SEED_NODE_AND_PRESALE",
-  "last_active_agent": "Kiro (OVNEX Baş Mimarı / Chief Architect)",
-  "last_updated": "2026-11-24T01:00:00Z",
+{
+  "current_phase": "PHASE_5_MAINNET_BUSY_UNLOCK_PENDING",
+  "last_active_agent": "Kiro (OVNEX Bas Mimari / Chief Architect)",
+  "last_updated": "2026-11-24T14:00:00Z",
+
+  "fire_server": {
+    "host": "45.33.110.60",
+    "user": "user",
+    "password": "ovnex206",
+    "ssh_key": "C:\\Users\\osman\\.ssh\\id_ed25519",
+    "last_known_port": 39643,
+    "note": "SSH portu her kapanista degisiyor. Kullanicidan yeni port ogrenilmeli.",
+    "os": "Debian 13 (trixie), GLIBC 2.41",
+    "docker": "29.8.2 — ovnex_ubuntu22_libs:latest image mevcut",
+    "ovnexd_status": "Docker container calisiyor, height=1, BUSY kilidi var"
+  },
+
+  "busy_lock": {
+    "problem": "ovnexd Zephyr seed node'larina (142.93.x.x) baglanamadigi icin busy_syncing=true kaliyor",
+    "symptom": "POST /start_mining -> {status: BUSY}",
+    "solution_A": "Ayni sunucuda iki node baslat, birbirini exclusive peer yap. session7b.py hazir.",
+    "solution_B": "cryptonote_config.h SEED_NODES listesini bosalt, yeni binary derle.",
+    "solution_C": "Ubuntu 22.04 VPS'e gec, curl -sL https://ovnex.io/start_ovnex_node.sh | bash",
+    "script_ready": "C:\\Ovnex_Blockhain\\session7b.py (sadece FIRE_PORT guncelle ve calistir)"
+  },
+
+  "live_infrastructure": {
+    "installer":    "https://ovnex.io/start_ovnex_node.sh",
+    "telemetry":    "https://ovnex.io/api/update_stats.php",
+    "telemetry_key":"ovnex_telemetry_7x9k2m4p",
+    "chain_backup": "https://ovnex.io/api/chain_backup.tar.gz",
+    "miner_kit":    "https://ovnex.io/downloads/ovnex-miner-kit-v1.0.zip",
+    "lib_bundle":   "https://ovnex.io/api/ovnex-libs-ubuntu22.tar.gz",
+    "explorer":     "https://ovnex.io/explorer.html",
+    "stats_api":    "https://ovnex.io/api/stats.json"
+  },
 
   "completed_tasks": [
-    "GENESIS TX locked: 023c01ff00018080c89d9deb96f80602...00000000",
-    "DEV FUND address: WtTSWhEYRkh... (full in GIZLI_KURUCU_CUZDAN_SEED.txt)",
-    "v1.0.0 GitHub Release LIVE: https://github.com/ovnexblockhain/ovnex-protocol-ovnex-core-/releases/tag/v1.0.0",
-    "Release binary: ovnex-linux-x64-v1.0.0.tar.gz (15.1 MB) + SHA256SUMS.txt",
-    "presale.html LIVE: https://ovnex.io/presale.html (Buy OVNX Genesis OTC)",
-    "index.html: Buy OVNX 🔥 navbar button added (desktop + mobile)",
-    "explorer.html: Reads from /api/stats.json for live blockchain data",
-    "api/stats.json: https://ovnex.io/api/stats.json (height=0, status=LIVE)",
-    "sync_live_explorer.py: Ready at mainnet-launcher/sync_live_explorer.py",
-    "sitemap.xml: Updated with 6 URLs including presale.html",
-    "IndexNow: Bing/Yandex pinged with all 6 URLs",
-    "HANDOVER_LOG.md and AGENT_STATE.json updated"
+    "v1.0.0 GitHub Release CANLI: 15MB binary + SHA256SUMS",
+    "ovnex.io web sitesi CANLI (tum sayfalar)",
+    "start_ovnex_node.sh installer CANLI",
+    "update_stats.php telemetri endpoint CANLI (test edildi)",
+    "ovnex-libs-ubuntu22.tar.gz lib bundle CANLI (16MB)",
+    "ovnex-miner-kit-v1.0.zip miner kit CANLI",
+    "build.yml: -static-libstdc++ -static-libgcc push edildi",
+    "Docker ubuntu:22.04 image (ovnex_ubuntu22_libs:latest) olusturuldu",
+    "ovnexd Debian 13 uyumsuzluk tanisi konuldu (GLIBC 2.41 / Boost ABI)"
   ],
 
-  "phase_4_task_status": {
-    "GÖREV_1": {
-      "status": "DONE",
-      "details": "v1.0.0 GitHub Release published. Binary available for download.",
-      "release_url": "https://github.com/ovnexblockhain/ovnex-protocol-ovnex-core-/releases/tag/v1.0.0"
-    },
-    "GÖREV_2": {
-      "status": "PARTIAL - BLOCKED",
-      "details": "ovnexd binary (14.5MB) uploaded to Hostinger server at ~/ovnex/bin/ovnexd. All shared libs uploaded to ~/ovnex/bin/lib/. Binary crashes with 'timeout: the monitored command dumped core' — ABI mismatch between Ubuntu 22.04 GCC-12 (binary) and AlmaLinux 9 GCC-11 (server).",
-      "root_cause": "Binary needs GLIBCXX_3.4.30 (GCC 12 libstdc++) but AlmaLinux 9 has GLIBCXX_3.4.29 max. Bundle libstdc++ from Ubuntu 22.04 triggers stack smashing / core dump due to GCC ABI mismatch.",
-      "solution_options": [
-        "OPTION A (RECOMMENDED): Build with 'make release-static-linux-x86_64' — statically links ALL deps, produces portable binary. Takes 2-3h on GitHub Actions. Update build.yml to use Makefile target instead of cmake.",
-        "OPTION B: Run ovnexd on a separate Ubuntu 22.04 VPS (not shared hosting). Then sync explorer via SSH.",
-        "OPTION C (QUICK): Run on Windows WSL2 locally. See mainnet-launcher/ BAT scripts.",
-        "OPTION D: Upgrade Hostinger to a VPS plan with Ubuntu 22.04 — full control over OS."
-      ]
-    },
-    "GÖREV_3": {
-      "status": "DONE (partial — ready when daemon runs)",
-      "details": "api/stats.json live at https://ovnex.io/api/stats.json. explorer.html reads from it. sync_live_explorer.py ready to fetch RPC data when daemon is running."
-    },
-    "GÖREV_4": {
-      "status": "DONE",
-      "details": "presale.html live. Buy OVNX button in navbar. ACTION NEEDED: replace PLACEHOLDER payment addresses in presale.html with real USDT/BNB/SOL wallet addresses."
-    },
-    "GÖREV_5": {
-      "status": "DONE",
-      "details": "sitemap.xml updated, IndexNow API pinged (Bing/Yandex), HANDOVER_LOG.md and AGENT_STATE.json updated."
-    }
-  },
-
-  "mainnet_binary_status": {
-    "binary_location": "~/ovnex/bin/ovnexd (14.5MB on server)",
-    "libs_location": "~/ovnex/bin/lib/ (41 libs including ICU data)",
-    "ldd_status": "ALL_LIBS_OK",
-    "runtime_status": "CRASH - core dump - GCC 12 vs GCC 11 ABI mismatch",
-    "data_dir": "~/ovnex/data/",
-    "log_dir": "~/ovnex/logs/",
-    "rpc_port": 28081,
-    "p2p_port": 28080
-  },
-
-  "build_status": {
-    "current_build_yml": "Restored to Run #18 working version (ubuntu-22.04, no -DSTATIC=ON)",
-    "last_successful_run": "Run #23 — Linux SUCCESS, 37.3MB artifact with lib bundle",
-    "artifact_id": "ovnex-linux-x64-main-23 (ID available in GitHub Actions)"
-  },
-
-  "website_status": {
-    "ovnex_io": "LIVE (200 OK)",
-    "index_html": "LIVE — Buy OVNX button in navbar",
-    "explorer_html": "LIVE — reads from /api/stats.json",
-    "presale_html": "LIVE — https://ovnex.io/presale.html",
-    "api_stats_json": "LIVE — https://ovnex.io/api/stats.json",
-    "sitemap_xml": "LIVE — 6 URLs"
-  },
-
-  "phase_5_plan": {
-    "GOREV_1": "TAMAMLANDI -- start_ovnex_node.sh CANLI: https://ovnex.io/start_ovnex_node.sh",
-    "GOREV_2": "TAMAMLANDI -- update_stats.php CANLI: https://ovnex.io/api/update_stats.php | API_KEY: ovnex_telemetry_7x9k2m4p",
-    "GOREV_3": "BEKLIYOR -- 45.33.110.60:34869 auth sorunu (kullanici sunucu icinden sifre duzeltecek)",
-    "GOREV_4": "BEKLIYOR -- Yeni Ubuntu sunucular gelince: curl -sL https://ovnex.io/start_ovnex_node.sh | bash",
-    "GOREV_5": "BEKLIYOR -- presale.html gercek cuzdan adresleri",
-    "installer_url": "https://ovnex.io/start_ovnex_node.sh",
-    "telemetry_url": "https://ovnex.io/api/update_stats.php",
-    "telemetry_api_key": "ovnex_telemetry_7x9k2m4p",
-    "ssh_pubkey_embedded": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIK7j6FYOKt5zbVSbpw7yNWsRvAMwCvSdWafgv8sR2wGw osmanzaman2012@gmail.com"
-  },
+  "pending_tasks": [
+    "KRITIK: BUSY kilidini kir ve 25 blok kaz",
+    "KRITIK: chain_backup.tar.gz'i gercek zincir verisiyle doldur",
+    "presale.html placeholder cuzdan adreslerini gercekleriyle degistir",
+    "cryptonote_config.h SEED_NODES listesini temizle (kalici BUSY cozumu)",
+    "Pool sunucusu kur (pool.ovnex.io)",
+    "index.html ve pool.html miner kit download linklerini guncelle"
+  ],
 
   "next_steps_for_next_agent": [
-    "READ THIS FILE AND HANDOVER_LOG.md FIRST",
-    "",
-    "FAZ 5 — UBUNTU 22.04 BULUT SUNUCU MAINNET SEED NODE:",
-    "1. Kullanıcıdan yeni Ubuntu 22.04 bulut sunucusu (Azure/GCP) SSH bilgilerini al",
-    "2. GitHub Release v1.0.0'dan ovnex-linux-x64-v1.0.0.tar.gz indir, sunucuya yükle",
-    "3. ovnexd'yi --p2p-bind-port 28080 --rpc-bind-port 28081 --non-interactive ile başlat",
-    "4. mainnet-launcher/sync_live_explorer.py çalıştır (RPC → ovnex.io/api/stats.json güncelle)",
-    "5. presale.html'deki PLACEHOLDER adresleri gerçek cüzdanlarla değiştir, deploy et",
-    "",
-    "BUILD.YML NOT: -DCMAKE_EXE_LINKER_FLAGS zaten mevcut. Tekrar ekleme."
+    "1. Bu dosyayi ve HANDOVER_LOG.md oku",
+    "2. Kullanicidan yeni SSH portunu al (45.33.110.60)",
+    "3. C:\\Ovnex_Blockhain\\session7b.py icinde FIRE_PORT degerini guncelle",
+    "4. python session7b.py calistir (BUSY fix + twin node + mining + backup + miner kit)",
+    "5. Yeni Ubuntu 22.04 sunucu gelirse: curl -sL https://ovnex.io/start_ovnex_node.sh | bash"
   ],
 
   "architecture_decisions_locked": {
     "fork_base": "ZephyrProtocol/zephyr v2.3.0 commit 67c5f53b8",
     "algorithm": "RandomX",
-    "dev_fee": "5% protocol-level in construct_miner_tx()",
-    "oracle": "DISABLED (HF_VERSION_DJED=99)",
+    "dev_fee": "5% protokol seviyesi (construct_miner_tx)",
+    "oracle": "DEVRE DISI (HF_VERSION_DJED=99)",
     "build_method": "GitHub Actions free tier",
-    "hardfork_schedule": "2 forks: v1 genesis (block 1), v2 dev-fee (block 10)"
+    "hardfork_schedule": "2 fork: v1 genesis (blok 1), v2 dev-fee (blok 10)"
+  },
+
+  "founder_wallet": {
+    "address": "WtTSWhEYRkhMtke2ZgvYEn6HuDDPy33C1NCs3R9xxjx2KyNP2HNsk8w4T1AvV2AGbvRbmEUdFaoSvBvGsehieLA821Qd2KsEHn",
+    "seed_file": "C:\\Ovnex_Blockhain\\GIZLI_KURUCU_CUZDAN_SEED.txt",
+    "premine": "3,000,000 OVNX"
   }
 }
-
