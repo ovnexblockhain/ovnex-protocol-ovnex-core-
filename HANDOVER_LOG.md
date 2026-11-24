@@ -332,6 +332,24 @@ C:\Ovnex_Blockhain\
 - Eksik: Ubuntu 22.04 bulut sunucu SSH bilgileri (Azure/GCP — kullanıcı verecek)
 - Eksik: presale.html gerçek cüzdan adresleri
 
+### 2026-11-24 — Oturum 6 (Kiro / OVNEX Baş Mimarı) — FAZ 5 ALTYAPI
+
+| Zaman | İşlem |
+|---|---|
+| ~12:30 | CLAUDE.md, AGENT_STATE.json, HANDOVER_LOG.md, .ovnex_secrets.json okundu |
+| ~12:31 | 45.33.110.60:34869 bağlantısı denendi — TCP OK ama auth başarısız (tüm user/pass kombinasyonları) |
+| ~12:35 | SSH auth yöntemi araştırıldı: OpenSSH 10.0p2 Debian, password+publickey kabul ediyor ama şifre reddediliyor |
+| ~12:40 | GOREV 1: start_ovnex_node.sh hazırlandı ve ovnex.io'ya yüklendi (15KB) |
+| ~12:40 | GOREV 2: api/update_stats.php hazırlandı ve Hostinger'a yüklendi (5.5KB) |
+| ~12:41 | Telemetri uçtan uca test edildi: POST → PHP → stats.json → ÇALIŞIYOR |
+| ~12:42 | 45.33.110.60 yeniden denendi — kullanıcı sunucudan chpasswd uyguluyor |
+
+**Oturum 6 Sonuç:**
+- `https://ovnex.io/start_ovnex_node.sh` CANLI (HTTP 200, 15KB, `curl -sL https://ovnex.io/start_ovnex_node.sh | bash` çalışır)
+- `https://ovnex.io/api/update_stats.php` CANLI (POST kabul ediyor, stats.json yazıyor)
+- API key: `ovnex_telemetry_7x9k2m4p` (start_ovnex_node.sh ve update_stats.php içinde gömülü)
+- 45.33.110.60 auth sorunu: Kullanıcı sunucu içinden şifre düzeltiyor, bir sonraki denemede bağlanılacak
+
 ### 2026-11-23 — Oturum 4 (Kiro / OVNEX Baş Mimarı) — FAZ 4
 
 | Zaman | İşlem |

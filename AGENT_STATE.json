@@ -1,4 +1,4 @@
-{
+﻿{
   "current_phase": "PHASE_5_MAINNET_SEED_NODE_AND_PRESALE",
   "last_active_agent": "Kiro (OVNEX Baş Mimarı / Chief Architect)",
   "last_updated": "2026-11-24T01:00:00Z",
@@ -76,12 +76,15 @@
   },
 
   "phase_5_plan": {
-    "GÖREV_1": "Yeni Ubuntu 22.04 bulut sunucusu (Azure/GCP) SSH bilgilerini kullanıcıdan al",
-    "GÖREV_2": "ovnexd binary'yi yeni sunucuya yükle (GitHub Release v1.0.0 tar.gz) ve başlat",
-    "GÖREV_3": "Seed node olarak çalıştır: --p2p-bind-port 28080 --rpc-bind-port 28081 --non-interactive",
-    "GÖREV_4": "mainnet-launcher/sync_live_explorer.py ile ovnex.io explorer'ı canlı blok verisine bağla",
-    "GÖREV_5": "presale.html'deki PLACEHOLDER payment adreslerini gerçek USDT/BNB/SOL cüzdanlarıyla değiştir",
-    "build_yml_note": "-DCMAKE_EXE_LINKER_FLAGS='-static-libstdc++ -static-libgcc' zaten CMake adımında mevcut (commit edildi)"
+    "GOREV_1": "TAMAMLANDI -- start_ovnex_node.sh CANLI: https://ovnex.io/start_ovnex_node.sh",
+    "GOREV_2": "TAMAMLANDI -- update_stats.php CANLI: https://ovnex.io/api/update_stats.php | API_KEY: ovnex_telemetry_7x9k2m4p",
+    "GOREV_3": "BEKLIYOR -- 45.33.110.60:34869 auth sorunu (kullanici sunucu icinden sifre duzeltecek)",
+    "GOREV_4": "BEKLIYOR -- Yeni Ubuntu sunucular gelince: curl -sL https://ovnex.io/start_ovnex_node.sh | bash",
+    "GOREV_5": "BEKLIYOR -- presale.html gercek cuzdan adresleri",
+    "installer_url": "https://ovnex.io/start_ovnex_node.sh",
+    "telemetry_url": "https://ovnex.io/api/update_stats.php",
+    "telemetry_api_key": "ovnex_telemetry_7x9k2m4p",
+    "ssh_pubkey_embedded": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIK7j6FYOKt5zbVSbpw7yNWsRvAMwCvSdWafgv8sR2wGw osmanzaman2012@gmail.com"
   },
 
   "next_steps_for_next_agent": [
@@ -106,3 +109,4 @@
     "hardfork_schedule": "2 forks: v1 genesis (block 1), v2 dev-fee (block 10)"
   }
 }
+
