@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8"/>
@@ -17,6 +17,7 @@
   <meta name="twitter:card" content="summary_large_image"/>
   <meta name="twitter:title" content="Buy OVNX 🔥 — OVNEX Genesis Presale"/>
   <meta name="twitter:image" content="https://ovnex.io/og-banner.svg"/>
+  <link rel="manifest" href="/manifest.json" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
   <title>Buy OVNX 🔥 — OVNEX Genesis Presale</title>
   <script src="https://cdn.tailwindcss.com"></script>
@@ -73,6 +74,7 @@
         <a href="/pool.html" class="text-sm text-slate-400 hover:text-cyan-400 transition-colors">Mining</a>
         <a href="/whitepaper.html" class="text-sm text-slate-400 hover:text-cyan-400 transition-colors">Whitepaper</a>
         <a href="/presale.html" class="text-sm text-orange-400 font-semibold border border-orange-400/40 px-4 py-1.5 rounded-lg hover:bg-orange-400/10 transition-all">🔥 Buy OVNX</a>
+        <a href="/wallet.html" class="text-sm text-cyan-400 font-semibold border border-cyan-400/40 px-4 py-1.5 rounded-lg hover:bg-cyan-400/10 transition-all">Wallet</a>
       </div>
     </div>
   </nav>
@@ -349,14 +351,12 @@
   <script>
     // ─── PAYMENT ADDRESSES ──────────────────────────────────────────────────
     const PAYMENT_ADDRS = {
-      "usdt-bep20": { label: "USDT (BEP-20 / BSC)", currency: "USDT", network: "BSC", addr: "PENDING — contact info@ovnex.io" },
-      "usdt-trc20": { label: "USDT (TRC-20 / TRON)", currency: "USDT", network: "TRC20", addr: "PENDING — contact info@ovnex.io" },
-      "usdt-erc20": { label: "USDT (ERC-20 / ETH)", currency: "USDT", network: "ERC20", addr: "PENDING — contact info@ovnex.io" },
-      "bnb":        { label: "BNB (BEP-20)", currency: "BNB", network: "BSC", addr: "PENDING — contact info@ovnex.io" },
-      "sol":        { label: "SOL (Solana)", currency: "SOL", network: "SOL", addr: "PENDING — contact info@ovnex.io" },
+      "usdt-bep20": { label: "USDT (BEP-20 / BSC)", currency: "USDT", network: "BSC", addr: "0x26E373ef5F237443A2eBEfa496805332763dce21" },
+      "usdt-trc20": { label: "USDT (TRC-20 / TRON)", currency: "USDT", network: "TRC20", addr: "TWMJCcXQSccTXtN4k3fZaBuWTyJT1QDtAM" },
+      "usdt-erc20": { label: "USDT (ERC-20 / ETH)", currency: "USDT", network: "ERC20", addr: "0x26E373ef5F237443A2eBEfa496805332763dce21" },
+      "bnb":        { label: "BNB (BEP-20)", currency: "BNB", network: "BSC", addr: "0x26E373ef5F237443A2eBEfa496805332763dce21" },
+      "sol":        { label: "SOL (Solana)", currency: "SOL", network: "SOL", addr: "9Hy9GiMV2J1WK8Bxjk3nXamLRGAVXmn7N96eRtGPYS2k" },
     };
-    // NOT: Gerçek ödeme adresleri güvenlik için e-posta ile paylaşılır.
-    // info@ovnex.io'ya yazınca güncel resmî adres döndürülür.
 
     // Live rates (approximate — replace with real API in production)
     const RATES_TO_USD = { "usdt-bep20": 1, "usdt-trc20": 1, "usdt-erc20": 1, "bnb": 630, "sol": 165 };
@@ -453,3 +453,4 @@
   </script>
 </body>
 </html>
+

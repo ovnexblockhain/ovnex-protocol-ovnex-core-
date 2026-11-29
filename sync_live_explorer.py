@@ -200,8 +200,38 @@ def build_stats(secrets):
     }
     return stats
 
-def upload_to_hostinger(stats_json, secrets):
-    """Hostinger'a SSH ile stats.json yükle"""
+def build_pool_stats(stats, secrets):
+    """pool_stats.json oluştur — havuz istatistikleri + miner listesi"""
+    pool = stats.get("pool", {})
+    # Miner bazlı veriler stratum_server'ın yazdığı dosyadan
+    miners = []
+    try:
+        if os.path.exists(POOL_STATS):
+            with open(POOL_STATS) as pf:
+                ps = json.load(pf)
+                miners = ps.get("miners", [])
+    except Exception as e:
+        print(f"[WARN] pool miner list: {e}")
+
+    return {
+        "_note": "Auto-updated by sync_live_explorer.py. Do NOT edit manually.",
+        "_updated": stats.get("_updated", ""),
+        "pool_url": "pool.ovnex.io:3333",
+        "pool_host": "172.174.131.15:3333",
+        "connected_miners": pool.get("miners", 0),
+        "pool_hashrate": pool.get("hashrate", 0),
+        "pool_hashrate_h": pool.get("hashrate", 0),
+        "blocks_found": pool.get("blocks_found", 0),
+        "network_height": stats.get("height", 0),
+        "network_hashrate": stats.get("hashrate", 0),
+        "block_reward_ovnx": stats.get("block_reward_ovnx", 0),
+        "payout_scheme": "PPLNS",
+        "min_payout_ovnx": 0.1,
+        "miners": miners
+    }
+
+def upload_to_hostinger(stats_json, secrets, pool_json=None):
+    """Hostinger'a SSH ile stats.json (+ pool_stats.json) yükle"""
     ssh = paramiko.SSHClient()
     ssh.set_missing_host_key_policy(paramiko.AutoAddPolicy())
     try:
@@ -214,22 +244,23 @@ def upload_to_hostinger(stats_json, secrets):
             banner_timeout=15
         )
         sftp = ssh.open_sftp()
-        remote_path = secrets.get("web_path", "/home/u389331892/domains/ovnex.io/public_html") + "/api/stats.json"
-        # Geçici dosyaya yaz, sonra rename (atomic)
-        tmp_path = remote_path + ".tmp"
-        with sftp.open(tmp_path, "w") as rf:
-            rf.write(stats_json)
-        # rename
-        try:
-            sftp.rename(tmp_path, remote_path)
-        except Exception:
-            # Bazı FTP sunucuları rename desteklemez, direkt yaz
-            with sftp.open(remote_path, "w") as rf:
-                rf.write(stats_json)
+        web = secrets.get("web_path", "/home/u389331892/domains/ovnex.io/public_html")
+        uploads = [(stats_json, web + "/api/stats.json")]
+        if pool_json:
+            uploads.append((pool_json, web + "/api/pool_stats.json"))
+        for content, remote_path in uploads:
+            tmp_path = remote_path + ".tmp"
+            with sftp.open(tmp_path, "w") as rf:
+                rf.write(content)
             try:
-                sftp.remove(tmp_path)
+                sftp.rename(tmp_path, remote_path)
             except Exception:
-                pass
+                with sftp.open(remote_path, "w") as rf:
+                    rf.write(content)
+                try:
+                    sftp.remove(tmp_path)
+                except Exception:
+                    pass
         sftp.close()
         ssh.close()
         return True
@@ -261,6 +292,10 @@ def main():
                 hrate  = stats.get("hashrate", 0)
                 age    = stats.get("last_block_age_sec", 0)
                 ts     = stats.get("_updated", "")
+                # Build pool_stats.json
+                pool_stats = build_pool_stats(stats, secrets)
+                pool_json  = json.dumps(pool_stats, indent=2)
+                ok = upload_to_hostinger(stats_json, secrets, pool_json)
                 if ok:
                     print(f"[OK] {ts} | height={height} | hashrate={hrate} H/s | last_block_age={age}s")
                     consecutive_errors = 0

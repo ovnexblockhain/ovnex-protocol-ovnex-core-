@@ -154,5 +154,38 @@ SOL:         (Solana adresi)
 - Presale adresleri (BSC/ETH/TRC-20/SOL) → kullanıcıdan bekleniyor
 - FAZ 5 yeni Ubuntu 22.04 Mainnet Seed Node SSH bilgileri → kullanıcıdan bekleniyor
 
+## GIZLI_PRESALE_CUZDAN_SEED.txt GUVENLIK NOTU
+- Dosya: C:\Ovnex_Blockhain\GIZLI_PRESALE_CUZDAN_SEED.txt
+- .gitignore'a eklendi, GIT'E PUSH EDILMEZ
+- Icerik: EVM, TRON, SOLANA private keyleri + import notlari
+
 ---
-*Son güncelleme: 2026-11-29 ~10:35 UTC | Kiro (OVNEX Baş Otomasyon Ajanı)*
+
+## FAZ 6 OTURUMU (2026-11-29 ~11:00 UTC) — TUM ADIMLAR TAMAMLANDI
+
+### ADIM 1: Presale Cuzdanlari + presale.html CANLI ✅
+- 3 yeni kurucu presale cuzdani olusturuldu (eth-account, SECP256K1, Ed25519):
+  - EVM (BSC+ETH):  0x26E373ef5F237443A2eBEfa496805332763dce21
+  - TRON (TRC-20):  TWMJCcXQSccTXtN4k3fZaBuWTyJT1QDtAM
+  - SOLANA:          9Hy9GiMV2J1WK8Bxjk3nXamLRGAVXmn7N96eRtGPYS2k
+- Private keyler EKRANA YAZILMADI, GIZLI_PRESALE_CUZDAN_SEED.txt'ye kaydedildi
+- presale.html 5 PENDING satiri gercek adreslerle degisti, Hostinger'a yuklendi → HTTP 200
+
+### ADIM 2: Web Wallet (wallet.html) + PWA ✅
+- https://ovnex.io/wallet.html canli: Create Wallet + Check Balance sekmeleri
+- manifest.json + service-worker.js deploy edildi → PWA aktif
+- api/address_balance.php + api/wallet_generate.php yuklendi
+- Tum 7 sayfanin navbar'ina Wallet + Buy OVNX linkleri eklendi ve dogrulandi
+
+### ADIM 3: Pool Canli Istatistik ✅
+- sync_live_explorer.py'ye build_pool_stats() + pool_stats.json upload eklendi
+- https://ovnex.io/api/pool_stats.json CANLI (pool hashrate, miners, PPLNS)
+- pool.html'e "Lookup Miner Stats" kutusu eklendi (canli pool_stats.json okur)
+
+### ADIM 4: Uctan Uca Test + SEO ✅
+- 14/14 URL HTTP 200 dogrulandi
+- sitemap.xml guncellendi (wallet.html + download linkleri eklendi)
+- IndexNow: Bing + Yandex'e 202 Accepted ile bildirildi
+
+---
+*Son güncelleme: 2026-11-29 ~11:00 UTC | Kiro (OVNEX Baş Otomasyon Ajanı)*

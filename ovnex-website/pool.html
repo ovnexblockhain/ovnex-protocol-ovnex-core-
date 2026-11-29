@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -17,6 +17,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="OVNEX Mining Pool — Mine OVNX with Any CPU" />
   <meta name="twitter:image" content="https://ovnex.io/og-banner.svg" />
+  <link rel="manifest" href="/manifest.json" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"WebPage","name":"OVNEX Mining Pool","url":"https://ovnex.io/pool.html","description":"CPU mine OVNX with RandomX algorithm. ASIC-resistant, 60-second blocks.","isPartOf":{"@type":"WebSite","url":"https://ovnex.io/"}}
@@ -73,6 +74,8 @@
         <a href="/bridge.html"   class="text-sm text-slate-400 hover:text-cyan-400 transition-colors font-medium">Bridge</a>
         <a href="/whitepaper.html" class="text-sm text-slate-400 hover:text-cyan-400 transition-colors font-medium">Whitepaper</a>
         <a href="/#download" class="btn-primary text-sm font-semibold text-cyan-300 px-5 py-2 rounded-lg font-orbitron tracking-wide">Download</a>
+        <a href="/wallet.html" class="text-sm text-cyan-400 font-semibold border border-cyan-400/40 px-4 py-1.5 rounded-lg hover:bg-cyan-400/10 transition-all">Wallet</a>
+        <a href="/presale.html" class="text-sm text-orange-400 font-semibold border border-orange-400/40 px-4 py-1.5 rounded-lg hover:bg-orange-400/10 transition-all">🔥 Buy OVNX</a>
       </div>
       <button id="menuBtn" class="md:hidden text-slate-400 hover:text-cyan-400">
         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -292,6 +295,79 @@
 
   <div class="sep"></div>
 
+  <!-- MINER LOOKUP -->
+  <section class="relative z-10 py-16 px-6">
+    <div class="max-w-3xl mx-auto">
+      <h2 class="font-orbitron font-bold text-3xl text-white mb-2 text-center">
+        Lookup <span class="text-cyan-400 glow-cyan">Miner Stats</span>
+      </h2>
+      <p class="text-slate-400 text-center mb-8">Enter your OVNX wallet address to see your live pool hashrate and payouts.</p>
+
+      <div class="border-glow-cyan rounded-xl p-6 bg-[#080d1a]">
+        <div class="flex flex-col md:flex-row gap-3 mb-4">
+          <input id="minerAddr" type="text" class="flex-1 bg-black/40 border border-cyan-400/30 rounded-lg px-4 py-3 text-sm font-mono-code text-green-400 outline-none focus:border-cyan-400/60" placeholder="WtTSWhEY... your OVNX address" />
+          <button onclick="lookupMiner()" class="font-orbitron font-bold text-xs uppercase tracking-wider bg-gradient-to-r from-cyan-500 to-violet-600 text-white rounded-lg px-8 py-3 hover:opacity-90 transition-opacity">Search</button>
+        </div>
+
+        <div id="minerResult" class="hidden">
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+            <div class="bg-black/30 border border-cyan-400/20 rounded-lg p-4">
+              <div class="text-xs text-slate-500 uppercase tracking-wider mb-1">Current Hashrate</div>
+              <div class="font-orbitron font-black text-xl text-cyan-400" id="mHash">—</div>
+            </div>
+            <div class="bg-black/30 border border-cyan-400/20 rounded-lg p-4">
+              <div class="text-xs text-slate-500 uppercase tracking-wider mb-1">Valid Shares</div>
+              <div class="font-orbitron font-black text-xl text-green-400" id="mShares">—</div>
+            </div>
+            <div class="bg-black/30 border border-cyan-400/20 rounded-lg p-4">
+              <div class="text-xs text-slate-500 uppercase tracking-wider mb-1">Total Paid</div>
+              <div class="font-orbitron font-black text-xl text-orange-400" id="mPaid">—</div>
+            </div>
+            <div class="bg-black/30 border border-cyan-400/20 rounded-lg p-4">
+              <div class="text-xs text-slate-500 uppercase tracking-wider mb-1">Workers</div>
+              <div class="font-orbitron font-black text-xl text-purple-400" id="mWorkers">—</div>
+            </div>
+          </div>
+          <div class="text-xs text-slate-500 mt-4 text-center" id="mNote">Data updates every 15 seconds via pool_stats.json</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+  function lookupMiner() {
+    var addr = document.getElementById('minerAddr').value.trim();
+    if (!addr || addr.length < 60) { alert('Please enter a valid OVNX address (starts with Wt, ~95 chars).'); return; }
+    fetch('/api/pool_stats.json?_=' + Math.random())
+      .then(function(r){ return r.json(); })
+      .then(function(ps) {
+        var found = null;
+        var miners = ps.miners || [];
+        for (var i = 0; i < miners.length; i++) {
+          if (miners[i].address === addr) { found = miners[i]; break; }
+        }
+        var box = document.getElementById('minerResult');
+        box.classList.remove('hidden');
+        if (found) {
+          document.getElementById('mHash').textContent   = (found.hashrate || 0) + ' H/s';
+          document.getElementById('mShares').textContent = (found.valid_shares || 0).toLocaleString();
+          document.getElementById('mPaid').textContent    = (found.total_paid || 0) + ' OVNX';
+          document.getElementById('mWorkers').textContent = found.workers || 1;
+          document.getElementById('mNote').textContent   = 'Live from pool — last update: ' + (ps._updated || '—');
+        } else {
+          document.getElementById('mHash').textContent   = '0 H/s';
+          document.getElementById('mShares').textContent = '—';
+          document.getElementById('mPaid').textContent   = '—';
+          document.getElementById('mWorkers').textContent = '—';
+          document.getElementById('mNote').textContent   = 'No pool data for this address yet. Connect your miner to 172.174.131.15:3333 with this address as username.';
+        }
+      })
+      .catch(function(){ alert('Could not fetch pool stats.'); });
+  }
+  </script>
+
+  <div class="sep"></div>
+
   <!-- FAQ -->
   <section class="relative z-10 py-16 px-6">
     <div class="max-w-3xl mx-auto">
@@ -359,3 +435,4 @@
   </script>
 </body>
 </html>
+

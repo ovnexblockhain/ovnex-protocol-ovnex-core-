@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
@@ -7,36 +7,54 @@
     <loc>https://ovnex.io/</loc>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://ovnex.io/presale.html</loc>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://ovnex.io/wallet.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://ovnex.io/explorer.html</loc>
     <changefreq>always</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://ovnex.io/pool.html</loc>
-    <changefreq>weekly</changefreq>
+    <changefreq>hourly</changefreq>
     <priority>0.85</priority>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://ovnex.io/bridge.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://ovnex.io/whitepaper.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://ovnex.io/downloads/ovnex-desktop-wallet-v1.zip</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://ovnex.io/downloads/ovnex-miner-kit-v2.zip</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <lastmod>2026-11-29</lastmod>
   </url>
 </urlset>
