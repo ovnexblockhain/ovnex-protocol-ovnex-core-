@@ -301,9 +301,10 @@
               <input type="email" id="emailInput" class="input-field" placeholder="you@example.com"/>
             </div>
           </div>
-          <button class="btn-buy w-full py-3 text-sm" onclick="submitOrder()">
+          <button id="submitBtn" class="btn-buy w-full py-3 text-sm" onclick="submitOrder()">
             ✓ Submit Order — Notify Team
           </button>
+          <div id="claimResult"></div>
           <p class="text-xs text-slate-500 text-center mt-2">
             Submitting sends an email to info@ovnex.io with your order details. We respond within 24 hours.
           </p>
@@ -406,7 +407,7 @@
       });
     }
 
-    function submitOrder() {
+    async function submitOrder() {
       const txid   = document.getElementById("txidInput").value.trim();
       const wallet = document.getElementById("ovnexAddrInput").value.trim();
       const amt    = document.getElementById("sentAmtInput").value.trim();
@@ -416,21 +417,57 @@
         alert("Please fill in your TXID and OVNEX wallet address.");
         return;
       }
+      if (!wallet.startsWith("Wt") || wallet.length < 90) {
+        alert("Invalid OVNEX address. It must start with 'Wt' and be ~95 characters.");
+        return;
+      }
 
-      const info  = PAYMENT_ADDRS[currentTab];
-      const ovnx  = document.getElementById("amountOut").textContent;
-      const subject = encodeURIComponent("OVNX Presale Order — " + ovnx + " OVNX");
-      const body = encodeURIComponent(
-        "OVNEX Presale Order\n\n" +
-        "Payment Method: " + info.label + "\n" +
-        "TXID: " + txid + "\n" +
-        "Amount Sent: " + amt + " " + info.currency + "\n" +
-        "OVNX Requested: " + ovnx + "\n" +
-        "Buyer OVNEX Address: " + wallet + "\n" +
-        "Buyer Email: " + email + "\n\n" +
-        "Please verify on-chain and send OVNX within 24h. Thank you."
-      );
-      window.location.href = `mailto:info@ovnex.io?subject=${subject}&body=${body}`;
+      const info = PAYMENT_ADDRS[currentTab];
+      const btn  = document.getElementById("submitBtn");
+      btn.disabled = true;
+      btn.textContent = "⏳ Submitting...";
+
+      try {
+        const r = await fetch("/api/presale_claim.php", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            network:     info.network,
+            txid:        txid,
+            ovnex_addr:  wallet,
+            amount_sent: amt,
+            email:       email
+          })
+        });
+        const d = await r.json();
+        if (d.success) {
+          document.getElementById("claimResult").innerHTML =
+            `<div style="background:rgba(0,255,100,0.08);border:1px solid rgba(0,255,100,0.3);border-radius:12px;padding:20px;margin-top:16px;">
+              <p style="color:#4ade80;font-family:'Orbitron',sans-serif;font-size:14px;font-weight:700;margin:0 0 8px;">✓ CLAIM SUBMITTED!</p>
+              <p style="font-size:13px;color:#94a3b8;margin:4px 0;">Reference: <span style="color:#00f5ff;font-family:monospace;">${d.ref_code}</span></p>
+              <p style="font-size:13px;color:#94a3b8;margin:4px 0;">OVNX will be sent to your address within 24h after verification.</p>
+              <p style="font-size:12px;color:#64748b;margin:4px 0;">Save your reference code! Support: <a href="mailto:info@ovnex.io" style="color:#00f5ff;">info@ovnex.io</a></p>
+            </div>`;
+          btn.textContent = "✓ Submitted";
+        } else {
+          alert("Error: " + (d.error || "Unknown error"));
+          btn.disabled = false;
+          btn.textContent = "Submit & Claim OVNX";
+        }
+      } catch (e) {
+        // Fallback: open mailto
+        const ovnx    = document.getElementById("amountOut").textContent;
+        const subject = encodeURIComponent("OVNX Presale Order — " + ovnx + " OVNX");
+        const body    = encodeURIComponent(
+          "OVNEX Presale Order\n\nPayment: " + info.label +
+          "\nTXID: " + txid + "\nAmount: " + amt + " " + info.currency +
+          "\nOVNX Requested: " + ovnx +
+          "\nOVNEX Address: " + wallet + "\nEmail: " + email
+        );
+        window.location.href = `mailto:info@ovnex.io?subject=${subject}&body=${body}`;
+        btn.disabled = false;
+        btn.textContent = "Submit & Claim OVNX";
+      }
     }
 
     // ─── COUNTDOWN ──────────────────────────────────────────────────────────
@@ -453,4 +490,6 @@
   </script>
 </body>
 </html>
+
+
 

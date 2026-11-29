@@ -161,6 +161,46 @@ SOL:         (Solana adresi)
 
 ---
 
+## FAZ 7 OTURUMU (2026-11-29 ~12:00 UTC) — DETAYLAR
+
+### ADIM 1: wallet.html CREATE WALLET — Azure HTTP API ✅
+- `/home/azureuser/ovnex/wallet_generate_api.py` kuruldu (ovnex-wallet-cli 1\nexit input ile)
+- `wallet_http_api.py` systemd servisi `ovnex-wallet-api` olarak aktif (port 8099)
+- Azure loopback test: Wt... adresi + 25 kelime seed uretiyor
+- `wallet_generate.php` Azure 8099'a curl ediyor
+- **BEKLEYEN:** Azure NSG'de 8099 portunu Hostinger IP'sine acin:
+  Azure Portal -> VM -> Networking -> Inbound port rules -> Add -> TCP 8099 -> Priority 310
+  Alternatif: `az network nsg rule create ... --destination-port-ranges 8099`
+  Acilinca wallet.html tamamen calisacak.
+
+### ADIM 2: Miner Kit + Desktop Wallet — Sifir Bagimlilik ✅
+- `start_mining.bat` (Windows): xmrig.exe yoksa PowerShell ile GitHub'dan otomatik indirir
+- `start_mining.sh` (Linux): xmrig yoksa wget/curl ile otomatik indirir
+- `start-wallet.bat`: Node.js yoksa Edge App Mode, yoksa Chrome App Mode, yoksa default browser
+- Her iki ZIP yeniden olusturuldu ve Hostinger'a yuklendi:
+  - ovnex-miner-kit-v2.zip: 8496 bytes
+  - ovnex-desktop-wallet-v1.zip: 26143 bytes
+
+### ADIM 3: Presale Claim Sistemi ✅
+- `api/presale_claim.php` aktif (HTTP 200)
+- Input validation: TXID, Wt... adres, network (BSC/TRC20/ERC20/SOL)
+- Talepler data/presale_claims/ klasorune JSON kaydediliyor (.htaccess ile korunuyor)
+- submitOrder() artik fetch ile presale_claim.php'e POST atiyor
+- Basarili claim'de referans kodu ve onay mesaji gosteriyor
+- Fallback: PHP/ag hatasi durumunda mailto: ile email aciliyor
+
+### ADIM 4: Stratum Pool Dogrulama ✅
+- port 3333 aktif (ss -tlnp dogrulandi)
+- ovnex-stratum-pool servisi: active
+- Test stratum login: job blob response alindi (JSON-RPC {"result":{"id":...,"job":{...}}})
+- wallet-rpc (28083): active (payout mekanizmasi hazir)
+- stratum_server.py: wallet/payout kod satirlari mevcut
+
+---
+*Son guncelleme: 2026-11-29 ~12:00 UTC | Kiro (OVNEX Bas Otomasyon Ajani)*
+
+---
+
 ## FAZ 6 OTURUMU (2026-11-29 ~11:00 UTC) — TUM ADIMLAR TAMAMLANDI
 
 ### ADIM 1: Presale Cuzdanlari + presale.html CANLI ✅

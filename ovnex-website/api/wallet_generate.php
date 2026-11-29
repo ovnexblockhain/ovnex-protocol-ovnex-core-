@@ -1,73 +1,87 @@
 <?php
 // OVNEX Wallet Generator Proxy
-// Calls the Azure seed node's ovnex-wallet-rpc to create a fresh wallet
-// Returns: { address, seed } — private key NEVER stored server-side
+// Calls the Azure seed node's HTTP wallet generator API (port 8099).
+// Returns: { address, seed, spend_key, view_key }
+// Private keys are NEVER stored server-side.
 
 header('Content-Type: application/json');
 header('Access-Control-Allow-Origin: *');
+header('Cache-Control: no-store');
 
+if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
+    http_response_code(200);
+    exit;
+}
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     echo json_encode(['error' => 'POST required']);
     exit;
 }
 
-// Rate limit: 10 req / IP / hour (simple file-based)
-$ip   = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
-$hash = md5($ip . date('YmdH'));
-$tmp  = sys_get_temp_dir() . '/ovnex_wgen_' . $hash;
-$count = file_exists($tmp) ? (int)file_get_contents($tmp) : 0;
-if ($count >= 10) {
+// ── Rate limit: 10 req/IP/hour ────────────────────────────────────────
+$ip    = preg_replace('/[^0-9a-f.:]/i', '', $_SERVER['REMOTE_ADDR'] ?? 'x');
+$rkey  = sys_get_temp_dir() . '/ovnex_wgen_' . md5($ip . date('YmdH'));
+$hits  = file_exists($rkey) ? (int)file_get_contents($rkey) : 0;
+if ($hits >= 10) {
     echo json_encode(['error' => 'Rate limit: 10 wallets/hour per IP. Try again later.']);
     exit;
 }
-file_put_contents($tmp, $count + 1);
+file_put_contents($rkey, $hits + 1);
 
-// Use the official wallet-cli via a secure server-side call to Azure
-// wallet-rpc: generate_from_keys with empty keys = new wallet
-// Alternatively call the create-wallet helper script on Azure over SSH
-// For simplicity: proxy to the wallet-rpc on Azure (private RPC port, not public)
+// ── Call Azure Wallet API ────────────────────────────────────────────
+$azure_api = 'http://172.174.131.15:8099/wallet/new';
 
-// Azure RPC is not publicly exposed; we call a local PHP-side script
-// that runs ovnex-wallet-cli --generate-new-wallet via exec()
+$ctx = stream_context_create([
+    'http' => [
+        'method'  => 'POST',
+        'header'  => "Content-Type: application/json\r\nConnection: close\r\n",
+        'content' => '{}',
+        'timeout' => 45,
+        'ignore_errors' => true,
+    ]
+]);
 
-// Detect if the wallet-cli is available on the Hostinger server
-$cli = '/home/u389331892/ovnex/ovnex-wallet-cli';
-if (!file_exists($cli)) {
-    // Fallback: return a note to use desktop wallet
+$raw = @file_get_contents($azure_api, false, $ctx);
+
+if ($raw === false || $raw === '') {
+    // Try with curl as fallback
+    if (function_exists('curl_init')) {
+        $ch = curl_init($azure_api);
+        curl_setopt_array($ch, [
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_POST           => true,
+            CURLOPT_POSTFIELDS     => '{}',
+            CURLOPT_HTTPHEADER     => ['Content-Type: application/json'],
+            CURLOPT_TIMEOUT        => 45,
+            CURLOPT_CONNECTTIMEOUT => 10,
+        ]);
+        $raw = curl_exec($ch);
+        $err = curl_error($ch);
+        curl_close($ch);
+        if (!$raw) {
+            echo json_encode([
+                'error' => 'Wallet generator backend unreachable. Please use the desktop wallet: https://ovnex.io/downloads/ovnex-desktop-wallet-v1.zip',
+                'fallback_url' => 'https://ovnex.io/downloads/ovnex-desktop-wallet-v1.zip',
+                'debug' => $err,
+            ]);
+            exit;
+        }
+    } else {
+        echo json_encode([
+            'error' => 'Wallet generator unavailable. Please use the desktop wallet.',
+            'fallback_url' => 'https://ovnex.io/downloads/ovnex-desktop-wallet-v1.zip',
+        ]);
+        exit;
+    }
+}
+
+$data = json_decode(trim($raw), true);
+if (!$data || isset($data['error'])) {
     echo json_encode([
-        'error' => 'Wallet generator binary not installed on web server. Please use the desktop wallet to create a new address: https://ovnex.io/downloads/ovnex-desktop-wallet-v1.zip'
+        'error' => $data['error'] ?? 'Invalid response from wallet backend.',
+        'fallback_url' => 'https://ovnex.io/downloads/ovnex-desktop-wallet-v1.zip',
     ]);
     exit;
 }
 
-$wallet_file = tempnam(sys_get_temp_dir(), 'ovnex_tmp_');
-@unlink($wallet_file);
-
-$cmd = escapeshellcmd($cli) .
-    ' --daemon-address 172.174.131.15:28081' .
-    ' --generate-new-wallet ' . escapeshellarg($wallet_file) .
-    ' --password ""' .
-    ' --mnemonic-language English' .
-    ' --command "exit"' .
-    ' 2>&1';
-
-$output = shell_exec($cmd);
-
-// Parse address and seed from output
-$address = '';
-$seed    = '';
-if (preg_match('/^(Wt[0-9A-Za-z]{90,})/m', $output, $m)) $address = $m[1];
-if (preg_match('/Mnemonic seed:\s*(.+)/i', $output, $m)) $seed = trim($m[1]);
-
-// Cleanup
-foreach (glob($wallet_file . '*') as $f) @unlink($f);
-
-if (!$address || !$seed) {
-    echo json_encode(['error' => 'Wallet creation failed on server. Please use the desktop wallet instead.']);
-    exit;
-}
-
-echo json_encode([
-    'address' => $address,
-    'seed'    => $seed,
-]);
+// Return wallet data (never log or store)
+echo json_encode($data);

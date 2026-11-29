@@ -1,0 +1,62 @@
+{
+    "comment": [
+        "OVNEX (OVNX) Linux CPU Miner Konfigürasyonu",
+        "Pool: 172.174.131.15:3333 | Algo: RandomX (rx/0)",
+        "%100 şeffaf — donate-level 0, tüm hashrate OVNEX havuzuna gider."
+    ],
+    "av": false,
+    "background": false,
+    "colors": true,
+    "randomx": {
+        "init": -1,
+        "init-avx2": -1,
+        "mode": "auto",
+        "1gb-pages": false,
+        "wrmsr": true,
+        "cache-qos": false
+    },
+    "cpu": {
+        "enabled": true,
+        "huge-pages": true,
+        "hw-aes": null,
+        "priority": null,
+        "memory-pool": false,
+        "yield": true,
+        "max-threads-hint": 100,
+        "asm": true,
+        "rx": [
+            [-1, -1]
+        ]
+    },
+    "opencl": { "enabled": false },
+    "cuda": { "enabled": false },
+    "pools": [
+        {
+            "comment": "OVNEX Mainnet Pool — tüm hashrate buraya gider",
+            "url": "172.174.131.15:3333",
+            "user": "WALLET_ADRESINIZI_BURAYA_YAZIN",
+            "pass": "OVNEX-Linux",
+            "rig-id": null,
+            "nicehash": false,
+            "keepalive": true,
+            "enabled": true,
+            "tls": false,
+            "sni": false
+        }
+    ],
+    "http": {
+        "enabled": true,
+        "host": "127.0.0.1",
+        "port": 3334,
+        "access-token": null,
+        "restricted": true
+    },
+    "donate-level": 0,
+    "donate-over-proxy": 0,
+    "print-time": 60,
+    "retries": 10,
+    "retry-pause": 10,
+    "user-agent": "OVNEX-Miner/2.0 (Linux; xmrig)",
+    "verbose": true,
+    "watch": true
+}
