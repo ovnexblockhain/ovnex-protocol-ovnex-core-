@@ -127,4 +127,32 @@ SOL:         (Solana adresi)
 **Öncelik 4:** version.cpp.in DEF_MONERO_RELEASE_NAME güncelle ("OVNEX v1.2.1" → "OVNEX v1.2.3")
 
 ---
-*Son güncelleme: 2026-11-28 ~22:15 UTC | Kiro (OVNEX Baş Otomasyon Ajanı)*
+
+## DEPLOY OTURUMU (2026-11-29 ~10:35 UTC) — TÜM ADIMLAR TAMAMLANDI
+
+### ADIM 2: Hostinger Deploy ✅
+- `ovnex-desktop-wallet-v1.zip` (25153 bytes) → `https://ovnex.io/downloads/` → **HTTP 200**
+- `ovnex-miner-kit-v2.zip` → **HTTP 200**
+- `index.html`, `pool.html`, `bridge.html` → Hostinger'a yüklendi
+
+### ADIM 3: Azure Servis Güncellemesi ✅
+- `stratum_server.py`, `miner_stats_api.py`, `sync_live_explorer.py` Azure'a yüklendi
+- Tüm servisler (stratum-pool, explorer-sync, telemetry, wallet-rpc) restart edildi → **hepsi ACTIVE**
+- `https://ovnex.io/api/stats.json` → **HTTP 200** (canlı)
+
+### ADIM 4: Seed Node Peering ✅
+- **Instabox**: Zaten çalışıyordu → `height=2253`, Azure'a peered
+- **Daytona**: `LD_LIBRARY_PATH=/home/daytona/ovnex/libs2` ile başlatıldı → `get_info` RPC aktif
+
+### ADIM 5: GitHub Push ✅
+- 55 dosya push edildi (desktop-wallet, explorer, pool, bridge-dex, marketing-kit, ZEPH→OVNX sarmalayıcı)
+- `.gitignore` oluşturuldu (gizli dosyalar korunuyor)
+- `git filter-repo` ile eski commit'lerdeki token güvenli şekilde temizlendi
+- Repo: `https://github.com/ovnexblockhain/ovnex-protocol-ovnex-core-` (main branch)
+
+### BEKLEYEN
+- Presale adresleri (BSC/ETH/TRC-20/SOL) → kullanıcıdan bekleniyor
+- FAZ 5 yeni Ubuntu 22.04 Mainnet Seed Node SSH bilgileri → kullanıcıdan bekleniyor
+
+---
+*Son güncelleme: 2026-11-29 ~10:35 UTC | Kiro (OVNEX Baş Otomasyon Ajanı)*
