@@ -1,68 +1,79 @@
 {
-  "current_phase": "PHASE_13_FAZ6_COMPLETE",
-  "last_updated": "2026-11-29T11:00:00Z",
-
-  "PHASE_STATUS": "TAMAMLANDI — Faz 6 Son Canlilik tum adimlarla tamamlandi",
+  "current_phase": "PHASE_FAZ8B_COMPLETE",
+  "last_updated": "2026-11-29T15:00:00Z",
+  "PHASE_STATUS": "Faz 8B tamamlandı — stratum miner count fix, wallet pool, admin.php, explorer search, Instabox quarantine",
   "SUMMARY": "Presale cuzdanlari olusturuldu (EVM+TRON+SOL), presale.html canli. Web wallet (wallet.html) + PWA deploy edildi. Pool miner lookup kutusu + pool_stats.json canli. 14/14 URL HTTP 200. IndexNow Bing+Yandex 202.",
-
   "github_url": "https://github.com/ovnexblockhain/ovnex-protocol-ovnex-core-",
   "github_branch": "main",
   "latest_release": "v1.2.3",
-
   "presale_wallets": {
     "EVM_BSC_ETH": "0x26E373ef5F237443A2eBEfa496805332763dce21",
-    "TRON_TRC20":  "TWMJCcXQSccTXtN4k3fZaBuWTyJT1QDtAM",
-    "SOLANA":       "9Hy9GiMV2J1WK8Bxjk3nXamLRGAVXmn7N96eRtGPYS2k",
+    "TRON_TRC20": "TWMJCcXQSccTXtN4k3fZaBuWTyJT1QDtAM",
+    "SOLANA": "9Hy9GiMV2J1WK8Bxjk3nXamLRGAVXmn7N96eRtGPYS2k",
     "private_keys": "GIZLI_PRESALE_CUZDAN_SEED.txt (lokal, gitignore)"
   },
-
   "live_urls": {
-    "home":          "https://ovnex.io/ -> 200",
-    "explorer":      "https://ovnex.io/explorer.html -> 200",
-    "pool":          "https://ovnex.io/pool.html -> 200 (miner lookup CANLI)",
-    "presale":       "https://ovnex.io/presale.html -> 200 (ADRESLER CANLI)",
-    "bridge":        "https://ovnex.io/bridge.html -> 200",
-    "whitepaper":    "https://ovnex.io/whitepaper.html -> 200",
-    "wallet":        "https://ovnex.io/wallet.html -> 200 (PWA AKTIF)",
-    "stats_json":    "https://ovnex.io/api/stats.json -> 200 (height=3438+, canli)",
-    "pool_stats":    "https://ovnex.io/api/pool_stats.json -> 200 (CANLI)",
-    "manifest":      "https://ovnex.io/manifest.json -> 200",
-    "sw":            "https://ovnex.io/service-worker.js -> 200",
-    "sitemap":       "https://ovnex.io/sitemap.xml -> 200",
-    "desktop_zip":   "https://ovnex.io/downloads/ovnex-desktop-wallet-v1.zip -> 200",
-    "miner_kit":     "https://ovnex.io/downloads/ovnex-miner-kit-v2.zip -> 200"
+    "home": "https://ovnex.io/ -> 200",
+    "explorer": "https://ovnex.io/explorer.html -> 200",
+    "pool": "https://ovnex.io/pool.html -> 200 (miner lookup CANLI)",
+    "presale": "https://ovnex.io/presale.html -> 200 (ADRESLER CANLI)",
+    "bridge": "https://ovnex.io/bridge.html -> 200",
+    "whitepaper": "https://ovnex.io/whitepaper.html -> 200",
+    "wallet": "https://ovnex.io/wallet.html -> 200 (PWA AKTIF)",
+    "stats_json": "https://ovnex.io/api/stats.json -> 200 (height=3438+, canli)",
+    "pool_stats": "https://ovnex.io/api/pool_stats.json -> 200 (CANLI)",
+    "manifest": "https://ovnex.io/manifest.json -> 200",
+    "sw": "https://ovnex.io/service-worker.js -> 200",
+    "sitemap": "https://ovnex.io/sitemap.xml -> 200",
+    "desktop_zip": "https://ovnex.io/downloads/ovnex-desktop-wallet-v1.zip -> 200",
+    "miner_kit": "https://ovnex.io/downloads/ovnex-miner-kit-v2.zip -> 200"
   },
-
   "azure_seed_node": {
-    "host": "172.174.131.15", "port": 22, "user": "azureuser",
+    "host": "172.174.131.15",
+    "port": 22,
+    "user": "azureuser",
     "pem": "C:\\Ovnex_Blockhain\\ovnex_key.pem",
     "node_height": "3438+",
     "services": {
-      "ovnex-node1": "active", "ovnex-node2": "active",
+      "ovnex-node1": "active",
+      "ovnex-node2": "active",
       "ovnex-wallet-rpc": "active (28083)",
       "ovnex-explorer-sync": "active (15s, stats.json + pool_stats.json)",
       "ovnex-stratum-pool": "active (3333)",
       "ovnex-telemetry": "active"
     }
   },
-
   "pwa": {
     "manifest": "https://ovnex.io/manifest.json",
     "service_worker": "https://ovnex.io/service-worker.js",
     "installable": true,
     "start_url": "/wallet.html"
   },
-
   "founder_wallet": {
     "address": "WtTSWhEYRkhMtke2ZgvYEn6HuDDPy33C1NCs3R9xxjx2KyNP2HNsk8w4T1AvV2AGbvRbmEUdFaoSvBvGsehieLA821Qd2KsEHn",
     "total_balance": "3,243,684+ OVNX (artiyor)",
     "wallet_file": "/home/azureuser/ovnex/wallet/founder_v5.wallet"
   },
-
   "next_steps": [
     "1. FAZ 5 Mainnet: Kullanici yeni Ubuntu 22.04 Seed Node SSH bilgilerini verince kur",
     "2. Presale izleme: GIZLI_PRESALE_CUZDAN_SEED.txt'teki EVM/TRON/SOL adreslerini MetaMask/TronLink/Phantom'a import et",
     "3. GitHub token yenile (eski token iptal edilmis olabilir)",
     "4. IndexNow key'ini asil bir secret ile degistir (simdi ovnex1234...ab)"
-  ]
+  ],
+  "instabox": {
+    "status": "QUARANTINED_UNTIL_2026-11-30T15:47:27Z",
+    "miner_allowed": false,
+    "reason": "abuse check: xmrig + port 3333; data kept",
+    "ssh": "ibssh_a3p3s6vtdb6o2appjkjju2la4y@ssh.instabox.sh",
+    "note": "30.11.2026 15:47:27'ye kadar bağlantı deneme. Sonrasında yalnızca pasif ovnexd peer (28080) düşünülebilir."
+  },
+  "active_daytona": "ssh nwr9iJLsFTwegdkm0N7b8BmiWn3KOxv2@ssh.app.daytona.io",
+  "admin_php": {
+    "url": "https://ovnex.io/admin.php",
+    "user": "founder",
+    "pass_file": "C:\\Ovnex_Blockhain\\ADMIN_CREDENTIALS.txt + .ovnex_secrets.json",
+    "note": "Şifrenin kendisi buraya yazılmadı"
+  },
+  "explorer_search": "https://ovnex.io/api/explorer_search.php?q=<height|hash|Wt_address>",
+  "check_status_py": "/home/azureuser/ovnex/check_status.py"
 }

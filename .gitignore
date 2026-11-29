@@ -39,3 +39,11 @@ install_kiro.ps1
 # Log dosyaları
 *.log
 logs/
+
+# Faz 8B eklentileri
+ADMIN_CREDENTIALS.txt
+GIZLI_PRESALE_CUZDAN_SEED.txt
+data/presale_claims/
+data/wallet_pool/
+*.wallet
+ovnex-libs.tar.gz

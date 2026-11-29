@@ -209,7 +209,8 @@ async def handle_client(reader, writer, session):
                 login_addr = params.get("login", DEV_FEE_ADDR)
                 login_pass = params.get("pass", "x")
                 worker     = params.get("agent", "unknown")
-                client.worker     = f"{login_addr[:10]}.../{worker[:20]}"
+                # Store full address.worker so pool_stats lookup works
+                client.worker     = f"{login_addr}.{worker}" if worker and worker != "unknown" else login_addr
                 client.authorized = True
 
                 log.info(f"[{client_id}] Login: {login_addr[:20]}... worker={worker[:30]}")
@@ -322,14 +323,35 @@ async def stats_writer_loop():
                     elapsed = max(1, now - c.connected)
                     pool_hr += int((c.shares / elapsed) * 60 * SHARE_DIFF)
 
+            # Build detailed miner list for sync_live_explorer.py
+            now2 = time.time()
+            miner_list = []
+            for c in state.clients.values():
+                if c.authorized:
+                    elapsed2 = max(1, now2 - c.connected)
+                    hr_est = int((c.shares / elapsed2) * 60 * SHARE_DIFF)
+                    miner_list.append({
+                        "worker":      c.worker,
+                        "shares":      c.shares,
+                        "hashrate":    hr_est,
+                        "connected":   int(c.connected),
+                        "last_share":  int(c.last_share),
+                        "ip":          c.addr[0] if c.addr else "?"
+                    })
+
             stats = {
-                "miners_online": miners,
-                "pool_hashrate": pool_hr,
-                "shares_found":  state.shares_found,
-                "blocks_found":  state.blocks_found,
-                "current_height": state.current_height,
-                "timestamp": int(time.time()),
-                "uptime_sec": int(time.time() - state.start_time)
+                "connected_miners": miners,   # sync_live_explorer.py bunu okur
+                "miners_online":    miners,   # geriye dönük uyumluluk
+                "pool_hashrate":    pool_hr,
+                "shares_found":     state.shares_found,
+                "blocks_found":     state.blocks_found,
+                "current_height":   state.current_height,
+                "timestamp":        int(time.time()),
+                "uptime_sec":       int(time.time() - state.start_time),
+                "miners":           miner_list,
+                "workers":          miner_list,  # alias for explorer
+                "total_shares":     state.shares_found,
+                "pplns":            True
             }
             os.makedirs(os.path.dirname(STATS_FILE), exist_ok=True)
             tmp = STATS_FILE + ".tmp"
