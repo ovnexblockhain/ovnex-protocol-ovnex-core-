@@ -1,7 +1,7 @@
 {
-  "current_phase": "PHASE_FAZ8B_COMPLETE",
-  "last_updated": "2026-11-29T15:00:00Z",
-  "PHASE_STATUS": "Faz 8B tamamlandı — stratum miner count fix, wallet pool, admin.php, explorer search, Instabox quarantine",
+  "current_phase": "PHASE_FAZ8C_COMPLETE",
+  "last_updated": "2026-11-29T17:40:29Z",
+  "PHASE_STATUS": "Faz 8C: wallet pool live, pool_hashrate fix, blocks_archive, explorer search tam çalışır",
   "SUMMARY": "Presale cuzdanlari olusturuldu (EVM+TRON+SOL), presale.html canli. Web wallet (wallet.html) + PWA deploy edildi. Pool miner lookup kutusu + pool_stats.json canli. 14/14 URL HTTP 200. IndexNow Bing+Yandex 202.",
   "github_url": "https://github.com/ovnexblockhain/ovnex-protocol-ovnex-core-",
   "github_branch": "main",
@@ -75,5 +75,6 @@
     "note": "Şifrenin kendisi buraya yazılmadı"
   },
   "explorer_search": "https://ovnex.io/api/explorer_search.php?q=<height|hash|Wt_address>",
-  "check_status_py": "/home/azureuser/ovnex/check_status.py"
+  "check_status_py": "/home/azureuser/ovnex/check_status.py",
+  "blocks_archive_url": "https://ovnex.io/api/blocks_archive.json"
 }

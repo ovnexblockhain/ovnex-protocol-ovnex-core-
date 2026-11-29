@@ -329,3 +329,12 @@ Kaldığı satır: stratum miner-count. Instabox mining abuse nedeniyle karantin
 - Faz 8B commit atıldı
 
 ---
+
+---
+## FAZ 8C (2026-11-29 17:40 UTC) — TAMAMLANDI
+
+- ADIM 1: Azure miner CPUQuota=25%+Nice=19, Hostinger deploy key authorized_keys'e eklendi
+- ADIM 2: wallet_pool_push.py servis (Azure→Hostinger SFTP, 5dk'da bir), wallet_generate.php pool versiyonu
+- ADIM 3: SHARE_DIFF=50, pool_hashrate ağ hızından fallback
+- ADIM 4: blocks_archive.json tüm bloklar, explorer_search.php v2
+- ADIM 5: Daytona peer kontrol, git push
