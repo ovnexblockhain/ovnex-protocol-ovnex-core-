@@ -1,4 +1,4 @@
-# OVNEX Blockchain — Claude Code / AI Agent Memory File
+﻿# OVNEX Blockchain — Claude Code / AI Agent Memory File
 # Bu dosya Claude Code, Clixad, OpenCode ve diğer AI CLI ajanları için yazılmıştır.
 # Oturumu açar açmaz bu dosyayı oku, ardından HANDOVER_LOG.md ve AGENT_STATE.json'u oku.
 

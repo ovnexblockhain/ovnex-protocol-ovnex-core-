@@ -1,4 +1,4 @@
-# OVNEX BLOCKCHAIN — AI MASTER INSTRUCTIONS
+﻿# OVNEX BLOCKCHAIN — AI MASTER INSTRUCTIONS
 ## "Hafıza & Anayasa" Dosyası / Memory & Constitution File
 ### Version: 1.0 | Created: 2026-11-22 | Phase: PHASE_1_INIT
 

@@ -1,4 +1,4 @@
-# OVNEX BLOCKCHAIN — DEVİR TESLİM BELGESİ
+﻿# OVNEX BLOCKCHAIN — DEVİR TESLİM BELGESİ
 ## Bu dosya hangi AI CLI ajanı açarsa ÖNCE OKUNMALI.
 
 ---
