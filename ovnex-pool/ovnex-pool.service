@@ -1,0 +1,17 @@
+[Unit]
+Description=OVNEX Stratum Mining Pool (port 3333)
+After=network.target ovnex-node1.service
+Wants=ovnex-node1.service
+
+[Service]
+Type=simple
+User=azureuser
+WorkingDirectory=/home/azureuser/ovnex/pool
+ExecStart=/usr/bin/python3 /home/azureuser/ovnex/pool/ovnex_stratum_pool.py
+Restart=always
+RestartSec=10
+StandardOutput=append:/home/azureuser/ovnex/logs/pool.log
+StandardError=append:/home/azureuser/ovnex/logs/pool.log
+
+[Install]
+WantedBy=multi-user.target

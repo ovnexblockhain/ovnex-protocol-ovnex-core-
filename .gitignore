@@ -1,0 +1,41 @@
+# GİZLİ DOSYALAR — asla git'e ekleme
+.ovnex_secrets.json
+GIZLI_KURUCU_CUZDAN_SEED.txt
+ovnex_key.pem
+*.pem
+*.key
+
+# Büyük binary / zip dosyaları
+*.zip
+*.tar.gz
+*.gz
+ovnex-linux-x64-*.tar.gz
+linux-v1.0.0-*.zip
+ovnex_v100_linux.zip
+OVNEX-Windows-GUI-Wallet-v1.0.zip
+ovnex-libs.tar.gz
+ovnex-miner-kit-v2.zip
+ovnex-desktop-wallet-v1.zip
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Geçici deploy/test scriptleri
+_deploy_*.py
+_peer_check.py
+_upload_azure.py
+az_*.py
+az_*.sh
+_debug_daemon.py
+
+# Diğer geçici dosyalar
+.current_build_run_id.txt
+Kiro-Temiz-Kurulum.ps1
+Temizle-Clixad-Kiro.ps1
+install_kiro.ps1
+
+# Log dosyaları
+*.log
+logs/

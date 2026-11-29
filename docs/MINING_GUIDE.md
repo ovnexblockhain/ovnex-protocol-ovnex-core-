@@ -91,7 +91,7 @@ Create `config.json` in your XMRig folder:
 
 **Replace `YOUR_OVNX_WALLET_ADDRESS`** with your actual OVNEX wallet address.
 
-**Pool URL:** Replace `pool.ovnex.network:3333` with the actual pool address when the network launches. Pool information will be listed at https://github.com/ovnex-protocol/ovnex-core.
+**Pool URL:** Replace `pool.ovnex.network:3333` with the actual pool address when the network launches. Pool information will be listed at https://ovnex.io/mining
 
 ### Start Mining (Windows)
 
@@ -232,4 +232,5 @@ With a low hashrate (e.g., 1,000 H/s) and a large network, solo mining can take 
 ---
 
 *OVNEX Mining Guide v1.0 — 2026*
-*GitHub: https://github.com/ovnex-protocol/ovnex-core*
+*Website: https://ovnex.io/ | Email: info@ovnex.io*
+*GitHub: https://github.com/ovnexblockhain/ovnex-protocol-ovnex-core-*

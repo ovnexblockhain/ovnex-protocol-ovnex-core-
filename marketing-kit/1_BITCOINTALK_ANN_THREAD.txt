@@ -1,0 +1,121 @@
+════════════════════════════════════════════════════
+BITCOINTALK ANN THREAD — COPY-PASTE READY
+Topic: [ANN][OVNX] OVNEX — CPU-Mineable Layer-1 | RandomX | 60s Blocks | wOVNX DEX Bridge
+Board: Announcements (Altcoins)
+════════════════════════════════════════════════════
+
+[center]
+[img]https://ovnex.io/og-banner.svg[/img]
+
+[font=arial][size=36pt][b][color=#00f5ff]OVNEX[/color][/b][/font]
+[font=courier][color=#00f5ff][ OVNX ][/color][/font]
+[size=14pt][b]CPU-Mineable Layer-1 Blockchain · RandomX · Fair Launch[/b][/size]
+
+[url=https://ovnex.io/][color=#00ff88][b]🌐 ovnex.io[/b][/color][/url]  |  [url=https://github.com/ovnexblockhain/ovnex-protocol-ovnex-core-/releases/tag/v1.0.0][color=#00f5ff][b]⬇ Download v1.0.0[/b][/color][/url]  |  [url=https://ovnex.io/whitepaper.html][color=#bf00ff][b]📄 Whitepaper[/b][/color][/url]  |  [url=https://ovnex.io/pool.html][color=#00ff88][b]⛏ Mining Pool[/b][/color][/url]  |  [url=https://ovnex.io/bridge.html][color=#bf00ff][b]🌉 DEX Bridge[/b][/color][/url]
+[/center]
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+[center][size=14pt][b][color=#00f5ff]WHAT IS OVNEX?[/color][/b][/size][/center]
+
+OVNEX (ticker: [b]OVNX[/b]) is a [b]CPU-only mineable Layer-1 blockchain[/b] built for the people. No pre-sale. No VCs. No ASIC or GPU advantage. If you have a CPU, you can mine OVNX.
+
+Built on the battle-tested [b]CryptoNote / RandomX[/b] foundation (Zephyr Protocol fork, v2.3.0), OVNEX strips away all stablecoin and oracle complexity to deliver a [b]pure, fast, fair proof-of-work coin[/b].
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+[center][size=14pt][b][color=#00f5ff]TECHNICAL SPECIFICATIONS[/color][/b][/size][/center]
+
+[table]
+[tr][td][b]Ticker[/b][/td][td]OVNX[/td][/tr]
+[tr][td][b]Algorithm[/b][/td][td]RandomX (CPU-only, ASIC-resistant)[/td][/tr]
+[tr][td][b]Max Supply[/b][/td][td]100,000,000 OVNX[/td][/tr]
+[tr][td][b]Block Time[/b][/td][td]60 seconds[/td][/tr]
+[tr][td][b]Premine[/b][/td][td]3% (3,000,000 OVNX — development fund, locked in genesis)[/td][/tr]
+[tr][td][b]Dev Fee[/b][/td][td]5% protocol-enforced per block (hardcoded in C++, not miner-fee)[/td][/tr]
+[tr][td][b]Difficulty[/b][/td][td]Adjusts every block (LWMA algorithm)[/td][/tr]
+[tr][td][b]P2P Port[/b][/td][td]28080[/td][/tr]
+[tr][td][b]RPC Port[/b][/td][td]28081[/td][/tr]
+[tr][td][b]Codebase[/b][/td][td]Zephyr Protocol v2.3.0 (Oracle/Djed/ZSD disabled)[/td][/tr]
+[tr][td][b]Launch[/b][/td][td]November 2026 — Fair Launch, no ICO[/td][/tr]
+[tr][td][b]EVM Bridge[/b][/td][td]wOVNX (ERC-20/BEP-20) on BSC and Polygon[/td][/tr]
+[/table]
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+[center][size=14pt][b][color=#00ff88]WHY MINE OVNEX?[/color][/b][/size][/center]
+
+[b][color=#00f5ff]✓ CPU-ONLY[/color][/b] — RandomX is designed to be ASIC and GPU-resistant. Your laptop or desktop is a mining rig.
+
+[b][color=#00f5ff]✓ FAIR LAUNCH[/color][/b] — No pre-sale, no private investors, no allocation to insiders. 97% of supply goes to miners.
+
+[b][color=#00f5ff]✓ LOW COMPETITION EARLY[/color][/b] — New network, low difficulty. Early miners earn disproportionately high rewards.
+
+[b][color=#00f5ff]✓ DEX BRIDGE[/color][/b] — wOVNX lets you wrap OVNX into ERC-20/BEP-20 and trade immediately on PancakeSwap, QuickSwap without KYC.
+
+[b][color=#00f5ff]✓ PROVEN CODEBASE[/color][/b] — Built on Monero/Zephyr's battle-tested C++ code. The same privacy and security infrastructure used by the #1 privacy coin.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+[center][size=14pt][b][color=#00f5ff]QUICK START — MINE IN 5 MINUTES[/color][/b][/size][/center]
+
+[b]Step 1: Download[/b]
+[url=https://github.com/ovnexblockhain/ovnex-protocol-ovnex-core-/releases/tag/v1.0.0]https://github.com/ovnexblockhain/ovnex-protocol-ovnex-core-/releases/tag/v1.0.0[/url]
+
+[b]Step 2: Run the node[/b]
+[code]./ovnexd --data-dir ~/.ovnex --detach[/code]
+
+[b]Step 3: Create your wallet[/b]
+[code]./ovnex-wallet-cli --generate-new-wallet my_wallet[/code]
+
+[b]Step 4: Mine with XMRig[/b]
+[code]{
+  "pools": [{"url": "pool.ovnex.io:3333", "user": "YOUR_OVNX_ADDRESS", "algo": "rx/0"}],
+  "cpu": {"enabled": true, "max-threads-hint": 75}
+}[/code]
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+[center][size=14pt][b][color=#bf00ff]wOVNX — EVM DEX BRIDGE[/color][/b][/size][/center]
+
+OVNEX includes a [b]Wrapped OVNEX (wOVNX)[/b] ERC-20/BEP-20 contract for BSC and Polygon.
+
+[list]
+[li]1:1 backed by locked native OVNX on L1[/li]
+[li]Bridge-only minting — no admin backdoor[/li]
+[li]Hard-capped at 100M wOVNX (mirrors L1 max supply)[/li]
+[li]Emergency pause by owner multisig[/li]
+[li]2-step ownership transfer[/li]
+[li]Trade on PancakeSwap / QuickSwap without KYC[/li]
+[/list]
+
+Bridge interface: [url=https://ovnex.io/bridge.html]https://ovnex.io/bridge.html[/url]
+Smart contract source: [url=https://github.com/ovnexblockhain/ovnex-protocol-ovnex-core-]GitHub[/url]
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+[center][size=14pt][b][color=#00f5ff]TOKENOMICS[/color][/b][/size][/center]
+
+[table]
+[tr][td][b]Total Supply[/b][/td][td]100,000,000 OVNX[/td][/tr]
+[tr][td][b]Miner Allocation[/b][/td][td]97,000,000 OVNX (97%) — earned through mining[/td][/tr]
+[tr][td][b]Dev Fund (Protocol)[/b][/td][td]3,000,000 OVNX in genesis + 5% per block ongoing[/td][/tr]
+[tr][td][b]Emission Curve[/b][/td][td]Smooth tail emission (Monero-style)[/td][/tr]
+[tr][td][b]Block Reward[/b][/td][td]Decreases gradually, never reaches 0[/td][/tr]
+[/table]
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+[center][size=14pt][b][color=#00f5ff]RESOURCES[/color][/b][/size][/center]
+
+[center]
+[url=https://ovnex.io/][b]Website[/b][/url] · [url=https://ovnex.io/whitepaper.html][b]Whitepaper[/b][/url] · [url=https://github.com/ovnexblockhain/ovnex-protocol-ovnex-core-/releases/tag/v1.0.0][b]Download v1.0.0[/b][/url] · [url=https://ovnex.io/explorer.html][b]Block Explorer[/b][/url] · [url=https://ovnex.io/pool.html][b]Mining Pool[/b][/url] · [url=https://ovnex.io/bridge.html][b]DEX Bridge[/b][/url]
+
+[b]GitHub:[/b] [url=https://github.com/ovnexblockhain/ovnex-protocol-ovnex-core-]https://github.com/ovnexblockhain/ovnex-protocol-ovnex-core-[/url]
+[b]Email:[/b] info@ovnex.io
+[/center]
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+[center][size=10pt][color=#888888]OVNEX Protocol — CPU-Mineable Layer-1 — Fair Launch — No ICO — No VC
+"Mine it. Hold it. Bridge it." — ovnex.io[/color][/size][/center]

@@ -234,4 +234,5 @@ OVNEX brings fair, accessible, CPU-based cryptocurrency mining back to the indiv
 ---
 
 *OVNEX Blockchain Whitepaper v1.0 — 2026*
-*GitHub: https://github.com/ovnex-protocol/ovnex-core*
+*Website: https://ovnex.io/ | Email: info@ovnex.io*
+*GitHub: https://github.com/ovnexblockhain/ovnex-protocol-ovnex-core-*

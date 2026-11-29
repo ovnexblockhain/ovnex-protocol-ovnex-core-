@@ -1,0 +1,550 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="OVNEX Block Explorer â Browse the OVNX blockchain: blocks, transactions, addresses, network stats."/>
+  <meta name="keywords" content="OVNEX block explorer, OVNX blockchain explorer, OVNX transactions, OVNEX network stats, cryptonote explorer"/>
+  <meta name="author" content="OVNEX Protocol"/>
+  <meta name="robots" content="index, follow"/>
+  <link rel="canonical" href="https://ovnex.io/explorer.html"/>
+  <meta property="og:title" content="OVNEX Block Explorer"/>
+  <meta property="og:description" content="Browse the OVNEX blockchain. Live blocks, transactions, network hashrate and difficulty."/>
+  <meta property="og:url" content="https://ovnex.io/explorer.html"/>
+  <meta property="og:image" content="https://ovnex.io/og-banner.svg"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="OVNEX Protocol"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="OVNEX Block Explorer"/>
+  <meta name="twitter:image" content="https://ovnex.io/og-banner.svg"/>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+  <title>OVNEX Block Explorer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+    body { background:#04060f; color:#e2e8f0; font-family:'Inter',sans-serif; }
+    body::before { content:''; position:fixed; inset:0; background-image:linear-gradient(rgba(0,245,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,245,255,0.03) 1px,transparent 1px); background-size:50px 50px; pointer-events:none; z-index:0; }
+    .font-orbitron { font-family:'Orbitron',sans-serif; }
+    .font-mono-code { font-family:'JetBrains Mono',monospace; }
+    .glow-cyan { text-shadow:0 0 20px rgba(0,245,255,0.8),0 0 40px rgba(0,245,255,0.4); }
+    .border-glow { border:1px solid rgba(0,245,255,0.2); box-shadow:0 0 20px rgba(0,245,255,0.05); }
+    .navbar { background:rgba(4,6,15,0.9); backdrop-filter:blur(20px); border-bottom:1px solid rgba(0,245,255,0.1); }
+    .card { background:#080d1a; border:1px solid rgba(0,245,255,0.15); transition:all 0.3s; }
+    .card:hover { border-color:rgba(0,245,255,0.4); box-shadow:0 0 25px rgba(0,245,255,0.1); }
+    .search-input { background:rgba(0,245,255,0.05); border:1px solid rgba(0,245,255,0.3); color:#e2e8f0; outline:none; transition:all 0.3s; }
+    .search-input:focus { border-color:rgba(0,245,255,0.8); box-shadow:0 0 20px rgba(0,245,255,0.2); }
+    .btn-search { background:linear-gradient(135deg,rgba(0,245,255,0.2),rgba(191,0,255,0.2)); border:1px solid rgba(0,245,255,0.5); transition:all 0.3s; }
+    .btn-search:hover { box-shadow:0 0 25px rgba(0,245,255,0.4); transform:translateY(-1px); }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.5} }
+    .pulse { animation:pulse 2s infinite; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+    .status-dot { animation:blink 2s infinite; }
+    table { width:100%; border-collapse:collapse; }
+    th { text-align:left; padding:12px 16px; font-size:11px; letter-spacing:0.1em; color:#64748b; font-family:'JetBrains Mono',monospace; border-bottom:1px solid rgba(0,245,255,0.1); }
+    td { padding:14px 16px; font-size:13px; border-bottom:1px solid rgba(255,255,255,0.03); }
+    tr:hover td { background:rgba(0,245,255,0.03); }
+    .hash-link { color:#00f5ff; font-family:'JetBrains Mono',monospace; font-size:12px; text-decoration:none; }
+    .hash-link:hover { text-decoration:underline; }
+    .notice { background:rgba(255,165,0,0.1); border:1px solid rgba(255,165,0,0.3); }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar fixed top-0 left-0 right-0 z-50 px-6 py-4">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <a href="/" class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg flex items-center justify-center border border-cyan-400/40 bg-cyan-400/10">
+          <span class="font-orbitron font-black text-cyan-400 text-sm">OX</span>
+        </div>
+        <span class="font-orbitron font-bold text-white text-lg tracking-widest">OVNEX</span>
+        <span class="text-xs font-mono-code text-green-400/80 border border-green-400/20 px-2 py-0.5 rounded">EXPLORER</span>
+      </a>
+      <div class="hidden md:flex items-center gap-6">
+        <a href="/" class="text-sm text-slate-400 hover:text-cyan-400 transition-colors">Home</a>
+        <a href="/whitepaper.html" class="text-sm text-slate-400 hover:text-cyan-400 transition-colors">Whitepaper</a>
+        <span class="flex items-center gap-2 text-sm">
+          <span class="status-dot w-2 h-2 rounded-full bg-green-400 inline-block"></span>
+          <span class="text-green-400 font-mono-code text-xs">MAINNET LIVE</span>
+        </span>
+      </div>
+    </div>
+  </nav>
+
+  <div class="relative z-10 pt-24 pb-16 px-6">
+    <div class="max-w-7xl mx-auto">
+
+      <!-- Header -->
+      <div class="text-center mb-10">
+        <h1 class="font-orbitron font-black text-4xl text-white mb-2">
+          OVNEX <span class="text-cyan-400 glow-cyan">Explorer</span>
+        </h1>
+        <p class="text-slate-400 text-sm">Browse the OVNX blockchain â blocks, transactions, addresses</p>
+      </div>
+
+      <!-- Status bar -->
+      <div id="statusBar" class="notice rounded-xl p-4 mb-8 flex items-center gap-3">
+        <span class="status-dot w-3 h-3 rounded-full bg-orange-400 inline-block flex-shrink-0"></span>
+        <div>
+          <span id="statusText" class="text-orange-300 font-semibold text-sm">Connecting to OVNEX network...</span>
+          <span id="statusSub" class="text-orange-200/70 text-sm ml-2">Fetching live blockchain data.</span>
+        </div>
+        <span id="lastUpdated" class="ml-auto text-xs text-slate-500 font-mono-code hidden"></span>
+      </div>
+
+      <!-- Search -->
+      <div class="card rounded-2xl p-6 mb-8">
+        <div class="flex gap-3">
+          <input type="text" id="searchInput" placeholder="Search by block height, block hash, transaction ID, or wallet address..."
+            class="search-input flex-1 rounded-xl px-5 py-4 text-sm font-mono-code"/>
+          <button onclick="doSearch()" class="btn-search text-cyan-300 font-orbitron font-bold px-8 py-4 rounded-xl text-sm tracking-wide whitespace-nowrap">
+            SEARCH
+          </button>
+        </div>
+        <div id="searchResult" class="mt-4 text-sm text-slate-400 hidden"></div>
+      </div>
+
+      <!-- Network Stats -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+        <div class="card rounded-xl p-5 text-center">
+          <div class="font-mono-code text-2xl font-bold text-cyan-400 glow-cyan" id="statHeight">â</div>
+          <div class="text-xs text-slate-500 mt-1 uppercase tracking-wider">Block Height</div>
+        </div>
+        <div class="card rounded-xl p-5 text-center">
+          <div class="font-mono-code text-2xl font-bold text-purple-400" id="statHashrate">â</div>
+          <div class="text-xs text-slate-500 mt-1 uppercase tracking-wider">Network H/s</div>
+        </div>
+        <div class="card rounded-xl p-5 text-center">
+          <div class="font-mono-code text-2xl font-bold text-green-400" id="statDifficulty">â</div>
+          <div class="text-xs text-slate-500 mt-1 uppercase tracking-wider">Difficulty</div>
+        </div>
+        <div class="card rounded-xl p-5 text-center">
+          <div class="font-mono-code text-2xl font-bold text-orange-400" id="statSupply">â</div>
+          <div class="text-xs text-slate-500 mt-1 uppercase tracking-wider">Circulating Supply</div>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <!-- Latest Blocks -->
+        <div class="card rounded-2xl overflow-hidden">
+          <div class="px-6 py-4 border-b border-cyan-400/10 flex items-center justify-between">
+            <h2 class="font-orbitron font-bold text-white">Latest Blocks</h2>
+            <span class="font-mono-code text-xs text-cyan-400/60">auto-refresh</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table>
+              <thead>
+                <tr>
+                  <th>HEIGHT</th>
+                  <th>HASH</th>
+                  <th>TXS</th>
+                  <th>REWARD</th>
+                  <th>AGO</th>
+                </tr>
+              </thead>
+              <tbody id="blocksTable">
+                <tr><td colspan="5" class="text-center text-slate-500 py-8 font-mono-code text-xs">Waiting for mainnet genesis...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Latest Transactions -->
+        <div class="card rounded-2xl overflow-hidden">
+          <div class="px-6 py-4 border-b border-cyan-400/10 flex items-center justify-between">
+            <h2 class="font-orbitron font-bold text-white">Latest Transactions</h2>
+            <span class="font-mono-code text-xs text-purple-400/60">mempool + confirmed</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table>
+              <thead>
+                <tr>
+                  <th>TX ID</th>
+                  <th>TYPE</th>
+                  <th>SIZE</th>
+                  <th>FEE</th>
+                </tr>
+              </thead>
+              <tbody id="txTable">
+                <tr><td colspan="4" class="text-center text-slate-500 py-8 font-mono-code text-xs">No transactions yet...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts Section -->
+      <div class="grid md:grid-cols-2 gap-6 mt-6">
+        <div class="card rounded-2xl p-6">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-orbitron font-bold text-white">Hashrate (last 20 blocks)</h3>
+            <span class="font-mono-code text-xs text-cyan-400/60">H/s</span>
+          </div>
+          <canvas id="hashrateChart" height="140"></canvas>
+        </div>
+        <div class="card rounded-2xl p-6">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-orbitron font-bold text-white">Difficulty (last 20 blocks)</h3>
+            <span class="font-mono-code text-xs text-purple-400/60">diff</span>
+          </div>
+          <canvas id="difficultyChart" height="140"></canvas>
+        </div>
+      </div>
+
+      <!-- Block / TX Detail Panel -->
+      <div id="detailPanel" class="card rounded-2xl p-6 mt-6 hidden">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="font-orbitron font-bold text-white" id="detailTitle">Block Detail</h3>
+          <button onclick="document.getElementById('detailPanel').classList.add('hidden')" class="text-slate-500 hover:text-cyan-400 text-xs font-mono-code">[ close ]</button>
+        </div>
+        <div id="detailContent" class="font-mono-code text-sm text-slate-300 space-y-2"></div>
+      </div>
+      <div class="card rounded-2xl p-6 mt-6">
+        <h3 class="font-orbitron font-bold text-white text-lg mb-4">Connect Your Own Node</h3>
+        <p class="text-slate-400 text-sm mb-4">This explorer connects to the OVNEX network RPC. Run your own node and query it directly:</p>
+        <div class="grid md:grid-cols-2 gap-4">
+          <div>
+            <div class="text-xs text-slate-500 font-mono-code uppercase tracking-wider mb-2">Get Network Info</div>
+            <pre class="font-mono-code text-xs bg-slate-950 text-green-300 p-4 rounded-xl overflow-x-auto"><code>curl -s http://localhost:28081/json_rpc \
+  -d '{"jsonrpc":"2.0","id":"0",
+       "method":"get_info"}' \
+  -H 'Content-Type: application/json'</code></pre>
+          </div>
+          <div>
+            <div class="text-xs text-slate-500 font-mono-code uppercase tracking-wider mb-2">Get Block by Height</div>
+            <pre class="font-mono-code text-xs bg-slate-950 text-green-300 p-4 rounded-xl overflow-x-auto"><code>curl -s http://localhost:28081/json_rpc \
+  -d '{"jsonrpc":"2.0","id":"0",
+       "method":"get_block",
+       "params":{"height":1}}' \
+  -H 'Content-Type: application/json'</code></pre>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="relative z-10 border-t border-cyan-400/10 py-8 px-6 text-center">
+    <p class="text-slate-500 text-xs font-mono-code">Â© 2026 OVNEX Protocol â <a href="https://ovnex.io/" class="text-cyan-400 hover:underline">ovnex.io</a> â <a href="mailto:info@ovnex.io" class="text-cyan-400 hover:underline">info@ovnex.io</a></p>
+  </footer>
+
+  <script>
+    const STATS_URL = "/api/stats.json";
+
+    function formatHashrate(h) {
+      if (!h || h <= 0) return "0 H/s";
+      if (h > 1e9) return (h/1e9).toFixed(2) + " GH/s";
+      if (h > 1e6) return (h/1e6).toFixed(2) + " MH/s";
+      if (h > 1e3) return (h/1e3).toFixed(2) + " KH/s";
+      return h.toFixed(0) + " H/s";
+    }
+
+    function formatDifficulty(d) {
+      if (!d) return "â";
+      if (d > 1e12) return (d/1e12).toFixed(2) + "T";
+      if (d > 1e9) return (d/1e9).toFixed(2) + "G";
+      if (d > 1e6) return (d/1e6).toFixed(2) + "M";
+      return d.toLocaleString();
+    }
+
+    function formatOVNX(val) {
+      if (val === undefined || val === null) return "â";
+      return parseFloat(val).toLocaleString(undefined, {maximumFractionDigits: 2}) + " OVNX";
+    }
+
+    // Server-side age hesabi: stats.json'daki server_timestamp - blok timestamp
+    // Date.now() kullanmiyoruz â istemci saati yanlis olabilir (8652h ago hatasini onler)
+    let _serverTs = 0; // stats.json'dan gelen server_timestamp
+
+    function timeAgo(blockTs) {
+      if (!blockTs) return "â";
+      // Server timestamp varsa kullan, yoksa blok timestamp'i mevcut data yenileme zamanina gore hesapla
+      if (_serverTs > 0 && blockTs > 0) {
+        const diff = _serverTs - blockTs;
+        if (diff < 0) return "just now";
+        if (diff < 60) return diff + "s ago";
+        if (diff < 3600) return Math.floor(diff/60) + "m ago";
+        if (diff < 86400) return Math.floor(diff/3600) + "h ago";
+        return Math.floor(diff/86400) + "d ago";
+      }
+      return "â";
+    }
+
+    function fmtAge(ageSec) {
+      if (ageSec === undefined || ageSec === null) return "â";
+      ageSec = parseInt(ageSec) || 0;
+      if (ageSec < 0) return "just now";
+      if (ageSec < 60) return ageSec + "s ago";
+      if (ageSec < 3600) return Math.floor(ageSec/60) + "m ago";
+      if (ageSec < 86400) return Math.floor(ageSec/3600) + "h ago";
+      return Math.floor(ageSec/86400) + "d ago";
+    }
+
+    function truncateHash(h, n=10) {
+      if (!h || h.length < 20) return h || "â";
+      return h.slice(0, n) + "..." + h.slice(-6);
+    }
+
+    async function refreshStats() {
+      let data;
+      try {
+        const r = await fetch(STATS_URL + "?t=" + Math.random());
+        data = await r.json();
+      } catch(e) {
+        document.getElementById("statusText").textContent = "Could not reach stats API";
+        document.getElementById("statusSub").textContent = "Will retry in 30s.";
+        return;
+      }
+
+      // Server timestamp'i kaydet â tum timeAgo() hesaplari icin
+      if (data.server_timestamp > 0) _serverTs = data.server_timestamp;
+
+      const isLive = data.status === "LIVE" && data.height > 0;
+
+      // Status bar
+      const bar = document.getElementById("statusBar");
+      const dot = bar.querySelector(".status-dot");
+      if (isLive) {
+        bar.style.background = "rgba(0,255,128,0.08)";
+        bar.style.borderColor = "rgba(0,255,128,0.3)";
+        dot.classList.remove("bg-orange-400");
+        dot.classList.add("bg-green-400");
+        document.getElementById("statusText").textContent = "â MAINNET LIVE â Block #" + data.height.toLocaleString();
+        document.getElementById("statusText").className = "text-green-300 font-semibold text-sm";
+        document.getElementById("statusSub").textContent = "Real-time data from OVNEX network. Auto-refresh every 30s.";
+        document.getElementById("statusSub").className = "text-green-200/70 text-sm ml-2";
+      } else if (data.status === "STARTING") {
+        document.getElementById("statusText").textContent = "â³ Node starting up â syncing genesis block...";
+        document.getElementById("statusSub").textContent = "OVNEX mainnet is bootstrapping. Live data will appear shortly.";
+      } else {
+        document.getElementById("statusText").textContent = "â³ Mainnet launching â genesis block pending";
+        document.getElementById("statusSub").textContent = "Block #0 (premine: 3,000,000 OVNX) will be the first entry.";
+      }
+
+      if (data._updated) {
+        document.getElementById("lastUpdated").textContent = "Updated: " + data._updated.replace("T"," ").replace("Z"," UTC");
+        document.getElementById("lastUpdated").classList.remove("hidden");
+      }
+
+      // Network stats
+      document.getElementById("statHeight").textContent = data.height > 0 ? data.height.toLocaleString() : "0";
+      document.getElementById("statHashrate").textContent = formatHashrate(data.hashrate);
+      document.getElementById("statDifficulty").textContent = formatDifficulty(data.difficulty);
+      document.getElementById("statSupply").textContent = formatOVNX(data.circulating_supply_ovnx);
+
+      // Blocks table
+      const tbody = document.getElementById("blocksTable");
+      if (data.blocks && data.blocks.length > 0) {
+        window._lastBlocks = data.blocks;
+        tbody.innerHTML = data.blocks.map(b => `
+          <tr class="cursor-pointer hover:bg-cyan-400/5" onclick="lookupBlock(${b.height})">
+            <td class="font-mono-code text-cyan-400">${b.height.toLocaleString()}</td>
+            <td class="hash-link" title="${b.hash}">${truncateHash(b.hash)}</td>
+            <td class="text-slate-300">${b.tx_count ?? b.num_txes ?? 0}</td>
+            <td class="text-green-400 font-mono-code text-xs">${parseFloat(b.miner_reward_ovnx || b.reward_ovnx || (b.reward||0)/1e8).toFixed(4)}</td>
+            <td class="text-slate-500 text-xs">${timeAgo(b.timestamp)}</td>
+          </tr>`).join("");
+        // Update charts
+        updateCharts(data.blocks);
+      } else if (data.height === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="text-center text-slate-500 py-8 font-mono-code text-xs">Genesis block pending...</td></tr>`;
+      } else {
+        tbody.innerHTML = `<tr><td colspan="5" class="text-center text-slate-500 py-8 font-mono-code text-xs">Loading block data...</td></tr>`;
+      }
+
+      // Tx table placeholder
+      const txbody = document.getElementById("txTable");
+      if (!data.tx_count || data.tx_count === 0) {
+        txbody.innerHTML = `<tr><td colspan="4" class="text-center text-slate-500 py-8 font-mono-code text-xs">
+          ${isLive ? "No non-coinbase transactions yet." : "Waiting for first transaction..."}</td></tr>`;
+      }
+    }
+
+    function doSearch() {
+      const q = document.getElementById("searchInput").value.trim();
+      const res = document.getElementById("searchResult");
+      if (!q) return;
+      res.classList.remove("hidden");
+      if (q.match(/^\d+$/)) {
+        res.innerHTML = `<span class="text-cyan-400">Block #${q}</span> â <span class="text-slate-400">Direct node query: <code class="text-green-300 font-mono-code text-xs">curl http://rpc.ovnex.io/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"get_block","params":{"height":${q}}}'</code></span>`;
+      } else if (q.length > 60) {
+        res.innerHTML = `<span class="text-cyan-400">Hash/TX:</span> <span class="font-mono-code text-xs text-green-300">${q.slice(0,20)}...${q.slice(-10)}</span> â <span class="text-slate-400">Full lookup available via RPC endpoint.</span>`;
+      } else {
+        res.innerHTML = `<span class="text-orange-400">Enter a block height (number), block hash (64 hex chars), TX ID, or wallet address.</span>`;
+      }
+    }
+
+    document.getElementById("searchInput").addEventListener("keydown", e => {
+      if (e.key === "Enter") doSearch();
+    });
+
+    // ---- Charts ----
+    const chartDefaults = {
+      responsive: true,
+      animation: false,
+      plugins: { legend: { display: false }, tooltip: {
+        backgroundColor: "rgba(4,6,15,0.95)",
+        titleColor: "#00f5ff",
+        bodyColor: "#94a3b8",
+        borderColor: "rgba(0,245,255,0.3)",
+        borderWidth: 1
+      }},
+      scales: {
+        x: { ticks: { color: "#475569", font: { family: "JetBrains Mono", size: 10 }}, grid: { color: "rgba(0,245,255,0.05)" }},
+        y: { ticks: { color: "#475569", font: { family: "JetBrains Mono", size: 10 }}, grid: { color: "rgba(0,245,255,0.05)" }}
+      }
+    };
+
+    let hrChart = null, diffChart = null;
+
+    function updateCharts(blocks) {
+      if (!blocks || blocks.length < 2) return;
+      const labels  = blocks.map(b => "#" + b.height);
+      const hrData  = blocks.map(b => b.difficulty ? Math.round(b.difficulty / 60) : 0);
+      const dfData  = blocks.map(b => b.difficulty || 0);
+
+      if (!hrChart) {
+        hrChart = new Chart(document.getElementById("hashrateChart"), {
+          type: "line",
+          data: {
+            labels,
+            datasets: [{ data: hrData, borderColor: "#00f5ff", backgroundColor: "rgba(0,245,255,0.07)", borderWidth: 2, pointRadius: 3, pointBackgroundColor: "#00f5ff", tension: 0.4, fill: true }]
+          },
+          options: { ...chartDefaults }
+        });
+      } else {
+        hrChart.data.labels = labels;
+        hrChart.data.datasets[0].data = hrData;
+        hrChart.update("none");
+      }
+
+      if (!diffChart) {
+        diffChart = new Chart(document.getElementById("difficultyChart"), {
+          type: "line",
+          data: {
+            labels,
+            datasets: [{ data: dfData, borderColor: "#bf00ff", backgroundColor: "rgba(191,0,255,0.07)", borderWidth: 2, pointRadius: 3, pointBackgroundColor: "#bf00ff", tension: 0.4, fill: true }]
+          },
+          options: { ...chartDefaults }
+        });
+      } else {
+        diffChart.data.labels = labels;
+        diffChart.data.datasets[0].data = dfData;
+        diffChart.update("none");
+      }
+    }
+
+    // ---- Block Detail Lookup ----
+    async function lookupBlock(heightOrHash) {
+      const panel   = document.getElementById("detailPanel");
+      const title   = document.getElementById("detailTitle");
+      const content = document.getElementById("detailContent");
+      title.textContent = "Loading...";
+      content.innerHTML = '<span class="text-slate-500">Fetching from API...</span>';
+      panel.classList.remove("hidden");
+      panel.scrollIntoView({ behavior: "smooth", block: "start" });
+
+      // We fetch via stats.json blocks array first (cached)
+      // For a direct RPC lookup we use the proxy endpoint or note it
+      const isHeight = /^\d+$/.test(String(heightOrHash));
+      let blk = null;
+
+      // Try to find in current blocks array
+      if (window._lastBlocks) {
+        blk = window._lastBlocks.find(b =>
+          String(b.height) === String(heightOrHash) || (b.hash && b.hash.startsWith(heightOrHash))
+        );
+      }
+
+      if (!blk) {
+        // Fetch from stats.json extended endpoint or note RPC
+        content.innerHTML = `
+          <div class="text-cyan-400 mb-3">Block ${isHeight ? "#" + heightOrHash : heightOrHash.slice(0,16) + "..."}</div>
+          <div class="text-slate-400 text-xs mb-3">Full block data requires direct node query:</div>
+          <pre class="bg-black/50 text-green-300 p-3 rounded-lg text-xs overflow-x-auto">curl -s http://172.174.131.15:28081/json_rpc \\
+  -H 'Content-Type: application/json' \\
+  -d '{"jsonrpc":"2.0","id":"0","method":"${isHeight ? "get_block_header_by_height" : "get_block_header_by_hash"}","params":{"${isHeight ? "height" : "hash"}":${isHeight ? heightOrHash : '"' + heightOrHash + '"'}}}' | python3 -m json.tool</pre>
+          <div class="text-slate-500 text-xs mt-2">Note: RPC port 28081 is localhost-only for security. Query via your own synced node.</div>`;
+        title.textContent = isHeight ? "Block #" + heightOrHash : "Block " + heightOrHash.slice(0,12) + "...";
+        return;
+      }
+
+      // Render block detail from cached data
+      const reward_ovnx = (blk.reward || blk.reward_atomic || 0) / 1e8;
+      const miner_cut   = reward_ovnx * 0.95;
+      const dev_cut     = reward_ovnx * 0.05;
+      const ago         = typeof blk.timestamp === "number" ? timeAgo(blk.timestamp) : "â";
+
+      title.textContent = "Block #" + blk.height;
+      content.innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div>
+            <div class="text-slate-500 text-xs uppercase tracking-wider mb-1">Height</div>
+            <div class="text-cyan-400 text-lg font-bold">#${blk.height.toLocaleString()}</div>
+          </div>
+          <div>
+            <div class="text-slate-500 text-xs uppercase tracking-wider mb-1">Age</div>
+            <div class="text-green-400">${ago}</div>
+          </div>
+          <div class="md:col-span-2">
+            <div class="text-slate-500 text-xs uppercase tracking-wider mb-1">Block Hash</div>
+            <div class="text-green-300 text-xs break-all">${blk.hash || "â"}</div>
+          </div>
+          <div>
+            <div class="text-slate-500 text-xs uppercase tracking-wider mb-1">Total Reward</div>
+            <div class="text-yellow-400">${reward_ovnx.toFixed(4)} OVNX</div>
+          </div>
+          <div>
+            <div class="text-slate-500 text-xs uppercase tracking-wider mb-1">Transactions</div>
+            <div class="text-slate-300">${blk.tx_count ?? blk.num_txes ?? "â"}</div>
+          </div>
+          <div>
+            <div class="text-slate-500 text-xs uppercase tracking-wider mb-1">Miner Split (95%)</div>
+            <div class="text-green-400">${miner_cut.toFixed(4)} OVNX</div>
+          </div>
+          <div>
+            <div class="text-slate-500 text-xs uppercase tracking-wider mb-1">Dev Fee (5%)</div>
+            <div class="text-purple-400">${dev_cut.toFixed(4)} OVNX</div>
+          </div>
+          <div>
+            <div class="text-slate-500 text-xs uppercase tracking-wider mb-1">Difficulty</div>
+            <div class="text-slate-300">${(blk.difficulty || 0).toLocaleString()}</div>
+          </div>
+          <div>
+            <div class="text-slate-500 text-xs uppercase tracking-wider mb-1">Timestamp (Unix)</div>
+            <div class="text-slate-300">${blk.timestamp || "â"}</div>
+          </div>
+        </div>`;
+    }
+
+    // Override doSearch to use lookupBlock
+    function doSearch() {
+      const q   = document.getElementById("searchInput").value.trim();
+      const res = document.getElementById("searchResult");
+      if (!q) return;
+      res.classList.remove("hidden");
+
+      if (q.match(/^\d+$/)) {
+        const h = parseInt(q);
+        if (h >= 0) {
+          res.innerHTML = `<span class="text-cyan-400">Looking up block #${h}...</span>`;
+          lookupBlock(h);
+        } else {
+          res.innerHTML = `<span class="text-orange-400">Enter a valid block height (0 or higher).</span>`;
+        }
+      } else if (q.length >= 16) {
+        res.innerHTML = `<span class="text-cyan-400">Looking up hash ${q.slice(0,12)}...</span>`;
+        lookupBlock(q);
+      } else {
+        res.innerHTML = `<span class="text-orange-400">Enter a block height (number) or block hash (16+ hex chars).</span>`;
+      }
+    }
+
+    // Boot
+    refreshStats();
+    setInterval(refreshStats, 30000);
+  </script>
+</body>
+</html>
+

@@ -16,7 +16,9 @@
 | **Ticker Symbol** | OVNX |
 | **Config File** | `ovnex_config.json` (IMMUTABLE — değiştirme) |
 | **State File** | `AGENT_STATE.json` (her işlem sonrası güncelle) |
-| **GitHub Repo** | `ovnex-protocol/ovnex-core` |
+| **GitHub Repo** | `https://github.com/batikentdurna/ovnex-protocol-ovnex-core-` |
+| **Official Website** | `https://ovnex.io/` |
+| **Official Email** | `info@ovnex.io` |
 | **Phase** | PHASE_1_INIT |
 
 ---

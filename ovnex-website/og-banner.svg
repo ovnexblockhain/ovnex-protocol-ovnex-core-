@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#04060f"/>
+      <stop offset="100%" style="stop-color:#0c1226"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#00f5ff;stop-opacity:0.8"/>
+      <stop offset="50%" style="stop-color:#bf00ff;stop-opacity:0.8"/>
+      <stop offset="100%" style="stop-color:#00ff88;stop-opacity:0.8"/>
+    </linearGradient>
+    <filter id="blur">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="630" fill="url(#bg)"/>
+
+  <!-- Grid lines -->
+  <g stroke="rgba(0,245,255,0.04)" stroke-width="1">
+    <line x1="0" y1="50" x2="1200" y2="50"/>
+    <line x1="0" y1="100" x2="1200" y2="100"/>
+    <line x1="0" y1="150" x2="1200" y2="150"/>
+    <line x1="0" y1="200" x2="1200" y2="200"/>
+    <line x1="0" y1="250" x2="1200" y2="250"/>
+    <line x1="0" y1="300" x2="1200" y2="300"/>
+    <line x1="0" y1="350" x2="1200" y2="350"/>
+    <line x1="0" y1="400" x2="1200" y2="400"/>
+    <line x1="0" y1="450" x2="1200" y2="450"/>
+    <line x1="0" y1="500" x2="1200" y2="500"/>
+    <line x1="0" y1="550" x2="1200" y2="550"/>
+    <line x1="0" y1="600" x2="1200" y2="600"/>
+    <line x1="50" y1="0" x2="50" y2="630"/>
+    <line x1="100" y1="0" x2="100" y2="630"/>
+    <line x1="150" y1="0" x2="150" y2="630"/>
+    <line x1="200" y1="0" x2="200" y2="630"/>
+    <line x1="250" y1="0" x2="250" y2="630"/>
+    <line x1="300" y1="0" x2="300" y2="630"/>
+    <line x1="350" y1="0" x2="350" y2="630"/>
+    <line x1="400" y1="0" x2="400" y2="630"/>
+    <line x1="450" y1="0" x2="450" y2="630"/>
+    <line x1="500" y1="0" x2="500" y2="630"/>
+    <line x1="550" y1="0" x2="550" y2="630"/>
+    <line x1="600" y1="0" x2="600" y2="630"/>
+    <line x1="650" y1="0" x2="650" y2="630"/>
+    <line x1="700" y1="0" x2="700" y2="630"/>
+    <line x1="750" y1="0" x2="750" y2="630"/>
+    <line x1="800" y1="0" x2="800" y2="630"/>
+    <line x1="850" y1="0" x2="850" y2="630"/>
+    <line x1="900" y1="0" x2="900" y2="630"/>
+    <line x1="950" y1="0" x2="950" y2="630"/>
+    <line x1="1000" y1="0" x2="1000" y2="630"/>
+    <line x1="1050" y1="0" x2="1050" y2="630"/>
+    <line x1="1100" y1="0" x2="1100" y2="630"/>
+    <line x1="1150" y1="0" x2="1150" y2="630"/>
+  </g>
+
+  <!-- Glow orbs -->
+  <circle cx="200" cy="315" r="180" fill="rgba(0,245,255,0.04)" filter="url(#blur)"/>
+  <circle cx="1000" cy="315" r="180" fill="rgba(191,0,255,0.04)" filter="url(#blur)"/>
+
+  <!-- Top separator line -->
+  <rect x="0" y="0" width="1200" height="2" fill="url(#glow)" opacity="0.6"/>
+  <!-- Bottom separator line -->
+  <rect x="0" y="628" width="1200" height="2" fill="url(#glow)" opacity="0.4"/>
+
+  <!-- Logo badge -->
+  <rect x="80" y="80" width="64" height="64" rx="12" fill="rgba(0,245,255,0.1)" stroke="rgba(0,245,255,0.4)" stroke-width="1.5"/>
+  <text x="112" y="123" font-family="monospace" font-size="22" font-weight="900" fill="#00f5ff" text-anchor="middle">OX</text>
+
+  <!-- OVNEX headline -->
+  <text x="80" y="240" font-family="'Arial Black', sans-serif" font-size="96" font-weight="900" fill="white" letter-spacing="8">OVNEX</text>
+
+  <!-- Glow under headline -->
+  <text x="80" y="240" font-family="'Arial Black', sans-serif" font-size="96" font-weight="900" fill="url(#glow)" opacity="0.3" letter-spacing="8" filter="url(#blur)">OVNEX</text>
+
+  <!-- Tagline -->
+  <text x="80" y="295" font-family="Arial, sans-serif" font-size="28" fill="rgba(226,232,240,0.7)" letter-spacing="2">CPU-Mineable Layer-1 Blockchain</text>
+
+  <!-- Accent bar -->
+  <rect x="80" y="320" width="300" height="3" rx="2" fill="url(#glow)"/>
+
+  <!-- Stats row -->
+  <g font-family="'Courier New', monospace" font-size="18" fill="rgba(226,232,240,0.6)">
+    <text x="80" y="380">RandomX Algorithm</text>
+    <text x="80" y="410">100M OVNX Supply</text>
+    <text x="80" y="440">60s Block Time</text>
+    <text x="400" y="380">5% Dev Fee</text>
+    <text x="400" y="410">3% Premine</text>
+    <text x="400" y="440">wOVNX DEX Bridge</text>
+  </g>
+
+  <!-- Right side: OVNX badge -->
+  <rect x="860" y="200" width="260" height="80" rx="16" fill="rgba(0,245,255,0.05)" stroke="rgba(0,245,255,0.25)" stroke-width="1.5"/>
+  <text x="990" y="253" font-family="'Courier New', monospace" font-size="32" font-weight="700" fill="#00f5ff" text-anchor="middle">$OVNX</text>
+
+  <!-- Right side: live badge -->
+  <circle cx="895" cy="350" r="6" fill="#00ff88"/>
+  <text x="910" y="356" font-family="Arial, sans-serif" font-size="18" fill="#00ff88">Mainnet Live</text>
+
+  <!-- URL -->
+  <text x="80" y="560" font-family="'Courier New', monospace" font-size="20" fill="rgba(0,245,255,0.5)">ovnex.io</text>
+
+  <!-- Bottom right: GitHub -->
+  <text x="1120" y="560" font-family="Arial, sans-serif" font-size="16" fill="rgba(226,232,240,0.3)" text-anchor="end">github.com/batikentdurna/ovnex-protocol-ovnex-core-</text>
+</svg>

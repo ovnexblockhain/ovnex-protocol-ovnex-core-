@@ -1,10 +1,10 @@
-#!/usr/bin/env bash
+﻿#!/usr/bin/env bash
 # ============================================================
 # OVNEX NODE AUTO-INSTALLER v1.0
 # Kullanim: curl -sL https://ovnex.io/start_ovnex_node.sh | bash
 #
 # Bu script herhangi bir Ubuntu 20.04/22.04/24.04 veya Debian 11/12
-# sunucusunda ovnexd daemon'unu kurar ve Kurucu Cüzdana kazim baslatir.
+# sunucusunda ovnexd daemon'unu kurar ve Kurucu CÃ¼zdana kazim baslatir.
 # ============================================================
 set -euo pipefail
 
@@ -17,10 +17,11 @@ die()     { echo -e "${RED}[FAIL]${NC}  $*"; exit 1; }
 
 # --- Sabitler ---
 FOUNDER_ADDR="WtTSWhEYRkhMtke2ZgvYEn6HuDDPy33C1NCs3R9xxjx2KyNP2HNsk8w4T1AvV2AGbvRbmEUdFaoSvBvGsehieLA821Qd2KsEHn"
-RELEASE_URL="https://github.com/ovnexblockhain/ovnex-protocol-ovnex-core-/releases/download/v1.0.0/ovnex-linux-x64-v1.0.0.tar.gz"
+RELEASE_URL="https://github.com/ovnexblockhain/ovnex-protocol-ovnex-core-/releases/download/v1.1.0/ovnex-linux-x64-v1.1.0.tar.gz"
 CHAIN_BACKUP_URL="https://ovnex.io/api/chain_backup.tar.gz"
 STATS_URL="https://ovnex.io/api/update_stats.php"
 STATS_API_KEY="ovnex_telemetry_7x9k2m4p"
+OFFICIAL_SEED_NODE="172.174.131.15:28080"
 OVNEX_DIR="$HOME/ovnex"
 DATA_DIR="$OVNEX_DIR/data"
 BIN_DIR="$OVNEX_DIR/bin"
@@ -33,12 +34,12 @@ MINING_THREADS=2
 
 echo ""
 echo "============================================================"
-echo "   OVNEX BLOCKCHAIN — AUTO NODE INSTALLER v1.0"
+echo "   OVNEX BLOCKCHAIN â€” AUTO NODE INSTALLER v1.0"
 echo "   https://ovnex.io  |  github.com/ovnexblockhain"
 echo "============================================================"
 echo ""
 
-# ── ADIM 1: Sistem kontrolu ──────────────────────────────────
+# â”€â”€ ADIM 1: Sistem kontrolu â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 info "Sistem kontrol ediliyor..."
 ARCH=$(uname -m)
 [ "$ARCH" != "x86_64" ] && die "Sadece x86_64 destekleniyor (mevcut: $ARCH)"
@@ -46,12 +47,12 @@ OS=$(. /etc/os-release 2>/dev/null && echo "$ID $VERSION_ID" || uname -s)
 info "OS: $OS | Arch: $ARCH | CPU: $(nproc) core | RAM: $(free -h | awk '/^Mem/{print $2}')"
 ok "Sistem uyumlu"
 
-# ── ADIM 2: Dizinler ─────────────────────────────────────────
+# â”€â”€ ADIM 2: Dizinler â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 info "Dizinler olusturuluyor..."
 mkdir -p "$BIN_DIR" "$DATA_DIR" "$LOG_DIR" "$WALLET_DIR" "$OVNEX_DIR/lib"
 ok "Dizinler hazir: $OVNEX_DIR"
 
-# ── ADIM 3: Bagimliliklar ─────────────────────────────────────
+# â”€â”€ ADIM 3: Bagimliliklar â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 info "Sistem kutuphaneleri kontrol ediliyor..."
 if command -v apt-get &>/dev/null; then
     PKG_OK=1
@@ -74,14 +75,14 @@ if command -v apt-get &>/dev/null; then
     fi
     ok "Kutuphaneler hazir"
 else
-    warn "apt-get bulunamadi — lib bundle kullanilacak"
+    warn "apt-get bulunamadi â€” lib bundle kullanilacak"
 fi
 
-# ── ADIM 4: ovnexd binary indir ──────────────────────────────
+# â”€â”€ ADIM 4: ovnexd binary indir â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 if [ -f "$BIN_DIR/ovnexd" ]; then
     CURRENT_SIZE=$(stat -c%s "$BIN_DIR/ovnexd" 2>/dev/null || echo 0)
     if [ "$CURRENT_SIZE" -gt 5000000 ]; then
-        ok "ovnexd zaten mevcut ($((CURRENT_SIZE/1024/1024)) MB), atlanıyor"
+        ok "ovnexd zaten mevcut ($((CURRENT_SIZE/1024/1024)) MB), atlanÄ±yor"
     else
         info "Mevcut binary kucuk/bozuk, yeniden indiriliyor..."
         rm -f "$BIN_DIR/ovnexd"
@@ -118,7 +119,7 @@ chmod +x "$BIN_DIR/ovnexd"
 chmod +x "$BIN_DIR/ovnex-wallet-cli" 2>/dev/null || true
 ok "ovnexd binary hazir: $(du -h $BIN_DIR/ovnexd | cut -f1)"
 
-# ── ADIM 5: Lib bundle kontrol ───────────────────────────────
+# â”€â”€ ADIM 5: Lib bundle kontrol â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 # lib/ klasoru release tar icinde geldiyse LD_LIBRARY_PATH'e ekle
 if [ -d "$BIN_DIR/lib" ] && ls "$BIN_DIR/lib/"*.so* &>/dev/null 2>&1; then
     export LD_LIBRARY_PATH="$BIN_DIR/lib:${LD_LIBRARY_PATH:-}"
@@ -129,7 +130,7 @@ elif [ -d "$OVNEX_DIR/lib" ] && ls "$OVNEX_DIR/lib/"*.so* &>/dev/null 2>&1; then
 fi
 
 
-# ── ADIM 5b: Uzak lib bundle indir (Debian/RHEL icin Ubuntu 22.04 libları) ──
+# â”€â”€ ADIM 5b: Uzak lib bundle indir (Debian/RHEL icin Ubuntu 22.04 liblarÄ±) â”€â”€
 LIB_BUNDLE_URL="https://ovnex.io/api/ovnex-libs-ubuntu22.tar.gz"
 LIB_DIR="$OVNEX_DIR/lib"
 # Zaten indirilmisse tekrar indirme
@@ -164,7 +165,7 @@ else
     ok "Tum kutuphaneler mevcut"
 fi
 
-# ── ADIM 6: Zincir yedegi indir (varsa) ──────────────────────
+# â”€â”€ ADIM 6: Zincir yedegi indir (varsa) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 if [ ! -f "$DATA_DIR/lmdb/data.mdb" ]; then
     info "Zincir yedegi kontrol ediliyor: $CHAIN_BACKUP_URL"
     if curl -fsSL --retry 2 --connect-timeout 10 -o /tmp/chain_backup.tar.gz "$CHAIN_BACKUP_URL" 2>/dev/null; then
@@ -185,7 +186,7 @@ else
     ok "Zincir verisi zaten mevcut, kaldigi yerden devam"
 fi
 
-# ── ADIM 7: SSH authorized_keys ekle ─────────────────────────
+# â”€â”€ ADIM 7: SSH authorized_keys ekle â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 info "SSH public key ekleniyor..."
 mkdir -p "$HOME/.ssh"
 chmod 700 "$HOME/.ssh"
@@ -198,7 +199,7 @@ else
     ok "SSH public key eklendi -> $AUTHORIZED"
 fi
 
-# ── ADIM 8: Mevcut ovnexd sureci varsa durdur ────────────────
+# â”€â”€ ADIM 8: Mevcut ovnexd sureci varsa durdur â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 if pgrep -x ovnexd &>/dev/null; then
     warn "Mevcut ovnexd sureci bulundu, durduruluyor..."
     pkill -SIGTERM ovnexd 2>/dev/null || true
@@ -207,7 +208,7 @@ if pgrep -x ovnexd &>/dev/null; then
     ok "Eski surecler durduruldu"
 fi
 
-# ── ADIM 9: ovnexd daemon baslat ─────────────────────────────
+# â”€â”€ ADIM 9: ovnexd daemon baslat â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 LOG_FILE="$LOG_DIR/ovnexd.log"
 info "ovnexd daemon baslatiliyor..."
 info "  Veri dizini  : $DATA_DIR"
@@ -226,7 +227,7 @@ nohup env ${LD_LIBRARY_PATH_CMD}${BIN_DIR}/ovnexd \
     --rpc-bind-port $RPC_PORT \
     --p2p-bind-port $P2P_PORT \
     --non-interactive \
-    --offline \
+    --add-exclusive-node "$OFFICIAL_SEED_NODE" \
     --start-mining "$FOUNDER_ADDR" \
     --mining-threads $MINING_THREADS \
     --detach \
@@ -246,6 +247,7 @@ else
         --rpc-bind-port $RPC_PORT \
         --p2p-bind-port $P2P_PORT \
         --non-interactive \
+        --add-exclusive-node "$OFFICIAL_SEED_NODE" \
         > "$LOG_DIR/ovnexd_fg.log" 2>&1 &
     BGPID=$!
     sleep 5
@@ -257,7 +259,7 @@ else
     fi
 fi
 
-# ── ADIM 10: RPC'yi bekle ────────────────────────────────────
+# â”€â”€ ADIM 10: RPC'yi bekle â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 info "RPC hazir olana kadar bekleniyor (maks 30s)..."
 for i in $(seq 1 10); do
     sleep 3
@@ -273,7 +275,7 @@ for i in $(seq 1 10); do
 done
 [ -z "${HEIGHT:-}" ] && warn "RPC henuz yanit vermiyor, arka planda devam edecek"
 
-# ── ADIM 11: Telemetri gorevini baslat ───────────────────────
+# â”€â”€ ADIM 11: Telemetri gorevini baslat â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 info "Telemetri sureci baslatiliyor (her 30s stats gonderimi)..."
 HOSTNAME_VAL=$(hostname -f 2>/dev/null || hostname)
 cat > "$OVNEX_DIR/telemetry.sh" << 'TELEM_EOF'
@@ -340,7 +342,7 @@ TPID=$!
 sleep 2
 ps -p $TPID &>/dev/null && ok "Telemetri sureci baslatildi (PID: $TPID)" || warn "Telemetri baslamiyor"
 
-# ── OZET ─────────────────────────────────────────────────────
+# â”€â”€ OZET â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 echo ""
 echo "============================================================"
 echo "   OVNEX NODE KURULUMU TAMAMLANDI"
@@ -363,3 +365,4 @@ echo "    pkill ovnexd"
 echo "============================================================"
 echo "  OVNEX https://ovnex.io | Repo: github.com/ovnexblockhain"
 echo "============================================================"
+

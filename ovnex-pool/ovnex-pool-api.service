@@ -1,0 +1,16 @@
+[Unit]
+Description=OVNEX Pool Miner Stats API (port 8080)
+After=network.target ovnex-pool.service
+
+[Service]
+Type=simple
+User=azureuser
+WorkingDirectory=/home/azureuser/ovnex/pool
+ExecStart=/usr/bin/python3 /home/azureuser/ovnex/pool/miner_stats_api.py
+Restart=always
+RestartSec=10
+StandardOutput=append:/home/azureuser/ovnex/logs/pool_api.log
+StandardError=append:/home/azureuser/ovnex/logs/pool_api.log
+
+[Install]
+WantedBy=multi-user.target

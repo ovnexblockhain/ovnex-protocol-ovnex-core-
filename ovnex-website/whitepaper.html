@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="OVNEX (OVNX) Technical Whitepaper — CPU-mineable Layer-1 blockchain with RandomX, 5% dev fee, 3% premine, 100M supply."/>
+  <meta name="keywords" content="OVNEX whitepaper, OVNX technical paper, RandomX blockchain whitepaper, CPU mining cryptocurrency whitepaper, Monero fork whitepaper, cryptonote whitepaper 2026"/>
+  <meta name="author" content="OVNEX Protocol"/>
+  <meta name="robots" content="index, follow"/>
+  <link rel="canonical" href="https://ovnex.io/whitepaper.html"/>
+  <meta property="og:title" content="OVNEX Whitepaper — Technical Documentation"/>
+  <meta property="og:description" content="Full technical specification of the OVNEX (OVNX) blockchain: RandomX PoW, tokenomics, dev fee, hardfork schedule."/>
+  <meta property="og:url" content="https://ovnex.io/whitepaper.html"/>
+  <meta property="og:image" content="https://ovnex.io/og-banner.svg"/>
+  <meta property="og:type" content="article"/>
+  <meta property="og:site_name" content="OVNEX Protocol"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="OVNEX Whitepaper"/>
+  <meta name="twitter:image" content="https://ovnex.io/og-banner.svg"/>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+  <title>OVNEX Whitepaper — Technical Documentation</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+    :root { --cyan:#00f5ff; --purple:#bf00ff; --green:#00ff88; }
+    body { background:#04060f; color:#e2e8f0; font-family:'Inter',sans-serif; }
+    body::before { content:''; position:fixed; inset:0; background-image:linear-gradient(rgba(0,245,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,245,255,0.03) 1px,transparent 1px); background-size:50px 50px; pointer-events:none; z-index:0; }
+    .font-orbitron { font-family:'Orbitron',sans-serif; }
+    .font-mono-code { font-family:'JetBrains Mono',monospace; }
+    .glow-cyan { text-shadow:0 0 20px rgba(0,245,255,0.8); }
+    .navbar { background:rgba(4,6,15,0.9); backdrop-filter:blur(20px); border-bottom:1px solid rgba(0,245,255,0.1); }
+    /* Article styles */
+    .wp-content h2 { font-family:'Orbitron',sans-serif; font-size:1.5rem; font-weight:700; color:#fff; margin:3rem 0 1rem; padding-bottom:0.5rem; border-bottom:1px solid rgba(0,245,255,0.2); }
+    .wp-content h3 { font-family:'Orbitron',sans-serif; font-size:1.1rem; font-weight:600; color:#00f5ff; margin:2rem 0 0.75rem; }
+    .wp-content p { color:#94a3b8; line-height:1.8; margin-bottom:1rem; }
+    .wp-content strong { color:#e2e8f0; }
+    .wp-content ul { list-style:none; margin:0.75rem 0 1rem 0; }
+    .wp-content ul li { color:#94a3b8; padding:0.3rem 0 0.3rem 1.5rem; position:relative; }
+    .wp-content ul li::before { content:'▸'; color:#00f5ff; position:absolute; left:0; }
+    .wp-content table { width:100%; border-collapse:collapse; margin:1.5rem 0; }
+    .wp-content th { text-align:left; padding:10px 16px; font-size:11px; letter-spacing:0.1em; color:#64748b; font-family:'JetBrains Mono',monospace; background:rgba(0,245,255,0.05); border:1px solid rgba(0,245,255,0.1); }
+    .wp-content td { padding:12px 16px; font-size:13px; border:1px solid rgba(255,255,255,0.05); color:#94a3b8; }
+    .wp-content tr:nth-child(even) td { background:rgba(255,255,255,0.02); }
+    .wp-content td:first-child { color:#00f5ff; font-family:'JetBrains Mono',monospace; font-size:12px; }
+    .wp-content code { font-family:'JetBrains Mono',monospace; background:rgba(0,245,255,0.08); color:#00f5ff; padding:2px 8px; border-radius:4px; font-size:0.85em; }
+    .wp-content pre { background:#080d1a; border:1px solid rgba(0,245,255,0.15); border-radius:12px; padding:1.5rem; overflow-x:auto; margin:1.5rem 0; }
+    .wp-content pre code { background:none; padding:0; color:#00ff88; font-size:0.85rem; }
+    .toc-link { color:#64748b; text-decoration:none; display:block; padding:4px 0; font-size:14px; border-left:2px solid transparent; padding-left:12px; transition:all 0.2s; }
+    .toc-link:hover { color:#00f5ff; border-left-color:#00f5ff; padding-left:16px; }
+    .section-badge { display:inline-block; font-family:'JetBrains Mono',monospace; font-size:11px; color:#00f5ff; background:rgba(0,245,255,0.1); border:1px solid rgba(0,245,255,0.3); padding:2px 10px; border-radius:4px; margin-bottom:0.5rem; }
+    .highlight-box { background:rgba(0,245,255,0.05); border:1px solid rgba(0,245,255,0.2); border-radius:12px; padding:1.5rem; margin:1.5rem 0; }
+    .warning-box { background:rgba(255,165,0,0.08); border:1px solid rgba(255,165,0,0.3); border-radius:12px; padding:1.5rem; margin:1.5rem 0; }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar fixed top-0 left-0 right-0 z-50 px-6 py-4">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <a href="/" class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg flex items-center justify-center border border-cyan-400/40 bg-cyan-400/10">
+          <span class="font-orbitron font-black text-cyan-400 text-sm">OX</span>
+        </div>
+        <span class="font-orbitron font-bold text-white text-lg tracking-widest">OVNEX</span>
+        <span class="text-xs font-mono-code text-purple-400/80 border border-purple-400/20 px-2 py-0.5 rounded">WHITEPAPER</span>
+      </a>
+      <div class="hidden md:flex items-center gap-6">
+        <a href="/" class="text-sm text-slate-400 hover:text-cyan-400 transition-colors">Home</a>
+        <a href="/explorer.html" class="text-sm text-slate-400 hover:text-cyan-400 transition-colors">Explorer</a>
+        <a href="mailto:info@ovnex.io" class="text-sm text-slate-400 hover:text-cyan-400 transition-colors">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="relative z-10 pt-24 pb-16 px-6">
+    <div class="max-w-7xl mx-auto">
+
+      <!-- Hero -->
+      <div class="text-center mb-12">
+        <div class="section-badge mb-4">v1.0 — November 2026</div>
+        <h1 class="font-orbitron font-black text-4xl md:text-5xl text-white mb-4">
+          OVNEX <span class="text-purple-400">Whitepaper</span>
+        </h1>
+        <p class="text-slate-400 max-w-2xl mx-auto">Technical specification for the OVNEX (OVNX) CPU-mineable Layer-1 blockchain. RandomX proof-of-work, protocol-level developer fee, transparent tokenomics.</p>
+        <div class="flex gap-4 justify-center mt-6">
+          <a href="docs/WHITEPAPER.md" class="text-cyan-400 text-sm font-mono-code border border-cyan-400/30 px-4 py-2 rounded-lg hover:bg-cyan-400/10 transition-all">
+            📄 Download .md
+          </a>
+          <a href="https://github.com/ovnexblockhain/ovnex-protocol-ovnex-core-" target="_blank" class="text-purple-400 text-sm font-mono-code border border-purple-400/30 px-4 py-2 rounded-lg hover:bg-purple-400/10 transition-all">
+            ⌨ Source Code
+          </a>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-4 gap-8">
+        <!-- TOC sidebar -->
+        <div class="lg:col-span-1">
+          <div class="sticky top-24 bg-slate-900/50 border border-cyan-400/15 rounded-2xl p-5">
+            <div class="font-orbitron font-bold text-white text-sm mb-4 tracking-widest">CONTENTS</div>
+            <nav class="space-y-1">
+              <a href="#abstract" class="toc-link">Abstract</a>
+              <a href="#introduction" class="toc-link">1. Introduction</a>
+              <a href="#architecture" class="toc-link">2. Architecture</a>
+              <a href="#randomx" class="toc-link">&nbsp;&nbsp;2.1 RandomX PoW</a>
+              <a href="#network" class="toc-link">&nbsp;&nbsp;2.2 Network Params</a>
+              <a href="#privacy" class="toc-link">&nbsp;&nbsp;2.3 Privacy</a>
+              <a href="#tokenomics" class="toc-link">3. Tokenomics</a>
+              <a href="#premine" class="toc-link">&nbsp;&nbsp;3.1 Premine (3%)</a>
+              <a href="#devfee" class="toc-link">&nbsp;&nbsp;3.2 Dev Fee (5%)</a>
+              <a href="#mining" class="toc-link">4. Mining</a>
+              <a href="#oracle" class="toc-link">5. Oracle Disabled</a>
+              <a href="#nodes" class="toc-link">6. Node Operation</a>
+              <a href="#dex" class="toc-link">7. DEX & Bridge</a>
+              <a href="#security" class="toc-link">8. Security</a>
+              <a href="#conclusion" class="toc-link">9. Conclusion</a>
+            </nav>
+          </div>
+        </div>
+
+        <!-- Content -->
+        <div class="lg:col-span-3 wp-content">
+
+          <div id="abstract" class="highlight-box">
+            <div class="section-badge">ABSTRACT</div>
+            <p class="mt-2">OVNEX (ticker: <strong>OVNX</strong>) is a decentralized, CPU-mineable Layer-1 blockchain built on the CryptoNote protocol with RandomX proof-of-work. The network launches with a transparent <strong>3% premine</strong> for ecosystem bootstrapping and a protocol-level <strong>5% developer fee</strong> on every block reward. Total supply is capped at <strong>100,000,000 OVNX</strong> with 8 decimal places. No external oracle, no stablecoin mechanism, no special hardware required.</p>
+          </div>
+
+          <h2 id="introduction">1. Introduction</h2>
+          <p>Mining has increasingly centralized around GPU and ASIC operators. OVNEX counters this by using <strong>RandomX</strong> — an algorithm optimized for general-purpose CPUs. Anyone with a laptop can meaningfully participate in securing the network.</p>
+          <p>OVNEX inherits Monero's battle-tested privacy cryptography (RingCT, stealth addresses, ring signatures) while introducing a sustainable economic model: a <strong>protocol-level 5% developer fee</strong> hardcoded in the C++ daemon ensures ongoing development funding without grants or investors.</p>
+
+          <h2 id="architecture">2. Technical Architecture</h2>
+          <div class="section-badge">FORK LINEAGE</div>
+          <pre><code>Monero (CryptoNote) → Zephyr Protocol → OVNEX Blockchain</code></pre>
+          <p>OVNEX is forked from <strong>Zephyr Protocol</strong> (ZephyrProtocol/zephyr v2.3.0), which is itself a fork of Monero. The Zephyr-specific stablecoin mechanism (Djed/ZSD/ZRS) and external oracle are <strong>completely disabled</strong> in OVNEX. All Zephyr hardfork versions are set to block 99,999,999 — effectively never activating.</p>
+
+          <h3 id="randomx">2.1 Proof-of-Work: RandomX</h3>
+          <p>RandomX executes a random program in a sandboxed virtual machine, requiring large L3 cache and branch prediction — CPU-optimal features. Key properties:</p>
+          <ul>
+            <li><strong>CPU-optimal:</strong> Designed around modern CPU architecture (AES-NI, 2GB dataset)</li>
+            <li><strong>GPU inefficiency:</strong> GPUs perform only 2–3× a CPU per watt vs 100–1000× on SHA-256</li>
+            <li><strong>ASIC resistance:</strong> Algorithm complexity makes ASIC development economically infeasible</li>
+          </ul>
+
+          <h3 id="network">2.2 Network Parameters</h3>
+          <table>
+            <thead><tr><th>Parameter</th><th>Value</th></tr></thead>
+            <tbody>
+              <tr><td>Consensus</td><td>RandomX Proof-of-Work</td></tr>
+              <tr><td>Block Time</td><td>60 seconds</td></tr>
+              <tr><td>Max Supply</td><td>100,000,000 OVNX</td></tr>
+              <tr><td>Decimal Places</td><td>8 (1 OVNX = 10⁸ atomic units)</td></tr>
+              <tr><td>P2P Port</td><td>28080</td></tr>
+              <tr><td>RPC Port</td><td>28081</td></tr>
+              <tr><td>ZMQ Port</td><td>28082</td></tr>
+              <tr><td>Address Prefix</td><td>ovnx...</td></tr>
+            </tbody>
+          </table>
+
+          <h3 id="privacy">2.3 Privacy Model</h3>
+          <ul>
+            <li><strong>Stealth Addresses:</strong> One-time address per transaction prevents reuse linkage</li>
+            <li><strong>Ring Signatures:</strong> Transaction inputs mixed with decoys, obscuring sender</li>
+            <li><strong>RingCT:</strong> Transaction amounts hidden via Pedersen commitments</li>
+            <li><strong>Bulletproofs+:</strong> Zero-knowledge range proofs validate hidden amounts</li>
+          </ul>
+
+          <h2 id="tokenomics">3. Tokenomics</h2>
+          <table>
+            <thead><tr><th>Allocation</th><th>Amount</th><th>Percentage</th><th>Purpose</th></tr></thead>
+            <tbody>
+              <tr><td>Miners (PoW)</td><td>~92,000,000 OVNX</td><td>92%</td><td>Block rewards over time</td></tr>
+              <tr><td>Dev Fund (ongoing)</td><td>~5,000,000 OVNX</td><td>5%</td><td>Protocol-enforced per block</td></tr>
+              <tr><td>Genesis Premine</td><td>3,000,000 OVNX</td><td>3%</td><td>Liquidity + bridge + operations</td></tr>
+            </tbody>
+          </table>
+
+          <h3 id="premine">3.1 Premine: 3%</h3>
+          <p>A one-time premine of <strong>3,000,000 OVNX</strong> is included in the genesis block. This allocation covers:</p>
+          <ul>
+            <li><strong>40% (1.2M OVNX)</strong> — Initial DEX liquidity for wOVNX bridge</li>
+            <li><strong>30% (900K OVNX)</strong> — Bridge seed capital reserves</li>
+            <li><strong>30% (900K OVNX)</strong> — Founder/core team operations</li>
+          </ul>
+          <p>The premine wallet address and transaction are publicly visible on-chain from block 0.</p>
+
+          <h3 id="devfee">3.2 Developer Fee: 5% (Protocol-Level)</h3>
+          <div class="highlight-box">
+            <p><strong>Implementation:</strong> Every block's coinbase transaction contains two outputs:</p>
+            <ul>
+              <li><strong>Output 0:</strong> 95% of block reward → mining address</li>
+              <li><strong>Output 1:</strong> 5% of block reward → <code>DEV_FUND_ADDRESS</code> (hardcoded in <code>cryptonote_config.h</code>)</li>
+            </ul>
+            <p>This is enforced at consensus level in <code>construct_miner_tx()</code> and validated in <code>validate_miner_transaction()</code>. Any block omitting the dev fee output is rejected by all honest nodes.</p>
+          </div>
+
+          <h2 id="mining">4. Mining</h2>
+          <p>Any device with a modern CPU can mine OVNEX. <strong>XMRig</strong> is the recommended miner:</p>
+          <pre><code>{
+  "pools": [{"url": "pool.ovnex.network:3333",
+             "user": "YOUR_OVNX_ADDRESS",
+             "algo": "rx/0"}],
+  "cpu": {"huge-pages": true, "max-threads-hint": 75}
+}</code></pre>
+          <p>See the <a href="/docs/MINING_GUIDE.md" style="color:#00f5ff">full Mining Guide</a> for detailed setup instructions.</p>
+
+          <h2 id="oracle">5. Oracle &amp; Stablecoin — Explicitly Disabled</h2>
+          <div class="warning-box">
+            <p><strong>Zephyr Protocol</strong> (the upstream fork base) includes a Djed-protocol stablecoin system (ZSD, ZRS) requiring an external price oracle. <strong>OVNEX removes this mechanism entirely.</strong></p>
+            <p><strong>Implementation:</strong> All Zephyr hardfork versions (v3–v11) are set to block <code>99,999,999</code> in <code>cryptonote_config.h</code>. The <code>get_pricing_record()</code> function returns an empty record immediately without making any network calls. OVNEX supports only standard CryptoNote transfers.</p>
+          </div>
+
+          <h2 id="nodes">6. Node Operation</h2>
+          <p>OVNEX full nodes (<code>ovnexd</code>) form the peer-to-peer backbone. Launch strategy:</p>
+          <ul>
+            <li>Windows seed node with DDNS (founder's machine)</li>
+            <li>Oracle Cloud Always Free ARM instances (permanently free)</li>
+            <li>Fly.io / Render free tier nodes</li>
+          </ul>
+          <p>See the <a href="/docs/NODE_SETUP.md" style="color:#00f5ff">Node Setup Guide</a> for instructions.</p>
+
+          <h2 id="dex">7. DEX &amp; Bridge (Phase 4)</h2>
+          <ul>
+            <li><strong>wOVNX:</strong> BEP-20 wrapped token deployed on BSC</li>
+            <li><strong>Bridge:</strong> Lock native OVNX → mint wOVNX on BSC (and reverse)</li>
+            <li><strong>PancakeSwap:</strong> Zero-cost permissionless liquidity pool listing</li>
+            <li><strong>Raydium (optional):</strong> Solana SPL token listing</li>
+          </ul>
+          <p>Initial liquidity seeded from 1,200,000 OVNX of the genesis premine.</p>
+
+          <h2 id="security">8. Security Model</h2>
+          <table>
+            <thead><tr><th>Vector</th><th>Mitigation</th></tr></thead>
+            <tbody>
+              <tr><td>51% Attack</td><td>CPU hashrate decentralization; checkpoint system; graduated difficulty adjustment</td></tr>
+              <tr><td>ASIC Takeover</td><td>RandomX algorithm inherently ASIC-resistant</td></tr>
+              <tr><td>Dev Fee Bypass</td><td>Consensus-layer enforcement; non-compliant blocks rejected</td></tr>
+              <tr><td>Oracle Failure</td><td>N/A — Oracle disabled; no external dependencies</td></tr>
+              <tr><td>Privacy Leakage</td><td>RingCT + Stealth Addresses (not perfect; timing analysis possible)</td></tr>
+            </tbody>
+          </table>
+
+          <h2 id="conclusion">9. Conclusion</h2>
+          <p>OVNEX brings fair, accessible CPU-based mining back to the individual. With a transparent premine, sustainable protocol-level developer fee, and zero external dependencies, OVNEX is designed to operate indefinitely. The planned DEX bridge extends utility into DeFi while keeping the core chain simple, secure, and decentralized.</p>
+
+          <div class="highlight-box mt-8">
+            <div class="font-mono-code text-xs text-cyan-400/60 uppercase tracking-widest mb-2">Document Info</div>
+            <p class="text-sm text-slate-400 mb-0">OVNEX Whitepaper v1.0 — November 2026<br/>
+            Website: <a href="https://ovnex.io/" style="color:#00f5ff">https://ovnex.io/</a> |
+            Email: <a href="mailto:info@ovnex.io" style="color:#00f5ff">info@ovnex.io</a> |
+            GitHub: <a href="https://github.com/ovnexblockhain/ovnex-protocol-ovnex-core-" style="color:#00f5ff" target="_blank">ovnexblockhain/ovnex-protocol-ovnex-core-</a></p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="relative z-10 border-t border-cyan-400/10 py-8 px-6 text-center">
+    <p class="text-slate-500 text-xs font-mono-code">© 2026 OVNEX Protocol — BSD-3-Clause Open Source — <a href="https://ovnex.io/" class="text-cyan-400 hover:underline">ovnex.io</a></p>
+  </footer>
+
+  <script>
+    // Smooth TOC scrolling
+    document.querySelectorAll('.toc-link').forEach(a => {
+      a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // Highlight active TOC section
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          document.querySelectorAll('.toc-link').forEach(a => a.style.color = '');
+          const link = document.querySelector(`.toc-link[href="#${e.target.id}"]`);
+          if (link) { link.style.color = '#00f5ff'; link.style.borderLeftColor = '#00f5ff'; }
+        }
+      });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+
+    document.querySelectorAll('[id]').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

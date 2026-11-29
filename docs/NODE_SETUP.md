@@ -193,7 +193,7 @@ If you are running a publicly accessible node (Option A with DDNS, or Option B),
 **To register your node:**
 Open an issue or pull request at:
 ```
-https://github.com/ovnex-protocol/ovnex-core
+https://github.com/ovnexblockhain/ovnex-protocol-ovnex-core-
 ```
 
 Include your node's public address in the format:
@@ -269,4 +269,5 @@ tail -f ~/.ovnex/ovnexd.log
 ---
 
 *OVNEX Node Setup Guide v1.0 — 2026*
-*GitHub: https://github.com/ovnex-protocol/ovnex-core*
+*Website: https://ovnex.io/ | Email: info@ovnex.io*
+*GitHub: https://github.com/ovnexblockhain/ovnex-protocol-ovnex-core-*

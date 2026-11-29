@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ovnex.io/sitemap.xml
+
+# OVNEX Protocol — https://ovnex.io/
+# CPU-mineable Layer-1 blockchain — RandomX / OVNX

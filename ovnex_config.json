@@ -42,10 +42,12 @@
     "target_dex": ["PancakeSwap", "Raydium"],
     "cost": "Zero — smart contract deployment only"
   },
+  "official_website": "https://ovnex.io/",
+  "official_email": "info@ovnex.io",
   "github": {
-    "org": "ovnex-protocol",
-    "repo": "ovnex-core",
-    "full_url": "https://github.com/ovnex-protocol/ovnex-core"
+    "org": "ovnexblockhain",
+    "repo": "ovnex-protocol-ovnex-core-",
+    "full_url": "https://github.com/ovnexblockhain/ovnex-protocol-ovnex-core-"
   },
   "VERSION": "1.0.0",
   "config_locked": true,

@@ -1,81 +1,80 @@
 {
-  "current_phase": "PHASE_5_MAINNET_BUSY_UNLOCK_PENDING",
-  "last_active_agent": "Kiro (OVNEX Bas Mimari / Chief Architect)",
-  "last_updated": "2026-11-24T14:00:00Z",
+  "current_phase": "PHASE_11_FAZ5D_WALLET_FIX_PASS_MINER_KIT",
+  "last_updated": "2026-11-28T22:15:00Z",
 
-  "fire_server": {
-    "host": "45.33.110.60",
-    "user": "user",
-    "password": "ovnex206",
-    "ssh_key": "C:\\Users\\osman\\.ssh\\id_ed25519",
-    "last_known_port": 39643,
-    "note": "SSH portu her kapanista degisiyor. Kullanicidan yeni port ogrenilmeli.",
-    "os": "Debian 13 (trixie), GLIBC 2.41",
-    "docker": "29.8.2 — ovnex_ubuntu22_libs:latest image mevcut",
-    "ovnexd_status": "Docker container calisiyor, height=1, BUSY kilidi var"
+  "PHASE_STATUS": "COMPLETED (Presale adresleri HARIC)",
+  "SUMMARY": "Gorev 2,3,4 tamamlandi. get_balance cozuldu (asset_type=ZEPH parametresi): kurucu cuzdan 3,243,684+ OVNX goruntuleniyor ve stats.json'da canli. Cuzdan sifresi 32-karakter guclu sifreyle degistirildi, wallet-rpc systemd servisi olarak kurulu (active). Miner kit v2'ye create_wallet.sh/bat eklendi, Hostinger'da canli. Presale adresleri kullanicidan bekleniyor.",
+
+  "github_url": "https://github.com/ovnexblockhain/ovnex-protocol-ovnex-core-",
+  "latest_release": "v1.2.3 (ovnex-linux-x64-v1.2.3.tar.gz)",
+
+  "task_results": {
+    "GOREV_1_presale_addresses": {
+      "status": "BEKLIYOR - kullanicidan adresler bekleniyor",
+      "detail": "Mesajdaki koseli parantezler bos birakildi. presale.html'de 5 adres PENDING durumunda."
+    },
+    "GOREV_2_get_balance_fix": {
+      "status": "TAMAMLANDI",
+      "root_cause": "Zephyr get_balance RPC'si asset_type parametresi istiyor; parametre yoksa bos sonuc donuyor",
+      "fix": "asset_type=ZEPH parametresiyle sorgulama",
+      "verified_balance": "3,243,315.6119 OVNX (22:15 UTC), her blokta +4.6 OVNX",
+      "source_code_change": "Gerekmedi - parametre meselesiydi",
+      "stats_json_integration": "founder_balance_ovnx + founder_unlocked_ovnx alanlari canli"
+    },
+    "GOREV_3_wallet_password": {
+      "status": "TAMAMLANDI",
+      "new_password_length": 32,
+      "password_location_azure": "/home/azureuser/ovnex/.wallet_pass (chmod 600)",
+      "password_location_local": ".ovnex_secrets.json (founder_wallet_password) + GIZLI_KURUCU_CUZDAN_SEED.txt",
+      "wallet_rpc_service": "ovnex-wallet-rpc.service (systemd, active, sifreyi dosyadan okur)",
+      "verified_with_new_pass": true
+    },
+    "GOREV_4_wallet_creator_miner_kit": {
+      "status": "TAMAMLANDI",
+      "new_files": ["linux/create_wallet.sh", "windows/create_wallet.bat"],
+      "download_url": "https://ovnex.io/downloads/ovnex-miner-kit-v2.zip (7537 bytes)",
+      "binary_source": "GitHub v1.2.3 (ovnex-linux-x64-v1.2.3.tar.gz)",
+      "pool_html_updated": "Adim 2'de create_wallet + miner-kit linki",
+      "founder_balance_in_stats": "Canli (founder_balance_ovnx)"
+    }
   },
 
-  "busy_lock": {
-    "problem": "ovnexd Zephyr seed node'larina (142.93.x.x) baglanamadigi icin busy_syncing=true kaliyor",
-    "symptom": "POST /start_mining -> {status: BUSY}",
-    "solution_A": "Ayni sunucuda iki node baslat, birbirini exclusive peer yap. session7b.py hazir.",
-    "solution_B": "cryptonote_config.h SEED_NODES listesini bosalt, yeni binary derle.",
-    "solution_C": "Ubuntu 22.04 VPS'e gec, curl -sL https://ovnex.io/start_ovnex_node.sh | bash",
-    "script_ready": "C:\\Ovnex_Blockhain\\session7b.py (sadece FIRE_PORT guncelle ve calistir)"
-  },
-
-  "live_infrastructure": {
-    "installer":    "https://ovnex.io/start_ovnex_node.sh",
-    "telemetry":    "https://ovnex.io/api/update_stats.php",
-    "telemetry_key":"ovnex_telemetry_7x9k2m4p",
-    "chain_backup": "https://ovnex.io/api/chain_backup.tar.gz",
-    "miner_kit":    "https://ovnex.io/downloads/ovnex-miner-kit-v1.0.zip",
-    "lib_bundle":   "https://ovnex.io/api/ovnex-libs-ubuntu22.tar.gz",
-    "explorer":     "https://ovnex.io/explorer.html",
-    "stats_api":    "https://ovnex.io/api/stats.json"
-  },
-
-  "completed_tasks": [
-    "v1.0.0 GitHub Release CANLI: 15MB binary + SHA256SUMS",
-    "ovnex.io web sitesi CANLI (tum sayfalar)",
-    "start_ovnex_node.sh installer CANLI",
-    "update_stats.php telemetri endpoint CANLI (test edildi)",
-    "ovnex-libs-ubuntu22.tar.gz lib bundle CANLI (16MB)",
-    "ovnex-miner-kit-v1.0.zip miner kit CANLI",
-    "build.yml: -static-libstdc++ -static-libgcc push edildi",
-    "Docker ubuntu:22.04 image (ovnex_ubuntu22_libs:latest) olusturuldu",
-    "ovnexd Debian 13 uyumsuzluk tanisi konuldu (GLIBC 2.41 / Boost ABI)"
-  ],
-
-  "pending_tasks": [
-    "KRITIK: BUSY kilidini kir ve 25 blok kaz",
-    "KRITIK: chain_backup.tar.gz'i gercek zincir verisiyle doldur",
-    "presale.html placeholder cuzdan adreslerini gercekleriyle degistir",
-    "cryptonote_config.h SEED_NODES listesini temizle (kalici BUSY cozumu)",
-    "Pool sunucusu kur (pool.ovnex.io)",
-    "index.html ve pool.html miner kit download linklerini guncelle"
-  ],
-
-  "next_steps_for_next_agent": [
-    "1. Bu dosyayi ve HANDOVER_LOG.md oku",
-    "2. Kullanicidan yeni SSH portunu al (45.33.110.60)",
-    "3. C:\\Ovnex_Blockhain\\session7b.py icinde FIRE_PORT degerini guncelle",
-    "4. python session7b.py calistir (BUSY fix + twin node + mining + backup + miner kit)",
-    "5. Yeni Ubuntu 22.04 sunucu gelirse: curl -sL https://ovnex.io/start_ovnex_node.sh | bash"
-  ],
-
-  "architecture_decisions_locked": {
-    "fork_base": "ZephyrProtocol/zephyr v2.3.0 commit 67c5f53b8",
-    "algorithm": "RandomX",
-    "dev_fee": "5% protokol seviyesi (construct_miner_tx)",
-    "oracle": "DEVRE DISI (HF_VERSION_DJED=99)",
-    "build_method": "GitHub Actions free tier",
-    "hardfork_schedule": "2 fork: v1 genesis (blok 1), v2 dev-fee (blok 10)"
+  "azure_seed_node": {
+    "host": "172.174.131.15", "port": 22, "user": "azureuser",
+    "pem": "C:\\Ovnex_Blockhain\\ovnex_key.pem",
+    "node_height": "2672+",
+    "services": {
+      "ovnex-node1": "active", "ovnex-node2": "active",
+      "ovnex-wallet-rpc": "active (28083, founder_v5.wallet, guclu sifre)",
+      "ovnex-explorer-sync": "active (15s cycle, founder balance dahil)",
+      "ovnex-stratum-pool": "active (3333)",
+      "ovnex-telemetry": "active"
+    }
   },
 
   "founder_wallet": {
     "address": "WtTSWhEYRkhMtke2ZgvYEn6HuDDPy33C1NCs3R9xxjx2KyNP2HNsk8w4T1AvV2AGbvRbmEUdFaoSvBvGsehieLA821Qd2KsEHn",
-    "seed_file": "C:\\Ovnex_Blockhain\\GIZLI_KURUCU_CUZDAN_SEED.txt",
-    "premine": "3,000,000 OVNX"
-  }
+    "wallet_file": "/home/azureuser/ovnex/wallet/founder_v5.wallet",
+    "password_file": "/home/azureuser/ovnex/.wallet_pass (600)",
+    "rpc": "127.0.0.1:28083",
+    "balance_query": "get_balance {account_index:0, asset_type:ZEPH}",
+    "total_balance": "3,243,684+ OVNX (artiyor)",
+    "unlocked": "~3,238,000 OVNX",
+    "genesis_premine": "3,000,000 OVNX",
+    "dev_fee_accumulated": "~243,684+ OVNX"
+  },
+
+  "live_urls": {
+    "stats": "https://ovnex.io/api/stats.json (h=2672, founder_balance canli)",
+    "pool": "https://ovnex.io/pool.html (create_wallet linkleri)",
+    "presale": "https://ovnex.io/presale.html (PENDING)",
+    "miner_kit": "https://ovnex.io/downloads/ovnex-miner-kit-v2.zip"
+  },
+
+  "next_steps": [
+    "1. Kullanici presale adreslerini verince presale.html guncelle ve Hostinger'a yukle",
+    "2. Chain backup (h=2672+) al, ovnex.io/api/chain_backup.tar.gz guncelle",
+    "3. start_ovnex_node.sh: v1.2.3 URL'ine guncelle",
+    "4. version.cpp.in: DEF_MONERO_RELEASE_NAME 'OVNEX v1.2.3'"
+  ]
 }
