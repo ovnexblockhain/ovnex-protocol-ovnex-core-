@@ -1,7 +1,7 @@
 {
-  "current_phase": "PHASE_FAZ9_COMPLETE",
-  "last_updated": "2026-11-29T18:53:41Z",
-  "PHASE_STATUS": "Faz 9: wallet pool offline hiz, faucet.html, borsa API, admin.php guncellendi",
+  "current_phase": "PHASE_FAZ10_SECURITY",
+  "last_updated": "2026-11-29T19:44:25Z",
+  "PHASE_STATUS": "Faz 10: Guvenlik duzeltmeleri - sunucu seed durduruldu, bridge uyarisi, metrik belgesi",
   "SUMMARY": "Presale cuzdanlari olusturuldu (EVM+TRON+SOL), presale.html canli. Web wallet (wallet.html) + PWA deploy edildi. Pool miner lookup kutusu + pool_stats.json canli. 14/14 URL HTTP 200. IndexNow Bing+Yandex 202.",
   "github_url": "https://github.com/ovnexblockhain/ovnex-protocol-ovnex-core-",
   "github_branch": "main",
@@ -83,5 +83,16 @@
     "circulating_supply": "https://ovnex.io/api/circulating_supply.php",
     "summary": "https://ovnex.io/api/summary.json",
     "faucet_claim": "https://ovnex.io/api/faucet_claim.php"
+  },
+  "security_notes": {
+    "server_seed_generation": "DISABLED 2026-11-30 - wallet_generate.php now returns error",
+    "users_with_server_seeds": "must transfer funds to desktop-generated wallet",
+    "bridge": "Under Development - no mainnet contract deployed",
+    "extension": "Architecture document only - not released"
+  },
+  "docs": {
+    "METRICS_DEFINITIONS": "C:/Ovnex_Blockhain/METRICS_DEFINITIONS.md",
+    "EXTENSION_THREAT_MODEL": "C:/Ovnex_Blockhain/EXTENSION_THREAT_MODEL.md",
+    "CROSS_CHAIN_ROADMAP": "C:/Ovnex_Blockhain/CROSS_CHAIN_ROADMAP.md"
   }
 }

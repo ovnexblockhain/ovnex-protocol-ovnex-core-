@@ -1,7 +1,37 @@
 ﻿# OVNEX BLOCKCHAIN — DEVİR TESLİM BELGESİ
 ## Bu dosya hangi AI CLI ajanı açarsa ÖNCE OKUNMALI.
 
-## ⚡ GÜNCEL TL;DR — FAZ 8B TAMAMLANDI (2026-11-29 ~17:10 UTC)
+## ⚡ GÜNCEL TL;DR — FAZ 10 GÜVENLİK DÜZELTMESİ (2026-11-30)
+
+```
+Commit: 46dd348 (main)
+KRİTİK GÜVENLİK: Sunucu kaynaklı seed dağıtımı DURDURULDU (wallet_generate.php disabled)
+wallet.html: "Desktop cüzdan kullanın" notice eklendi
+Eskiden dağıtılmış sunucu-seed alan kullanıcılar için taşıma uyarısı mevcut
+
+FAZ 10 YENİLİKLERİ:
+- wallet_generate.php: web_wallet_disabled hatası döndürüyor (güvenli)
+- wallet.html: güvenlik notice + download desktop wallet CTA
+- whitepaper.html: address prefix Wt... düzeltildi, DEX/bridge "not yet live" notu eklendi
+- bridge.html: "Under Development" uyarısı eklendi
+- start-wallet.bat: web sayfasına fallback kaldırıldı, Node.js kılavuzu eklendi
+- sync_live_explorer.py: pool_hashrate kaynağı (share_based vs network_estimate) belgelendi
+- METRICS_DEFINITIONS.md: tüm metriklerin tanımı, bilinen tutarsızlıklar
+- EXTENSION_THREAT_MODEL.md: tarayıcı uzantısı güvenlik mimarisi
+- CROSS_CHAIN_ROADMAP.md: EVM entegrasyonu gereksinimleri
+
+BEKLEYEN (bu oturumda yapılamadı):
+- Desktop wallet: gerçek EXE build (GitHub Actions'ta bin/ yoktu; CI workflow düzenlenmeli)
+  → Windows CI'da electron-builder çalıştırılmalı, assets/icon.ico eklenmeli
+- Explorer blok araması: Hostinger → Azure 28081 kapalı; blok 1/100 bulunuyor (archive'dan)
+  ama TX hash araması çalışmıyor (Azure RPC erişilemez)
+- Pool hashrate gerçek share ölçümü: SHARE_DIFF=50 ile miner'lar share gönderecek,
+  ancak ilk 24 saatte share sayımı düşük olabilir
+- presale claim durum ayrımı (queued/processing/paid/failed) admin.php'de gösteriliyor
+  ama ödeme otomasyonu yok (manuel işlem gerekiyor)
+- Daytona SSH: password auth gerektiriyor, bağlantı denenmedi
+- Instabox: 30.11.2026 15:47:27 sonrası değerlendirilebilir
+```
 ```
 Commit: 4300175 (main)
 Azure: 172.174.131.15 — TÜM SERVİSLER ACTIVE (node1, node2, stratum, explorer-sync, telemetry, wallet-rpc, wallet-api, wallet-pool)
