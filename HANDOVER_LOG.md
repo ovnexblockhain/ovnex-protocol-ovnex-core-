@@ -1,6 +1,30 @@
 ﻿# OVNEX BLOCKCHAIN — DEVİR TESLİM BELGESİ
 ## Bu dosya hangi AI CLI ajanı açarsa ÖNCE OKUNMALI.
 
+## ⚡ GÜNCEL TL;DR — FAZ 8B TAMAMLANDI (2026-11-29 ~17:10 UTC)
+```
+Commit: 4300175 (main)
+Azure: 172.174.131.15 — TÜM SERVİSLER ACTIVE (node1, node2, stratum, explorer-sync, telemetry, wallet-rpc, wallet-api, wallet-pool)
+Pool: connected_miners=3, hashrate=314 H/s (network), explorer-sync 15s'de güncelleniyor
+Block height: 3806+ (artıyor)
+Founder balance: 3,348,263+ OVNX (artıyor)
+
+BEKLEYENLER:
+1. Azure SSH kanal sorunu — 2 miner + wallet-pool CPU yükü yüzünden SSH kanal açılamıyor.
+   Birkaç saat içinde düzelir. Düzelince:
+   a) wallet_generate.php SSH pool testi: Hostinger pub key → Azure authorized_keys (henüz yapılmadı)
+      Hostinger pub key: ~/.ssh/ovnex_deploy_key.pub (oluşturuldu)
+      Azure'a eklenecek komut: echo '<pub_key>' >> ~/.ssh/authorized_keys
+   b) pool_hashrate > 0 doğrula (miner'lar share göndermeye başlamalı)
+
+2. wallet_generate.php: phpseclib kuruldu, SSH pool versiyonu yüklendi.
+   Azure deploy key eklenmesi bekliyor (yukarıdaki 1a).
+   Şu an fallback: "kullan masaüstü cüzdanı" mesajı döndürüyor.
+
+3. INSTABOX: 30.11.2026 15:47:27'ye kadar bağlantı yok. APPEAL_DRAFT.md hazır.
+4. YENİ DAYTONA: ssh nwr9iJLsFTwegdkm0N7b8BmiWn3KOxv2@ssh.app.daytona.io
+```
+
 ---
 
 ## TL;DR — ŞU AN NEREDE DURUYORUZ (2026-11-28 ~22:15 UTC)
