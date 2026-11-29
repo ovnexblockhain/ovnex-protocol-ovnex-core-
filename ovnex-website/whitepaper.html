@@ -155,7 +155,7 @@
               <tr><td>P2P Port</td><td>28080</td></tr>
               <tr><td>RPC Port</td><td>28081</td></tr>
               <tr><td>ZMQ Port</td><td>28082</td></tr>
-              <tr><td>Address Prefix</td><td>ovnx...</td></tr>
+              <tr><td>Address Prefix</td><td>Wt... (97 characters, Base58)</td></tr>
             </tbody>
           </table>
 
@@ -221,14 +221,18 @@
           </ul>
           <p>See the <a href="/docs/NODE_SETUP.md" style="color:#00f5ff">Node Setup Guide</a> for instructions.</p>
 
-          <h2 id="dex">7. DEX &amp; Bridge (Phase 4)</h2>
+          <h2 id="dex">7. DEX &amp; Bridge (Roadmap — Not Yet Live)</h2>
+          <div class="warning-box">
+            <p><strong>Bridge and DEX listings are on the roadmap and are not currently live.</strong>
+            Deployment requires a smart contract security audit, reserve proof mechanism,
+            relayer infrastructure and independent testing. No real funds should be bridged
+            until these requirements are met and publicly disclosed.</p>
+          </div>
           <ul>
-            <li><strong>wOVNX:</strong> BEP-20 wrapped token deployed on BSC</li>
-            <li><strong>Bridge:</strong> Lock native OVNX → mint wOVNX on BSC (and reverse)</li>
-            <li><strong>PancakeSwap:</strong> Zero-cost permissionless liquidity pool listing</li>
-            <li><strong>Raydium (optional):</strong> Solana SPL token listing</li>
+            <li><strong>wOVNX:</strong> BEP-20 wrapped token contract — designed but not yet deployed to mainnet</li>
+            <li><strong>Bridge:</strong> Lock native OVNX → mint wOVNX on BSC (planned; requires relayer + audit)</li>
+            <li><strong>PancakeSwap:</strong> Permissionless listing planned after wOVNX bridge deployment</li>
           </ul>
-          <p>Initial liquidity seeded from 1,200,000 OVNX of the genesis premine.</p>
 
           <h2 id="security">8. Security Model</h2>
           <table>

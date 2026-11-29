@@ -15,55 +15,48 @@ where node >nul 2>&1
 if %ERRORLEVEL% EQU 0 (
     echo [*] Node.js found, launching Electron app...
     if not exist "node_modules\electron" (
-        echo     Installing dependencies (first run)...
-        npm install >nul 2>&1
+        echo     Installing dependencies (first run, may take a minute)...
+        npm install
+        if %ERRORLEVEL% NEQ 0 (
+            echo     npm install failed. Check your internet connection.
+            goto :no_node
+        )
     )
-    npx electron . 2>nul || node_modules\.bin\electron .
+    npx electron . 2>nul
     if %ERRORLEVEL% EQU 0 goto :end
+    echo     Electron launch failed. Trying fallback...
 )
 
-REM ── OPTION 2: Edge App Mode (no install needed) ───────────────────────
-echo [*] Node.js not found. Launching as browser app (Edge App Mode)...
-set WALLET_URL=https://ovnex.io/wallet.html
-
-REM Try Microsoft Edge
-set EDGE1="%ProgramFiles(x86)%\Microsoft\Edge\Application\msedge.exe"
-set EDGE2="%ProgramFiles%\Microsoft\Edge\Application\msedge.exe"
-set EDGE3="%LocalAppData%\Microsoft\Edge\Application\msedge.exe"
-
-for %%E in (%EDGE1% %EDGE2% %EDGE3%) do (
-    if exist %%E (
-        echo [*] Opening with Microsoft Edge App Mode...
-        start "" %%E --app=%WALLET_URL% --window-size=1024,768 --disable-extensions
-        goto :end
-    )
-)
-
-REM ── OPTION 3: Chrome App Mode ─────────────────────────────────────────
-set CHROME1="%ProgramFiles%\Google\Chrome\Application\chrome.exe"
-set CHROME2="%ProgramFiles(x86)%\Google\Chrome\Application\chrome.exe"
-set CHROME3="%LocalAppData%\Google\Chrome\Application\chrome.exe"
-
-for %%C in (%CHROME1% %CHROME2% %CHROME3%) do (
-    if exist %%C (
-        echo [*] Opening with Chrome App Mode...
-        start "" %%C --app=%WALLET_URL% --window-size=1024,768
-        goto :end
-    )
-)
-
-REM ── OPTION 4: Default browser fallback ───────────────────────────────
-echo [*] Opening OVNEX Wallet in default browser...
-echo     For best experience, install Microsoft Edge or Google Chrome.
-start "" %WALLET_URL%
+:no_node
+REM ── Node.js not found — show honest instructions ──────────────────────
+echo.
+echo  =====================================================================
+echo   OVNEX Desktop Wallet requires Node.js to run.
+echo  =====================================================================
+echo.
+echo  Please do ONE of the following:
+echo.
+echo  Option A — Install Node.js (recommended):
+echo    1. Download from: https://nodejs.org  (LTS version)
+echo    2. Run this .bat file again after installation
+echo.
+echo  Option B — Use ovnex-wallet-cli directly:
+echo    1. Download from GitHub Releases:
+echo       https://github.com/ovnexblockhain/ovnex-protocol-ovnex-core-/releases
+echo    2. Run: ovnex-wallet-cli --generate-new-wallet mywallet --daemon-address 172.174.131.15:28081
+echo.
+echo  Option C — Check Balance Only (browser, read-only):
+echo    https://ovnex.io/wallet.html  (balance check only — no seed generation)
+echo.
+echo  SECURITY NOTE:
+echo    Never enter your 25-word seed phrase into any website or online tool.
+echo    Your seed phrase should only be used with ovnex-wallet-cli locally.
+echo.
+echo  Press any key to open the Node.js download page in your browser...
+pause >nul
+start "" "https://nodejs.org/en/download"
 
 :end
-echo.
-echo  OVNEX Wallet is running.
-echo  URL: https://ovnex.io/wallet.html
-echo.
-echo  TIP: In Chrome/Edge, click the install icon (top-right of address bar)
-echo       to install OVNEX Wallet as a standalone desktop app (PWA).
 echo.
 timeout /t 5 >nul 2>&1
 endlocal
