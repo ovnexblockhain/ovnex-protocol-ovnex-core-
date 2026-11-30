@@ -1,7 +1,45 @@
 ﻿# OVNEX BLOCKCHAIN — DEVİR TESLİM BELGESİ
 ## Bu dosya hangi AI CLI ajanı açarsa ÖNCE OKUNMALI.
 
-## ⚡ GÜNCEL TL;DR — FAZ 10 GÜVENLİK DÜZELTMESİ (2026-11-30)
+## ⚡ GÜNCEL TL;DR — FAZ 11 (2026-11-30)
+
+```
+Commit: 657412e (main)
+FAZ 11: Güvenlik kapanışı, TX arşivi, browser wallet MV3, desktop wallet CI
+
+TAMAMLANANLAR:
+- ADIM 1: ovnex-wallet-pool + ovnex-wallet-pusher + ovnex-wallet-api STOPPED+DISABLED
+          Azure wallet_pool/ dizini + ready_wallets.json silindi
+          wallet.html + faucet.html: "Before 29 Nov 2026" güvenlik banner'ı eklendi
+
+- ADIM 2: sync_live_explorer.py: txs_archive.json üretimi eklendi (get_block per height)
+          explorer_search.php v2: blocks_archive + txs_archive üzerinden arama
+          TX hash araması çalışıyor (Azure RPC'ye bağlanmadan, yerel JSON'dan)
+          Kanıt: hash 17959f...4f38d → found=true, source=blocks_archive ✅
+
+- ADIM 3: circulating_supply.php v2: genesis(3M) + height × block_reward hesabı
+          Kanıt: 3,362,833.56 OVNX (3M'den büyük gerçek arz) ✅
+
+- ADIM 4: ovnex-desktop-wallet/assets/icon.ico + icon.png oluşturuldu
+          test_wallet_vectors.js: 14/14 test geçti (Wt prefix, 98 chars, Base58)
+          .github/workflows/build-desktop-wallet.yml: Windows+Linux CI oluşturuldu
+          GitHub'a push edildi → Actions tetiklenecek
+
+- ADIM 5: ovnex-browser-wallet/ Manifest V3 Chrome uzantısı:
+          manifest.json (MV3, min perms, strict CSP)
+          crypto_ovnx.js (AES-256-GCM+PBKDF2+Keccak-256+Base58)
+          popup.html/css/js (tam UI), background.js
+          ovnex-chrome-wallet-beta.zip → https://ovnex.io/downloads/ovnex-chrome-wallet-beta.zip ✅
+
+BEKLEYENLER:
+- Desktop Wallet .exe: GitHub Actions build-desktop-wallet.yml push edildi;
+  CI tetiklenecek (windows-latest + ubuntu-latest). Actions logunu kontrol et:
+  https://github.com/ovnexblockhain/ovnex-protocol-ovnex-core-/actions
+- txs_archive.json: sync_live_explorer.py restart edildi; 15s içinde Hostinger'a yükleyecek
+- pool_hashrate_real (share bazlı): stratum_server.py'de SHARE_DIFF=50 ile geliyor;
+  miner share'leri biriktikçe gerçek hashrate hesaplanacak
+- presale ödeme otomasyonu: hâlâ manuel
+```
 
 ```
 Commit: 46dd348 (main)

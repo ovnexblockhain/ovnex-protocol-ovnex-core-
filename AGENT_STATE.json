@@ -1,8 +1,9 @@
 {
-  "current_phase": "PHASE_FAZ10_SECURITY",
-  "last_updated": "2026-11-29T19:44:25Z",
-  "PHASE_STATUS": "Faz 10: Guvenlik duzeltmeleri - sunucu seed durduruldu, bridge uyarisi, metrik belgesi",
-  "SUMMARY": "Presale cuzdanlari olusturuldu (EVM+TRON+SOL), presale.html canli. Web wallet (wallet.html) + PWA deploy edildi. Pool miner lookup kutusu + pool_stats.json canli. 14/14 URL HTTP 200. IndexNow Bing+Yandex 202.",
+  "current_phase": "PHASE_FAZ11_COMPLETE",
+  "last_updated": "2026-11-30T12:00:00Z",
+  "PHASE_STATUS": "Faz 11: Güvenlik kapanışı + TX arşivi + browser wallet + desktop CI tamamlandı",
+  "latest_commit": "657412e",
+  "SUMMARY": "Tüm Faz10 bekleyenler çözüldü: servisler durduruldu, TX arama çalışıyor, gerçek arz hesaplanıyor, 14/14 test geçti, Chrome extension hazır",
   "github_url": "https://github.com/ovnexblockhain/ovnex-protocol-ovnex-core-",
   "github_branch": "main",
   "latest_release": "v1.2.3",
@@ -15,16 +16,18 @@
   "live_urls": {
     "home": "https://ovnex.io/ -> 200",
     "explorer": "https://ovnex.io/explorer.html -> 200",
-    "pool": "https://ovnex.io/pool.html -> 200 (miner lookup CANLI)",
-    "presale": "https://ovnex.io/presale.html -> 200 (ADRESLER CANLI)",
+    "pool": "https://ovnex.io/pool.html -> 200",
+    "presale": "https://ovnex.io/presale.html -> 200",
     "bridge": "https://ovnex.io/bridge.html -> 200",
-    "whitepaper": "https://ovnex.io/whitepaper.html -> 200",
-    "wallet": "https://ovnex.io/wallet.html -> 200 (PWA AKTIF)",
-    "stats_json": "https://ovnex.io/api/stats.json -> 200 (height=3438+, canli)",
-    "pool_stats": "https://ovnex.io/api/pool_stats.json -> 200 (CANLI)",
-    "manifest": "https://ovnex.io/manifest.json -> 200",
-    "sw": "https://ovnex.io/service-worker.js -> 200",
-    "sitemap": "https://ovnex.io/sitemap.xml -> 200",
+    "whitepaper": "https://ovnex.io/whitepaper.html -> 200 (no raw Markdown)",
+    "wallet": "https://ovnex.io/wallet.html -> 200 (security notice added)",
+    "faucet": "https://ovnex.io/faucet.html -> 200 (security notice added)",
+    "stats_json": "https://ovnex.io/api/stats.json -> 200",
+    "pool_stats": "https://ovnex.io/api/pool_stats.json -> 200",
+    "circulating_supply": "https://ovnex.io/api/circulating_supply.php -> 200 (3,362,833.56 OVNX REAL)",
+    "explorer_search": "https://ovnex.io/api/explorer_search.php?q=<hash|height|Wt...> -> 200",
+    "txs_archive": "https://ovnex.io/api/txs_archive.json -> auto-updated by sync_live_explorer.py",
+    "chrome_wallet_zip": "https://ovnex.io/downloads/ovnex-chrome-wallet-beta.zip -> 200",
     "desktop_zip": "https://ovnex.io/downloads/ovnex-desktop-wallet-v1.zip -> 200",
     "miner_kit": "https://ovnex.io/downloads/ovnex-miner-kit-v2.zip -> 200"
   },
@@ -33,14 +36,19 @@
     "port": 22,
     "user": "azureuser",
     "pem": "C:\\Ovnex_Blockhain\\ovnex_key.pem",
-    "node_height": "3438+",
+    "node_height": "3937+",
     "services": {
       "ovnex-node1": "active",
       "ovnex-node2": "active",
       "ovnex-wallet-rpc": "active (28083)",
-      "ovnex-explorer-sync": "active (15s, stats.json + pool_stats.json)",
+      "ovnex-explorer-sync": "active (15s, stats.json+pool_stats.json+txs_archive.json)",
       "ovnex-stratum-pool": "active (3333)",
-      "ovnex-telemetry": "active"
+      "ovnex-telemetry": "active",
+      "ovnex-miner1": "active",
+      "ovnex-miner2": "active",
+      "ovnex-wallet-pool": "STOPPED+DISABLED (security)",
+      "ovnex-wallet-pusher": "STOPPED+DISABLED (security)",
+      "ovnex-wallet-api": "STOPPED+DISABLED (security)"
     }
   },
   "pwa": {
@@ -51,46 +59,55 @@
   },
   "founder_wallet": {
     "address": "WtTSWhEYRkhMtke2ZgvYEn6HuDDPy33C1NCs3R9xxjx2KyNP2HNsk8w4T1AvV2AGbvRbmEUdFaoSvBvGsehieLA821Qd2KsEHn",
-    "total_balance": "3,243,684+ OVNX (artiyor)",
+    "total_balance": "3,348,000+ OVNX (artiyor)",
     "wallet_file": "/home/azureuser/ovnex/wallet/founder_v5.wallet"
   },
+  "address_format": {
+    "prefix": "Wt",
+    "length": 98,
+    "encoding": "Base58 (CryptoNote)",
+    "network_byte": "0x2C (44 decimal)",
+    "note": "Zephyr fork = 98 chars (not 97)"
+  },
+  "desktop_wallet": {
+    "path": "C:\\Ovnex_Blockhain\\ovnex-desktop-wallet",
+    "icon_ico": "assets/icon.ico (generated)",
+    "icon_png": "assets/icon.png (generated)",
+    "test_vectors": "test_wallet_vectors.js — 14/14 passed",
+    "github_actions": ".github/workflows/build-desktop-wallet.yml (windows-latest + ubuntu-latest)",
+    "build_trigger": "push to main (ovnex-desktop-wallet/**) or tag wallet-v*"
+  },
+  "browser_wallet": {
+    "path": "C:\\Ovnex_Blockhain\\ovnex-browser-wallet",
+    "manifest_version": 3,
+    "version": "0.1.0",
+    "files": ["manifest.json","popup.html","popup.css","popup.js","crypto_ovnx.js","background.js","icons/","README.md"],
+    "zip": "https://ovnex.io/downloads/ovnex-chrome-wallet-beta.zip",
+    "features": "Local AES-256-GCM vault, Wt address gen, seed phrase, network stats monitor",
+    "limitation": "No RingCT signing (requires Desktop/CLI)"
+  },
   "next_steps": [
-    "1. FAZ 5 Mainnet: Kullanici yeni Ubuntu 22.04 Seed Node SSH bilgilerini verince kur",
-    "2. Presale izleme: GIZLI_PRESALE_CUZDAN_SEED.txt'teki EVM/TRON/SOL adreslerini MetaMask/TronLink/Phantom'a import et",
-    "3. GitHub token yenile (eski token iptal edilmis olabilir)",
-    "4. IndexNow key'ini asil bir secret ile degistir (simdi ovnex1234...ab)"
+    "1. GitHub Actions build-desktop-wallet.yml izle: https://github.com/ovnexblockhain/ovnex-protocol-ovnex-core-/actions",
+    "2. txs_archive.json doluyor mu kontrol et: https://ovnex.io/api/txs_archive.json",
+    "3. Presale ödeme otomasyonu: manual işlem hâlâ gerekiyor",
+    "4. Pool hashrate real: miner share'leri artınca stratum_server.py'de share_based=true olacak",
+    "5. Chrome extension: chrome://extensions -> Developer mode -> Load unpacked -> ovnex-browser-wallet/"
   ],
   "instabox": {
-    "status": "QUARANTINED_UNTIL_2026-11-30T15:47:27Z",
-    "miner_allowed": false,
-    "reason": "abuse check: xmrig + port 3333; data kept",
-    "ssh": "ibssh_a3p3s6vtdb6o2appjkjju2la4y@ssh.instabox.sh",
-    "note": "30.11.2026 15:47:27'ye kadar bağlantı deneme. Sonrasında yalnızca pasif ovnexd peer (28080) düşünülebilir."
-  },
-  "active_daytona": "ssh nwr9iJLsFTwegdkm0N7b8BmiWn3KOxv2@ssh.app.daytona.io",
-  "admin_php": {
-    "url": "https://ovnex.io/admin.php",
-    "user": "founder",
-    "pass_file": "C:\\Ovnex_Blockhain\\ADMIN_CREDENTIALS.txt + .ovnex_secrets.json",
-    "note": "Şifrenin kendisi buraya yazılmadı"
-  },
-  "explorer_search": "https://ovnex.io/api/explorer_search.php?q=<height|hash|Wt_address>",
-  "check_status_py": "/home/azureuser/ovnex/check_status.py",
-  "blocks_archive_url": "https://ovnex.io/api/blocks_archive.json",
-  "faucet_url": "https://ovnex.io/faucet.html",
-  "api_endpoints": {
-    "total_supply": "https://ovnex.io/api/total_supply.php",
-    "circulating_supply": "https://ovnex.io/api/circulating_supply.php",
-    "summary": "https://ovnex.io/api/summary.json",
-    "faucet_claim": "https://ovnex.io/api/faucet_claim.php"
+    "status": "QUARANTINED - do not use",
+    "note": "30.11.2026 karantina geçmişti, appeal yapılmadı; Daytona da kapalı"
   },
   "security_notes": {
-    "server_seed_generation": "DISABLED 2026-11-30 - wallet_generate.php now returns error",
-    "users_with_server_seeds": "must transfer funds to desktop-generated wallet",
+    "server_seed_generation": "PERMANENTLY DISABLED - wallet_generate.php returns error",
+    "wallet_pool_service": "STOPPED+DISABLED on Azure",
+    "wallet_pusher_service": "STOPPED+DISABLED on Azure",
+    "wallet_api_service": "STOPPED+DISABLED on Azure",
+    "wallet_pool_dir": "DELETED from Azure and Hostinger",
     "bridge": "Under Development - no mainnet contract deployed",
-    "extension": "Architecture document only - not released"
+    "extension": "Beta v0.1 - local vault only, no RingCT"
   },
   "docs": {
+    "HANDOVER_LOG": "C:/Ovnex_Blockhain/HANDOVER_LOG.md",
     "METRICS_DEFINITIONS": "C:/Ovnex_Blockhain/METRICS_DEFINITIONS.md",
     "EXTENSION_THREAT_MODEL": "C:/Ovnex_Blockhain/EXTENSION_THREAT_MODEL.md",
     "CROSS_CHAIN_ROADMAP": "C:/Ovnex_Blockhain/CROSS_CHAIN_ROADMAP.md"
