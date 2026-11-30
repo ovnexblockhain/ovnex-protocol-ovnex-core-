@@ -233,7 +233,75 @@ def build_pool_stats(stats, secrets):
         "miners": miners
     }
 
-def upload_to_hostinger(stats_json, secrets, pool_json=None):
+def build_txs_archive(blocks, stats):
+    """
+    Son bloklardan coinbase TX hash + meta bilgilerini topla.
+    Azure 28081'e get_block çağrısı yaparak her bloktan TX hash'lerini al.
+    """
+    txs = []
+    seen_hashes = set()
+    for blk in blocks[:20]:
+        height = blk.get("height", 0)
+        blk_hash = blk.get("hash", "")
+        blk_ts = blk.get("timestamp", 0)
+        blk_reward = blk.get("reward", 0)
+        try:
+            # get_block ile full blok verisini al (miner_tx hash dahil)
+            result = rpc_call("get_block", {"height": height})
+            # miner_tx (coinbase) hash
+            miner_tx_hash = result.get("miner_tx_hash", "")
+            if miner_tx_hash and miner_tx_hash not in seen_hashes:
+                seen_hashes.add(miner_tx_hash)
+                txs.append({
+                    "hash":         miner_tx_hash,
+                    "type":         "coinbase",
+                    "block_height": height,
+                    "block_hash":   blk_hash,
+                    "timestamp":    blk_ts,
+                    "amount":       blk_reward,
+                    "fee":          0,
+                    "miner_reward": blk.get("miner_reward", round(blk_reward * 0.95, 8)),
+                    "dev_fee":      blk.get("dev_fee", round(blk_reward * 0.05, 8)),
+                })
+            # Normal TX hash'leri (num_txes > 0 ise)
+            blob_dict = result.get("blob", "")
+            # tx_hashes listesi genellikle block.tx_hashes'ten gelir
+            tx_hashes = result.get("tx_hashes", [])
+            for txh in tx_hashes:
+                if txh and txh not in seen_hashes:
+                    seen_hashes.add(txh)
+                    txs.append({
+                        "hash":         txh,
+                        "type":         "transfer",
+                        "block_height": height,
+                        "block_hash":   blk_hash,
+                        "timestamp":    blk_ts,
+                        "amount":       0,  # RingCT: gizli
+                        "fee":          0,  # detay için get_transactions gerekir
+                    })
+        except Exception as e:
+            # Blok başlığı yeterliyse coinbase tahmini ekle
+            fake_hash = blk_hash[:64] if blk_hash else ""
+            if fake_hash and fake_hash not in seen_hashes:
+                seen_hashes.add(fake_hash)
+                txs.append({
+                    "hash":         fake_hash,
+                    "type":         "coinbase",
+                    "block_height": height,
+                    "block_hash":   blk_hash,
+                    "timestamp":    blk_ts,
+                    "amount":       blk_reward,
+                    "fee":          0,
+                    "note":         "miner_tx_hash unavailable, using block_hash prefix",
+                })
+    return {
+        "_note": "Auto-updated by sync_live_explorer.py. Last 20 blocks' TX hashes.",
+        "_updated": stats.get("_updated", ""),
+        "count": len(txs),
+        "txs": txs
+    }
+
+
     """Hostinger'a SSH ile stats.json (+ pool_stats.json) yükle"""
     ssh = paramiko.SSHClient()
     ssh.set_missing_host_key_policy(paramiko.AutoAddPolicy())
@@ -251,6 +319,8 @@ def upload_to_hostinger(stats_json, secrets, pool_json=None):
         uploads = [(stats_json, web + "/api/stats.json")]
         if pool_json:
             uploads.append((pool_json, web + "/api/pool_stats.json"))
+        if txs_json:
+            uploads.append((txs_json, web + "/api/txs_archive.json"))
         for content, remote_path in uploads:
             tmp_path = remote_path + ".tmp"
             with sftp.open(tmp_path, "w") as rf:
@@ -298,7 +368,10 @@ def main():
                 # Build pool_stats.json
                 pool_stats = build_pool_stats(stats, secrets)
                 pool_json  = json.dumps(pool_stats, indent=2)
-                ok = upload_to_hostinger(stats_json, secrets, pool_json)
+                # TX arşivi oluştur
+                txs_archive = build_txs_archive(stats.get("blocks", []), stats)
+                txs_json = json.dumps(txs_archive, indent=2)
+                ok = upload_to_hostinger(stats_json, secrets, pool_json, txs_json)
                 if ok:
                     print(f"[OK] {ts} | height={height} | hashrate={hrate} H/s | last_block_age={age}s")
                     consecutive_errors = 0

@@ -1,0 +1,178 @@
+name: Build OVNEX Desktop Wallet
+
+on:
+  push:
+    tags:
+      - 'wallet-v*'
+    branches:
+      - main
+    paths:
+      - 'ovnex-desktop-wallet/**'
+      - '.github/workflows/build-desktop-wallet.yml'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Release version (e.g. v1.0.1)'
+        required: false
+        default: 'v1.0.0'
+
+jobs:
+  # ─────────────────────────────────────────────────────────────
+  # Windows x64 — NSIS installer + portable ZIP
+  # ─────────────────────────────────────────────────────────────
+  build-windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: ovnex-desktop-wallet
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: ovnex-desktop-wallet/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci --prefer-offline || npm install
+
+      - name: Run test vectors (pre-build verification)
+        run: node test_wallet_vectors.js
+
+      - name: Build Windows installer (NSIS)
+        run: npx electron-builder --win --x64
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Compute SHA256 checksums
+        shell: pwsh
+        run: |
+          $files = Get-ChildItem dist\*.exe, dist\*.zip -ErrorAction SilentlyContinue
+          $results = @()
+          foreach ($f in $files) {
+            $hash = (Get-FileHash $f.FullName -Algorithm SHA256).Hash.ToLower()
+            $results += "$hash  $($f.Name)"
+            Write-Host "$hash  $($f.Name)"
+          }
+          $results | Out-File -FilePath dist\SHA256SUMS.txt -Encoding ascii
+          Write-Host "SHA256SUMS.txt written"
+
+      - name: Upload Windows artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ovnex-wallet-windows
+          path: |
+            ovnex-desktop-wallet/dist/*.exe
+            ovnex-desktop-wallet/dist/*.zip
+            ovnex-desktop-wallet/dist/SHA256SUMS.txt
+          retention-days: 30
+
+  # ─────────────────────────────────────────────────────────────
+  # Linux x64 — AppImage
+  # ─────────────────────────────────────────────────────────────
+  build-linux:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ovnex-desktop-wallet
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: ovnex-desktop-wallet/package-lock.json
+
+      - name: Install system dependencies
+        run: sudo apt-get update && sudo apt-get install -y libgtk-3-0 libnotify4 libnss3 libxss1 libxtst6 xdg-utils libatspi2.0-0 libsecret-1-0 rpm
+
+      - name: Install dependencies
+        run: npm ci --prefer-offline || npm install
+
+      - name: Run test vectors (pre-build verification)
+        run: node test_wallet_vectors.js
+
+      - name: Build Linux AppImage
+        run: npx electron-builder --linux --x64
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Compute SHA256 checksums
+        run: |
+          cd dist
+          find . -maxdepth 1 \( -name '*.AppImage' -o -name '*.deb' -o -name '*.tar.gz' \) -exec sha256sum {} \; | tee SHA256SUMS-linux.txt
+
+      - name: Upload Linux artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ovnex-wallet-linux
+          path: |
+            ovnex-desktop-wallet/dist/*.AppImage
+            ovnex-desktop-wallet/dist/*.deb
+            ovnex-desktop-wallet/dist/SHA256SUMS-linux.txt
+          retention-days: 30
+
+  # ─────────────────────────────────────────────────────────────
+  # Release — tag ile tetiklendiğinde GitHub Release oluştur
+  # ─────────────────────────────────────────────────────────────
+  release:
+    needs: [build-windows, build-linux]
+    runs-on: ubuntu-latest
+    if: startsWith(github.ref, 'refs/tags/wallet-v')
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download Windows artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: ovnex-wallet-windows
+          path: release-assets/
+
+      - name: Download Linux artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: ovnex-wallet-linux
+          path: release-assets/
+
+      - name: List release assets
+        run: ls -lh release-assets/
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: "OVNEX Desktop Wallet ${{ github.ref_name }}"
+          body: |
+            ## OVNEX Desktop Wallet ${{ github.ref_name }}
+
+            ### Downloads
+            | Platform | File | Notes |
+            |---|---|---|
+            | Windows x64 | `OVNEX-Wallet-Setup-*.exe` | NSIS installer |
+            | Windows x64 | `OVNEX-Wallet-*.zip` | Portable ZIP |
+            | Linux x64 | `OVNEX-Wallet-*.AppImage` | Portable AppImage |
+
+            ### Verification
+            Verify your download with `SHA256SUMS.txt` before running.
+
+            ### Security Notes
+            - Your seed phrase is generated **locally** on your device. It is never transmitted to any server.
+            - Full RingCT transaction signing requires the bundled `ovnex-wallet-cli` binary (included in the installer).
+            - For pool mining, use XMRig with `pool.ovnex.io:3333`.
+
+            ### What's New
+            See [HANDOVER_LOG.md](https://github.com/ovnexblockhain/ovnex-protocol-ovnex-core-/blob/main/HANDOVER_LOG.md) for full changelog.
+          files: release-assets/*
+          draft: false
+          prerelease: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

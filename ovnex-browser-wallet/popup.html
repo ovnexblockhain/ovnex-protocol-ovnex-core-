@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>OVNEX Wallet</title>
+  <link rel="stylesheet" href="popup.css"/>
+</head>
+<body>
+  <div id="app">
+
+    <!-- HEADER -->
+    <header>
+      <div class="logo">
+        <span class="logo-box">OX</span>
+        <span class="logo-name">OVNEX</span>
+      </div>
+      <span class="beta-badge">Beta v0.1</span>
+    </header>
+
+    <!-- VIEWS -->
+
+    <!-- VIEW: Setup (first run) -->
+    <div id="view-setup" class="view hidden">
+      <div class="card">
+        <h2>Create Your Vault</h2>
+        <p class="note">Your keys are stored locally, encrypted with your password. They never leave your browser.</p>
+        <label>Vault Password</label>
+        <input type="password" id="setup-password" placeholder="Enter a strong password" autocomplete="new-password"/>
+        <label>Confirm Password</label>
+        <input type="password" id="setup-confirm" placeholder="Repeat password" autocomplete="new-password"/>
+        <button id="btn-create-vault" class="btn-primary">Create Vault &amp; New Wallet</button>
+        <div id="setup-error" class="error hidden"></div>
+      </div>
+      <div class="beta-notice">
+        ⚠️ <strong>Beta v0.1 — Local Key Vault &amp; Monitor</strong><br/>
+        Full RingCT transaction signing requires OVNEX Desktop Wallet or CLI.<br/>
+        This extension is for address monitoring and local key storage only.
+      </div>
+    </div>
+
+    <!-- VIEW: Unlock -->
+    <div id="view-unlock" class="view hidden">
+      <div class="card">
+        <h2>Unlock Vault</h2>
+        <label>Vault Password</label>
+        <input type="password" id="unlock-password" placeholder="Enter your password" autocomplete="current-password"/>
+        <button id="btn-unlock" class="btn-primary">Unlock</button>
+        <div id="unlock-error" class="error hidden"></div>
+        <button id="btn-forget" class="btn-link">Forget wallet (clear vault)</button>
+      </div>
+    </div>
+
+    <!-- VIEW: Wallet -->
+    <div id="view-wallet" class="view hidden">
+
+      <!-- Network status bar -->
+      <div id="net-status" class="status-bar">
+        <span class="dot"></span>
+        <span id="net-height">—</span>
+        <span class="sep">|</span>
+        <span id="net-hashrate">—</span>
+        <span class="sep">|</span>
+        <span id="net-supply">—</span>
+      </div>
+
+      <!-- Address card -->
+      <div class="card addr-card">
+        <div class="card-label">Your Address</div>
+        <div id="wallet-address" class="address-text">—</div>
+        <div class="addr-actions">
+          <button id="btn-copy-addr" class="btn-sm">Copy</button>
+          <button id="btn-refresh"   class="btn-sm">Refresh</button>
+        </div>
+        <div id="copy-toast" class="toast hidden">Copied!</div>
+      </div>
+
+      <!-- Pool status (read-only) -->
+      <div class="card">
+        <div class="card-label">Mining Pool Status</div>
+        <div id="pool-status" class="pool-status">
+          <div class="pool-row"><span>Miners</span><span id="pool-miners">—</span></div>
+          <div class="pool-row"><span>Hashrate</span><span id="pool-hashrate">—</span></div>
+          <div class="pool-row"><span>Blocks Found</span><span id="pool-blocks">—</span></div>
+        </div>
+      </div>
+
+      <!-- Seed backup -->
+      <div class="card">
+        <div class="card-label">Seed Backup</div>
+        <button id="btn-show-seed" class="btn-sm">Show Seed Phrase</button>
+        <div id="seed-container" class="seed-box hidden">
+          <div class="seed-warning">⚠️ Write these words offline. Never share them.</div>
+          <div id="seed-words" class="seed-words"></div>
+          <div class="seed-cli-note">
+            💡 To use this seed for real transactions, restore it in <strong>OVNEX Desktop Wallet</strong> or CLI.
+          </div>
+        </div>
+      </div>
+
+      <!-- Tx sending (opens Desktop Wallet) -->
+      <div class="card send-card">
+        <div class="card-label">Send OVNX</div>
+        <p class="note">Full RingCT transaction signing is not available in the browser extension. Use OVNEX Desktop Wallet.</p>
+        <a id="link-desktop" href="https://ovnex.io/wallet.html" target="_blank" class="btn-secondary">
+          Download Desktop Wallet →
+        </a>
+      </div>
+
+      <!-- Footer -->
+      <div class="footer">
+        <button id="btn-lock" class="btn-link">Lock</button>
+        <a href="https://ovnex.io/explorer.html" target="_blank" class="btn-link">Explorer</a>
+        <a href="https://ovnex.io/whitepaper.html" target="_blank" class="btn-link">Whitepaper</a>
+      </div>
+
+    </div>
+
+    <!-- VIEW: Loading -->
+    <div id="view-loading" class="view">
+      <div class="loader-box">
+        <div class="spinner"></div>
+        <span>Loading…</span>
+      </div>
+    </div>
+
+  </div>
+  <script src="popup.js" type="module"></script>
+</body>
+</html>
