@@ -1,36 +1,60 @@
 {
   "name": "ovnex-desktop-wallet",
   "version": "1.0.0",
-  "description": "OVNEX (OVNX) Desktop Wallet — Electron-based GUI wallet",
+  "description": "OVNEX Desktop Wallet — Electron-based local key vault and network monitor",
   "main": "main.js",
+  "author": "OVNEX Protocol <info@ovnex.io>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ovnexblockhain/ovnex-protocol-ovnex-core-.git"
+  },
   "scripts": {
     "start": "electron .",
-    "build-win": "electron-builder --win --x64",
-    "build-linux": "electron-builder --linux --x64",
-    "install-deps": "npm install"
-  },
-  "build": {
-    "appId": "io.ovnex.wallet",
-    "productName": "OVNEX Wallet",
-    "directories": { "output": "dist" },
-    "win": {
-      "target": "nsis",
-      "icon": "assets/icon.ico"
-    },
-    "linux": {
-      "target": "AppImage",
-      "icon": "assets/icon.png"
-    },
-    "files": ["main.js","renderer.js","wallet-rpc-bridge.js","index.html","assets/**","node_modules/**"]
-  },
-  "dependencies": {
-    "qrcode": "^1.5.3",
-    "node-fetch": "^2.7.0"
+    "build": "electron-builder --win portable nsis --publish never",
+    "build:linux": "electron-builder --linux AppImage tar.gz --publish never",
+    "test": "node test_wallet_vectors.js"
   },
   "devDependencies": {
     "electron": "^28.0.0",
     "electron-builder": "^24.9.1"
   },
-  "author": "OVNEX Protocol <info@ovnex.io>",
-  "license": "MIT"
+  "build": {
+    "appId": "io.ovnex.wallet",
+    "productName": "OVNEX Wallet",
+    "copyright": "Copyright © 2026 OVNEX Protocol",
+    "publish": null,
+    "win": {
+      "target": [
+        { "target": "nsis", "arch": ["x64"] },
+        { "target": "portable", "arch": ["x64"] }
+      ],
+      "icon": "assets/icon.ico"
+    },
+    "linux": {
+      "target": [
+        { "target": "AppImage", "arch": ["x64"] },
+        { "target": "tar.gz", "arch": ["x64"] }
+      ],
+      "icon": "assets/icon.png",
+      "category": "Finance"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "OVNEX Wallet"
+    },
+    "files": [
+      "**/*",
+      "!node_modules/**/*",
+      "!dist/**/*",
+      "!*.test.js",
+      "!debug_*.mjs",
+      "!verify*.{py,js}",
+      "!*_check.{py,js}",
+      "!*wordlist*.{js,txt,py}"
+    ]
+  }
 }
