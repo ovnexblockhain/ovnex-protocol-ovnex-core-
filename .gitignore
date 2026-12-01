@@ -26,9 +26,14 @@ __pycache__/
 _deploy_*.py
 _peer_check.py
 _upload_azure.py
+_upload_*.py
+_upload_*.txt
 az_*.py
 az_*.sh
 _debug_daemon.py
+_*.py
+_*.txt
+_deploy_*.py
 
 # Diğer geçici dosyalar
 .current_build_run_id.txt
@@ -47,3 +52,20 @@ data/presale_claims/
 data/wallet_pool/
 *.wallet
 ovnex-libs.tar.gz
+
+# Desktop wallet — build output ve geçici debug dosyaları
+ovnex-desktop-wallet/dist/
+ovnex-desktop-wallet/node_modules/
+ovnex-desktop-wallet/debug_keccak*.mjs
+ovnex-desktop-wallet/verify*.py
+ovnex-desktop-wallet/verify*.js
+ovnex-desktop-wallet/decode_test.js
+ovnex-desktop-wallet/analyze.js
+ovnex-desktop-wallet/wordlist_check.js
+ovnex-desktop-wallet/wordlist_fragment.js
+ovnex-desktop-wallet/py_keccak_check.py
+ovnex-desktop-wallet/get_wordlist.py
+ovnex-desktop-wallet/debug_*.mjs
+ovnex-desktop-wallet/_wordlist_body.txt
+ovnex-desktop-wallet/test_vectors_full.js
+ovnex-desktop-wallet/monero_wordlist.txt
