@@ -1,11 +1,42 @@
 ﻿# OVNEX BLOCKCHAIN — DEVİR TESLİM BELGESİ
 ## Bu dosya hangi AI CLI ajanı açarsa ÖNCE OKUNMALI.
 
-## ⚡ GÜNCEL TL;DR — FAZ 11 (2026-11-30)
+## ⚡ GÜNCEL TL;DR — FAZ 12 (2026-12-01)
 
 ```
-Commit: 657412e (main)
-FAZ 11: Güvenlik kapanışı, TX arşivi, browser wallet MV3, desktop wallet CI
+Commit: 35a0bce (main)
+FAZ 12: .exe deploy + güvenlik temizliği + CI fix
+
+TAMAMLANANLAR:
+- ADIM 1: genesis_and_wallet_info.txt 3-pass wipe+delete edildi (güvenlik)
+          KNOWN_BURNED_ADDRESSES.md oluşturuldu
+          .gitignore: dist/, node_modules/, debug dosyaları eklendi
+
+- ADIM 2: OVNEX-Desktop-Wallet-Setup-v1.0.0.exe (76,372,491 bytes)
+          SHA256: 5A7B92B4B7C0B574F3A9CD94D2A391936652746A21507BF61FE7EEAB514CF4E8
+          Hostinger: https://ovnex.io/downloads/OVNEX-Desktop-Wallet-Setup-v1.0.0.exe → HTTP 200 ✅
+          GitHub Release v1.3.0: https://github.com/ovnexblockhain/ovnex-protocol-ovnex-core-/releases/tag/v1.3.0 ✅
+          index.html + wallet.html download linkleri güncellendi ✅
+
+- ADIM 3 (kriptografi uyumluluk testi): FAZ 5 SSH bilgileri gelince yapılacak
+          Azure ovnex-wallet-cli hâlâ aktif, test için yeni seed gerekli
+
+- ADIM 4: wallet.html — fake "Generating..." YOK, sadece download yönlendirmesi ✅
+          Chrome Extension popup.html — inline onclick YOK (MV3 CSP temiz) ✅
+          ovnex-chrome-wallet-beta.zip → https://ovnex.io/downloads/ → HTTP 200 ✅
+
+- ADIM 5: .github/workflows/build-desktop-wallet.yml:
+          submodules:false ✅, npm ci ✅, --publish never ✅, AppImage+tar.gz ✅
+          GitHub Actions Run #4: conclusion=SUCCESS (Windows+Linux) ✅
+
+BEKLEYENLER:
+- FAZ 5: Kullanıcıdan yeni Ubuntu 22.04 SSH bilgileri bekleniyor
+- Kriptografi uyumluluk testi (Address match): Azure SSH ile yapılacak
+- monero-ts WASM entegrasyonu (opsiyonel, tam RingCT için)
+- Presale ödeme otomasyonu: manual
+```
+
+
 
 TAMAMLANANLAR:
 - ADIM 1: ovnex-wallet-pool + ovnex-wallet-pusher + ovnex-wallet-api STOPPED+DISABLED
