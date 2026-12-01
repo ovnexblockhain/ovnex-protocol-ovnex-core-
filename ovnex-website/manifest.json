@@ -1,39 +1,14 @@
-{
+﻿{
   "name": "OVNEX Wallet",
   "short_name": "OVNEX",
-  "description": "OVNEX (OVNX) web wallet — create wallets, check balances, follow mining rewards.",
+  "description": "OVNEX Desktop Wallet — CPU-mineable Layer-1 blockchain",
   "start_url": "/wallet.html",
   "display": "standalone",
-  "orientation": "portrait-primary",
   "background_color": "#04060f",
   "theme_color": "#00f5ff",
   "icons": [
-    {
-      "src": "/favicon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "/icons/icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "/icons/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png"
-    }
-  ],
-  "categories": ["finance", "utilities"],
-  "screenshots": [
-    {
-      "src": "/og-banner.svg",
-      "sizes": "1200x630",
-      "type": "image/svg+xml",
-      "label": "OVNEX Web Wallet"
-    }
-  ],
-  "scope": "/",
-  "lang": "en"
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
 }

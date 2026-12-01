@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="OVNEX Web Wallet — create an OVNX wallet in your browser or check any address balance, mining rewards and pending payouts. No download required." />
+  <meta name="description" content="OVNEX Web Wallet â€” create an OVNX wallet in your browser or check any address balance, mining rewards and pending payouts. No download required." />
   <meta name="keywords" content="OVNEX wallet, OVNX web wallet, OVNEX balance check, OVNX address, OVNEX PWA wallet" />
   <meta name="author" content="OVNEX Protocol" />
   <meta name="robots" content="index, follow" />
@@ -11,11 +11,12 @@
   <meta property="og:title" content="OVNEX Web Wallet" />
   <meta property="og:description" content="Create an OVNX wallet in one click, check balances and mining rewards live. Browser-based, installable as PWA." />
   <meta property="og:url" content="https://ovnex.io/wallet.html" />
-  <meta property="og:image" content="https://ovnex.io/og-banner.svg" />
+  <meta property="og:image" content="https://ovnex.io/ovnex_logo.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.ico" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/manifest.json" />
-  <title>OVNEX Web Wallet — OVNX</title>
+  <title>OVNEX Web Wallet â€” OVNX</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <style>
@@ -64,7 +65,7 @@
         <a href="/pool.html" class="text-sm text-slate-400 hover:text-cyan-400 transition-colors">Mining</a>
         <a href="/whitepaper.html" class="text-sm text-slate-400 hover:text-cyan-400 transition-colors">Whitepaper</a>
         <a href="/wallet.html" class="text-sm text-cyan-400 font-semibold border border-cyan-400/40 px-4 py-1.5 rounded-lg hover:bg-cyan-400/10 transition-all">Wallet</a>
-        <a href="/presale.html" class="text-sm text-orange-400 font-semibold border border-orange-400/40 px-4 py-1.5 rounded-lg hover:bg-orange-400/10 transition-all">🔥 Buy OVNX</a>
+        <a href="/presale.html" class="text-sm text-orange-400 font-semibold border border-orange-400/40 px-4 py-1.5 rounded-lg hover:bg-orange-400/10 transition-all">ğŸ”¥ Buy OVNX</a>
       </div>
     </div>
   </nav>
@@ -78,16 +79,16 @@
           OVNEX <span class="text-cyan-400 glow-cyan">Web Wallet</span>
         </h1>
         <p class="text-slate-300 text-lg max-w-2xl mx-auto leading-relaxed">
-          Create an OVNX wallet instantly in your browser — or check any address balance and mining rewards. No download required. Installable as a mobile app (PWA).
+          Create an OVNX wallet instantly in your browser â€” or check any address balance and mining rewards. No download required. Installable as a mobile app (PWA).
         </p>
       </div>
 
-      <!-- ⚠️ SECURITY ANNOUNCEMENT BANNER -->
+      <!-- âš ï¸ SECURITY ANNOUNCEMENT BANNER -->
       <div class="mb-8 fade-in" style="background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.35);border-radius:14px;padding:18px 24px;">
         <div class="flex items-start gap-3">
-          <span style="font-size:1.4rem;line-height:1;">⚠️</span>
+          <span style="font-size:1.4rem;line-height:1;">âš ï¸</span>
           <div>
-            <div class="font-orbitron font-bold text-sm mb-1" style="color:#fca5a5;">Security Notice — Action Required</div>
+            <div class="font-orbitron font-bold text-sm mb-1" style="color:#fca5a5;">Security Notice â€” Action Required</div>
             <p class="text-slate-300 text-sm leading-relaxed">
               If you created a wallet on this website <strong>before 29 November 2026</strong>, your seed phrase was generated server-side and may have been stored temporarily.
               Please <strong>create a new wallet with the Desktop/CLI app and transfer your OVNX balance</strong> to the new address immediately.
@@ -108,21 +109,21 @@
         <div class="card p-8 mb-6">
           <h3 class="font-orbitron font-bold text-lg text-white mb-4">New OVNEX Wallet</h3>
           <p class="text-slate-400 text-sm mb-6 leading-relaxed">
-            Click below to generate a brand-new OVNX address (<span class="font-mono-code text-cyan-400">Wt...</span>) with a 25-word mnemonic seed. The wallet is generated <span class="text-cyan-400">locally in your browser</span> — the seed never leaves your device.
+            Click below to generate a brand-new OVNX address (<span class="font-mono-code text-cyan-400">Wt...</span>) with a 25-word mnemonic seed. The wallet is generated <span class="text-cyan-400">locally in your browser</span> â€” the seed never leaves your device.
           </p>
-          <button onclick="generateWallet()" class="btn-cyan px-8 py-4 text-sm w-full md:w-auto">⚡ Generate New Wallet</button>
+          <button onclick="generateWallet()" class="btn-cyan px-8 py-4 text-sm w-full md:w-auto">âš¡ Generate New Wallet</button>
         </div>
 
-        <!-- Security notice — shown when Generate is clicked -->
+        <!-- Security notice â€” shown when Generate is clicked -->
         <div id="wallet-security-notice" class="hidden mb-6">
           <div style="background:rgba(255,165,0,0.08);border:2px solid rgba(255,165,0,0.4);border-radius:14px;padding:24px;">
             <div class="font-orbitron font-bold text-lg mb-3" style="color:#fbbf24;">
-              🔒 Wallet Creation Has Moved to Desktop
+              ğŸ”’ Wallet Creation Has Moved to Desktop
             </div>
             <p class="text-slate-300 text-sm mb-4 leading-relaxed">
               For your security, OVNEX wallet creation is <strong>no longer available in the browser</strong>.
               CryptoNote privacy requires your 25-word seed phrase to be generated
-              <strong>exclusively on your own device</strong> — a server must never see or store it.
+              <strong>exclusively on your own device</strong> â€” a server must never see or store it.
             </p>
             <p class="text-slate-400 text-sm mb-5 leading-relaxed">
               Previous in-browser wallets generated seeds server-side.
@@ -130,10 +131,10 @@
               transferring funds to a new wallet created with the desktop app below.
             </p>
             <div class="flex flex-col sm:flex-row gap-3">
-              <a href="/downloads/OVNEX-Desktop-Wallet-Setup-v1.0.0.exe"
+              <a href="/downloads/OVNEX-Desktop-Wallet-Setup-v1.1.0.exe"
                  class="btn-cyan px-6 py-3 text-sm text-center rounded-xl font-orbitron font-bold"
                  style="background:linear-gradient(135deg,#f59e0b,#d97706);">
-                ⬇ OVNEX-Desktop-Wallet-Setup-v1.0.0.exe
+                â¬‡ OVNEX-Desktop-Wallet-Setup-v1.1.0.exe
               </a>
               <a href="https://github.com/ovnexblockhain/ovnex-protocol-ovnex-core-/releases/tag/v1.3.0"
                  target="_blank" rel="noopener"
@@ -164,11 +165,11 @@
 
           <!-- Seed -->
           <div class="card p-6 mb-6" style="border-color:rgba(255,180,0,0.3);">
-            <h4 class="font-orbitron font-bold text-sm text-orange-400 mb-3">🔒 25-WORD SEED PHRASE</h4>
+            <h4 class="font-orbitron font-bold text-sm text-orange-400 mb-3">ğŸ”’ 25-WORD SEED PHRASE</h4>
             <div class="seed-box mb-3" id="seedPhrase">...</div>
             <button class="btn-copy mb-3" onclick="copyText(document.getElementById('seedPhrase').textContent, this)">COPY SEED</button>
             <div class="warn-box">
-              ⚠️ <strong>Write these 25 words on paper and keep them offline.</strong> Anyone with this seed can access your funds. This seed is shown only once — if you lose it, your OVNX is unrecoverable. Screenshotting is not recommended on shared devices.
+              âš ï¸ <strong>Write these 25 words on paper and keep them offline.</strong> Anyone with this seed can access your funds. This seed is shown only once â€” if you lose it, your OVNX is unrecoverable. Screenshotting is not recommended on shared devices.
             </div>
           </div>
 
@@ -178,7 +179,7 @@
             <ol class="text-slate-400 text-sm space-y-2 list-decimal list-inside leading-relaxed">
               <li>Copy your address and share it to receive OVNX (mining pool payouts, transfers, presale delivery).</li>
               <li>To spend from this wallet, download the desktop wallet or CLI from the <a href="https://github.com/ovnexblockhain/ovnex-protocol-ovnex-core-/releases" class="text-cyan-400 hover:underline">GitHub releases</a> and restore with the 25-word seed.</li>
-              <li>The seed also works with <a href="https://ovnex.io/downloads/OVNEX-Desktop-Wallet-Setup-v1.0.0.exe" class="text-cyan-400 hover:underline">OVNEX Desktop Wallet v1.0.0</a> (restore mode).</li>
+              <li>The seed also works with <a href="https://ovnex.io/downloads/OVNEX-Desktop-Wallet-Setup-v1.1.0.exe" class="text-cyan-400 hover:underline">OVNEX Desktop Wallet v1.0.0</a> (restore mode).</li>
             </ol>
           </div>
         </div>
@@ -191,7 +192,7 @@
           <p class="text-slate-400 text-sm mb-4">Enter any OVNEX address (starts with <span class="font-mono-code text-cyan-400">Wt...</span>) to see its balance, mining pool payouts and network status, live.</p>
           <div class="flex flex-col md:flex-row gap-3">
             <input id="addrInput" class="input-field flex-1" placeholder="WtTSWhEY... paste address here" />
-            <button onclick="checkBalance()" class="btn-cyan px-8 py-3 text-sm whitespace-nowrap">🔍 CHECK</button>
+            <button onclick="checkBalance()" class="btn-cyan px-8 py-3 text-sm whitespace-nowrap">ğŸ” CHECK</button>
           </div>
         </div>
 
@@ -199,17 +200,17 @@
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
             <div class="card p-6 text-center">
               <div class="text-xs text-slate-500 uppercase tracking-wider mb-2">Total Balance</div>
-              <div class="stat-big" id="balTotal">—</div>
+              <div class="stat-big" id="balTotal">â€”</div>
               <div class="text-xs text-slate-500 mt-1">OVNX</div>
             </div>
             <div class="card p-6 text-center">
               <div class="text-xs text-slate-500 uppercase tracking-wider mb-2">Unlocked (Spendable)</div>
-              <div class="stat-big text-green-400" id="balUnlocked">—</div>
+              <div class="stat-big text-green-400" id="balUnlocked">â€”</div>
               <div class="text-xs text-slate-500 mt-1">OVNX</div>
             </div>
             <div class="card p-6 text-center">
               <div class="text-xs text-slate-500 uppercase tracking-wider mb-2">Pool Earnings (est.)</div>
-              <div class="stat-big text-orange-400" id="balPool">—</div>
+              <div class="stat-big text-orange-400" id="balPool">â€”</div>
               <div class="text-xs text-slate-500 mt-1">OVNX paid</div>
             </div>
           </div>
@@ -217,10 +218,10 @@
           <div class="card p-6">
             <h4 class="font-orbitron font-bold text-sm text-white mb-3">Network Status</h4>
             <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
-              <div><div class="text-xs text-slate-500 mb-1">Block Height</div><div class="font-mono-code text-cyan-400" id="netHeight">—</div></div>
-              <div><div class="text-xs text-slate-500 mb-1">Hashrate</div><div class="font-mono-code text-cyan-400" id="netHash">—</div></div>
-              <div><div class="text-xs text-slate-500 mb-1">Difficulty</div><div class="font-mono-code text-cyan-400" id="netDiff">—</div></div>
-              <div><div class="text-xs text-slate-500 mb-1">Status</div><div class="font-mono-code text-green-400" id="netStatus">—</div></div>
+              <div><div class="text-xs text-slate-500 mb-1">Block Height</div><div class="font-mono-code text-cyan-400" id="netHeight">â€”</div></div>
+              <div><div class="text-xs text-slate-500 mb-1">Hashrate</div><div class="font-mono-code text-cyan-400" id="netHash">â€”</div></div>
+              <div><div class="text-xs text-slate-500 mb-1">Difficulty</div><div class="font-mono-code text-cyan-400" id="netDiff">â€”</div></div>
+              <div><div class="text-xs text-slate-500 mb-1">Status</div><div class="font-mono-code text-green-400" id="netStatus">â€”</div></div>
             </div>
           </div>
         </div>
@@ -229,7 +230,7 @@
       <!-- PWA hint -->
       <div class="card p-6 mt-8 text-center">
         <p class="text-slate-400 text-sm">
-          📱 <strong class="text-cyan-400">Install as App:</strong> On your phone, open this page in Chrome/Safari and tap <em>"Add to Home Screen"</em> — OVNEX Wallet installs as a standalone app (PWA), works like a native wallet.
+          ğŸ“± <strong class="text-cyan-400">Install as App:</strong> On your phone, open this page in Chrome/Safari and tap <em>"Add to Home Screen"</em> â€” OVNEX Wallet installs as a standalone app (PWA), works like a native wallet.
         </p>
       </div>
 
@@ -238,11 +239,11 @@
 
   <!-- Footer -->
   <footer class="relative z-10 border-t border-cyan-400/10 py-8 px-6 text-center">
-    <p class="text-slate-500 text-xs font-mono-code">© 2026 OVNEX Protocol — <a href="https://ovnex.io/" class="text-cyan-400 hover:underline">ovnex.io</a> — <a href="mailto:info@ovnex.io" class="text-cyan-400 hover:underline">info@ovnex.io</a></p>
+    <p class="text-slate-500 text-xs font-mono-code">Â© 2026 OVNEX Protocol â€” <a href="https://ovnex.io/" class="text-cyan-400 hover:underline">ovnex.io</a> â€” <a href="mailto:info@ovnex.io" class="text-cyan-400 hover:underline">info@ovnex.io</a></p>
     <p class="text-slate-600 text-xs mt-2">Web wallet runs fully client-side. We never store your seed or private keys.</p>
   </footer>
 
-  <div id="toast">✓ Copied to clipboard!</div>
+  <div id="toast">âœ“ Copied to clipboard!</div>
 
   <script>
     // ============ TABS ============
@@ -275,7 +276,7 @@
       setTimeout(() => t.classList.remove('show'), 3000);
     }
 
-    // ============ CREATE WALLET — SECURITY NOTICE ============
+    // ============ CREATE WALLET â€” SECURITY NOTICE ============
     // Server-side seed generation was DISABLED on 2026-11-30.
     // CryptoNote/RandomX wallets require the seed to be generated exclusively
     // on the user's device. A server-generated seed means the server operator
@@ -313,7 +314,7 @@
         return;
       }
       const btn = event.target;
-      btn.disabled = true; btn.textContent = '⏳ Checking...';
+      btn.disabled = true; btn.textContent = 'â³ Checking...';
       try {
         const r = await fetch('/api/address_balance.php?address=' + encodeURIComponent(addr));
         const d = await r.json();
@@ -331,11 +332,11 @@
       } catch (e) {
         alert('Balance check failed: ' + e.message);
       }
-      btn.disabled = false; btn.textContent = '🔍 CHECK';
+      btn.disabled = false; btn.textContent = 'ğŸ” CHECK';
     }
 
     function formatAmt(n) {
-      if (n === null || n === undefined) return '—';
+      if (n === null || n === undefined) return 'â€”';
       return parseFloat(n).toLocaleString(undefined, { maximumFractionDigits: 4 });
     }
 

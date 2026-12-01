@@ -1,7 +1,6 @@
 'use strict';
-/* renderer.js — OVNEX Desktop Wallet UI logic */
+/* renderer.js — OVNEX Desktop Wallet UI v1.1 */
 
-// ── State ────────────────────────────────────────────────────────────────────
 let currentAddress = '';
 let refreshTimer   = null;
 let miningRunning  = false;
@@ -9,253 +8,373 @@ let miningRunning  = false;
 // ── Init ─────────────────────────────────────────────────────────────────────
 document.addEventListener('DOMContentLoaded', async () => {
   setupTitlebar();
-  setupTabs();
   await loadWalletList();
-  showPage('unlock');
-
-  // Mining output listener
-  window.ovnex.onMinerOutput(line => appendMinerLog(line));
-  window.ovnex.onMinerStopped(() => {
-    miningRunning = false;
-    setMinerUI(false);
-  });
+  setupNavButtons();
+  setupWalletForms();
+  setupTabBar();
+  setupDashboardButtons();
+  setupMiningEvents();
+  showPage('page-welcome');
 });
 
-// ── Titlebar ─────────────────────────────────────────────────────────────────
+// ── Titlebar ──────────────────────────────────────────────────────────────────
 function setupTitlebar() {
   document.getElementById('btn-min')?.addEventListener('click', () => window.ovnex.minimize());
   document.getElementById('btn-max')?.addEventListener('click', () => window.ovnex.maximize());
   document.getElementById('btn-close')?.addEventListener('click', () => window.ovnex.close());
 }
 
-// ── Page navigation ──────────────────────────────────────────────────────────
+// ── Page navigation ───────────────────────────────────────────────────────────
 function showPage(id) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-  const pg = document.getElementById('page-' + id);
+  const pg = document.getElementById(id);
   if (pg) pg.classList.add('active');
 }
 
-function setupTabs() {
-  document.querySelectorAll('[data-tab]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('[data-tab]').forEach(b => b.classList.remove('tab-active'));
-      btn.classList.add('tab-active');
-      showPage(btn.dataset.tab);
-      if (btn.dataset.tab === 'dashboard') refreshDashboard();
-      if (btn.dataset.tab === 'history')   refreshHistory();
-      if (btn.dataset.tab === 'receive')   generateReceive();
-    });
+function setupNavButtons() {
+  document.querySelectorAll('[data-goto]').forEach(btn => {
+    btn.addEventListener('click', () => showPage(btn.dataset.goto));
   });
 }
 
-// ── Wallet list ──────────────────────────────────────────────────────────────
+// ── Wallet list (for unlock dropdown) ────────────────────────────────────────
 async function loadWalletList() {
-  const list = await window.ovnex.listWallets();
+  const list = await window.ovnex.listWallets().catch(() => []);
   const sel  = document.getElementById('wallet-select');
   if (!sel) return;
   sel.innerHTML = '<option value="">— Select wallet —</option>';
   list.forEach(w => {
     const opt = document.createElement('option');
-    opt.value = w; opt.textContent = w;
+    opt.value = w.file;
+    opt.textContent = w.name + (w.address ? '  (' + w.address.substring(0, 10) + '...)' : '');
     sel.appendChild(opt);
   });
 }
 
-// ── Unlock page ──────────────────────────────────────────────────────────────
-document.addEventListener('DOMContentLoaded', () => {
-  document.getElementById('btn-unlock')?.addEventListener('click', doUnlock);
+// ── Wallet forms ──────────────────────────────────────────────────────────────
+function setupWalletForms() {
+  // Create wallet
+  document.getElementById('btn-do-create')?.addEventListener('click', doCreateWallet);
+
+  // Unlock wallet
+  document.getElementById('btn-unlock')?.addEventListener('click', doUnlockWallet);
   document.getElementById('btn-browse')?.addEventListener('click', async () => {
     const f = await window.ovnex.openWalletDialog();
-    if (f) document.getElementById('wallet-path').value = f;
+    if (f) {
+      const el = document.getElementById('wallet-path');
+      if (el) el.value = f;
+    }
   });
-  document.getElementById('btn-create-tab')?.addEventListener('click', () => showPage('create'));
-  document.getElementById('btn-restore-tab')?.addEventListener('click', () => showPage('restore'));
-});
 
-async function doUnlock() {
-  const walletPath = document.getElementById('wallet-path')?.value.trim()
-    || (document.getElementById('wallet-select')?.value
-        ? (await window.ovnex.getWalletDir()) + '/' + document.getElementById('wallet-select').value
-        : '');
-  const pass = document.getElementById('wallet-pass')?.value || '';
-  if (!walletPath) return showError('unlock-err', 'Select or enter a wallet file.');
-  setLoading('btn-unlock', true, 'Unlocking...');
-  const r = await window.ovnex.unlockWallet(walletPath, pass);
-  setLoading('btn-unlock', false, 'Unlock Wallet');
-  if (!r.ok) return showError('unlock-err', r.error);
-  await postUnlock();
+  // Restore wallet
+  document.getElementById('btn-do-restore')?.addEventListener('click', doRestoreWallet);
+
+  // Seed backup confirmation
+  document.getElementById('btn-copy-seed')?.addEventListener('click', async () => {
+    const seed = document.getElementById('seed-display')?.textContent || '';
+    await navigator.clipboard.writeText(seed.trim()).catch(() => {});
+    const btn = document.getElementById('btn-copy-seed');
+    if (btn) { btn.textContent = '✅ Copied!'; setTimeout(() => { btn.textContent = 'Copy 25-Word Seed'; }, 2000); }
+  });
+
+  document.getElementById('btn-seed-confirmed')?.addEventListener('click', enterDashboard);
 }
 
-async function postUnlock() {
-  document.getElementById('page-unlock')?.classList.remove('active');
-  document.getElementById('app-shell')?.classList.add('active');
-  document.querySelectorAll('[data-tab]')[0]?.click();
+// ── CREATE WALLET ─────────────────────────────────────────────────────────────
+async function doCreateWallet() {
+  const name  = document.getElementById('new-wallet-name')?.value.trim() || '';
+  const pass  = document.getElementById('new-wallet-pass')?.value || '';
+  const pass2 = document.getElementById('new-wallet-pass2')?.value || '';
+
+  clearError('create-err');
+  if (!name)       return showError('create-err', 'Please enter a wallet name.');
+  if (pass !== pass2) return showError('create-err', 'Passwords do not match.');
+  if (pass.length < 8) return showError('create-err', 'Password must be at least 8 characters.');
+
+  const btn = document.getElementById('btn-do-create');
+  setLoading(btn, true, '⏳ Creating...');
+
+  try {
+    const r = await window.ovnex.createWallet(name, pass);
+    if (!r.ok) return showError('create-err', r.error);
+
+    // Show seed backup page
+    setElement('seed-display', r.mnemonic || '');
+    setElement('seed-addr-display', r.address || '');
+    currentAddress = r.address || '';
+    showPage('page-seed-backup');
+  } catch (e) {
+    showError('create-err', 'Unexpected error: ' + e.message);
+  } finally {
+    setLoading(btn, false, 'Create Wallet');
+  }
+}
+
+// ── UNLOCK WALLET ─────────────────────────────────────────────────────────────
+async function doUnlockWallet() {
+  const sel     = document.getElementById('wallet-select');
+  const pathEl  = document.getElementById('wallet-path');
+  const passEl  = document.getElementById('wallet-pass');
+  const walletDir = await window.ovnex.getWalletDir().catch(() => '');
+
+  let filePath = '';
+  if (pathEl?.value.trim()) {
+    filePath = pathEl.value.trim();
+  } else if (sel?.value) {
+    filePath = walletDir + '/' + sel.value;
+  }
+  if (!filePath) return showError('unlock-err', 'Please select or enter a wallet file.');
+
+  const pass = passEl?.value || '';
+  const btn  = document.getElementById('btn-unlock');
+  setLoading(btn, true, '⏳ Unlocking...');
+
+  try {
+    const r = await window.ovnex.unlockWallet(filePath, pass);
+    if (!r.ok) return showError('unlock-err', r.error);
+    currentAddress = r.address || '';
+    await enterDashboard();
+  } catch (e) {
+    showError('unlock-err', 'Error: ' + e.message);
+  } finally {
+    setLoading(btn, false, 'Unlock Wallet');
+  }
+}
+
+// ── RESTORE WALLET ────────────────────────────────────────────────────────────
+async function doRestoreWallet() {
+  const name = document.getElementById('restore-name')?.value.trim() || 'restored';
+  const pass = document.getElementById('restore-pass')?.value || '';
+  const seed = document.getElementById('restore-seed')?.value.trim() || '';
+
+  clearError('restore-err');
+  if (seed.split(/\s+/).length !== 25) return showError('restore-err', 'Please enter exactly 25 seed words.');
+
+  const btn = document.getElementById('btn-do-restore');
+  setLoading(btn, true, '⏳ Restoring...');
+
+  try {
+    const r = await window.ovnex.restoreWallet(name, pass, seed);
+    if (!r.ok) return showError('restore-err', r.error);
+    currentAddress = r.address || '';
+    showError('restore-err', '✅ Wallet restored! Address: ' + (r.address || ''), true);
+    setTimeout(enterDashboard, 1500);
+  } catch (e) {
+    showError('restore-err', 'Error: ' + e.message);
+  } finally {
+    setLoading(btn, false, 'Restore Wallet');
+  }
+}
+
+// ── ENTER DASHBOARD ───────────────────────────────────────────────────────────
+async function enterDashboard() {
+  showPage('page-dashboard');
+
+  // Get address if not already set
+  if (!currentAddress) {
+    const r = await window.ovnex.getAddress().catch(() => ({ ok: false }));
+    if (r.ok) currentAddress = r.data;
+  }
+
+  // Set wallet name & address in header
+  const nameR = await window.ovnex.getWalletName().catch(() => ({ ok: false }));
+  setElement('dash-wallet-name', nameR.ok ? nameR.data : 'OVNEX Wallet');
+  setElement('dash-addr', currentAddress || '');
+
+  // Switch to dashboard tab
+  switchTab('tab-dashboard');
+
+  // Start refresh
   if (refreshTimer) clearInterval(refreshTimer);
+  refreshDashboard();
   refreshTimer = setInterval(refreshDashboard, 30000);
 }
 
-// ── Create wallet ────────────────────────────────────────────────────────────
-document.addEventListener('DOMContentLoaded', () => {
-  document.getElementById('btn-do-create')?.addEventListener('click', doCreateWallet);
-  document.getElementById('btn-do-restore')?.addEventListener('click', doRestoreWallet);
-});
-
-async function doCreateWallet() {
-  const name = document.getElementById('new-wallet-name')?.value.trim() || '';
-  const pass = document.getElementById('new-wallet-pass')?.value || '';
-  const pass2= document.getElementById('new-wallet-pass2')?.value || '';
-  if (pass !== pass2) return showError('create-err', 'Passwords do not match.');
-  if (pass.length < 8) return showError('create-err', 'Password must be at least 8 characters.');
-  setLoading('btn-do-create', true, 'Creating...');
-  const r = await window.ovnex.createWallet(name, pass);
-  setLoading('btn-do-create', false, 'Create Wallet');
-  if (!r.ok) return showError('create-err', r.error);
-  // Show seed
-  document.getElementById('created-seed').textContent  = r.seed    || 'Seed generated — check wallet file.';
-  document.getElementById('created-addr').textContent  = r.address || '';
-  document.getElementById('create-result').style.display = 'block';
-}
-
-async function doRestoreWallet() {
-  const name = document.getElementById('restore-name')?.value.trim() || '';
-  const pass = document.getElementById('restore-pass')?.value || '';
-  const seed = document.getElementById('restore-seed')?.value.trim() || '';
-  if (seed.split(' ').length < 25) return showError('restore-err', 'Enter all 25 seed words.');
-  setLoading('btn-do-restore', true, 'Restoring...');
-  const r = await window.ovnex.restoreWallet(name, pass, seed);
-  setLoading('btn-do-restore', false, 'Restore Wallet');
-  if (!r.ok) return showError('restore-err', r.error);
-  showError('restore-err', '✅ Wallet restored! ' + (r.address || ''), true);
-}
-
-// ── Dashboard ────────────────────────────────────────────────────────────────
-async function refreshDashboard() {
-  const [balRes, addrRes] = await Promise.all([window.ovnex.getBalance(), window.ovnex.getAddress()]);
-  if (balRes.ok) {
-    const b = balRes.data;
-    setText('bal-total',    fmt8(b.balance)           + ' OVNX');
-    setText('bal-unlocked', fmt8(b.unlocked_balance)  + ' OVNX (available)');
-    setText('bal-locked',   fmt8(b.balance - b.unlocked_balance) + ' OVNX (pending)');
-  }
-  if (addrRes.ok) {
-    currentAddress = addrRes.data;
-    setText('dashboard-addr', addrRes.data);
-  }
-  updateDaemonStatus();
-}
-
-async function updateDaemonStatus() {
-  const ms = await window.ovnex.miningStatus().catch(() => ({ ok:false }));
-  setText('mining-badge', ms.running ? '⛏ Mining Active' : '⬜ Mining Inactive');
-  if (ms.running && ms.stats) {
-    const hs = ms.stats.hashrate?.total?.[0] || 0;
-    setText('mining-badge', `⛏ Mining: ${hs.toFixed(1)} H/s`);
-  }
-}
-
-// ── Send ─────────────────────────────────────────────────────────────────────
-document.addEventListener('DOMContentLoaded', () => {
-  document.getElementById('btn-send')?.addEventListener('click', doSend);
-});
-
-async function doSend() {
-  const addr = document.getElementById('send-addr')?.value.trim() || '';
-  const amt  = document.getElementById('send-amount')?.value.trim() || '';
-  if (!addr.startsWith('W') || addr.length < 90) return showError('send-err', 'Invalid OVNEX address (must start with W).');
-  if (isNaN(parseFloat(amt)) || parseFloat(amt) <= 0) return showError('send-err', 'Invalid amount.');
-  setLoading('btn-send', true, 'Sending...');
-  const r = await window.ovnex.sendTransfer(addr, amt, 2);
-  setLoading('btn-send', false, 'Send OVNX');
-  if (!r.ok) return showError('send-err', r.error);
-  showError('send-err', `✅ Sent! TX: ${r.data.tx_hash.substring(0,20)}...`, true);
-  document.getElementById('send-addr').value = '';
-  document.getElementById('send-amount').value = '';
-  setTimeout(refreshDashboard, 3000);
-}
-
-// ── Receive ──────────────────────────────────────────────────────────────────
-async function generateReceive() {
-  if (!currentAddress) {
-    const r = await window.ovnex.getAddress();
-    if (r.ok) currentAddress = r.data;
-  }
-  setText('receive-addr', currentAddress);
-  if (typeof QRCode !== 'undefined' && currentAddress) {
-    document.getElementById('receive-qr').innerHTML = '';
-    new QRCode(document.getElementById('receive-qr'), { text: currentAddress, width: 180, height: 180, colorDark: '#00f5ff', colorLight: '#04060f' });
-  }
-  document.getElementById('btn-copy-addr')?.addEventListener('click', () => {
-    navigator.clipboard.writeText(currentAddress).catch(()=>{});
-    setText('btn-copy-addr', 'Copied!');
-    setTimeout(() => setText('btn-copy-addr', 'Copy Address'), 2000);
+// ── TAB BAR ───────────────────────────────────────────────────────────────────
+function setupTabBar() {
+  document.querySelectorAll('[data-tab]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      switchTab(btn.dataset.tab);
+    });
   });
 }
 
-// ── History ──────────────────────────────────────────────────────────────────
-async function refreshHistory() {
-  const r = await window.ovnex.getTransfers(100);
-  const tbody = document.getElementById('tx-tbody');
-  if (!tbody) return;
-  if (!r.ok) { tbody.innerHTML = `<tr><td colspan="5" class="text-red-400 text-center py-4">${r.error}</td></tr>`; return; }
-  if (!r.data.length) { tbody.innerHTML = `<tr><td colspan="5" class="text-slate-500 text-center py-6">No transactions yet.</td></tr>`; return; }
-  tbody.innerHTML = r.data.map(t => `
-    <tr class="border-b border-slate-800 hover:bg-slate-800/30">
-      <td class="py-2 px-3 font-mono text-xs">${new Date(t.timestamp*1000).toLocaleDateString()}</td>
-      <td class="py-2 px-3"><span class="${t.direction==='in'?'text-green-400':'text-red-400'}">${t.direction==='in'?'↓ IN':'↑ OUT'}</span></td>
-      <td class="py-2 px-3 font-mono text-xs">${fmt8(t.amount)} OVNX</td>
-      <td class="py-2 px-3 font-mono text-xs text-slate-400">${t.height}</td>
-      <td class="py-2 px-3 font-mono text-xs text-cyan-400 truncate max-w-xs" title="${t.txid}">${t.txid.substring(0,16)}...</td>
-    </tr>`).join('');
+function switchTab(tabId) {
+  document.querySelectorAll('[data-tab]').forEach(b => b.classList.remove('tab-active'));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  const btn = document.querySelector(`[data-tab="${tabId}"]`);
+  const panel = document.getElementById(tabId);
+  if (btn)   btn.classList.add('tab-active');
+  if (panel) panel.classList.add('active');
+
+  if (tabId === 'tab-dashboard') refreshDashboard();
+  if (tabId === 'tab-receive')   setupReceiveTab();
 }
 
-// ── Mining tab ───────────────────────────────────────────────────────────────
-document.addEventListener('DOMContentLoaded', () => {
+// ── DASHBOARD ─────────────────────────────────────────────────────────────────
+async function refreshDashboard() {
+  // Network stats
+  const nsR = await window.ovnex.getNetworkStats().catch(() => ({ ok: false }));
+  if (nsR.ok && nsR.data) {
+    const d = nsR.data;
+    setElement('net-height', (d.height || d.block_height || '—').toString());
+    const hs = d.hashrate || d.network_hashrate || 0;
+    setElement('net-hash', hs > 1e6 ? (hs/1e6).toFixed(2)+' MH/s' : hs > 1e3 ? (hs/1e3).toFixed(1)+' KH/s' : hs.toFixed(0)+' H/s');
+    setElement('net-status', '🟢 Online');
+  } else {
+    setElement('net-status', '🔴 Offline');
+  }
+
+  // Balance
+  if (currentAddress) {
+    const balR = await window.ovnex.getBalance().catch(() => ({ ok: false }));
+    if (balR.ok && balR.data) {
+      setElement('bal-total',    fmtOvnx(balR.data.balance) + ' OVNX');
+      setElement('bal-unlocked', fmtOvnx(balR.data.unlocked_balance) + ' OVNX');
+    }
+  }
+}
+
+// ── RECEIVE TAB ───────────────────────────────────────────────────────────────
+function setupReceiveTab() {
+  setElement('receive-addr', currentAddress || '');
+  if (typeof QRCode !== 'undefined' && currentAddress) {
+    const qrEl = document.getElementById('receive-qr');
+    if (qrEl) {
+      qrEl.innerHTML = '';
+      new QRCode(qrEl, { text: currentAddress, width: 180, height: 180, colorDark: '#00f5ff', colorLight: '#04060f' });
+    }
+  }
+}
+
+// ── DASHBOARD BUTTONS ─────────────────────────────────────────────────────────
+function setupDashboardButtons() {
+  document.getElementById('btn-refresh')?.addEventListener('click', refreshDashboard);
+
+  document.getElementById('btn-copy-dash-addr')?.addEventListener('click', () => {
+    navigator.clipboard.writeText(currentAddress).catch(() => {});
+    const btn = document.getElementById('btn-copy-dash-addr');
+    if (btn) { btn.textContent = '✅ Copied!'; setTimeout(() => { btn.textContent = 'Copy'; }, 2000); }
+  });
+
+  document.getElementById('btn-copy-receive')?.addEventListener('click', () => {
+    navigator.clipboard.writeText(currentAddress).catch(() => {});
+    const btn = document.getElementById('btn-copy-receive');
+    if (btn) { btn.textContent = '✅ Copied!'; setTimeout(() => { btn.textContent = 'Copy Address'; }, 2000); }
+  });
+
+  document.getElementById('btn-send')?.addEventListener('click', doSend);
+  document.getElementById('btn-reveal-seed')?.addEventListener('click', doRevealSeed);
+  document.getElementById('btn-switch-wallet')?.addEventListener('click', async () => {
+    if (refreshTimer) clearInterval(refreshTimer);
+    currentAddress = '';
+    await loadWalletList();
+    showPage('page-welcome');
+  });
+}
+
+// ── SEND ──────────────────────────────────────────────────────────────────────
+async function doSend() {
+  const addr = document.getElementById('send-addr')?.value.trim() || '';
+  const amt  = document.getElementById('send-amount')?.value.trim() || '';
+  clearError('send-result');
+  if (!addr.startsWith('Wt') || addr.length < 95)
+    return showError('send-result', 'Invalid OVNEX address (must start with Wt, 95-98 chars).');
+  if (!amt || isNaN(parseFloat(amt)) || parseFloat(amt) <= 0)
+    return showError('send-result', 'Enter a valid amount.');
+
+  const btn = document.getElementById('btn-send');
+  setLoading(btn, true, 'Sending...');
+  try {
+    const r = await window.ovnex.sendTransfer(addr, amt, 2);
+    if (!r.ok) return showError('send-result', r.error);
+    showError('send-result', '✅ Sent! TX: ' + (r.data?.tx_hash?.substring(0,20) || ''), true);
+  } catch (e) {
+    showError('send-result', 'Error: ' + e.message);
+  } finally {
+    setLoading(btn, false, 'Send OVNX');
+  }
+}
+
+// ── SEED & KEYS TAB ───────────────────────────────────────────────────────────
+async function doRevealSeed() {
+  const pass = document.getElementById('seed-pass-confirm')?.value || '';
+  if (!pass) return showError('seed-reveal-err', 'Enter your wallet password first.');
+  const btn = document.getElementById('btn-reveal-seed');
+  setLoading(btn, true, '🔓 Decrypting...');
+  try {
+    const r = await window.ovnex.getSeed(pass);
+    if (!r.ok) return showError('seed-reveal-err', r.error);
+    setElement('seed-mnemonic-out',  r.mnemonic     || '');
+    setElement('seed-spend-key-out', r.spend_secret || '');
+    setElement('seed-view-key-out',  r.view_secret  || '');
+    document.getElementById('seed-revealed')?.classList.remove('hidden');
+    document.getElementById('seed-reveal-err')?.classList.add('hidden');
+  } catch (e) {
+    showError('seed-reveal-err', 'Error: ' + e.message);
+  } finally {
+    setLoading(btn, false, '🔓 Reveal Seed & Keys');
+  }
+}
+
+// ── MINING ────────────────────────────────────────────────────────────────────
+function setupMiningEvents() {
   document.getElementById('btn-toggle-mining')?.addEventListener('click', toggleMining);
-});
+  window.ovnex.onMinerOutput(line => {
+    const el = document.getElementById('miner-log');
+    if (el) { el.value += line; el.scrollTop = el.scrollHeight; }
+  });
+  window.ovnex.onMinerStopped(() => {
+    miningRunning = false;
+    updateMinerUI(false);
+  });
+}
 
 async function toggleMining() {
   if (miningRunning) {
     await window.ovnex.stopMining();
     miningRunning = false;
-    setMinerUI(false);
-  } else {
-    const addr    = currentAddress || document.getElementById('mine-addr')?.value.trim();
-    const threads = parseInt(document.getElementById('mine-threads')?.value || '1', 10);
-    if (!addr) return showError('mine-err', 'Load a wallet first to get your mining address.');
-    setText('mine-addr-display', addr);
-    const r = await window.ovnex.startMining(addr, threads);
-    if (!r.ok) return showError('mine-err', r.error);
-    miningRunning = true;
-    setMinerUI(true);
+    updateMinerUI(false);
+    return;
   }
+  const addr    = currentAddress || document.getElementById('mine-addr-display')?.textContent || '';
+  const threads = parseInt(document.getElementById('mine-threads')?.value || '1', 10);
+  if (!addr) return showError('mine-err', 'Load a wallet first.');
+  setElement('mine-addr-display', addr);
+  const r = await window.ovnex.startMining(addr, threads);
+  if (!r.ok) return showError('mine-err', r.error);
+  miningRunning = true;
+  updateMinerUI(true);
 }
 
-function setMinerUI(running) {
+function updateMinerUI(running) {
   const btn = document.getElementById('btn-toggle-mining');
-  if (btn) { btn.textContent = running ? '⏹ Stop Mining' : '⛏ Start Mining'; btn.className = running ? 'btn-danger' : 'btn-primary'; }
-  setText('mine-status', running ? '🟢 Mining Active — 172.174.131.15:3333' : '⬜ Not Mining');
+  if (btn) {
+    btn.textContent = running ? '⏹ Stop Mining' : '⛏ Start Mining';
+    btn.className   = running ? 'btn-danger px-6 py-2 rounded-xl font-orbitron font-bold text-sm' : 'btn-cyan px-6 py-2 rounded-xl font-orbitron font-bold text-sm';
+  }
+  setElement('mine-status', running ? '🟢 Mining — 172.174.131.15:3333' : '⬜ Not Mining');
 }
 
-function appendMinerLog(line) {
-  const el = document.getElementById('miner-log');
-  if (!el) return;
-  el.textContent += line;
-  el.scrollTop = el.scrollHeight;
-}
+// ── Helpers ───────────────────────────────────────────────────────────────────
+function setElement(id, text) { const e = document.getElementById(id); if (e) e.textContent = text; }
+function fmtOvnx(n) { return parseFloat(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 8 }); }
 
-// ── Helpers ──────────────────────────────────────────────────────────────────
-function setText(id, txt) { const e = document.getElementById(id); if (e) e.textContent = txt; }
-function fmt8(n) { return parseFloat(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 8 }); }
 function showError(id, msg, success = false) {
   const el = document.getElementById(id);
   if (!el) return;
   el.textContent = msg;
   el.className = success ? 'msg-success' : 'msg-error';
   el.style.display = 'block';
-  if (success) setTimeout(() => { el.style.display = 'none'; }, 5000);
+  if (success) setTimeout(() => { el.style.display = 'none'; }, 6000);
 }
-function setLoading(id, loading, text) {
-  const btn = document.getElementById(id);
+
+function clearError(id) {
+  const el = document.getElementById(id);
+  if (el) { el.textContent = ''; el.style.display = 'none'; }
+}
+
+function setLoading(btn, loading, text) {
   if (!btn) return;
   btn.textContent = text;
   btn.disabled = loading;

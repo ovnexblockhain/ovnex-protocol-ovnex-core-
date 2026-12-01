@@ -1,125 +1,146 @@
-{
-  "current_phase": "PHASE_FAZ12_COMPLETE",
-  "last_updated": "2026-12-01T13:00:00Z",
-  "PHASE_STATUS": "Faz 12: .exe deploy + güvenlik temizliği + CI fix + GitHub Actions SUCCESS",
-  "latest_commit": "35a0bce",
-  "SUMMARY": "Desktop wallet .exe Hostinger+GitHub'a yüklendi. CI Windows+Linux build SUCCESS. Güvenlik: test wallet silindi, KNOWN_BURNED_ADDRESSES.md oluşturuldu.",
-  "github_url": "https://github.com/ovnexblockhain/ovnex-protocol-ovnex-core-",
-  "github_branch": "main",
-  "latest_release": "v1.3.0",
-  "presale_wallets": {
-    "EVM_BSC_ETH": "0x26E373ef5F237443A2eBEfa496805332763dce21",
-    "TRON_TRC20": "TWMJCcXQSccTXtN4k3fZaBuWTyJT1QDtAM",
-    "SOLANA": "9Hy9GiMV2J1WK8Bxjk3nXamLRGAVXmn7N96eRtGPYS2k",
-    "private_keys": "GIZLI_PRESALE_CUZDAN_SEED.txt (lokal, gitignore)"
-  },
-  "desktop_wallet_exe": {
-    "filename": "OVNEX-Desktop-Wallet-Setup-v1.0.0.exe",
-    "size_bytes": 76372491,
-    "sha256": "5A7B92B4B7C0B574F3A9CD94D2A391936652746A21507BF61FE7EEAB514CF4E8",
-    "hostinger_url": "https://ovnex.io/downloads/OVNEX-Desktop-Wallet-Setup-v1.0.0.exe",
-    "github_release": "https://github.com/ovnexblockhain/ovnex-protocol-ovnex-core-/releases/tag/v1.3.0",
-    "http_status": "200",
-    "build_source": "electron-builder (local), verified SHA256"
-  },
-  "github_actions": {
-    "workflow": "Build OVNEX Desktop Wallet",
-    "run_number": 4,
-    "conclusion": "success",
-    "url": "https://github.com/ovnexblockhain/ovnex-protocol-ovnex-core-/actions",
-    "windows_job": "success",
-    "linux_job": "success",
-    "fix_applied": "submodules:false + package.json repo field + publish:null"
-  },
-  "security": {
-    "genesis_wallet_info_wiped": true,
-    "wipe_method": "3-pass overwrite (zeros+rand+zeros) + Remove-Item",
-    "known_burned_addresses": "KNOWN_BURNED_ADDRESSES.md (committed)",
-    "psreadline_history_clear": "address not found in history",
-    "test_keys_check": "wallet_00fd416a.keys + wallet_9svHk1.keys — no founder address match",
-    "gitignore_updated": "dist/, node_modules/, debug files, _*.py added"
-  },
-  "wallet_html": {
-    "status": "CORRECT — no fake 'Generating...' animation, no server round-trip",
-    "create_tab": "Download redirect to OVNEX-Desktop-Wallet-Setup-v1.0.0.exe",
-    "check_tab": "Live balance check via /api/address_balance.php (public address only, safe)",
-    "note": "Full RingCT requires Desktop/CLI — dürüstçe belirtilmiş"
-  },
-  "chrome_extension": {
-    "version": "0.1.0",
-    "manifest_version": 3,
-    "csp_violations": "NONE — no inline onclick in popup.html",
-    "features": "Local AES-256-GCM vault, Wt address gen, seed phrase, network stats",
-    "limitation": "Beta — no RingCT signing (dürüstçe etiketli README.md'de)",
-    "zip_url": "https://ovnex.io/downloads/ovnex-chrome-wallet-beta.zip",
-    "zip_http": "200 (17629 bytes)"
-  },
-  "live_urls": {
-    "home": "https://ovnex.io/ -> 200",
-    "explorer": "https://ovnex.io/explorer.html -> 200",
-    "pool": "https://ovnex.io/pool.html -> 200",
-    "presale": "https://ovnex.io/presale.html -> 200",
-    "bridge": "https://ovnex.io/bridge.html -> 200",
-    "whitepaper": "https://ovnex.io/whitepaper.html -> 200",
-    "wallet": "https://ovnex.io/wallet.html -> 200 (download redirect, no fake gen)",
-    "faucet": "https://ovnex.io/faucet.html -> 200",
-    "stats_json": "https://ovnex.io/api/stats.json -> 200",
-    "pool_stats": "https://ovnex.io/api/pool_stats.json -> 200",
-    "circulating_supply": "https://ovnex.io/api/circulating_supply.php -> 200",
-    "explorer_search": "https://ovnex.io/api/explorer_search.php?q=<hash|height|Wt...> -> 200",
-    "txs_archive": "https://ovnex.io/api/txs_archive.json -> auto-updated",
-    "exe_download": "https://ovnex.io/downloads/OVNEX-Desktop-Wallet-Setup-v1.0.0.exe -> 200",
-    "sha256sums": "https://ovnex.io/downloads/SHA256SUMS.txt -> 200",
-    "chrome_wallet_zip": "https://ovnex.io/downloads/ovnex-chrome-wallet-beta.zip -> 200"
-  },
-  "azure_seed_node": {
-    "host": "172.174.131.15",
-    "port": 22,
-    "user": "azureuser",
-    "pem": "C:\\Ovnex_Blockhain\\ovnex_key.pem",
-    "node_height": "3937+ (artıyor)",
-    "services": {
-      "ovnex-node1": "active",
-      "ovnex-node2": "active",
-      "ovnex-wallet-rpc": "active (28083)",
-      "ovnex-explorer-sync": "active (15s)",
-      "ovnex-stratum-pool": "active (3333)",
-      "ovnex-telemetry": "active",
-      "ovnex-miner1": "active",
-      "ovnex-miner2": "active",
-      "ovnex-wallet-pool": "STOPPED+DISABLED (security)",
-      "ovnex-wallet-pusher": "STOPPED+DISABLED (security)",
-      "ovnex-wallet-api": "STOPPED+DISABLED (security)"
-    }
-  },
-  "founder_wallet": {
-    "address": "WtTSWhEYRkhMtke2ZgvYEn6HuDDPy33C1NCs3R9xxjx2KyNP2HNsk8w4T1AvV2AGbvRbmEUdFaoSvBvGsehieLA821Qd2KsEHn",
-    "note": "Bu adres public blockchain verisi — seed/key CLAUDE.md veya bu dosyada YOK",
-    "total_balance": "3,348,000+ OVNX (artıyor)",
-    "wallet_file": "/home/azureuser/ovnex/wallet/founder_v5.wallet"
-  },
-  "address_format": {
-    "prefix": "Wt",
-    "length": 98,
-    "encoding": "Base58 (CryptoNote)",
-    "network_byte": "0x2C (44 decimal)"
-  },
-  "next_steps": [
-    "FAZ 5: Ubuntu 22.04 Mainnet Seed Node — kullanıcıdan yeni SSH bilgileri bekliyor",
-    "Presale ödeme otomasyonu: manual işlem hâlâ gerekiyor",
-    "Pool hashrate real: miner share'leri artınca share_based=true olacak",
-    "monero-ts WASM entegrasyonu: tam RingCT için Electron main process'e eklenecek (opsiyonel)",
-    "Crypto uyumluluk testi (ADIM 3c): Azure SSH ile ovnex-wallet-cli address match — FAZ 5 SSH gelince yapılacak"
-  ],
-  "instabox": {
-    "status": "QUARANTINED - do not use",
-    "note": "Karantina geçti; appeal yapılmadı. Daytona da kapalı."
-  },
-  "docs": {
-    "HANDOVER_LOG": "C:/Ovnex_Blockhain/HANDOVER_LOG.md",
-    "KNOWN_BURNED_ADDRESSES": "C:/Ovnex_Blockhain/KNOWN_BURNED_ADDRESSES.md",
-    "METRICS_DEFINITIONS": "C:/Ovnex_Blockhain/METRICS_DEFINITIONS.md",
-    "EXTENSION_THREAT_MODEL": "C:/Ovnex_Blockhain/EXTENSION_THREAT_MODEL.md",
-    "CROSS_CHAIN_ROADMAP": "C:/Ovnex_Blockhain/CROSS_CHAIN_ROADMAP.md"
-  }
+﻿{
+    "current_phase":  "PHASE_FAZ13_COMPLETE",
+    "last_updated":  "2026-12-01T18:00:00Z",
+    "PHASE_STATUS":  "Faz 13: Resmi logo entegrasyonu + Desktop wallet Creating... hatası kökten cozuldu + v1.1.0 build",
+    "latest_commit":  "pending",
+    "SUMMARY":  "Desktop wallet .exe Hostinger+GitHub\u0027a yÃ¼klendi. CI Windows+Linux build SUCCESS. GÃ¼venlik: test wallet silindi, KNOWN_BURNED_ADDRESSES.md oluÅŸturuldu.",
+    "github_url":  "https://github.com/ovnexblockhain/ovnex-protocol-ovnex-core-",
+    "github_branch":  "main",
+    "latest_release":  "v1.4.0",
+    "presale_wallets":  {
+                            "EVM_BSC_ETH":  "0x26E373ef5F237443A2eBEfa496805332763dce21",
+                            "TRON_TRC20":  "TWMJCcXQSccTXtN4k3fZaBuWTyJT1QDtAM",
+                            "SOLANA":  "9Hy9GiMV2J1WK8Bxjk3nXamLRGAVXmn7N96eRtGPYS2k",
+                            "private_keys":  "GIZLI_PRESALE_CUZDAN_SEED.txt (lokal, gitignore)"
+                        },
+    "desktop_wallet_exe":  {
+                               "filename":  "OVNEX-Desktop-Wallet-Setup-v1.0.0.exe",
+                               "size_bytes":  76372491,
+                               "sha256":  "5A7B92B4B7C0B574F3A9CD94D2A391936652746A21507BF61FE7EEAB514CF4E8",
+                               "hostinger_url":  "https://ovnex.io/downloads/OVNEX-Desktop-Wallet-Setup-v1.0.0.exe",
+                               "github_release":  "https://github.com/ovnexblockhain/ovnex-protocol-ovnex-core-/releases/tag/v1.3.0",
+                               "http_status":  "200",
+                               "build_source":  "electron-builder (local), verified SHA256"
+                           },
+    "github_actions":  {
+                           "workflow":  "Build OVNEX Desktop Wallet",
+                           "run_number":  4,
+                           "conclusion":  "success",
+                           "url":  "https://github.com/ovnexblockhain/ovnex-protocol-ovnex-core-/actions",
+                           "windows_job":  "success",
+                           "linux_job":  "success",
+                           "fix_applied":  "submodules:false + package.json repo field + publish:null"
+                       },
+    "security":  {
+                     "genesis_wallet_info_wiped":  true,
+                     "wipe_method":  "3-pass overwrite (zeros+rand+zeros) + Remove-Item",
+                     "known_burned_addresses":  "KNOWN_BURNED_ADDRESSES.md (committed)",
+                     "psreadline_history_clear":  "address not found in history",
+                     "test_keys_check":  "wallet_00fd416a.keys + wallet_9svHk1.keys â€” no founder address match",
+                     "gitignore_updated":  "dist/, node_modules/, debug files, _*.py added"
+                 },
+    "wallet_html":  {
+                        "status":  "CORRECT â€” no fake \u0027Generating...\u0027 animation, no server round-trip",
+                        "create_tab":  "Download redirect to OVNEX-Desktop-Wallet-Setup-v1.0.0.exe",
+                        "check_tab":  "Live balance check via /api/address_balance.php (public address only, safe)",
+                        "note":  "Full RingCT requires Desktop/CLI â€” dÃ¼rÃ¼stÃ§e belirtilmiÅŸ"
+                    },
+    "chrome_extension":  {
+                             "version":  "0.1.0",
+                             "manifest_version":  3,
+                             "csp_violations":  "NONE â€” no inline onclick in popup.html",
+                             "features":  "Local AES-256-GCM vault, Wt address gen, seed phrase, network stats",
+                             "limitation":  "Beta â€” no RingCT signing (dÃ¼rÃ¼stÃ§e etiketli README.md\u0027de)",
+                             "zip_url":  "https://ovnex.io/downloads/ovnex-chrome-wallet-beta.zip",
+                             "zip_http":  "200 (17629 bytes)"
+                         },
+    "live_urls":  {
+                      "home":  "https://ovnex.io/ -\u003e 200",
+                      "explorer":  "https://ovnex.io/explorer.html -\u003e 200",
+                      "pool":  "https://ovnex.io/pool.html -\u003e 200",
+                      "presale":  "https://ovnex.io/presale.html -\u003e 200",
+                      "bridge":  "https://ovnex.io/bridge.html -\u003e 200",
+                      "whitepaper":  "https://ovnex.io/whitepaper.html -\u003e 200",
+                      "wallet":  "https://ovnex.io/wallet.html -\u003e 200 (download redirect, no fake gen)",
+                      "faucet":  "https://ovnex.io/faucet.html -\u003e 200",
+                      "stats_json":  "https://ovnex.io/api/stats.json -\u003e 200",
+                      "pool_stats":  "https://ovnex.io/api/pool_stats.json -\u003e 200",
+                      "circulating_supply":  "https://ovnex.io/api/circulating_supply.php -\u003e 200",
+                      "explorer_search":  "https://ovnex.io/api/explorer_search.php?q=\u003chash|height|Wt...\u003e -\u003e 200",
+                      "txs_archive":  "https://ovnex.io/api/txs_archive.json -\u003e auto-updated",
+                      "exe_download":  "https://ovnex.io/downloads/OVNEX-Desktop-Wallet-Setup-v1.0.0.exe -\u003e 200",
+                      "sha256sums":  "https://ovnex.io/downloads/SHA256SUMS.txt -\u003e 200",
+                      "chrome_wallet_zip":  "https://ovnex.io/downloads/ovnex-chrome-wallet-beta.zip -\u003e 200"
+                  },
+    "azure_seed_node":  {
+                            "host":  "172.174.131.15",
+                            "port":  22,
+                            "user":  "azureuser",
+                            "pem":  "C:\\Ovnex_Blockhain\\ovnex_key.pem",
+                            "node_height":  "3937+ (artÄ±yor)",
+                            "services":  {
+                                             "ovnex-node1":  "active",
+                                             "ovnex-node2":  "active",
+                                             "ovnex-wallet-rpc":  "active (28083)",
+                                             "ovnex-explorer-sync":  "active (15s)",
+                                             "ovnex-stratum-pool":  "active (3333)",
+                                             "ovnex-telemetry":  "active",
+                                             "ovnex-miner1":  "active",
+                                             "ovnex-miner2":  "active",
+                                             "ovnex-wallet-pool":  "STOPPED+DISABLED (security)",
+                                             "ovnex-wallet-pusher":  "STOPPED+DISABLED (security)",
+                                             "ovnex-wallet-api":  "STOPPED+DISABLED (security)"
+                                         }
+                        },
+    "founder_wallet":  {
+                           "address":  "WtTSWhEYRkhMtke2ZgvYEn6HuDDPy33C1NCs3R9xxjx2KyNP2HNsk8w4T1AvV2AGbvRbmEUdFaoSvBvGsehieLA821Qd2KsEHn",
+                           "note":  "Bu adres public blockchain verisi â€” seed/key CLAUDE.md veya bu dosyada YOK",
+                           "total_balance":  "3,348,000+ OVNX (artÄ±yor)",
+                           "wallet_file":  "/home/azureuser/ovnex/wallet/founder_v5.wallet"
+                       },
+    "address_format":  {
+                           "prefix":  "Wt",
+                           "length":  98,
+                           "encoding":  "Base58 (CryptoNote)",
+                           "network_byte":  "0x2C (44 decimal)"
+                       },
+    "next_steps":  [
+                       "FAZ 5: Ubuntu 22.04 Mainnet Seed Node â€” kullanÄ±cÄ±dan yeni SSH bilgileri bekliyor",
+                       "Presale Ã¶deme otomasyonu: manual iÅŸlem hÃ¢lÃ¢ gerekiyor",
+                       "Pool hashrate real: miner share\u0027leri artÄ±nca share_based=true olacak",
+                       "monero-ts WASM entegrasyonu: tam RingCT iÃ§in Electron main process\u0027e eklenecek (opsiyonel)",
+                       "Crypto uyumluluk testi (ADIM 3c): Azure SSH ile ovnex-wallet-cli address match â€” FAZ 5 SSH gelince yapÄ±lacak"
+                   ],
+    "instabox":  {
+                     "status":  "QUARANTINED - do not use",
+                     "note":  "Karantina geÃ§ti; appeal yapÄ±lmadÄ±. Daytona da kapalÄ±."
+                 },
+    "docs":  {
+                 "HANDOVER_LOG":  "C:/Ovnex_Blockhain/HANDOVER_LOG.md",
+                 "KNOWN_BURNED_ADDRESSES":  "C:/Ovnex_Blockhain/KNOWN_BURNED_ADDRESSES.md",
+                 "METRICS_DEFINITIONS":  "C:/Ovnex_Blockhain/METRICS_DEFINITIONS.md",
+                 "EXTENSION_THREAT_MODEL":  "C:/Ovnex_Blockhain/EXTENSION_THREAT_MODEL.md",
+                 "CROSS_CHAIN_ROADMAP":  "C:/Ovnex_Blockhain/CROSS_CHAIN_ROADMAP.md"
+             },
+    "logo":  {
+                 "extension":  "ovnex-browser-wallet/icons/icon16/48/128.png",
+                 "github":  "assets/ovnex_logo.png",
+                 "source":  "C:\\Ovnex_Blockhain\\ovnex_logo.jpeg (3000x3000 neon Saturn)",
+                 "web_assets":  "favicon.ico, icon-192.png, icon-512.png, apple-touch-icon.png, ovnex_logo.png",
+                 "desktop_ico":  "ovnex-desktop-wallet/assets/icon.ico + build/icon.ico (256,128,64,48,32,16px)"
+             },
+    "crypto_engine":  {
+                          "deps":  "js-sha3 (keccak256), native BigInt Ed25519",
+                          "reference_vector":  "address match TRUE, view_secret match TRUE",
+                          "file":  "ovnex-desktop-wallet/ovnex_crypto.js",
+                          "wallet_create_smoke_test":  "Alper wallet: Wt... 98 chars, 25 words, vault OK, restore round-trip OK"
+                      },
+    "desktop_wallet_v110":  {
+                                "sha256":  "AF069CC14B70463B748A8F6454BD48AB511C7C3C6E4500367A65C5CC4D0FEF28",
+                                "hostinger_v110":  "https://ovnex.io/downloads/OVNEX-Desktop-Wallet-Setup-v1.1.0.exe HTTP 200",
+                                "exe":  "OVNEX-Desktop-Wallet-Setup-v1.1.0.exe",
+                                "size_bytes":  70528889,
+                                "hostinger_v100":  "https://ovnex.io/downloads/OVNEX-Desktop-Wallet-Setup-v1.0.0.exe HTTP 200 (same file)",
+                                "github_release":  "https://github.com/ovnexblockhain/ovnex-protocol-ovnex-core-/releases/tag/v1.4.0"
+                            }
 }
