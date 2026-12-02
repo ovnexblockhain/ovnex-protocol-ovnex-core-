@@ -1,7 +1,7 @@
 {
-    "current_phase": "PHASE_FAZ14_CRYPTO_FIX_COMPLETE",
-    "last_updated": "2026-12-01T22:00:00Z",
-    "PHASE_STATUS": "Faz 14: Crypto module not available - Keccak-256 rewrite + async/await fix TAMAMLANDI",
+    "current_phase": "PHASE_FAZ15_FAZ5_IN_PROGRESS",
+    "last_updated": "2026-12-02T15:00:00Z",
+    "PHASE_STATUS": "Faz 15: Chrome E2E passed, links updated, Instabox node syncing, AlwaysData pending",
     "latest_commit": "5838a4a",
     "SUMMARY": "Desktop wallet .exe Hostinger+GitHub'a yÃ¼klendi. CI Windows+Linux build SUCCESS. GÃ¼venlik: test wallet silindi, KNOWN_BURNED_ADDRESSES.md oluÅŸturuldu.",
     "github_url": "https://github.com/ovnexblockhain/ovnex-protocol-ovnex-core-",
@@ -106,10 +106,10 @@
         "network_byte": "0x2C (44 decimal)"
     },
     "next_steps": [
-        "FAZ 5: Ubuntu 22.04 Mainnet Seed Node - kullanicidan yeni SSH bilgileri bekliyor",
-        "TEST 2 (Electron E2E): win-unpacked .exe ile Playwright testi (CI ortaminda)",
-        "TEST 3 (Chrome E2E): Chromium --load-extension ile Playwright testi (CI ortaminda)",
-        "ovnex.io wallet.html download linkleri v1.2.0 ile guncellenmeli",
+        "AlwaysData: Upload SSH public key to https://admin.alwaysdata.com/ssh/ then install ovnexd",
+        "Instabox: Wait for full sync (h=3937) then verify peer connections",
+        "Azure SSH: Intermittent connection issues - check if services still active via API",
+        "GitHub Actions: Trigger new workflow run to verify E2E test steps work",
         "Presale odeme otomasyonu: manual islem gerekiyor"
     ],
     "instabox": {
@@ -153,5 +153,68 @@
         "hostinger_url": "https://ovnex.io/downloads/OVNEX-Desktop-Wallet-Setup-v1.2.0.exe",
         "hostinger_http": "200",
         "github_release": "https://github.com/ovnexblockhain/ovnex-protocol-ovnex-core-/releases/tag/v1.5.0"
+    },
+    "chrome_extension_e2e": {
+        "tool": "Playwright @playwright/test v1.65.2",
+        "browser": "Chromium 1255 (chrome-win64, headless)",
+        "extension_id": "bkmiilbehggehdmeehjeaklfdmfijdim",
+        "address_generated": "WtTSHLfCzgQ9DFYWWvV9CfLCJcomLKCLB3Tu22ZuBgYc5jqpXWeF3NXYz8qsEyiZ9vXd9NnxdkFSeQ6ncmwXtxhi9A723ZJUrr",
+        "address_length_98": true,
+        "starts_wt": true,
+        "storage_key": "ovnex_vault_v2",
+        "vault_format_valid": true,
+        "vault_version": 3,
+        "console_errors": 0,
+        "result": "PASSED"
+    },
+    "web_links_updated": {
+        "index_html": "v1.1.0 -> v1.2.0 PATCHED on Hostinger",
+        "wallet_html": "v1.1.0 -> v1.2.0 PATCHED on Hostinger (3 occurrences)",
+        "verified_live": true
+    },
+    "github_actions_e2e": {
+        "added_steps": [
+            "Crypto engine full E2E test (Windows) - keccak vector + ref vector + async vault",
+            "Verify app.asar crypto module after build - asar extract + reference vector"
+        ],
+        "workflow": ".github/workflows/build-desktop-wallet.yml"
+    },
+    "machines": {
+        "azure": {
+            "host": "172.174.131.15",
+            "user": "azureuser",
+            "pem": "C:\\Ovnex_Blockhain\\ovnex_key.pem",
+            "role": "Ana Mainnet Seed Node",
+            "status": "ACTIVE, h=3937+",
+            "internet": true
+        },
+        "instabox": {
+            "host": "ssh.instabox.sh",
+            "port": 2222,
+            "user": "ibssh_xjnfvpbpzjsk3w3hpuaglc5hv4",
+            "role": "Secondary Seed Node (Docker)",
+            "status": "ovnex-node2 Docker container running, syncing h=401+ -> 3937",
+            "internet": true,
+            "rpc": "http://[2600:1f14:175c:6943:69e2::11e]:28081",
+            "disk": "/data 20GB"
+        },
+        "daytona": {
+            "host": "ssh.app.daytona.io",
+            "user": "9Lj8PeNA9Eqv9eFkw1LfDlsY6CHm4uu6",
+            "role": "Build/compile only (NO internet, isolated Docker container)",
+            "status": "NO INTERNET - unsuitable for seed node",
+            "internet": false,
+            "disk": "3GB overlay / 49GB sda1",
+            "cpu": "48-core AMD EPYC 9J45, 188GB RAM"
+        },
+        "alwaysdata": {
+            "host": "ssh-ovnex.alwaysdata.net",
+            "user": "ovnex",
+            "role": "Best candidate: permanent mainnet seed node (1.7T disk)",
+            "status": "PENDING - SSH public key upload required at admin.alwaysdata.com/ssh/",
+            "internet": true,
+            "disk": "1.7T / ~850GB free",
+            "cpu": "8-core"
+        }
     }
 }
