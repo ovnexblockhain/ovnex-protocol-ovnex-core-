@@ -6,11 +6,20 @@ const fs     = require('fs');
 const os     = require('os');
 
 // Local crypto engine — no binary dependency
-let crypto;
+// IMPORTANT: variable named 'ovnexCrypto' (not 'crypto') to avoid shadowing
+// Node.js built-in 'crypto' module and Electron's globalThis.crypto (WebCrypto).
+let ovnexCrypto;
+let _cryptoLoadError = null;
 try {
-  crypto = require('./ovnex_crypto');
+  ovnexCrypto = require('./ovnex_crypto');
+  if (typeof ovnexCrypto.generateWallet !== 'function') {
+    throw new Error('ovnex_crypto module loaded but generateWallet is missing');
+  }
 } catch (e) {
-  crypto = null;
+  ovnexCrypto = null;
+  _cryptoLoadError = e.message;
+  // Log the real error so it's visible in Electron DevTools / logs
+  console.error('[OVNEX] Failed to load ovnex_crypto:', e.message, '\n', e.stack || '');
 }
 
 let mainWindow = null;
@@ -70,31 +79,32 @@ function loadWalletFile(filePath) {
 // ── CREATE WALLET (pure local crypto, < 1 second) ────────────────────────────
 ipcMain.handle('create-wallet', async (_, walletName, password) => {
   try {
-    if (!crypto) return { ok: false, error: 'Crypto module not available. Please reinstall.' };
+    if (!ovnexCrypto) return { ok: false, error: 'Crypto module not available. Load error: ' + (_cryptoLoadError || 'unknown') + '. Please reinstall.' };
     if (!walletName || walletName.trim().length === 0)
       return { ok: false, error: 'Please enter a wallet name.' };
     if (!password || password.length < 8)
       return { ok: false, error: 'Password must be at least 8 characters.' };
 
-    const wallet = crypto.generateWallet();
+    const wallet = ovnexCrypto.generateWallet();
 
     // Build the wallet file object (seed & private keys encrypted)
     const sensitive = {
-      seed_hex:      crypto.toHex(wallet.seed32),
+      seed_hex:      ovnexCrypto.toHex(wallet.seed32),
       mnemonic:      wallet.mnemonic,
-      spend_secret:  crypto.toHex(wallet.spend_secret),
-      view_secret:   crypto.toHex(wallet.view_secret),
+      spend_secret:  ovnexCrypto.toHex(wallet.spend_secret),
+      view_secret:   ovnexCrypto.toHex(wallet.view_secret),
     };
-    const encryptedSensitive = crypto.encryptWallet(sensitive, password);
+    // encryptWallet is async — MUST await it
+    const encryptedSensitive = await ovnexCrypto.encryptWallet(sensitive, password);
 
     const fileData = {
       version:    2,
       name:       walletName.trim(),
       address:    wallet.address,
-      spend_public: crypto.toHex(wallet.spend_public),
-      view_public:  crypto.toHex(wallet.view_public),
+      spend_public: ovnexCrypto.toHex(wallet.spend_public),
+      view_public:  ovnexCrypto.toHex(wallet.view_public),
       created_at:   new Date().toISOString(),
-      encrypted:    encryptedSensitive,  // AES-256-GCM
+      encrypted:    encryptedSensitive,  // AES-256-GCM string
     };
 
     const filePath = walletFilePath(walletName.trim());
@@ -118,6 +128,7 @@ ipcMain.handle('create-wallet', async (_, walletName, password) => {
       filePath,
     };
   } catch (e) {
+    console.error('[OVNEX] create-wallet error:', e.message, e.stack);
     return { ok: false, error: e.message };
   }
 });
@@ -125,23 +136,24 @@ ipcMain.handle('create-wallet', async (_, walletName, password) => {
 // ── RESTORE WALLET from seed ──────────────────────────────────────────────────
 ipcMain.handle('restore-wallet', async (_, walletName, password, seedPhrase) => {
   try {
-    if (!crypto) return { ok: false, error: 'Crypto module not available.' };
-    const wallet = crypto.restoreFromMnemonic(seedPhrase);
+    if (!ovnexCrypto) return { ok: false, error: 'Crypto module not available.' };
+    const wallet = ovnexCrypto.restoreFromMnemonic(seedPhrase);
 
     const sensitive = {
-      seed_hex:     crypto.toHex(wallet.seed32),
+      seed_hex:     ovnexCrypto.toHex(wallet.seed32),
       mnemonic:     wallet.mnemonic,
-      spend_secret: crypto.toHex(wallet.spend_secret),
-      view_secret:  crypto.toHex(wallet.view_secret),
+      spend_secret: ovnexCrypto.toHex(wallet.spend_secret),
+      view_secret:  ovnexCrypto.toHex(wallet.view_secret),
     };
-    const encryptedSensitive = crypto.encryptWallet(sensitive, password || 'no-password');
+    // encryptWallet is async — MUST await it
+    const encryptedSensitive = await ovnexCrypto.encryptWallet(sensitive, password || 'no-password');
 
     const fileData = {
       version:      2,
       name:         (walletName || 'restored').trim(),
       address:      wallet.address,
-      spend_public: crypto.toHex(wallet.spend_public),
-      view_public:  crypto.toHex(wallet.view_public),
+      spend_public: ovnexCrypto.toHex(wallet.spend_public),
+      view_public:  ovnexCrypto.toHex(wallet.view_public),
       created_at:   new Date().toISOString(),
       restored:     true,
       encrypted:    encryptedSensitive,
@@ -159,6 +171,7 @@ ipcMain.handle('restore-wallet', async (_, walletName, password, seedPhrase) => 
 
     return { ok: true, address: wallet.address, filePath };
   } catch (e) {
+    console.error('[OVNEX] restore-wallet error:', e.message);
     return { ok: false, error: e.message };
   }
 });
@@ -177,10 +190,11 @@ ipcMain.handle('open-wallet-dialog', async () => {
 ipcMain.handle('unlock-wallet', async (_, filePath, password) => {
   try {
     if (!fs.existsSync(filePath)) return { ok: false, error: 'Wallet file not found.' };
+    if (!ovnexCrypto) return { ok: false, error: 'Crypto module not available.' };
     const fileData = loadWalletFile(filePath);
 
-    // Try to decrypt to verify password
-    const sensitive = crypto.decryptWallet(fileData.encrypted, password);
+    // Try to decrypt to verify password (encryptWallet/decryptWallet are async)
+    const sensitive = await ovnexCrypto.decryptWallet(fileData.encrypted, password);
 
     currentWalletData = {
       address:  fileData.address,
@@ -190,6 +204,7 @@ ipcMain.handle('unlock-wallet', async (_, filePath, password) => {
     };
     return { ok: true, address: fileData.address, name: fileData.name };
   } catch (e) {
+    console.error('[OVNEX] unlock-wallet error:', e.message);
     return { ok: false, error: 'Wrong password or corrupted wallet file.' };
   }
 });
@@ -279,9 +294,11 @@ ipcMain.handle('get-network-stats', async () => {
 // ── GET SEED (password-protected) ────────────────────────────────────────────
 ipcMain.handle('get-seed', async (_, password) => {
   if (!currentWalletData) return { ok: false, error: 'No wallet loaded.' };
+  if (!ovnexCrypto) return { ok: false, error: 'Crypto module not available.' };
   try {
     const fileData = loadWalletFile(currentWalletData.filePath);
-    const sensitive = crypto.decryptWallet(fileData.encrypted, password);
+    // decryptWallet is async — MUST await it
+    const sensitive = await ovnexCrypto.decryptWallet(fileData.encrypted, password);
     return {
       ok:           true,
       mnemonic:     sensitive.mnemonic,

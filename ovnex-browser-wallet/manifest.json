@@ -2,8 +2,8 @@
   "manifest_version": 3,
   "name": "OVNEX Wallet",
   "short_name": "OVNEX",
-  "version": "0.1.0",
-  "description": "OVNEX (OVNX) local key vault and address monitor. Beta v0.1 — keys never leave your browser.",
+  "version": "0.2.0",
+  "description": "OVNEX (OVNX) local key vault — real Ed25519 key derivation, Keccak-256, AES-256-GCM. Beta v0.2.",
   "icons": {
     "16":  "icons/icon16.png",
     "32":  "icons/icon32.png",
@@ -29,7 +29,6 @@
     "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://ovnex.io; font-src 'none';"
   },
   "background": {
-    "service_worker": "background.js",
-    "type": "module"
+    "service_worker": "background.js"
   }
 }

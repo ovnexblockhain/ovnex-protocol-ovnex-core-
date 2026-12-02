@@ -15,10 +15,8 @@
         <span class="logo-box">OX</span>
         <span class="logo-name">OVNEX</span>
       </div>
-      <span class="beta-badge">Beta v0.1</span>
+      <span class="beta-badge">Beta v0.2</span>
     </header>
-
-    <!-- VIEWS -->
 
     <!-- VIEW: Setup (first run) -->
     <div id="view-setup" class="view hidden">
@@ -26,16 +24,16 @@
         <h2>Create Your Vault</h2>
         <p class="note">Your keys are stored locally, encrypted with your password. They never leave your browser.</p>
         <label>Vault Password</label>
-        <input type="password" id="setup-password" placeholder="Enter a strong password" autocomplete="new-password"/>
+        <input type="password" id="setup-password" placeholder="Enter a strong password (min 8 chars)" autocomplete="new-password"/>
         <label>Confirm Password</label>
         <input type="password" id="setup-confirm" placeholder="Repeat password" autocomplete="new-password"/>
         <button id="btn-create-vault" class="btn-primary">Create Vault &amp; New Wallet</button>
         <div id="setup-error" class="error hidden"></div>
       </div>
       <div class="beta-notice">
-        ⚠️ <strong>Beta v0.1 — Local Key Vault &amp; Monitor</strong><br/>
-        Full RingCT transaction signing requires OVNEX Desktop Wallet or CLI.<br/>
-        This extension is for address monitoring and local key storage only.
+        ⚠️ <strong>Beta v0.2 — Full Local Key Vault</strong><br/>
+        Real Ed25519 key derivation &amp; Keccak-256 — 100% offline.<br/>
+        Full RingCT TX signing: use OVNEX Desktop Wallet.
       </div>
     </div>
 
@@ -93,15 +91,15 @@
           <div class="seed-warning">⚠️ Write these words offline. Never share them.</div>
           <div id="seed-words" class="seed-words"></div>
           <div class="seed-cli-note">
-            💡 To use this seed for real transactions, restore it in <strong>OVNEX Desktop Wallet</strong> or CLI.
+            💡 To use this seed for real transactions, restore it in <strong>OVNEX Desktop Wallet</strong>.
           </div>
         </div>
       </div>
 
-      <!-- Tx sending (opens Desktop Wallet) -->
+      <!-- Send (opens Desktop Wallet) -->
       <div class="card send-card">
         <div class="card-label">Send OVNX</div>
-        <p class="note">Full RingCT transaction signing is not available in the browser extension. Use OVNEX Desktop Wallet.</p>
+        <p class="note">Full RingCT TX signing requires OVNEX Desktop Wallet.</p>
         <a id="link-desktop" href="https://ovnex.io/wallet.html" target="_blank" class="btn-secondary">
           Download Desktop Wallet →
         </a>
@@ -125,6 +123,10 @@
     </div>
 
   </div>
-  <script src="popup.js" type="module"></script>
+
+  <!-- Load crypto engine FIRST (non-module, sets globalThis.OvnexCrypto) -->
+  <script src="ovnex_crypto.js"></script>
+  <!-- Then load UI controller (vanilla JS, no module import needed) -->
+  <script src="popup.js"></script>
 </body>
 </html>
