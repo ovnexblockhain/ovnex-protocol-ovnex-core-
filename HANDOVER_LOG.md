@@ -446,3 +446,69 @@ Kaldığı satır: stratum miner-count. Instabox mining abuse nedeniyle karantin
 - ADIM 3: faucet.html + faucet_claim.php (IP+adres rate-limit, data/faucet_claims/)
           admin.php: Faucet + Wallet Pool kartı eklendi
 - ADIM 4: Testler, git push
+
+
+---
+
+## FAZ 14 (CRYPTO FIX) OTURUMU — 2026-12-01 22:00 UTC
+
+### KÖK NEDEN ANALİZİ (3 ayrı hata)
+
+**HATA 1 — Keccak-256 implementasyonu yanlış:**
+- ovnex_crypto.js içindeki inline Keccak-256: _rot64() fonksiyonunda >>> 0 eksikti
+- JavaScript'te  x80000000 << 1 → negatif signed integer (-2147483648) verir
+- Bu unsigned 32-bit overflow state'i bozuyordu
+- keccak256(empty) = 6b2a9e... (yanlış), olması gereken: c5d246...
+- **Sonuç:** Tüm key derivation yanlış → address üretimi tamamen yanlış
+- **Düzeltme:** js-sha3 v0.9.3'ün unrolled Keccak-f kernel'i inline edildi (MIT lisanslı)
+- **Doğrulandı:** keccak256(empty) = c5d246... ✅, reference vector address ✅
+
+**HATA 2 — async/await eksikliği:**
+- main.js satır 88 ve 137: encryptWallet() ASYNC fonksiyon ama wait YOK
+- ileData.encrypted = Promise<string> → JSON.stringify ile {} yazıldı → vault bozuk
+- Unlock sırasında bozuk vault parse edilemiyordu
+- **Düzeltme:** Tüm encryptWallet/decryptWallet çağrılarına wait eklendi
+
+**HATA 3 — Değişken adı çakışması (silent failure):**
+- main.js satır 7: let crypto; — Node.js built-in crypto modülüyle aynı isim
+- ovnex_crypto.js içinde equire('crypto') çağrısı yanlış modülü yükleme riski
+- **Düzeltme:** let crypto → let ovnexCrypto, let _cryptoLoadError
+- Hata artık yutulmak yerine console.error ile loglanıyor
+
+**CHROME EXTENSION MV3 HATASI:**
+- Eski crypto_ovnx.js: deriveAddress() sahte (placeholder) adres üretiyordu → Wt... değil
+- Eski popup.js: import { ... } from './crypto_ovnx.js' ES module import — bazı popup kontextlerinde sorun
+- Eski manifest.json: "type": "module" service worker — CSP ile çakışabilir
+- **Düzeltme:** ovnex_crypto.js (tam Ed25519 + Keccak-256) extension'a kopyalandı
+- popup.js vanilla JS'e dönüştürüldü (import yok), popup.html <script src="ovnex_crypto.js"> → <script src="popup.js">
+
+### TESTLER
+
+| Test | Durum | Kanıt |
+|---|---|---|
+| keccak256(empty) vektör | ✅ PASS | c5d2460186f7233c... |
+| Reference vector address match | ✅ PASS | WtTSWhEYRkh...821Qd2KsEHn |
+| view_secret match | ✅ PASS | 30089d8f2c141e7... |
+| Vault encrypt/decrypt round-trip | ✅ PASS | mnemonic doğrulandı |
+| app.asar ovnex_crypto.js mevcut | ✅ PASS | 
+px asar list |
+| asar'dan extract — keccak OK | ✅ PASS | Node.js'den test edildi |
+| Chrome Extension CSP | ✅ PASS | 0 inline handler |
+| Hostinger EXE HTTP 200 | ✅ PASS | 77,167,725 bytes |
+| Hostinger ZIP HTTP 200 | ✅ PASS | 50,040 bytes |
+| GitHub push | ✅ PASS | commit 5838a4a |
+| GitHub Release v1.5.0 | ✅ PASS | releases/tag/v1.5.0 |
+
+### DOSYALAR (SHA256)
+
+| Dosya | SHA256 |
+|---|---|
+| OVNEX-Desktop-Wallet-Setup-v1.2.0.exe |  591D55C3E8AF9DD05941D2AEBA1EA72CCB988DF2F1D27CF408F15F89AC0AE18 |
+| ovnex-chrome-wallet-beta.zip (v0.2.0) | 1ED9634B97E157174A6DD9D641DFFE34A94BD167E60070C759A5BE8345347225 |
+
+### BEKLEYENLer
+- FAZ 5: Kullanıcıdan yeni Ubuntu 22.04 SSH bilgileri
+- Gerçek Electron .exe Playwright testi (CI ortamında)
+- Gerçek Chromium Extension Playwright testi (CI ortamında)
+- ovnex.io wallet.html download linki v1.2.0'a güncellenmeli
+
