@@ -1,0 +1,28 @@
+﻿set timeout 300
+
+# Kill wallet-rpc first
+exec pkill -f ovnex-wallet-rpc
+
+after 3000
+
+spawn /home/azureuser/ovnex/bin/ovnex-wallet-cli \
+    --daemon-address 127.0.0.1:28081 \
+    --wallet-file /home/azureuser/ovnex/wallet/founder_restored.wallet \
+    --password ovnex2026 \
+    --trusted-daemon
+
+expect -re "Error|>" 
+set buf $expect_out(buffer)
+if {[string match "*Error*" $buf]} {
+    puts "ERROR OPENING WALLET: $buf"
+    exit 1
+}
+
+send "refresh\r"
+expect -timeout 180 ">"
+send "balance\r"
+expect -timeout 30 ">"
+set out $expect_out(buffer)
+puts "OUTPUT: $out"
+send "exit\r"
+expect eof

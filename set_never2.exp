@@ -1,0 +1,80 @@
+﻿set timeout 300
+
+spawn /home/azureuser/ovnex/bin/ovnex-wallet-cli \
+    --daemon-address 127.0.0.1:28081 \
+    --wallet-file /home/azureuser/ovnex/wallet/founder_v5.wallet \
+    --password simple \
+    --trusted-daemon
+
+expect "Starting refresh"
+
+# Password for key image (may appear during refresh)
+expect {
+    "Enter password" {
+        puts "GOT_ENTER_PASSWORD"
+        send "simple\r"
+    }
+    "Refresh done" { puts "REFRESH_WITHOUT_ENTER_PASSWORD"; exp_continue }
+}
+
+# Wait for refresh done
+expect -timeout 300 "Refresh done"
+puts "REFRESH_DONE"
+
+# Wait for prompt - ignore "Password needed" lines
+expect {
+    "Wallet password" {
+        puts "GOT_WALLET_PASSWORD_PROMPT_BEFORE_CMD"
+        send "simple\r"
+        expect ">"
+    }
+    ">" { }
+    timeout { puts "TIMEOUT_AFTER_REFRESH" }
+}
+
+# set ask-password never
+send "set ask-password never\r"
+expect {
+    "Wallet password" {
+        puts "GOT_WALLET_PASSWORD_FOR_SET"
+        send "simple\r"
+        expect ">"
+    }
+    ">" { puts "SET_DONE_NO_PROMPT" }
+    timeout { puts "TIMEOUT_SET" }
+}
+puts "SET_DONE"
+
+# save
+send "save\r"
+expect ">"
+puts "SAVED"
+
+# Balance
+send "balance\r"
+expect ">"
+
+# Transfer
+send "transfer WtUXoHBmWj82uyADrpnpee8wCG9CqGyef6UyJwo9gFq4RRGBbcgduaPLv2SoqA241giXmCeJ4xFX3NNXYr9cQdSZ31ZBG4pXPVi 100\r"
+
+expect {
+    -re "password|Password" {
+        puts "TRANSFER_NEEDS_PASSWORD"
+        send "simple\r"
+        exp_continue
+    }
+    -re "Confirm|Is this" {
+        send "yes\r"
+        expect ">"
+        puts "TRANSFER_CONFIRMED"
+    }
+    -re "Error|error|not enough" {
+        set buf $expect_out(buffer)
+        puts "TRANSFER_ERROR: $buf"
+    }
+    ">" { puts "TRANSFER_PROMPT" }
+}
+
+puts "DONE"
+send "exit\r"
+expect eof

@@ -1,0 +1,15 @@
+{
+  "name": "ovnex-desktop-wallet",
+  "version": "1.1.0",
+  "description": "OVNEX Desktop Wallet",
+  "main": "main.js",
+  "author": "OVNEX Protocol <info@ovnex.io>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ovnexblockhain/ovnex-protocol-ovnex-core-.git"
+  },
+  "dependencies": {
+    "js-sha3": "^0.9.3"
+  }
+}

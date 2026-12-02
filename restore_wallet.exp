@@ -1,0 +1,29 @@
+﻿#!/usr/bin/expect -f
+set timeout 120
+set wallet_path "/home/azureuser/ovnex/wallet/founder_v2.wallet"
+set password "ovnex2026"
+set seed "citadel cavernous sample gnaw morsel onslaught pitched pencil jeans nerves basin jobs macro cunning betting pledge leisure siren zero vessel kettle joking reduce rejoices betting"
+
+spawn /home/azureuser/ovnex/bin/ovnex-wallet-cli \
+    --daemon-address 127.0.0.1:28081 \
+    --restore-deterministic-wallet \
+    --generate-new-wallet $wallet_path \
+    --trusted-daemon
+
+expect "password:"
+send "$password\r"
+expect "password:"
+send "$password\r"
+expect "mnemonic"
+send "$seed\r"
+expect "height"
+send "0\r"
+expect ">"
+send "refresh\r"
+expect ">" { }
+after 30000
+expect ">"
+send "balance\r"
+expect ">"
+send "exit\r"
+expect eof

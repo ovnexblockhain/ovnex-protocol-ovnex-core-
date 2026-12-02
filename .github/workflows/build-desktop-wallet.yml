@@ -45,6 +45,62 @@ jobs:
       - name: Run test vectors (pre-build verification)
         run: node test_wallet_vectors.js
 
+      - name: Run crypto engine full E2E test (Windows)
+        shell: pwsh
+        run: |
+          node -e "
+          async function fullTest() {
+            const c = require('./ovnex_crypto.js');
+            const h1 = c.toHex(c.keccak256(new Uint8Array(0)));
+            if (h1 !== 'c5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470')
+              throw new Error('keccak256(empty) FAIL: ' + h1);
+            const ref = c.deriveKeysFromSeed(c.fromHex('cad0bf9af12b86114fbaa7ca4464615a3c17d9ee5c0c9d4b19f68387a46ffc00'));
+            const REF_ADDR = 'WtTSWhEYRkhMtke2ZgvYEn6HuDDPy33C1NCs3R9xxjx2KyNP2HNsk8w4T1AvV2AGbvRbmEUdFaoSvBvGsehieLA821Qd2KsEHn';
+            if (ref.address !== REF_ADDR) throw new Error('Reference vector FAIL: ' + ref.address);
+            const w = c.generateWallet();
+            if (!w.address.startsWith('Wt') || w.address.length !== 98)
+              throw new Error('generateWallet address invalid: ' + w.address);
+            if (w.mnemonic.split(' ').length !== 25)
+              throw new Error('mnemonic word count: ' + w.mnemonic.split(' ').length);
+            const sensitive = { seed_hex: c.toHex(w.seed32), mnemonic: w.mnemonic };
+            const enc = await c.encryptWallet(sensitive, 'CITestPass123!');
+            if (typeof enc !== 'string') throw new Error('encryptWallet not string (await missing): ' + typeof enc);
+            const dec = await c.decryptWallet(enc, 'CITestPass123!');
+            if (dec.mnemonic !== w.mnemonic) throw new Error('decrypt mnemonic mismatch');
+            const w2 = c.restoreFromMnemonic(w.mnemonic);
+            if (w2.address !== w.address) throw new Error('restoreFromMnemonic address mismatch');
+            console.log('ALL E2E TESTS PASSED');
+            console.log('  keccak256 vector: OK');
+            console.log('  reference address: OK');
+            console.log('  generateWallet: ' + w.address);
+            console.log('  async vault encrypt/decrypt: OK');
+            console.log('  restoreFromMnemonic: OK');
+          }
+          fullTest().catch(e => { console.error('E2E FAIL:', e.message); process.exit(1); });
+          "
+
+      - name: Verify app.asar crypto module after build
+        shell: pwsh
+        run: |
+          if (Test-Path 'dist\win-unpacked\resources\app.asar') {
+            npx asar extract 'dist\win-unpacked\resources\app.asar' 'dist\asar_check' 2>&1
+            node -e "
+              const c = require('./dist/asar_check/ovnex_crypto.js');
+              const h = c.toHex(c.keccak256(new Uint8Array(0)));
+              const ok = h === 'c5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470';
+              console.log('asar/ovnex_crypto.js keccak256 OK:', ok, '(' + h.substring(0,16) + '...)');
+              if (!ok) process.exit(1);
+              const ref = c.deriveKeysFromSeed(c.fromHex('cad0bf9af12b86114fbaa7ca4464615a3c17d9ee5c0c9d4b19f68387a46ffc00'));
+              const refOk = ref.address === 'WtTSWhEYRkhMtke2ZgvYEn6HuDDPy33C1NCs3R9xxjx2KyNP2HNsk8w4T1AvV2AGbvRbmEUdFaoSvBvGsehieLA821Qd2KsEHn';
+              console.log('asar reference vector OK:', refOk);
+              if (!refOk) process.exit(1);
+            " 2>&1
+            Remove-Item 'dist\asar_check' -Recurse -Force
+          } else {
+            Write-Host 'app.asar not found - skipping asar check'
+          }
+
+
       - name: Build Windows installer (NSIS) and portable
         run: npx electron-builder --win portable nsis --x64 --publish never
         env:

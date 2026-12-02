@@ -1,0 +1,51 @@
+﻿set timeout 300
+
+# Remove old wallet
+file delete -force /home/azureuser/ovnex/wallet/founder_v4.wallet
+file delete -force /home/azureuser/ovnex/wallet/founder_v4.wallet.keys
+
+spawn /home/azureuser/ovnex/bin/ovnex-wallet-cli \
+    --daemon-address 127.0.0.1:28081 \
+    --restore-deterministic-wallet \
+    --generate-new-wallet /home/azureuser/ovnex/wallet/founder_v4.wallet \
+    --trusted-daemon
+
+# Step 1: Seed
+expect "Electrum seed"
+send "citadel cavernous sample gnaw morsel onslaught pitched pencil jeans nerves basin jobs macro cunning betting pledge leisure siren zero vessel kettle joking reduce rejoices betting\r"
+
+# Step 2: Password
+expect "password"
+send "simple\r"
+
+# Step 3: Confirm password
+expect "password"
+send "simple\r"
+
+# Step 4: Restore height
+expect "height"
+send "0\r"
+
+# Wait for prompt
+expect ">"
+puts "WALLET_OPENED"
+
+# Refresh
+send "refresh\r"
+expect -timeout 300 ">"
+puts "REFRESH_DONE"
+
+# Balance
+send "balance\r"
+expect ">"
+puts "BALANCE_SHOWN"
+
+# Spend key
+send "spendkey\r"
+expect "password"
+send "simple\r"
+expect ">"
+puts "SPENDKEY_SHOWN"
+
+send "exit\r"
+expect eof

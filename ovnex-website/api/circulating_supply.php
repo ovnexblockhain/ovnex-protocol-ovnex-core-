@@ -22,12 +22,26 @@ if (!$d) {
 
 // Öncelik 1: already_generated_coins (atomik birim, 1e8'e böl)
 // Bu değer ovnexd get_info'dan gelir: toplam basılmış coin = genesis + mined
-if (isset($d['already_generated_coins']) && $d['already_generated_coins'] > 0) {
+// NOT: Zephyr fork'unda bu değer genesis premine ile başlar (3M = 300000000000000 atomic)
+// ve blok ödülleri ayrı hesaplanır. Genesis değerinin üstünde ise gerçek minted.
+if (isset($d['already_generated_coins']) && (float)$d['already_generated_coins'] > 0) {
     $atomic = (float)$d['already_generated_coins'];
     $ovnx   = $atomic / 1e8;
     // Makul aralık kontrolü: 3M (genesis) ile 100M (max supply) arasında olmalı
     if ($ovnx >= 3000000.0 && $ovnx <= 100000000.0) {
-        echo number_format($ovnx, 2, '.', '');
+        // Eğer genesis değerinden fazlaysa (mined blocks var)
+        // ya da height bilgisi varsa blok ödülü ekle
+        $height = (int)($d['height'] ?? 0);
+        if ($ovnx == 3000000.0 && $height > 0) {
+            // Zephyr fork: already_generated_coins genesis sabiti;
+            // gerçek toplam = genesis + height * block_reward_per_block
+            // block_reward_ovnx stats.json'da var
+            $blk_reward = (float)($d['block_reward_ovnx'] ?? 4.75);
+            $total = $ovnx + ($height * $blk_reward);
+            echo number_format(min($total, 100000000.0), 2, '.', '');
+        } else {
+            echo number_format($ovnx, 2, '.', '');
+        }
         exit;
     }
 }

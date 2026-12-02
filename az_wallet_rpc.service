@@ -1,0 +1,15 @@
+[Unit]
+Description=OVNEX Founder Wallet RPC v1.2.2
+After=ovnex-node1.service
+Wants=ovnex-node1.service
+
+[Service]
+User=azureuser
+Environment=LD_LIBRARY_PATH=/home/azureuser/ovnex/lib
+ExecStartPre=/bin/sleep 8
+ExecStart=/bin/sh -c 'PASS=$(cat /home/azureuser/ovnex/.wallet_pass); exec /home/azureuser/ovnex/bin/ovnex-wallet-rpc --wallet-file /home/azureuser/ovnex/wallet/founder_v5.wallet --password "$PASS" --rpc-bind-port 28083 --rpc-bind-ip 127.0.0.1 --daemon-address 127.0.0.1:28081 --trusted-daemon --disable-rpc-login --log-level 0'
+Restart=always
+RestartSec=15
+
+[Install]
+WantedBy=multi-user.target

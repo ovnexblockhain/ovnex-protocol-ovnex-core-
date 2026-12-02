@@ -1,0 +1,17 @@
+﻿set timeout 180
+spawn /home/azureuser/ovnex/bin/ovnex-wallet-cli --daemon-address 127.0.0.1:28081 --restore-deterministic-wallet --generate-new-wallet /home/azureuser/ovnex/wallet/founder_v3.wallet --trusted-daemon
+expect -re "seed:|Electrum seed"
+send "citadel cavernous sample gnaw morsel onslaught pitched pencil jeans nerves basin jobs macro cunning betting pledge leisure siren zero vessel kettle joking reduce rejoices betting\r"
+expect -re "password:|Enter password"
+send "ovnex2026\r"
+expect -re "password:|confirm"
+send "ovnex2026\r"
+expect -re "height:|restore from"
+send "0\r"
+expect ">"
+send "refresh\r"
+expect -timeout 120 ">"
+send "balance\r"
+expect ">"
+send "exit\r"
+expect eof

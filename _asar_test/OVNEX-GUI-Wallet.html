@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>OVNEX Desktop Wallet v1.0</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+    :root { --cyan:#00f5ff; --purple:#bf00ff; --green:#00ff88; --bg:#04060f; --card:#080d1a; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:#e2e8f0; font-family:'Inter',sans-serif; min-height:100vh; overflow-x:hidden; }
+    body::before { content:''; position:fixed; inset:0; background-image:linear-gradient(rgba(0,245,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,245,255,0.03) 1px,transparent 1px); background-size:50px 50px; pointer-events:none; z-index:0; }
+    .orbitron { font-family:'Orbitron',sans-serif; }
+    .mono { font-family:'JetBrains Mono',monospace; }
+    .glow-cyan { text-shadow:0 0 20px rgba(0,245,255,0.8),0 0 40px rgba(0,245,255,0.4); }
+    .glow-green { text-shadow:0 0 20px rgba(0,255,136,0.8),0 0 40px rgba(0,255,136,0.4); }
+    .card { background:var(--card); border:1px solid rgba(0,245,255,0.15); border-radius:16px; }
+    .card:hover { border-color:rgba(0,245,255,0.3); }
+    .tab-btn { transition:all 0.2s; border-bottom:2px solid transparent; padding:12px 20px; font-family:'Orbitron',sans-serif; font-size:11px; font-weight:700; letter-spacing:0.1em; color:#64748b; cursor:pointer; white-space:nowrap; }
+    .tab-btn.active { color:#00f5ff; border-bottom-color:#00f5ff; text-shadow:0 0 10px rgba(0,245,255,0.5); }
+    .tab-btn:hover:not(.active) { color:#94a3b8; }
+    .tab-panel { display:none; }
+    .tab-panel.active { display:block; }
+    input, select, textarea { background:rgba(0,245,255,0.05); border:1px solid rgba(0,245,255,0.25); border-radius:10px; color:#e2e8f0; padding:12px 16px; font-family:'JetBrains Mono',monospace; font-size:13px; outline:none; transition:border 0.2s; width:100%; }
+    input:focus, select:focus, textarea:focus { border-color:rgba(0,245,255,0.7); box-shadow:0 0 15px rgba(0,245,255,0.1); }
+    .btn { font-family:'Orbitron',sans-serif; font-weight:700; font-size:12px; letter-spacing:0.1em; padding:14px 24px; border-radius:10px; cursor:pointer; transition:all 0.2s; border:none; }
+    .btn-cyan { background:linear-gradient(135deg,rgba(0,245,255,0.2),rgba(191,0,255,0.2)); border:1px solid rgba(0,245,255,0.5); color:#00f5ff; }
+    .btn-cyan:hover { box-shadow:0 0 25px rgba(0,245,255,0.4); transform:translateY(-1px); }
+    .btn-green { background:linear-gradient(135deg,rgba(0,255,136,0.2),rgba(0,245,255,0.1)); border:1px solid rgba(0,255,136,0.5); color:#00ff88; }
+    .btn-green:hover { box-shadow:0 0 25px rgba(0,255,136,0.4); }
+    .btn-red { background:rgba(239,68,68,0.15); border:1px solid rgba(239,68,68,0.5); color:#f87171; }
+    .btn-red:hover { box-shadow:0 0 20px rgba(239,68,68,0.3); }
+    .stat-box { background:rgba(0,245,255,0.04); border:1px solid rgba(0,245,255,0.12); border-radius:12px; padding:16px; text-align:center; }
+    .stat-val { font-family:'Orbitron',sans-serif; font-size:20px; font-weight:900; color:#00f5ff; }
+    .stat-lbl { font-size:10px; color:#64748b; letter-spacing:0.1em; text-transform:uppercase; margin-top:4px; }
+    .log-box { background:rgba(0,0,0,0.6); border:1px solid rgba(0,245,255,0.1); border-radius:10px; padding:12px; height:200px; overflow-y:auto; font-family:'JetBrains Mono',monospace; font-size:11px; color:#64748b; }
+    .log-box .info { color:#00f5ff; }
+    .log-box .ok   { color:#00ff88; }
+    .log-box .warn { color:#fbbf24; }
+    .log-box .err  { color:#f87171; }
+    .hash-box { background:rgba(0,0,0,0.5); border:1px solid rgba(0,245,255,0.1); border-radius:8px; padding:10px 14px; font-family:'JetBrains Mono',monospace; font-size:11px; color:#00f5ff; word-break:break-all; cursor:pointer; }
+    .hash-box:hover { border-color:rgba(0,245,255,0.4); }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+    .blink { animation:pulse 1.5s infinite; }
+    @keyframes spin { to{transform:rotate(360deg)} }
+    .spin { animation:spin 1s linear infinite; display:inline-block; }
+    .slider { -webkit-appearance:none; height:6px; background:rgba(0,245,255,0.2); outline:none; border:none; border-radius:3px; }
+    .slider::-webkit-slider-thumb { -webkit-appearance:none; width:18px; height:18px; border-radius:50%; background:#00f5ff; cursor:pointer; box-shadow:0 0 10px rgba(0,245,255,0.5); }
+    .progress-bar { height:8px; border-radius:4px; background:rgba(0,245,255,0.1); overflow:hidden; }
+    .progress-fill { height:100%; background:linear-gradient(90deg,#00f5ff,#bf00ff); transition:width 0.5s; }
+    .sep { height:1px; background:linear-gradient(90deg,transparent,rgba(0,245,255,0.3),rgba(191,0,255,0.3),transparent); margin:20px 0; }
+    .modal-bg { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.85); z-index:100; align-items:center; justify-content:center; }
+    .modal-bg.open { display:flex; }
+    .modal { background:#0c1226; border:1px solid rgba(0,245,255,0.3); border-radius:16px; padding:28px; max-width:520px; width:90%; }
+    select option { background:#0c1226; color:#e2e8f0; }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="relative z-10 border-b border-cyan-400/10 px-6 py-4 flex items-center justify-between" style="background:rgba(4,6,15,0.95)">
+  <div class="flex items-center gap-3">
+    <div class="w-9 h-9 rounded-lg flex items-center justify-center border border-cyan-400/40 bg-cyan-400/10">
+      <span class="orbitron font-black text-cyan-400 text-sm">OX</span>
+    </div>
+    <div>
+      <div class="orbitron font-black text-white text-base tracking-widest">OVNEX</div>
+      <div class="text-xs text-slate-500 mono">Desktop Wallet v1.0</div>
+    </div>
+  </div>
+  <div class="flex items-center gap-4">
+    <div id="connDot" class="flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-orange-400 blink" id="connLight"></span>
+      <span class="text-xs text-orange-400 mono" id="connLabel">Connecting...</span>
+    </div>
+    <a href="https://ovnex.io" target="_blank" class="text-xs text-slate-500 hover:text-cyan-400 mono transition-colors">ovnex.io ↗</a>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="relative z-10 border-b border-cyan-400/10 px-6 flex gap-0 overflow-x-auto" style="background:rgba(4,6,15,0.9)">
+  <button class="tab-btn active" onclick="switchTab('dashboard')">📊 DASHBOARD</button>
+  <button class="tab-btn" onclick="switchTab('wallet')">💎 WALLET</button>
+  <button class="tab-btn" onclick="switchTab('miner')">⛏ 1-CLICK MINER</button>
+  <button class="tab-btn" onclick="switchTab('network')">🌐 NETWORK</button>
+  <button class="tab-btn" onclick="switchTab('buy')">💱 BUY / BRIDGE</button>
+</div>
+
+<div class="relative z-10 p-6" style="max-width:1100px; margin:0 auto;">
+
+  <!-- ===================== DASHBOARD ===================== -->
+  <div id="tab-dashboard" class="tab-panel active">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+      <div class="stat-box">
+        <div class="stat-val" id="dash-balance">—</div>
+        <div class="stat-lbl">Wallet Balance (OVNX)</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" style="color:#00ff88" id="dash-height">—</div>
+        <div class="stat-lbl">Chain Height</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" style="color:#bf00ff" id="dash-hr">—</div>
+        <div class="stat-lbl">Network H/s</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" style="color:#fbbf24" id="dash-miners">—</div>
+        <div class="stat-lbl">Pool Miners Online</div>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-5">
+      <div class="card p-5">
+        <div class="orbitron font-bold text-white text-sm mb-4">YOUR WALLET</div>
+        <div class="text-xs text-slate-500 mb-1">Address</div>
+        <div class="hash-box mb-3" id="dash-addr" onclick="copyText(this.textContent)">Not connected — open Wallet tab</div>
+        <div class="flex gap-3">
+          <button class="btn btn-cyan flex-1" onclick="switchTab('wallet')">MANAGE WALLET</button>
+          <button class="btn btn-green flex-1" onclick="switchTab('miner')">START MINING</button>
+        </div>
+      </div>
+      <div class="card p-5">
+        <div class="orbitron font-bold text-white text-sm mb-4">QUICK ACTIONS</div>
+        <div class="space-y-2">
+          <button class="btn btn-cyan w-full text-left px-4" onclick="switchTab('wallet'); document.getElementById('wSendAmount').focus()">➤ SEND OVNX</button>
+          <button class="btn btn-cyan w-full text-left px-4" onclick="switchTab('wallet'); showReceive()">➤ RECEIVE OVNX</button>
+          <button class="btn btn-cyan w-full text-left px-4" onclick="switchTab('network')">➤ VIEW BLOCKCHAIN</button>
+          <button class="btn btn-cyan w-full text-left px-4" onclick="window.open('https://ovnex.io/presale.html','_blank')">➤ BUY OVNX (PRESALE)</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card p-5 mt-5">
+      <div class="orbitron font-bold text-white text-sm mb-3">RECENT BLOCKS</div>
+      <div class="overflow-x-auto">
+        <table style="width:100%;border-collapse:collapse">
+          <thead>
+            <tr style="border-bottom:1px solid rgba(0,245,255,0.1)">
+              <th class="mono text-left py-2 px-3 text-xs text-slate-500">HEIGHT</th>
+              <th class="mono text-left py-2 px-3 text-xs text-slate-500">HASH</th>
+              <th class="mono text-left py-2 px-3 text-xs text-slate-500">REWARD</th>
+              <th class="mono text-left py-2 px-3 text-xs text-slate-500">AGO</th>
+            </tr>
+          </thead>
+          <tbody id="dash-blocks"><tr><td colspan="4" class="text-center text-slate-500 py-6 mono text-xs">Loading...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== WALLET ===================== -->
+  <div id="tab-wallet" class="tab-panel">
+    <div class="grid md:grid-cols-2 gap-5 mb-5">
+      <!-- Create / Open Wallet -->
+      <div class="card p-5">
+        <div class="orbitron font-bold text-white text-sm mb-4">OPEN / CREATE WALLET</div>
+        <div class="mb-3">
+          <label class="text-xs text-slate-400 block mb-1">Wallet RPC endpoint</label>
+          <input id="rpcEndpoint" value="http://127.0.0.1:28083" placeholder="http://127.0.0.1:28083"/>
+        </div>
+        <div class="mb-3">
+          <label class="text-xs text-slate-400 block mb-1">25-word mnemonic seed (for restore)</label>
+          <textarea id="walletSeed" rows="3" placeholder="Enter your 25-word seed to restore..."></textarea>
+        </div>
+        <div class="flex gap-2">
+          <button class="btn btn-green flex-1" onclick="connectRPC()">CONNECT RPC</button>
+          <button class="btn btn-cyan flex-1" onclick="restoreFromSeed()">RESTORE SEED</button>
+        </div>
+        <div id="walletStatus" class="text-xs text-slate-500 mt-3 mono"></div>
+      </div>
+
+      <!-- Balance & Address -->
+      <div class="card p-5">
+        <div class="orbitron font-bold text-white text-sm mb-4">BALANCE & ADDRESS</div>
+        <div class="stat-box mb-3">
+          <div class="stat-val text-3xl" id="wallet-balance">—</div>
+          <div class="stat-lbl">Total Balance</div>
+        </div>
+        <div class="stat-box mb-3">
+          <div style="font-family:'Orbitron',sans-serif;font-size:18px;font-weight:900;color:#00ff88" id="wallet-unlocked">—</div>
+          <div class="stat-lbl">Unlocked Balance</div>
+        </div>
+        <div class="text-xs text-slate-500 mb-1">Your OVNX Address</div>
+        <div class="hash-box" id="wallet-addr" onclick="copyText(this.textContent)">—</div>
+        <button class="btn btn-cyan w-full mt-3" onclick="refreshBalance()">REFRESH BALANCE</button>
+      </div>
+    </div>
+
+    <!-- Send -->
+    <div class="card p-5 mb-5">
+      <div class="orbitron font-bold text-white text-sm mb-4">SEND OVNX</div>
+      <div class="grid md:grid-cols-3 gap-3">
+        <div class="md:col-span-2">
+          <label class="text-xs text-slate-400 block mb-1">Recipient Address</label>
+          <input id="wSendAddr" placeholder="WtTS... OVNX address"/>
+        </div>
+        <div>
+          <label class="text-xs text-slate-400 block mb-1">Amount (OVNX)</label>
+          <input id="wSendAmount" type="number" placeholder="10.0" step="0.0001"/>
+        </div>
+      </div>
+      <div class="mt-3 flex gap-3 items-center">
+        <button class="btn btn-cyan" onclick="sendOVNX()">SEND ➤</button>
+        <span class="text-xs text-slate-500 mono">Network fee: ~0.0001 OVNX</span>
+      </div>
+      <div id="sendStatus" class="mt-3 text-xs mono text-slate-500"></div>
+    </div>
+
+    <!-- Receive -->
+    <div class="card p-5" id="receivePanel">
+      <div class="orbitron font-bold text-white text-sm mb-4">RECEIVE OVNX</div>
+      <div class="text-xs text-slate-400 mb-2">Share your address to receive OVNX:</div>
+      <div class="hash-box mb-3" id="receiveAddr" onclick="copyText(this.textContent)">Open wallet to see your address</div>
+      <div class="text-xs text-slate-500">Click address to copy. OVNEX is privacy-preserving — each payment uses a unique stealth address.</div>
+    </div>
+  </div>
+
+  <!-- ===================== 1-CLICK MINER ===================== -->
+  <div id="tab-miner" class="tab-panel">
+    <div class="grid md:grid-cols-2 gap-5 mb-5">
+      <div class="card p-5">
+        <div class="orbitron font-bold text-white text-sm mb-4">MINING CONFIGURATION</div>
+        <div class="mb-3">
+          <label class="text-xs text-slate-400 block mb-1">Mining Pool</label>
+          <input id="mPoolUrl" value="172.174.131.15:3333" placeholder="pool:port"/>
+        </div>
+        <div class="mb-3">
+          <label class="text-xs text-slate-400 block mb-1">Your Wallet Address (rewards go here)</label>
+          <input id="mWalletAddr" placeholder="WtTS... your address"/>
+        </div>
+        <div class="mb-3">
+          <label class="text-xs text-slate-400 block mb-1">Worker Name</label>
+          <input id="mWorkerName" value="my-pc-1" placeholder="worker-1"/>
+        </div>
+        <div class="mb-4">
+          <label class="text-xs text-slate-400 block mb-2">CPU Threads: <span id="threadCount" class="text-cyan-400">4</span></label>
+          <input type="range" class="slider w-full" id="mThreads" min="1" max="64" value="4" oninput="document.getElementById('threadCount').textContent=this.value"/>
+        </div>
+        <div class="flex gap-3">
+          <button class="btn btn-green flex-1" id="startMineBtn" onclick="toggleMining()">▶ START MINING</button>
+          <button class="btn btn-cyan flex-1" onclick="genXMRigConfig()">EXPORT XMRIG CONFIG</button>
+        </div>
+      </div>
+      <div class="card p-5">
+        <div class="orbitron font-bold text-white text-sm mb-4">LIVE HASHRATE</div>
+        <div class="stat-box mb-4">
+          <div class="stat-val text-3xl" id="mHashrate" style="color:#00ff88">0 H/s</div>
+          <div class="stat-lbl">Current Hashrate</div>
+        </div>
+        <div class="grid grid-cols-2 gap-3 mb-4">
+          <div class="stat-box">
+            <div style="font-family:'Orbitron',sans-serif;font-size:18px;font-weight:900;color:#fbbf24" id="mShares">0</div>
+            <div class="stat-lbl">Shares Found</div>
+          </div>
+          <div class="stat-box">
+            <div style="font-family:'Orbitron',sans-serif;font-size:18px;font-weight:900;color:#bf00ff" id="mBlocks">0</div>
+            <div class="stat-lbl">Blocks Found</div>
+          </div>
+        </div>
+        <div class="stat-box">
+          <div style="font-family:'Orbitron',sans-serif;font-size:14px;font-weight:700;color:#00ff88" id="mPoolHr">—</div>
+          <div class="stat-lbl">Pool Total Hashrate</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card p-5">
+      <div class="orbitron font-bold text-white text-sm mb-3">MINING LOG</div>
+      <div class="log-box" id="mineLog">
+        <div class="text-slate-500">Mining not started. Click START MINING to begin.</div>
+      </div>
+      <div class="sep"></div>
+      <div class="orbitron font-bold text-white text-sm mb-3">QUICK START — XMRig</div>
+      <p class="text-slate-400 text-xs mb-3">If you prefer XMRig, download it from <a href="https://xmrig.com/download" target="_blank" class="text-cyan-400">xmrig.com</a> and use this config:</p>
+      <div class="hash-box text-xs" id="xmrigConfigDisplay" style="height:auto;min-height:60px"></div>
+    </div>
+  </div>
+
+  <!-- ===================== NETWORK ===================== -->
+  <div id="tab-network" class="tab-panel">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-5">
+      <div class="stat-box">
+        <div class="stat-val" id="net-height">—</div>
+        <div class="stat-lbl">Block Height</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" style="color:#bf00ff" id="net-diff">—</div>
+        <div class="stat-lbl">Difficulty</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" style="color:#00ff88" id="net-hr">—</div>
+        <div class="stat-lbl">Hashrate</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" style="color:#fbbf24" id="net-supply">—</div>
+        <div class="stat-lbl">Circulating Supply</div>
+      </div>
+    </div>
+
+    <div class="card p-5 mb-5">
+      <div class="orbitron font-bold text-white text-sm mb-3">BLOCK LOOKUP</div>
+      <div class="flex gap-3">
+        <input id="netSearchInput" placeholder="Block height (0, 1, 10...) or block hash" class="flex-1"/>
+        <button class="btn btn-cyan" onclick="netSearch()">SEARCH</button>
+      </div>
+      <div id="netSearchResult" class="mt-4 text-sm text-slate-400"></div>
+    </div>
+
+    <div class="card p-5">
+      <div class="orbitron font-bold text-white text-sm mb-3">LATEST BLOCKS</div>
+      <div class="overflow-x-auto">
+        <table style="width:100%;border-collapse:collapse">
+          <thead>
+            <tr style="border-bottom:1px solid rgba(0,245,255,0.1)">
+              <th class="mono text-left py-2 px-3 text-xs text-slate-500">HEIGHT</th>
+              <th class="mono text-left py-2 px-3 text-xs text-slate-500">HASH</th>
+              <th class="mono text-left py-2 px-3 text-xs text-slate-500">REWARD</th>
+              <th class="mono text-left py-2 px-3 text-xs text-slate-500">DIFF</th>
+              <th class="mono text-left py-2 px-3 text-xs text-slate-500">AGO</th>
+            </tr>
+          </thead>
+          <tbody id="net-blocks"><tr><td colspan="5" class="text-center text-slate-500 py-6 mono text-xs">Loading blocks...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== BUY / BRIDGE ===================== -->
+  <div id="tab-buy" class="tab-panel">
+    <div class="grid md:grid-cols-2 gap-5">
+      <div class="card p-5">
+        <div class="orbitron font-bold text-white text-sm mb-4">BUY OVNX — PRESALE</div>
+        <div class="stat-box mb-4" style="border-color:rgba(0,255,136,0.3)">
+          <div style="font-family:'Orbitron',sans-serif;font-size:28px;font-weight:900;color:#00ff88">$0.10</div>
+          <div class="stat-lbl">Current Presale Price</div>
+        </div>
+        <div class="space-y-3 text-sm text-slate-400 mb-4">
+          <div class="flex justify-between border-b border-slate-800 pb-2"><span>Total Supply</span><span class="text-cyan-400 mono">100,000,000 OVNX</span></div>
+          <div class="flex justify-between border-b border-slate-800 pb-2"><span>Presale Allocation</span><span class="text-cyan-400 mono">10,000,000 OVNX</span></div>
+          <div class="flex justify-between border-b border-slate-800 pb-2"><span>Dev Premine</span><span class="text-cyan-400 mono">3,000,000 OVNX</span></div>
+          <div class="flex justify-between"><span>Algorithm</span><span class="text-green-400 mono">RandomX (CPU)</span></div>
+        </div>
+        <button class="btn btn-green w-full" onclick="window.open('https://ovnex.io/presale.html','_blank')">OPEN PRESALE PAGE ↗</button>
+      </div>
+      <div class="card p-5">
+        <div class="orbitron font-bold text-white text-sm mb-4">wOVNX BRIDGE (EVM)</div>
+        <div class="text-slate-400 text-sm mb-4">Wrap your OVNX to wOVNX (ERC-20/BEP-20) for use in DeFi protocols. Minimum bridge: 100 OVNX.</div>
+        <div class="mb-3">
+          <label class="text-xs text-slate-400 block mb-1">Amount to Bridge</label>
+          <input type="number" id="bridgeAmount" placeholder="100" step="1"/>
+        </div>
+        <div class="mb-3">
+          <label class="text-xs text-slate-400 block mb-1">Target Chain</label>
+          <select id="bridgeChain">
+            <option value="bsc">BSC (BEP-20)</option>
+            <option value="eth">Ethereum (ERC-20)</option>
+            <option value="sol">Solana</option>
+          </select>
+        </div>
+        <div class="mb-4">
+          <label class="text-xs text-slate-400 block mb-1">EVM Recipient Address</label>
+          <input id="bridgeAddr" placeholder="0x..."/>
+        </div>
+        <button class="btn btn-cyan w-full" onclick="window.open('https://ovnex.io/bridge.html','_blank')">OPEN BRIDGE APP ↗</button>
+      </div>
+    </div>
+
+    <div class="card p-5 mt-5">
+      <div class="orbitron font-bold text-white text-sm mb-3">OVNEX ECOSYSTEM LINKS</div>
+      <div class="grid md:grid-cols-3 gap-3">
+        <a href="https://ovnex.io" target="_blank" class="stat-box hover:border-cyan-400/40 transition-colors" style="cursor:pointer;text-decoration:none">
+          <div class="text-cyan-400 text-lg mb-1">🌐</div><div class="text-white text-xs orbitron font-bold">OVNEX.IO</div><div class="stat-lbl">Official Website</div>
+        </a>
+        <a href="https://ovnex.io/explorer.html" target="_blank" class="stat-box hover:border-cyan-400/40 transition-colors" style="cursor:pointer;text-decoration:none">
+          <div class="text-cyan-400 text-lg mb-1">🔍</div><div class="text-white text-xs orbitron font-bold">EXPLORER</div><div class="stat-lbl">Block Explorer</div>
+        </a>
+        <a href="https://ovnex.io/pool.html" target="_blank" class="stat-box hover:border-cyan-400/40 transition-colors" style="cursor:pointer;text-decoration:none">
+          <div class="text-cyan-400 text-lg mb-1">⛏</div><div class="text-white text-xs orbitron font-bold">MINING POOL</div><div class="stat-lbl">Pool Info & Setup</div>
+        </a>
+        <a href="https://ovnex.io/whitepaper.html" target="_blank" class="stat-box hover:border-cyan-400/40 transition-colors" style="cursor:pointer;text-decoration:none">
+          <div class="text-cyan-400 text-lg mb-1">📄</div><div class="text-white text-xs orbitron font-bold">WHITEPAPER</div><div class="stat-lbl">Technical Docs</div>
+        </a>
+        <a href="https://github.com/ovnexblockhain/ovnex-protocol-ovnex-core-" target="_blank" class="stat-box hover:border-cyan-400/40 transition-colors" style="cursor:pointer;text-decoration:none">
+          <div class="text-cyan-400 text-lg mb-1">🐙</div><div class="text-white text-xs orbitron font-bold">GITHUB</div><div class="stat-lbl">Open Source Code</div>
+        </a>
+        <a href="mailto:info@ovnex.io" class="stat-box hover:border-cyan-400/40 transition-colors" style="cursor:pointer;text-decoration:none">
+          <div class="text-cyan-400 text-lg mb-1">📧</div><div class="text-white text-xs orbitron font-bold">CONTACT</div><div class="stat-lbl">info@ovnex.io</div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Seed Modal -->
+<div class="modal-bg" id="seedModal">
+  <div class="modal">
+    <div class="orbitron font-black text-white text-lg mb-4">🔑 BACKUP YOUR SEED</div>
+    <div class="text-red-400 text-xs mb-4 mono">WARNING: Store these 25 words safely. Anyone with these words controls your funds.</div>
+    <div class="hash-box mb-4" id="modalSeedDisplay" style="font-size:13px;line-height:2"></div>
+    <button class="btn btn-cyan w-full" onclick="document.getElementById('seedModal').classList.remove('open')">I HAVE SAVED MY SEED</button>
+  </div>
+</div>
+
+<!-- Receive Modal -->
+<div class="modal-bg" id="receiveModal">
+  <div class="modal">
+    <div class="orbitron font-black text-white text-lg mb-4">📥 RECEIVE OVNX</div>
+    <div class="text-slate-400 text-xs mb-3">Share this address to receive OVNX:</div>
+    <div class="hash-box mb-4" id="modalReceiveAddr" onclick="copyText(this.textContent)"></div>
+    <div class="text-slate-500 text-xs mb-4">Click address to copy to clipboard.</div>
+    <button class="btn btn-cyan w-full" onclick="document.getElementById('receiveModal').classList.remove('open')">CLOSE</button>
+  </div>
+</div>
+
+<script>
+// ---- State ----
+const STATS_API  = "https://ovnex.io/api/stats.json";
+const POOL_ADDR  = "172.174.131.15:3333";
+const SEED_NODE  = "172.174.131.15:28080";
+let walletAddr   = "";
+let walletBal    = 0;
+let isMining     = false;
+let mineInterval = null;
+let sharesFound  = 0;
+let netData      = null;
+let _serverTs    = 0;
+
+// ---- Tab switch ----
+function switchTab(id) {
+  document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById("tab-"+id).classList.add("active");
+  event.currentTarget.classList.add("active");
+}
+
+// ---- Helpers ----
+function copyText(txt) {
+  navigator.clipboard?.writeText(txt?.trim()).then(() => showToast("Copied!")).catch(() => {});
+}
+function showToast(msg) {
+  const t = document.createElement("div");
+  t.textContent = msg;
+  Object.assign(t.style, {position:"fixed",bottom:"24px",right:"24px",background:"rgba(0,245,255,0.15)",border:"1px solid rgba(0,245,255,0.5)",color:"#00f5ff",padding:"10px 20px",borderRadius:"8px",fontFamily:"'JetBrains Mono',monospace",fontSize:"13px",zIndex:"999",transition:"opacity 0.5s"});
+  document.body.appendChild(t);
+  setTimeout(() => { t.style.opacity="0"; setTimeout(() => t.remove(), 500); }, 2500);
+}
+function fmtHR(h) {
+  if (!h) return "0 H/s";
+  if (h>1e9) return (h/1e9).toFixed(2)+" GH/s";
+  if (h>1e6) return (h/1e6).toFixed(2)+" MH/s";
+  if (h>1e3) return (h/1e3).toFixed(2)+" KH/s";
+  return h.toFixed(0)+" H/s";
+}
+function fmtDiff(d) {
+  if (!d) return "—";
+  if (d>1e9) return (d/1e9).toFixed(2)+"G";
+  if (d>1e6) return (d/1e6).toFixed(2)+"M";
+  return d.toLocaleString();
+}
+function fmtAge(ageSec) {
+  if (!ageSec && ageSec!==0) return "—";
+  ageSec=parseInt(ageSec)||0;
+  if (ageSec<0) return "just now";
+  if (ageSec<60) return ageSec+"s ago";
+  if (ageSec<3600) return Math.floor(ageSec/60)+"m ago";
+  if (ageSec<86400) return Math.floor(ageSec/3600)+"h ago";
+  return Math.floor(ageSec/86400)+"d ago";
+}
+function timeAgo(ts) {
+  if (!ts || !_serverTs) return "—";
+  return fmtAge(_serverTs - ts);
+}
+function truncHash(h, n=12) {
+  if (!h||h.length<20) return h||"—";
+  return h.slice(0,n)+"..."+h.slice(-6);
+}
+function mineLog(msg, cls="info") {
+  const box = document.getElementById("mineLog");
+  const time = new Date().toTimeString().slice(0,8);
+  box.innerHTML += `<div class="${cls}">[${time}] ${msg}</div>`;
+  box.scrollTop = box.scrollHeight;
+}
+
+// ---- Stats fetch ----
+async function loadStats() {
+  try {
+    const r = await fetch(STATS_API + "?_="+Date.now());
+    netData = await r.json();
+    if (netData.server_timestamp) _serverTs = netData.server_timestamp;
+
+    // Connection indicator
+    const live = netData.status==="LIVE" && netData.height>0;
+    document.getElementById("connLight").className = "w-2 h-2 rounded-full "+(live?"bg-green-400":"bg-orange-400 blink");
+    document.getElementById("connLabel").textContent = live?"Connected — Block #"+netData.height.toLocaleString():"Connecting...";
+    document.getElementById("connLabel").style.color = live?"#00ff88":"#fb923c";
+
+    // Dashboard stats
+    document.getElementById("dash-height").textContent = (netData.height||0).toLocaleString();
+    document.getElementById("dash-hr").textContent = fmtHR(netData.hashrate||0);
+    document.getElementById("dash-miners").textContent = netData.miners_online||"0";
+
+    // Network tab
+    document.getElementById("net-height").textContent = (netData.height||0).toLocaleString();
+    document.getElementById("net-diff").textContent = fmtDiff(netData.difficulty||0);
+    document.getElementById("net-hr").textContent = fmtHR(netData.hashrate||0);
+    document.getElementById("net-supply").textContent = (netData.circulating_supply_ovnx||0).toLocaleString(undefined,{maximumFractionDigits:0})+" OVNX";
+
+    // Miner pool hr
+    document.getElementById("mPoolHr").textContent = fmtHR((netData.hashrate||0)+(netData.pool_hashrate||0));
+
+    // Blocks tables
+    if (netData.blocks && netData.blocks.length>0) {
+      const rows = netData.blocks.map(b => {
+        const reward = ((b.reward||b.reward_atomic||0)/1e8).toFixed(4);
+        const ago = timeAgo(b.timestamp);
+        return `<tr style="border-bottom:1px solid rgba(255,255,255,0.03)">
+          <td class="mono py-2 px-3 text-cyan-400 text-xs">#${(b.height||0).toLocaleString()}</td>
+          <td class="mono py-2 px-3 text-slate-400 text-xs" title="${b.hash||''}">${truncHash(b.hash)}</td>
+          <td class="mono py-2 px-3 text-green-400 text-xs">${reward} OVNX</td>
+          <td class="mono py-2 px-3 text-slate-500 text-xs">${ago}</td>
+        </tr>`;
+      }).join("");
+      document.getElementById("dash-blocks").innerHTML = rows;
+
+      const rows2 = netData.blocks.map(b => {
+        const reward = ((b.reward||b.reward_atomic||0)/1e8).toFixed(4);
+        const ago = timeAgo(b.timestamp);
+        return `<tr style="border-bottom:1px solid rgba(255,255,255,0.03);cursor:pointer" onclick="showBlockDetail(${JSON.stringify(b).replace(/"/g,'&quot;')})">
+          <td class="mono py-2 px-3 text-cyan-400 text-xs">#${(b.height||0).toLocaleString()}</td>
+          <td class="mono py-2 px-3 text-slate-400 text-xs" title="${b.hash||''}">${truncHash(b.hash)}</td>
+          <td class="mono py-2 px-3 text-green-400 text-xs">${reward} OVNX</td>
+          <td class="mono py-2 px-3 text-slate-500 text-xs">${fmtDiff(b.difficulty)}</td>
+          <td class="mono py-2 px-3 text-slate-500 text-xs">${ago}</td>
+        </tr>`;
+      }).join("");
+      document.getElementById("net-blocks").innerHTML = rows2;
+    }
+  } catch(e) {
+    document.getElementById("connLabel").textContent = "Offline — retrying...";
+  }
+}
+
+// ---- Block detail popup ----
+function showBlockDetail(b) {
+  const reward = ((b.reward||b.reward_atomic||0)/1e8);
+  const miner = (reward*0.95).toFixed(4);
+  const dev   = (reward*0.05).toFixed(4);
+  const ago   = timeAgo(b.timestamp);
+  document.getElementById("netSearchResult").innerHTML = `
+    <div class="card p-4 mt-2">
+      <div class="orbitron font-bold text-cyan-400 mb-3">BLOCK #${b.height} DETAILS</div>
+      <div class="grid grid-cols-2 gap-3 mono text-xs">
+        <div><div class="text-slate-500 mb-1">Hash</div><div class="text-green-300 break-all">${b.hash||"—"}</div></div>
+        <div><div class="text-slate-500 mb-1">Age</div><div class="text-cyan-400">${ago}</div></div>
+        <div><div class="text-slate-500 mb-1">Total Reward</div><div class="text-yellow-400">${reward.toFixed(4)} OVNX</div></div>
+        <div><div class="text-slate-500 mb-1">Difficulty</div><div class="text-purple-400">${fmtDiff(b.difficulty)}</div></div>
+        <div><div class="text-slate-500 mb-1">Miner (95%)</div><div class="text-green-400">${miner} OVNX</div></div>
+        <div><div class="text-slate-500 mb-1">Dev Fee (5%)</div><div class="text-purple-400">${dev} OVNX</div></div>
+        <div><div class="text-slate-500 mb-1">Transactions</div><div class="text-slate-300">${b.tx_count??b.num_txes??0}</div></div>
+        <div><div class="text-slate-500 mb-1">Timestamp</div><div class="text-slate-300">${b.timestamp}</div></div>
+      </div>
+    </div>`;
+}
+
+// ---- Network search ----
+function netSearch() {
+  const q = document.getElementById("netSearchInput").value.trim();
+  const res = document.getElementById("netSearchResult");
+  if (!q) return;
+  if (/^\d+$/.test(q)) {
+    if (netData && netData.blocks) {
+      const blk = netData.blocks.find(b => String(b.height)===q);
+      if (blk) { showBlockDetail(blk); return; }
+    }
+    res.innerHTML = `<div class="text-slate-400 text-xs mono">Block #${q} — query via node: <code class="text-green-300">curl http://172.174.131.15:28081/json_rpc -d '{"method":"get_block_header_by_height","params":{"height":${q}}}'</code></div>`;
+  } else if (q.length >= 16) {
+    if (netData && netData.blocks) {
+      const blk = netData.blocks.find(b => b.hash && b.hash.startsWith(q));
+      if (blk) { showBlockDetail(blk); return; }
+    }
+    res.innerHTML = `<div class="text-slate-400 text-xs mono">Hash ${q.slice(0,16)}... — not in cached blocks. Query node directly.</div>`;
+  } else {
+    res.innerHTML = `<div class="text-orange-400 text-xs">Enter a block height (number) or hash (16+ chars).</div>`;
+  }
+}
+document.getElementById("netSearchInput").addEventListener("keydown", e => { if(e.key==="Enter") netSearch(); });
+
+// ---- Wallet RPC ----
+async function connectRPC() {
+  const ep = document.getElementById("rpcEndpoint").value.trim();
+  document.getElementById("walletStatus").textContent = "Connecting to " + ep + "...";
+  try {
+    const r = await fetch(ep+"/json_rpc", {
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({jsonrpc:"2.0",id:"0",method:"get_balance",params:{account_index:0}})
+    });
+    const d = await r.json();
+    const bal   = (d.result?.balance||0)/1e8;
+    const unl   = (d.result?.unlocked_balance||0)/1e8;
+    document.getElementById("wallet-balance").textContent = bal.toLocaleString(undefined,{maximumFractionDigits:4})+" OVNX";
+    document.getElementById("wallet-unlocked").textContent = unl.toLocaleString(undefined,{maximumFractionDigits:4})+" OVNX";
+    document.getElementById("walletStatus").textContent = "✓ Connected — balance loaded";
+    document.getElementById("walletStatus").style.color = "#00ff88";
+
+    // Get address
+    const r2 = await fetch(ep+"/json_rpc", {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({jsonrpc:"2.0",id:"0",method:"get_address",params:{account_index:0}})
+    });
+    const d2 = await r2.json();
+    walletAddr = d2.result?.address||"";
+    document.getElementById("wallet-addr").textContent = walletAddr||"—";
+    document.getElementById("dash-addr").textContent = walletAddr||"Not connected";
+    document.getElementById("receiveAddr").textContent = walletAddr||"—";
+    document.getElementById("modalReceiveAddr").textContent = walletAddr||"—";
+    document.getElementById("dash-balance").textContent = bal.toFixed(4);
+    walletBal = bal;
+  } catch(e) {
+    document.getElementById("walletStatus").textContent = "Error: "+e.message+". Is wallet-rpc running on 127.0.0.1:28083?";
+    document.getElementById("walletStatus").style.color = "#f87171";
+  }
+}
+
+async function refreshBalance() {
+  const ep = document.getElementById("rpcEndpoint").value.trim();
+  try {
+    const r = await fetch(ep+"/json_rpc", {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({jsonrpc:"2.0",id:"0",method:"get_balance",params:{account_index:0}})
+    });
+    const d = await r.json();
+    const bal = (d.result?.balance||0)/1e8;
+    const unl = (d.result?.unlocked_balance||0)/1e8;
+    document.getElementById("wallet-balance").textContent = bal.toLocaleString(undefined,{maximumFractionDigits:4})+" OVNX";
+    document.getElementById("wallet-unlocked").textContent = unl.toLocaleString(undefined,{maximumFractionDigits:4})+" OVNX";
+    document.getElementById("dash-balance").textContent = bal.toFixed(4);
+    walletBal = bal;
+    showToast("Balance refreshed!");
+  } catch(e) {
+    showToast("Cannot reach wallet RPC");
+  }
+}
+
+function restoreFromSeed() {
+  const seed = document.getElementById("walletSeed").value.trim();
+  if (!seed || seed.split(" ").length < 24) {
+    document.getElementById("walletStatus").textContent = "Enter your 25-word mnemonic seed first.";
+    return;
+  }
+  document.getElementById("walletStatus").innerHTML = `
+    <div class="text-yellow-400">To restore your wallet, run this command on your node server:</div>
+    <div class="hash-box mt-2 text-xs">LD_LIBRARY_PATH=/home/azureuser/ovnex/lib /home/azureuser/ovnex/bin/ovnex-wallet-cli --daemon-address 127.0.0.1:28081 --restore-deterministic-wallet --generate-new-wallet ~/ovnex/wallet/my.wallet --trusted-daemon</div>
+    <div class="text-slate-400 mt-2">Then connect via wallet-rpc and use "Connect RPC" button above.</div>`;
+}
+
+async function sendOVNX() {
+  const ep    = document.getElementById("rpcEndpoint").value.trim();
+  const toAddr = document.getElementById("wSendAddr").value.trim();
+  const amount = parseFloat(document.getElementById("wSendAmount").value)||0;
+  const st    = document.getElementById("sendStatus");
+  if (!toAddr || amount <= 0) { st.textContent = "Enter recipient address and amount."; st.style.color="#f87171"; return; }
+  st.textContent = "Sending " + amount + " OVNX..."; st.style.color="#fbbf24";
+  try {
+    const r = await fetch(ep+"/json_rpc", {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({jsonrpc:"2.0",id:"0",method:"transfer",params:{destinations:[{amount:Math.round(amount*1e8),address:toAddr}],account_index:0,priority:0}})
+    });
+    const d = await r.json();
+    if (d.result?.tx_hash) {
+      st.textContent = "✓ Sent! TX: "+d.result.tx_hash.slice(0,20)+"..."; st.style.color="#00ff88";
+      showToast("Transaction sent!");
+    } else {
+      st.textContent = "Error: "+(d.error?.message||JSON.stringify(d)); st.style.color="#f87171";
+    }
+  } catch(e) {
+    st.textContent = "Error: "+e.message; st.style.color="#f87171";
+  }
+}
+
+function showReceive() {
+  document.getElementById("modalReceiveAddr").textContent = walletAddr||"Open wallet first";
+  document.getElementById("receiveModal").classList.add("open");
+}
+
+// ---- 1-Click Miner (simulated — real mining needs native XMRig) ----
+function toggleMining() {
+  const btn = document.getElementById("startMineBtn");
+  const addr = document.getElementById("mWalletAddr").value.trim();
+  const pool = document.getElementById("mPoolUrl").value.trim();
+  if (!isMining) {
+    if (!addr) { mineLog("Enter your wallet address first!", "err"); return; }
+    isMining = true;
+    sharesFound = 0;
+    btn.textContent = "⬛ STOP MINING";
+    btn.className = "btn btn-red flex-1";
+    mineLog("Mining session started", "ok");
+    mineLog("Pool: "+pool, "info");
+    mineLog("Wallet: "+addr.slice(0,20)+"...", "info");
+    mineLog("Note: Browser mining is a simulation. For real hash power, use XMRig with the config below.", "warn");
+    mineLog("Generating XMRig config...", "info");
+    genXMRigConfig();
+    // Simulate hashrate updates
+    mineInterval = setInterval(() => {
+      const simHR = Math.floor(Math.random()*200+100);
+      document.getElementById("mHashrate").textContent = simHR+" H/s (simulated)";
+      if (Math.random() > 0.7) {
+        sharesFound++;
+        document.getElementById("mShares").textContent = sharesFound;
+        mineLog("Share accepted by pool #"+sharesFound, "ok");
+      }
+    }, 5000);
+  } else {
+    isMining = false;
+    clearInterval(mineInterval);
+    btn.textContent = "▶ START MINING";
+    btn.className = "btn btn-green flex-1";
+    document.getElementById("mHashrate").textContent = "0 H/s";
+    mineLog("Mining stopped.", "warn");
+  }
+}
+
+function genXMRigConfig() {
+  const pool   = document.getElementById("mPoolUrl").value.trim()||POOL_ADDR;
+  const addr   = document.getElementById("mWalletAddr").value.trim()||"YOUR_OVNX_ADDRESS";
+  const worker = document.getElementById("mWorkerName").value.trim()||"worker-1";
+  const threads = document.getElementById("mThreads").value||4;
+  const cfg = JSON.stringify({
+    pools:[{algo:"rx/0",url:pool,user:addr,pass:worker,"rig-id":worker,keepalive:true,tls:false}],
+    cpu:{enabled:true,"huge-pages":true,"max-threads-hint":Math.round(parseInt(threads)/navigator.hardwareConcurrency*100)},
+    "donate-level":0
+  }, null, 2);
+  document.getElementById("xmrigConfigDisplay").textContent = cfg;
+}
+
+// Boot
+loadStats();
+setInterval(loadStats, 30000);
+genXMRigConfig();
+document.getElementById("mWalletAddr").addEventListener("input", genXMRigConfig);
+document.getElementById("mPoolUrl").addEventListener("input", genXMRigConfig);
+document.getElementById("mWorkerName").addEventListener("input", genXMRigConfig);
+</script>
+</body>
+</html>

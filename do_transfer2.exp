@@ -1,0 +1,43 @@
+﻿set timeout 300
+
+spawn /home/azureuser/ovnex/bin/ovnex-wallet-cli \
+    --daemon-address 127.0.0.1:28081 \
+    --wallet-file /home/azureuser/ovnex/wallet/founder_restored.wallet \
+    --password ovnex2026 \
+    --trusted-daemon
+
+# Wait for password or prompt
+expect {
+    "Enter password" {
+        send "ovnex2026\r"
+        expect ">"
+    }
+    ">" { }
+}
+
+# Balance  
+send "balance\r"
+expect ">"
+
+# Transfer
+send "transfer WtUXoHBmWj82uyADrpnpee8wCG9CqGyef6UyJwo9gFq4RRGBbcgduaPLv2SoqA241giXmCeJ4xFX3NNXYr9cQdSZ31ZBG4pXPVi 100\r"
+
+expect {
+    "Enter password" {
+        send "ovnex2026\r"
+        expect -re "Confirm|Is this|>" 
+        exp_continue
+    }
+    -re "Confirm|Is this" {
+        send "yes\r"
+        expect ">"
+    }
+    "Error" {
+        puts "ERROR in transfer"
+    }
+    ">" { }
+}
+
+puts "POST_TRANSFER"
+send "exit\r"
+expect eof

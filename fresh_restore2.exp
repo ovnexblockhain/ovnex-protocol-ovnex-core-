@@ -1,0 +1,42 @@
+﻿set timeout 300
+
+spawn /home/azureuser/ovnex/bin/ovnex-wallet-cli \
+    --daemon-address 127.0.0.1:28081 \
+    --restore-deterministic-wallet \
+    --generate-new-wallet /home/azureuser/ovnex/wallet/founder_v5.wallet \
+    --trusted-daemon
+
+# Step 1: Seed
+expect "Electrum seed"
+send "citadel cavernous sample gnaw morsel onslaught pitched pencil jeans nerves basin jobs macro cunning betting pledge leisure siren zero vessel kettle joking reduce rejoices betting\r"
+
+# Step 2: Seed offset passphrase (empty)
+expect "offset"
+send "\r"
+
+# Step 3: Password
+expect "new password"
+send "simple\r"
+
+# Step 4: Confirm password
+expect "Confirm"
+send "simple\r"
+
+# Step 5: Restore height
+expect "height"
+send "0\r"
+
+# Wait for prompt
+expect ">"
+puts "WALLET_OPENED"
+
+# Refresh
+send "refresh\r"
+expect -timeout 300 ">"
+puts "REFRESH_DONE"
+
+# Balance
+send "balance\r"
+expect ">"
+send "exit\r"
+expect eof

@@ -512,3 +512,63 @@ px asar list |
 - Gerçek Chromium Extension Playwright testi (CI ortamında)
 - ovnex.io wallet.html download linki v1.2.0'a güncellenmeli
 
+
+
+---
+
+## FAZ 15 (BÖLÜM 1+2 TAMAMLANDI) — 2026-12-02 ~15:00 UTC
+
+### BÖLÜM 1: FAZ 14 AÇIKLARI KAPATILDI
+
+**TEST 1 — Chrome Extension MV3 Gerçek Headless Chromium E2E:**
+`
+Playwright @playwright/test v1.65.2 + Chromium 1255 (chrome-win64)
+Extension ID: bkmiilbehggehdmeehjeaklfdmfijdim
+Service workers: 1 (background.js)
+Setup view: visible
+Create Vault kliklandı -> Wallet view: VISIBLE
+Address: WtTSHLfCzgQ9DFYWWvV9CfLCJcomLKCLB3Tu22ZuBgYc5jqpXWeF3NXYz8qsEyiZ9vXd9NnxdkFSeQ6ncmwXtxhi9A723ZJUrr
+Address length: 98 ✅
+Starts Wt: true ✅
+Seed word count: 5+ (gösterilen) ✅
+Storage vault key: ovnex_vault_v2 ✅
+Vault format (v/s/d): valid, version=3 ✅
+Console errors: 0 ✅
+Page errors: 0 ✅
+=== CHROME EXTENSION E2E TEST PASSED ===
+`
+
+**TEST 2 — Web İndirme Linkleri v1.2.0 Güncellendi:**
+- index.html: v1.1.0 → v1.2.0 ✅
+- wallet.html: v1.1.0 → v1.2.0 ✅ (3 referans güncellendi)
+- Hostinger'a yüklendi, HTTP 200 doğrulandı
+
+**TEST 3 — GitHub Actions Workflow E2E Adımı Eklendi:**
+- build-desktop-wallet.yml: Windows CI'ya 2 adım eklendi:
+  1. Crypto engine full E2E test (keccak vector + ref vector + async vault + restore)
+  2. app.asar extract + ovnex_crypto.js referans vector doğrulaması
+
+### BÖLÜM 2: SSH MAKİNE DENETİMİ
+
+| Makine | Profil | İnternet | Rol |
+|---|---|---|---|
+| Daytona 9Lj8PeNA9Eqv9eFkw1LfDlsY6CHm4uu6@ssh.app.daytona.io | Ubuntu 22.04 Docker, 48-core EPYC, 188GB RAM, /root 3GB overlay, /sda1 49GB | ❌ YOKTUR | Build/compile only |
+| Instabox -p 2222 ibssh_xjnfvpbpzjsk3w3hpuaglc5hv4@ssh.instabox.sh | Debian 13, GLIBC 2.41, 4-core, 7.8GB RAM, /data 20GB | ✅ YOK | Secondary seed node (Docker) |
+| AlwaysData ovnex@ssh-ovnex.alwaysdata.net | Debian 12, 8-core, 1.7T disk ~850GB free | ✅ VAR | Best candidate: kalıcı seed node |
+| Azure 172.174.131.15 | Ubuntu 24.04, 7/24, h=3937 | ✅ VAR | Ana seed node (aktif) |
+| Hostinger SSH 65002 | Web server | ✅ VAR | Web deploy |
+
+### FAZ 5 ADIM 1: Instabox ovnexd Kurulumu ✅
+- v1.2.3 Linux binary GitHub'dan indirildi (38 MB)
+- Dockerfile Ubuntu 22.04: pt libboost+libssl3+libzmq5 + binary kopyalandı
+- Docker image build: ovnexd:latest ✅
+- docker run -d --name ovnex-node2 -p 28080-28081:28080-28081 --restart unless-stopped
+- ovnexd başladı, Azure (172.174.131.15:28080) ile bağlantı kurdu
+- RPC get_info: height=401+ (senkronize oluyor), target=3937
+- **RPC URL:** http://[2600:1f14:175c:6943:69e2::11e]:28081
+
+### BEKLEYENLER
+- AlwaysData: SSH public key upload → admin.alwaysdata.com/ssh/
+  Key: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIK7j6FYOKt5zbVSbpw7yNWsRvAMwCvSdWafgv8sR2wGw
+- Instabox node full sync tamamlandıktan sonra service durumu doğrula
+- Daytona internet yok — build için kullanılamaz, sadece file storage

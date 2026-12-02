@@ -1,0 +1,35 @@
+﻿set timeout 300
+
+spawn /home/azureuser/ovnex/bin/ovnex-wallet-cli \
+    --daemon-address 127.0.0.1:28081 \
+    --wallet-file /home/azureuser/ovnex/wallet/founder_v5.wallet \
+    --password simple \
+    --trusted-daemon
+
+# After open, password prompt comes during refresh
+expect "Starting refresh"
+expect "Enter password"
+send "simple\r"
+
+# Wait for refresh done
+expect -timeout 300 "Refresh done"
+puts "REFRESH_DONE"
+
+# Wait for prompt
+expect ">"
+
+# Balance - should still need password
+send "balance\r"
+expect ">"
+
+# Set no password prompt
+send "set ask-password never\r"
+expect ">"
+
+# Save
+send "save\r"
+expect ">"
+
+puts "SETTINGS_SAVED"
+send "exit\r"
+expect eof

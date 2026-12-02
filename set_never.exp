@@ -1,0 +1,65 @@
+﻿set timeout 300
+
+spawn /home/azureuser/ovnex/bin/ovnex-wallet-cli \
+    --daemon-address 127.0.0.1:28081 \
+    --wallet-file /home/azureuser/ovnex/wallet/founder_v5.wallet \
+    --password simple \
+    --trusted-daemon
+
+# After open, it starts refresh - then immediately asks for password
+expect "Starting refresh"
+expect {
+    "Enter password" { 
+        puts "GOT_PASSWORD_PROMPT"
+        send "simple\r"
+    }
+    timeout { puts "NO_PASSWORD_PROMPT" }
+}
+
+# Wait for refresh complete
+expect -timeout 300 "Refresh done"
+puts "REFRESH_DONE"
+
+# Immediately send set command before bg thread asks again
+send "set ask-password never\r"
+
+# After this may still ask password
+expect {
+    -re "password|Password" {
+        send "simple\r"
+        expect ">"
+    }
+    ">" { }
+}
+
+# Save
+send "save\r"
+expect ">"
+puts "SAVED"
+
+# Try balance  
+send "balance\r"
+expect ">"
+
+puts "POST_BALANCE"
+
+# Try transfer
+send "transfer WtUXoHBmWj82uyADrpnpee8wCG9CqGyef6UyJwo9gFq4RRGBbcgduaPLv2SoqA241giXmCeJ4xFX3NNXYr9cQdSZ31ZBG4pXPVi 100\r"
+expect {
+    -re "password|Password" {
+        send "simple\r"
+        exp_continue
+    }
+    -re "Confirm|Is this" {
+        send "yes\r"
+        expect ">"
+    }
+    -re "Error|error" {
+        puts "TRANSFER_ERROR"
+    }
+    ">" { puts "TRANSFER_PROMPT" }
+}
+
+puts "DONE"
+send "exit\r"
+expect eof

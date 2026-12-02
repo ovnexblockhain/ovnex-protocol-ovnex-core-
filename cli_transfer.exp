@@ -1,0 +1,21 @@
+﻿set timeout 180
+
+spawn /home/azureuser/ovnex/bin/ovnex-wallet-cli \
+    --daemon-address 127.0.0.1:28081 \
+    --wallet-file /home/azureuser/ovnex/wallet/founder_v5.wallet \
+    --password simple \
+    --trusted-daemon \
+    --log-level 0
+
+expect ">"
+send "balance\r"
+expect ">"
+send "transfer WtUXoHBmWj82uyADrpnpee8wCG9CqGyef6UyJwo9gFq4RRGBbcgduaPLv2SoqA241giXmCeJ4xFX3NNXYr9cQdSZ31ZBG4pXPVi 100\r"
+expect {
+    -re "password|Password" { send "simple\r"; exp_continue }
+    -re "Confirm|Is this" { send "yes\r"; expect ">"; puts "CONFIRMED" }
+    -re "Error|error|not enough|Not enough" { puts "ERROR"; }
+    -timeout 60 ">" { puts "PROMPT_AFTER_TRANSFER" }
+}
+send "exit\r"
+expect eof

@@ -1,0 +1,18 @@
+﻿set timeout 300
+spawn /home/azureuser/ovnex/bin/ovnex-wallet-cli \
+    --daemon-address 127.0.0.1:28081 \
+    --wallet-file /home/azureuser/ovnex/wallet/founder_restored.wallet \
+    --password ovnex2026 \
+    --trusted-daemon
+
+expect ">"
+send "set_daemon 127.0.0.1:28081 trusted\r"
+expect ">"
+send "refresh\r"
+expect -timeout 120 ">"
+send "balance\r"
+expect -timeout 30 ">"
+set balance_output $expect_out(buffer)
+puts "BALANCE_OUTPUT: $balance_output"
+send "exit\r"
+expect eof

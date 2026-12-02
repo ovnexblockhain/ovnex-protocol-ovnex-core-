@@ -1,0 +1,47 @@
+﻿set timeout 300
+
+spawn /home/azureuser/ovnex/bin/ovnex-wallet-cli \
+    --daemon-address 127.0.0.1:28081 \
+    --wallet-file /home/azureuser/ovnex/wallet/founder_v5.wallet \
+    --password simple \
+    --trusted-daemon
+
+# After open, it will start refresh and ask for password
+expect "Starting refresh"
+# Password for key image computation  
+expect "Enter password"
+send "simple\r"
+
+# Wait for refresh done or error
+expect {
+    "Refresh done" { puts "REFRESH_OK" }
+    "Error" { puts "REFRESH_ERROR" }
+    timeout { puts "REFRESH_TIMEOUT" }
+}
+
+# Wait for prompt
+expect -timeout 60 ">"
+
+# Balance
+send "balance\r"
+expect ">"
+
+# Transfer
+send "transfer WtUXoHBmWj82uyADrpnpee8wCG9CqGyef6UyJwo9gFq4RRGBbcgduaPLv2SoqA241giXmCeJ4xFX3NNXYr9cQdSZ31ZBG4pXPVi 100\r"
+
+expect {
+    "password" {
+        send "simple\r"
+        exp_continue
+    }
+    -re "Confirm|Is this" {
+        send "yes\r"
+        expect ">"
+    }
+    "Error" { puts "TRANSFER_ERROR" }
+    ">" { }
+}
+
+puts "POST_TRANSFER"
+send "exit\r"
+expect eof
