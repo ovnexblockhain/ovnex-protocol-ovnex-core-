@@ -313,7 +313,8 @@ ipcMain.handle('get-transfers',  async () => ({ ok: true, data: [] }));
 ipcMain.handle('send-transfer',  async () => ({ ok: false, error: 'Outgoing transactions require ovnex-wallet-rpc. Connect to a node and restart.' }));
 
 // ── MINING (xmrig wrapper) ────────────────────────────────────────────────────
-const POOL_URL = '172.174.131.15:3333';
+// Pool URL - Instabox node (Azure eski endpoint kaldırıldı - FAZ 17)
+const POOL_URL = '146.0.233.226:3333'; // Instabox public node
 
 ipcMain.handle('start-mining', async (_, walletAddress, threads) => {
   if (minerProcess) return { ok: false, error: 'Miner already running.' };

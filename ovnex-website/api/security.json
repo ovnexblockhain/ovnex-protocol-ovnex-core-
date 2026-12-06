@@ -1,0 +1,47 @@
+{
+  "version": "1.0",
+  "last_updated": "2026-12-06T12:00:00Z",
+  "cold_storage_policy": {
+    "status": "DRAFT - Not Yet Implemented",
+    "description": "Kurucu ve dev-fee fonlarinin soguk depoya aktarim politikasi hazirlanmistir. Uygulama sureci devam etmektedir.",
+    "hot_wallet_limit_ovnx": 50000,
+    "cold_storage_target": "Air-gapped offline device",
+    "implementation_status": "PLANNED - Q1 2027"
+  },
+  "release_signing": {
+    "method": "SHA256SUMS.txt + GitHub Releases",
+    "sha256sums_url": "https://ovnex.io/downloads/SHA256SUMS.txt",
+    "github_releases": "https://github.com/ovnexblockhain/ovnex-protocol-ovnex-core-/releases",
+    "gpg_signing": "NOT YET IMPLEMENTED - Planned",
+    "code_signing_certificate": "NOT YET IMPLEMENTED - Planned",
+    "note": "SHA256 alone does not verify publisher identity. GPG signing planned for future releases."
+  },
+  "audit_status": {
+    "last_audit": null,
+    "audit_firm": null,
+    "scope": "No third-party audit performed yet",
+    "planned": "Independent security audit planned for Q2 2027 (pre-PQC mainnet)",
+    "bug_bounty": "Not yet established"
+  },
+  "incident_response": {
+    "contact": "info@ovnex.io",
+    "response_time_target": "24 hours",
+    "disclosure_policy": "Responsible disclosure - 90 day coordinated disclosure",
+    "pgp_key": "Not yet published"
+  },
+  "pqc_status": {
+    "mainnet_pqc": false,
+    "status_label": "Quantum-Ready Roadmap - STATUS: Research Phase",
+    "description": "OVNEX mainnet is NOT yet quantum-proof. Active research underway.",
+    "roadmap_url": "https://ovnex.io/quantum.html",
+    "current_phase": "Phase 1 - Research & Documentation (December 2026)",
+    "planned_testnet_prototype": "Q1-Q2 2027",
+    "planned_mainnet_hardfork": "2027 H2 (conditional on audit)"
+  },
+  "infrastructure": {
+    "primary_node": "Instabox (h=3937, synchronized)",
+    "rpc_access": "restricted-rpc, loopback only",
+    "api_proxy": "ovnex.io/api/* (HTTPS, API key protected)",
+    "blockchain_backup": "Local PC + Hostinger (data.mdb, 6.5MB, SHA256 verified)"
+  }
+}

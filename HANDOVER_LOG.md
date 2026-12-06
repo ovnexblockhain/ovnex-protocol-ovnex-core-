@@ -1,7 +1,97 @@
 ﻿# OVNEX BLOCKCHAIN — DEVİR TESLİM BELGESİ
 ## Bu dosya hangi AI CLI ajanı açarsa ÖNCE OKUNMALI.
 
-## ⚡ GÜNCEL TL;DR — FAZ 12 (2026-12-01)
+## ⚡ GÜNCEL TL;DR — FAZ 17 (2026-12-06 ~12:30 UTC)
+
+```
+FAZ 17: Zincir Güvenliği + PQC Yol Haritası + Otomatik Stats Sync
+
+TAMAMLANANLAR:
+✅ 1. ZİNCİR YEDEĞİ: Instabox data.mdb -> C:\Ovnex_Blockhain\blockchain_backup\data.mdb
+      Boyut: 6.5MB | SHA256: 02AE4EBF561215AE43AE89B7013856C0A6D2CF14C77908748205C96F2F867F07
+      h=3937, mainnet zincirimizin tam yedeği yerel PC'de güvende.
+
+✅ 2. .gitignore GÜVENLİK DENETİMİ:
+      Tüm gizli dosyalar (.ovnex_secrets.json, GIZLI_* , ADMIN_CREDENTIALS.txt, ovnex_key.pem)
+      Git history'de YOK. .gitignore'da mevcut.
+
+✅ 3. OTOMATİK stats.json SYNC:
+      - Instabox pusher: /data/instabox_stats_pusher.sh -> HTTPS POST -> update_stats.php
+        Test çalıştırıldı: OK h=3937 {"ok":true,...} ✅
+      - AlwaysData pusher: /home/ovnex/ovnex/stats_pusher.py -> test OK h=3937 ✅
+      - Hostinger PHP pusher: /home/u389331892/stats_pusher.php oluşturuldu
+      - Cron: Hostinger/AlwaysData crontab erişimsiz (control panel ile kurulmalı)
+      - Manuel sync: python C:\Ovnex_Blockhain\update_stats_now.py
+
+✅ 4. QUANTUM-READY PROGRAM:
+      - docs/security/THREAT_MODEL.md oluşturuldu
+      - docs/security/PQC_ROADMAP.md oluşturuldu (3-fazlı plan)
+      - docs/security/cold_storage_policy.md oluşturuldu
+      - docs/security/supply_chain.md oluşturuldu
+      - quantum.html -> https://ovnex.io/quantum.html HTTP 200 ✅
+      - api/security.json -> https://ovnex.io/api/security.json HTTP 200 ✅
+      - index.html'e Quantum banner + navbar linki eklendi
+
+✅ 5. DESKTOP WALLET POOL_URL GÜNCELLENDİ:
+      Azure 172.174.131.15:3333 -> Instabox 146.0.233.226:3333
+
+SUNUCU DURUMU (FAZ 17):
+- Instabox (146.0.233.226): ANA NODE — h=3937, sync=true, peers=0
+  - Docker container: ovnex-node2, UP 3+ gün
+  - Dış portlar: 28080/28081 Docker üzerinden expose edilmiş AMA dışarıdan erişilemiyor
+  - RPC: loopback, SSH tünel ile erişilebilir
+  - Stats pusher: /data/instabox_stats_pusher.sh (cron yok ama manuel çalışıyor)
+- Azure (172.174.131.15): SSH TIMEOUT — SSH port 22 açık görünüyor ama bağlantı kopuyor
+  - Load average: 8.43 (çok yüksek!) - nodes mining yapıyor olabilir
+  - RPC 28081 dışarıdan KAPALI
+- AlwaysData (ssh-ovnex.alwaysdata.net): SSH AÇIK
+  - ovnexd: std::bad_alloc (CommitLimit aşımı) — node çalışmıyor
+  - stats_pusher.py: ÇALIŞIYOR (Instabox -> Hostinger push ediyor)
+  - 534GB disk boş, Python 3.14 mevcut
+- Daytona: Bağlantı kapandı (token değişmiş: BXlRV9PFpaNORwHM8xfmjWwxovALdKXu -> yeni?)
+- Environment.sh (SSH): connect_ssh.py ile bağlanılıyor, test edilmedi FAZ 17'de
+
+BEKLEYENLER:
+1. P2P peer bağlantısı (peers=0 sorunu devam ediyor)
+   - Instabox exclusive-node config'i hatalı (34.219.69.53 kendi kendine bağlanıyor)
+   - Çözüm: run_node.sh'ı güncelle, --add-exclusive-node KALDIR veya doğru node IP gir
+2. Hostinger cron panel üzerinden stats_pusher.php aktivasyonu
+3. Azure SSH intermittent sorunu - gerçek durum belirsiz (load: 8.43)
+4. AlwaysData RAM sorunu kalıcı - node olarak kullanılamıyor
+5. Yeni açık portlu VPS gerekli (mainnet sağlığı için kritik)
+6. Desktop wallet v1.2.0 rebuild + GitHub release update (POOL_URL değişti)
+7. Chrome Extension RPC endpoint doğrulaması
+```
+
+---
+
+## ⚡ ESKİ TL;DR — FAZ 16 (2026-12-02 ~21:30 UTC)
+
+```
+FAZ 16: Node Recovery — Azure ölü, Instabox ana node, Daytona ikincil node, stats.json canlı
+
+KRİTİK DURUM:
+- Azure (172.174.131.15): ÖLMÜŞ — SSH banner gelmiyor, 28080/28081 kapalı. SON h=3937
+- Instabox (34.219.69.53): ANA NODE — h=3937, synchronized=true, 6+ saat uptime
+  - Container: ovnex-node2 Docker, ovnexd çalışıyor
+  - Dış portlar (28080/28081) filtrelenmiş — peer bağlantısı yapılamıyor
+  - RPC sadece loopback: http://127.0.0.1:28081 (SSH tünel ile)
+- AlwaysData (ssh-ovnex.alwaysdata.net): SSH AÇIK, binary var, ovnexd başlatılamıyor
+  - Sebep: CommitLimit=16GB, Committed_AS=17GB (shared hosting memory baskısı)
+  - Binary patch yapıldı (LargePageAllocator NOP'landı) ama SmallPageAllocator da fail
+  - ÇÖZÜM: Gece/az yüklü zamanda yeniden dene (ovnexd.bak yedek mevcut)
+- Daytona (WdEIXdLqXvELqUXYncTB00Q4RnI9zy8s@ssh.app.daytona.io): YENI - İNTERNET VAR!
+  - 48-core EPYC, 188GB RAM, tmpfs 8GB /mnt/ovnex-data
+  - ovnexd ÇALIŞIYOR: h=1, RandomX OK, peers=0 (NAT arkasında)
+  - Instabox ile peer bağlantısı NAT barrier'ı nedeniyle kurulamıyor
+- stats.json: GÜNCELLENDİ — h=3937, _updated=2026-12-02T21:22:53Z ✅
+
+BEKLEYENLER:
+1. İki node arasında P2P peer kurulumu (Instabox portları açık değil)
+2. AlwaysData memory sorunu gece retry
+3. Cüzdan/explorer RPC endpoint'leri güncellenmeli (Azure ölü)
+4. Desktop Wallet + Chrome Extension RPC failover ayarı
+```
 
 ```
 Commit: 35a0bce (main)
