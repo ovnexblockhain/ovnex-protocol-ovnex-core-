@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Glossary — OVNEX</title>
+  <meta name="description" content="OVNEX cryptography and blockchain glossary: 40+ terms including ASIC, Bulletproofs, CryptoNote, ECDLP, Ed25519, Grover's algorithm, HNDL, ML-DSA, ML-KEM, RandomX, RingCT, Shor's algorithm, and more." />
+  <link rel="canonical" href="https://ovnex.io/glossary" />
+  <meta property="og:title" content="Glossary — OVNEX" />
+  <meta property="og:description" content="Definitions for all key OVNEX, cryptography, and blockchain terms." />
+  <meta property="og:image" content="https://ovnex.io/ovnex_logo.png" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="stylesheet" href="/assets/css/ovnex-theme.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg-900:#02040e; --cyan:#00f5ff; --purple:#9b30ff; --text-primary:#f0f4ff; --text-secondary:#94a3b8; }
+    body { background:var(--bg-900); color:var(--text-primary); font-family:'Inter',sans-serif; margin:0; }
+    h1,h2 { font-family:'Orbitron',sans-serif; }
+    code { font-family:'JetBrains Mono',monospace; background:#ffffff10; padding:0.1em 0.4em; border-radius:4px; font-size:0.9em; color:var(--cyan); }
+    .learn-breadcrumb { padding:1rem 2rem; font-size:0.85rem; color:var(--text-secondary); }
+    .learn-breadcrumb a { color:var(--cyan); text-decoration:none; }
+    .learn-breadcrumb a:hover { text-decoration:underline; }
+    .page-hero { padding:3rem 2rem 2rem; max-width:860px; margin:0 auto; }
+    .page-hero h1 { font-size:clamp(1.8rem,4vw,3rem); background:linear-gradient(135deg,var(--cyan),var(--purple)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+    .content-section { max-width:860px; margin:0 auto; padding:0 2rem 3rem; }
+    .search-box { width:100%; box-sizing:border-box; background:#0a0d1a; border:1px solid #ffffff20; border-radius:10px; padding:0.85rem 1.25rem; color:var(--text-primary); font-family:'Inter',sans-serif; font-size:1rem; margin-bottom:2rem; outline:none; }
+    .search-box:focus { border-color:var(--cyan); }
+    .search-box::placeholder { color:var(--text-secondary); }
+    .letter-group { margin-bottom:2rem; }
+    .letter-group h2 { color:var(--purple); font-size:1.4rem; margin-bottom:1rem; padding-bottom:0.3rem; border-bottom:1px solid #9b30ff30; }
+    .term-card { background:#0a0d1a; border:1px solid #ffffff10; border-radius:10px; padding:1.1rem 1.4rem; margin-bottom:0.6rem; transition:border-color 0.2s; }
+    .term-card:hover { border-color:#ffffff25; }
+    .term-card.hidden { display:none; }
+    .term-name { font-family:'Orbitron',sans-serif; font-size:0.9rem; color:var(--cyan); margin-bottom:0.4rem; }
+    .term-def { color:var(--text-secondary); font-size:0.9rem; line-height:1.7; }
+    .term-def a { color:var(--cyan); text-decoration:none; }
+    .term-def a:hover { text-decoration:underline; }
+    .no-results { color:var(--text-secondary); text-align:center; padding:3rem; display:none; }
+    .related-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:1rem; margin-top:1rem; }
+    .related-card { background:#ffffff08; border:1px solid #ffffff15; border-radius:10px; padding:1rem 1.2rem; text-decoration:none; transition:border-color 0.2s,background 0.2s; }
+    .related-card:hover { border-color:var(--cyan); background:#00f5ff08; }
+    .related-card span { display:block; color:var(--cyan); font-family:'Orbitron',sans-serif; font-size:0.85rem; margin-bottom:0.3rem; }
+    .related-card p { color:var(--text-secondary); font-size:0.85rem; margin:0; }
+  </style>
+</head>
+<body>
+  <div id="nav-slot"></div>
+
+  <main style="padding-top:7rem;">
+    <div class="learn-breadcrumb">
+      <a href="/">Home</a> › <a href="/learn">Learn</a> › Glossary
+    </div>
+
+    <div class="page-hero">
+      <h1>Glossary</h1>
+      <p style="color:var(--text-secondary);font-size:1rem;line-height:1.7;">
+        Definitions for key terms in OVNEX, cryptography, and blockchain technology. Use the search box to filter — no external libraries required.
+      </p>
+    </div>
+
+    <div class="content-section">
+      <input type="search" class="search-box" id="glossary-search" placeholder="Search terms…" aria-label="Search glossary" />
+
+      <div id="glossary-body">
+
+        <div class="letter-group" data-letter="A">
+          <h2>A</h2>
+          <div class="term-card" data-terms="asic application-specific integrated circuit">
+            <div class="term-name">ASIC</div>
+            <div class="term-def">Application-Specific Integrated Circuit. A microchip designed to perform one specific task — in cryptocurrency, to compute a specific proof-of-work hash as fast as possible. Bitcoin's SHA-256 is ASIC-dominated. OVNEX's RandomX is specifically designed to prevent ASICs from having a meaningful advantage over consumer CPUs. See <a href="/randomx">RandomX</a>.</div>
+          </div>
+        </div>
+
+        <div class="letter-group" data-letter="B">
+          <h2>B</h2>
+          <div class="term-card" data-terms="block reward">
+            <div class="term-name">Block Reward</div>
+            <div class="term-def">The number of new coins awarded to the miner who finds a valid block. Consists of the base emission plus all transaction fees in that block. In OVNEX, 5% of the block reward goes to a developer fund address embedded in the coinbase transaction.</div>
+          </div>
+          <div class="term-card" data-terms="bulletproofs range proof">
+            <div class="term-name">Bulletproofs+</div>
+            <div class="term-def">A compact zero-knowledge range proof system used in OVNEX (and Monero) to prove that a committed transaction amount is in the range [0, 2<sup>64</sup>) without revealing the amount. Bulletproofs+ improved on the original Bulletproofs design (~96 bytes smaller per output). Required to prevent inflation attacks via negative commitments. See <a href="/ringct">RingCT</a>.</div>
+          </div>
+        </div>
+
+        <div class="letter-group" data-letter="C">
+          <h2>C</h2>
+          <div class="term-card" data-terms="circulating supply emission">
+            <div class="term-name">Circulating Supply</div>
+            <div class="term-def">The number of OVNEX coins (OVNX) currently in existence — all coins mined to date, minus any that have been permanently burned or sent to inaccessible addresses. The maximum supply is 100,000,000 OVNX. See current circulating supply on the <a href="/status">Status page</a>.</div>
+          </div>
+          <div class="term-card" data-terms="coinbase transaction mining reward">
+            <div class="term-name">Coinbase Transaction</div>
+            <div class="term-def">The first transaction in every block, created by the miner. It has no inputs — it creates new coins from nothing (up to the block reward amount). It distributes the block reward to the miner and the developer fund. It cannot be spent until 60 additional blocks have been mined (the coinbase maturity period).</div>
+          </div>
+          <div class="term-card" data-terms="cold wallet cold storage">
+            <div class="term-name">Cold Wallet</div>
+            <div class="term-def">A wallet whose private keys have never been exposed to an internet-connected device. Keys are generated and stored on an air-gapped machine. Protects against remote attacks but not physical theft of the seed backup. Contrast with <em>hot wallet</em>. See <a href="/cold-storage">Cold Storage guide</a>.</div>
+          </div>
+          <div class="term-card" data-terms="cryptonote protocol monero">
+            <div class="term-name">CryptoNote</div>
+            <div class="term-def">The privacy protocol underlying OVNEX, Monero, and several other coins. Developed pseudonymously by "Nicolas van Saberhagen" (2012). Specifies ring signatures for sender anonymity, one-time stealth addresses for recipient privacy, and the specific key derivation scheme (spend key + view key). The 25-word seed standard and Base58Check address encoding are CryptoNote conventions.</div>
+          </div>
+          <div class="term-card" data-terms="curve25519 elliptic curve diffie-hellman">
+            <div class="term-name">Curve25519</div>
+            <div class="term-def">An elliptic curve over GF(2<sup>255</sup> − 19) designed by Daniel J. Bernstein for Diffie-Hellman key exchange. Used in OVNEX for the shared secret computation in stealth address generation (ECDH: sender × recipient_view_key). Constant-time by design. Threatened by Shor's algorithm. See <a href="/ecc">ECC page</a>.</div>
+          </div>
+        </div>
+
+        <div class="letter-group" data-letter="D">
+          <h2>D</h2>
+          <div class="term-card" data-terms="decoys ring members fake inputs">
+            <div class="term-name">Decoys</div>
+            <div class="term-def">The 10 non-real inputs included in an OVNEX ring signature alongside the real input, forming an 11-member ring. Decoys are real past transaction outputs from the blockchain, chosen by the sender's wallet. From an external observer's perspective, any of the 11 ring members could be the actual spender. The selection algorithm tries to choose decoys with realistic age distribution.</div>
+          </div>
+          <div class="term-card" data-terms="developer fee dev fee">
+            <div class="term-name">Developer Fee</div>
+            <div class="term-def">5% of each block reward in OVNEX, automatically allocated to a protocol-defined developer address in the coinbase transaction. This is not a mining pool fee — it is a protocol-level allocation, embedded in every block regardless of which pool mines it. Visible and auditable on-chain.</div>
+          </div>
+          <div class="term-card" data-terms="difficulty proof of work target">
+            <div class="term-name">Difficulty</div>
+            <div class="term-def">A protocol parameter that determines how hard it is to find a valid block. Expressed as the number of leading zeros required in the block hash. OVNEX adjusts difficulty every block using LWMA to maintain a 60-second average block time. If the network hashrate increases, difficulty increases proportionally.</div>
+          </div>
+        </div>
+
+        <div class="letter-group" data-letter="E">
+          <h2>E</h2>
+          <div class="term-card" data-terms="ecdlp elliptic curve discrete logarithm problem">
+            <div class="term-name">ECDLP</div>
+            <div class="term-def">Elliptic Curve Discrete Logarithm Problem. Given a base point G and the result Q = kG (scalar multiplication), find the integer k. This is computationally hard classically (best known attack: O(√n) with Pollard's rho). Shor's quantum algorithm breaks ECDLP in polynomial time. The hardness of ECDLP is the security foundation for all of OVNEX's elliptic curve cryptography. See <a href="/ecc">ECC page</a>.</div>
+          </div>
+          <div class="term-card" data-terms="ed25519 edwards signature scheme">
+            <div class="term-name">Ed25519</div>
+            <div class="term-def">A digital signature scheme using the twisted Edwards form of Curve25519. Produces 64-byte signatures from 32-byte keys. Used in OVNEX for transaction signing. Deterministic — requires no per-signature random number (unlike ECDSA, which needs a good RNG). Constant-time signing prevents timing attacks. Threatened by Shor's algorithm. See <a href="/ecc">ECC page</a>.</div>
+          </div>
+          <div class="term-card" data-terms="entropy randomness key generation">
+            <div class="term-name">Entropy</div>
+            <div class="term-def">Randomness from an unpredictable source, measured in bits. A 25-word OVNEX seed phrase encodes 256 bits of entropy. Cryptographic security depends on keys being generated from a high-entropy source (OS CSPRNG, hardware RNG). Low entropy (e.g., seeding from a timestamp) produces predictable keys that an attacker can enumerate.</div>
+          </div>
+        </div>
+
+        <div class="letter-group" data-letter="G">
+          <h2>G</h2>
+          <div class="term-card" data-terms="grover algorithm quantum search">
+            <div class="term-name">Grover's Algorithm</div>
+            <div class="term-def">A quantum algorithm providing a quadratic speedup for searching an unsorted database. Applied to cryptography, it halves the effective security of symmetric ciphers and hash functions — a 256-bit key has ~128-bit quantum security. Unlike Shor's algorithm (which completely breaks RSA/ECC), Grover's attack is manageable by using 256-bit keys and 256-bit hashes. AES-256 and Keccak-256 remain quantum-adequate. See <a href="/post-quantum">Post-Quantum page</a>.</div>
+          </div>
+        </div>
+
+        <div class="letter-group" data-letter="H">
+          <h2>H</h2>
+          <div class="term-card" data-terms="hard fork protocol upgrade breaking change">
+            <div class="term-name">Hard Fork</div>
+            <div class="term-def">A protocol change that is not backward-compatible — nodes that don't upgrade reject blocks from upgraded nodes. All participants must upgrade for consensus to be maintained. OVNEX hard forks are used for protocol upgrades (e.g., ring size changes, new cryptographic primitives, emission adjustments).</div>
+          </div>
+          <div class="term-card" data-terms="hash function cryptographic hash">
+            <div class="term-name">Hash Function</div>
+            <div class="term-def">A function that maps arbitrary-length input to a fixed-length output (digest), with three security properties: preimage resistance (can't find input from output), second preimage resistance (can't find a different input with the same output), and collision resistance (can't find any two inputs with the same output). OVNEX uses Keccak-256 for addresses and SHA-256 for block integrity.</div>
+          </div>
+          <div class="term-card" data-terms="hndl harvest now decrypt later quantum">
+            <div class="term-name">HNDL</div>
+            <div class="term-def">Harvest-Now-Decrypt-Later. A threat model where adversaries archive encrypted data or public blockchain data today and decrypt it using a future quantum computer. Active right now for nation-state adversaries — archiving blockchain data costs almost nothing. Affects all OVNEX transactions currently on-chain if a CRQC becomes available in future. See <a href="/post-quantum">Post-Quantum page</a>.</div>
+          </div>
+          <div class="term-card" data-terms="hot wallet connected online">
+            <div class="term-name">Hot Wallet</div>
+            <div class="term-def">A wallet where private keys are stored on or accessible from an internet-connected device. Convenient for frequent transactions but exposed to remote attacks (malware, phishing). Recommended only for small amounts needed for regular spending. Contrast with <em>cold wallet</em>.</div>
+          </div>
+        </div>
+
+        <div class="letter-group" data-letter="K">
+          <h2>K</h2>
+          <div class="term-card" data-terms="kdf key derivation function password">
+            <div class="term-name">KDF</div>
+            <div class="term-def">Key Derivation Function. Transforms a password (low entropy) into a cryptographic key (high entropy) through a deliberately slow and memory-intensive computation. OVNEX wallet uses scrypt to derive AES-256 keys from user passwords. Good KDFs include scrypt, Argon2id. Poor "KDFs" include plain SHA-256. See <a href="/scrypt">scrypt / KDF page</a>.</div>
+          </div>
+          <div class="term-card" data-terms="key image double spend prevention">
+            <div class="term-name">Key Image</div>
+            <div class="term-def">A deterministic value derived from a UTXO's one-time key: <code>I = a × H_p(P)</code>. The key image uniquely identifies a spent output without revealing which output it is. The network tracks all seen key images to prevent double-spending. If two transactions include the same key image, one is a double-spend and is rejected. See <a href="/ringct">RingCT page</a>.</div>
+          </div>
+        </div>
+
+        <div class="letter-group" data-letter="L">
+          <h2>L</h2>
+          <div class="term-card" data-terms="lwma difficulty adjustment linearly weighted moving average">
+            <div class="term-name">LWMA</div>
+            <div class="term-def">Linearly Weighted Moving Average. OVNEX's difficulty adjustment algorithm. Uses a 60-block window with weights proportional to block recency (most recent block gets highest weight). Responds within 3–5 blocks to sudden hashrate changes, preventing timestamp manipulation and "flash mining" windows. See <a href="/randomx">RandomX page</a>.</div>
+          </div>
+        </div>
+
+        <div class="letter-group" data-letter="M">
+          <h2>M</h2>
+          <div class="term-card" data-terms="mainnet production network">
+            <div class="term-name">Mainnet</div>
+            <div class="term-def">The live production OVNEX network where real coins have real value. Contrast with testnet (a parallel network using worthless test coins for development and testing). OVNEX mainnet uses network prefix byte <code>0x12</code> for addresses.</div>
+          </div>
+          <div class="term-card" data-terms="mempool transaction pool unconfirmed">
+            <div class="term-name">Mempool</div>
+            <div class="term-def">Memory pool. The set of valid, unconfirmed transactions waiting to be included in the next block. OVNEX transactions enter the mempool when broadcast to the network. Miners select transactions from the mempool, typically prioritising those with higher fees. A transaction in the mempool is not confirmed — it can be dropped if not mined promptly.</div>
+          </div>
+          <div class="term-card" data-terms="ml-dsa lattice signature nist pqc dilithium">
+            <div class="term-name">ML-DSA</div>
+            <div class="term-def">Module Lattice Digital Signature Algorithm. NIST FIPS 204 (2024). A post-quantum digital signature scheme based on the Module-LWE and Module-SIS problems, standardised from CRYSTALS-Dilithium. Signature sizes are ~2420–4595 bytes (vs 64 bytes for Ed25519). OVNEX is evaluating ML-DSA as a future replacement for Ed25519. It is a signature scheme — not a key encapsulation mechanism. See <a href="/post-quantum">Post-Quantum page</a>.</div>
+          </div>
+          <div class="term-card" data-terms="ml-kem lattice key encapsulation nist pqc kyber">
+            <div class="term-name">ML-KEM</div>
+            <div class="term-def">Module Lattice Key Encapsulation Mechanism. NIST FIPS 203 (2024). A post-quantum key encapsulation mechanism based on Module-LWE, standardised from CRYSTALS-Kyber. <strong>It is a key encapsulation mechanism, not a signature scheme.</strong> ML-KEM produces an encapsulated symmetric key — it cannot sign a message. See <a href="/post-quantum">Post-Quantum page</a>.</div>
+          </div>
+          <div class="term-card" data-terms="monero xmr privacy coin">
+            <div class="term-name">Monero</div>
+            <div class="term-def">The privacy-focused cryptocurrency whose codebase OVNEX inherits (via Zephyr). Monero originated many of the cryptographic constructions in OVNEX: RingCT, RandomX, the 25-word seed standard, CryptoNote address format, and Bulletproofs. OVNEX diverges from Monero in emission cap (100M vs Monero's tail emission model) and by removing Zephyr's oracle system.</div>
+          </div>
+        </div>
+
+        <div class="letter-group" data-letter="N">
+          <h2>N</h2>
+          <div class="term-card" data-terms="nonce number once proof of work">
+            <div class="term-name">Nonce</div>
+            <div class="term-def">Number Used Once. In proof-of-work, a nonce is a 32-bit or 64-bit value in the block header that miners increment (or randomise) to try different hash inputs. The miner tries to find a nonce such that the resulting block hash is below the difficulty target. For RandomX, the "extra nonce" in the coinbase transaction is also varied to extend the search space.</div>
+          </div>
+        </div>
+
+        <div class="letter-group" data-letter="P">
+          <h2>P</h2>
+          <div class="term-card" data-terms="pedersen commitment homomorphic encryption amount hiding">
+            <div class="term-name">Pedersen Commitment</div>
+            <div class="term-def">A cryptographic commitment scheme: <code>C = v×G + r×H</code>, where v is the secret value and r is a random blinding factor. Commitments are homomorphic (C(a) + C(b) = C(a+b)), allowing verification that transaction inputs equal outputs without revealing amounts. Used in OVNEX RingCT for hiding transaction amounts. See <a href="/ringct">RingCT page</a>.</div>
+          </div>
+          <div class="term-card" data-terms="pqc post-quantum cryptography">
+            <div class="term-name">PQC</div>
+            <div class="term-def">Post-Quantum Cryptography. Cryptographic algorithms believed to resist attacks by both classical and quantum computers. NIST published three PQC standards in 2024: ML-KEM (FIPS 203), ML-DSA (FIPS 204), SLH-DSA (FIPS 205). OVNEX's current PQC status is Research Phase — no mainnet PQC deployment exists. See <a href="/post-quantum">Post-Quantum page</a>.</div>
+          </div>
+          <div class="term-card" data-terms="premine premined supply">
+            <div class="term-name">Premine</div>
+            <div class="term-def">Coins minted before or immediately after the public launch of a blockchain, allocated to the development team. OVNEX has <strong>no premine</strong>. All 100 million OVNX are distributed through public mining. The 5% developer fee is an ongoing, transparent protocol allocation — it is not a premine.</div>
+          </div>
+        </div>
+
+        <div class="letter-group" data-letter="R">
+          <h2>R</h2>
+          <div class="term-card" data-terms="randomx proof of work cpu mining">
+            <div class="term-name">RandomX</div>
+            <div class="term-def">The proof-of-work algorithm used by OVNEX (and Monero). Executes randomly generated programs on a virtual machine with a 2 GB dataset, making CPU mining competitive and ASIC mining economically impractical. Requires ~2 GB RAM in fast mode. Developed by Howard Chu, tevador, SChernykh, and others. See <a href="/randomx">RandomX deep dive</a>.</div>
+          </div>
+          <div class="term-card" data-terms="ring signature anonymity sender privacy">
+            <div class="term-name">Ring Signature</div>
+            <div class="term-def">A digital signature that proves the signer is one of a set of possible signers (a "ring") without revealing which one. OVNEX uses MLSAG ring signatures with an 11-member ring (1 real + 10 decoys). An external observer cannot determine which of the 11 ring members made the transaction. See <a href="/ringct">RingCT page</a>.</div>
+          </div>
+          <div class="term-card" data-terms="ringct ring confidential transactions privacy">
+            <div class="term-name">RingCT</div>
+            <div class="term-def">Ring Confidential Transactions. The privacy layer in OVNEX combining ring signatures (sender privacy), stealth addresses (recipient privacy), and Pedersen commitments + Bulletproofs+ (amount privacy). Introduced in Monero in 2017. OVNEX inherits RingCT from the Monero codebase. The elliptic components face quantum risk. See <a href="/ringct">RingCT page</a>.</div>
+          </div>
+        </div>
+
+        <div class="letter-group" data-letter="S">
+          <h2>S</h2>
+          <div class="term-card" data-terms="seed phrase mnemonic 25 words">
+            <div class="term-name">Seed Phrase</div>
+            <div class="term-def">The 25-word master backup for an OVNEX wallet. The first 24 words encode 256 bits of entropy; the 25th is a checksum. Completely deterministic — the same seed always produces the same wallet (addresses, keys, transaction history). Anyone who has the seed phrase controls all associated funds. See <a href="/seed-security">Seed Security guide</a>.</div>
+          </div>
+          <div class="term-card" data-terms="shor algorithm quantum factoring discrete log">
+            <div class="term-name">Shor's Algorithm</div>
+            <div class="term-def">A quantum algorithm (1994, Peter Shor) that factors large integers and solves discrete logarithm problems in polynomial time. Breaks RSA, ECC (including Ed25519 and Curve25519), and all Diffie-Hellman variants. Requires a fault-tolerant quantum computer with millions of physical qubits (not available today). No RSA or ECC key size survives Shor's algorithm. See <a href="/rsa">RSA page</a> and <a href="/post-quantum">Post-Quantum page</a>.</div>
+          </div>
+          <div class="term-card" data-terms="slh-dsa hash-based signature nist pqc sphincs">
+            <div class="term-name">SLH-DSA</div>
+            <div class="term-def">Stateless Hash-Based Digital Signature Algorithm. NIST FIPS 205 (2024). Based on hash function security only (SPHINCS+). Larger signatures (7856–49856 bytes) but security rests entirely on hash collision resistance — if SHA-256 and SHA-3 are both broken, the world has much larger problems. Good for long-term key material. See <a href="/post-quantum">Post-Quantum page</a>.</div>
+          </div>
+          <div class="term-card" data-terms="soft fork protocol upgrade backward compatible">
+            <div class="term-name">Soft Fork</div>
+            <div class="term-def">A protocol change that is backward-compatible — older nodes still accept blocks from upgraded nodes (though they may not understand new features). Soft forks tighten the rules rather than change them. Generally lower-risk than hard forks because all participants don't need to upgrade simultaneously.</div>
+          </div>
+          <div class="term-card" data-terms="stealth address one-time key recipient privacy">
+            <div class="term-name">Stealth Address</div>
+            <div class="term-def">A one-time destination key generated fresh for each OVNEX transaction using the recipient's public view and spend keys and a sender-chosen random scalar. No two payments to the same wallet share an observable destination. External observers cannot link multiple payments to the same wallet address. Only the recipient (using the private view key) can identify their outputs. See <a href="/ringct">RingCT page</a>.</div>
+          </div>
+        </div>
+
+        <div class="letter-group" data-letter="V">
+          <h2>V</h2>
+          <div class="term-card" data-terms="view key private view key read-only audit">
+            <div class="term-name">View Key</div>
+            <div class="term-def">The private view key allows scanning the OVNEX blockchain to identify outputs belonging to your wallet without granting spending authority. Derived deterministically from the spend key: <code>view_key = Keccak256(spend_key) mod l</code>. Can be shared with accountants, auditors, or compliance tools. Sharing it cannot result in theft of funds. See <a href="/ecc">ECC / Keys page</a>.</div>
+          </div>
+        </div>
+
+      </div>
+
+      <p class="no-results" id="no-results">No terms match your search.</p>
+
+      <h2 style="color:var(--cyan);font-size:1.2rem;margin-top:2rem;">Related Topics</h2>
+      <div class="related-grid">
+        <a href="/faq" class="related-card"><span>FAQ</span><p>Frequently asked questions with fuller answers</p></a>
+        <a href="/post-quantum" class="related-card"><span>Post-Quantum</span><p>PQC terms in context: ML-KEM, ML-DSA, Shor, Grover</p></a>
+        <a href="/ringct" class="related-card"><span>RingCT</span><p>Ring signatures, key images, stealth addresses explained</p></a>
+        <a href="/ecc" class="related-card"><span>ECC / Keys</span><p>Spend key and view key architecture</p></a>
+      </div>
+
+    </div>
+  </main>
+
+  <div id="footer-slot"></div>
+  <script src="/assets/js/nav-inject.js"></script>
+  <script src="/assets/js/i18n.js"></script>
+  <script src="/assets/js/ovnex-fx.js"></script>
+  <script>
+    if (typeof injectNav === 'function') injectNav();
+    if (typeof injectFooter === 'function') injectFooter();
+    if (typeof initI18n === 'function') initI18n();
+
+    // Pure JS glossary search — no external deps
+    const searchInput = document.getElementById('glossary-search');
+    const cards = document.querySelectorAll('.term-card');
+    const groups = document.querySelectorAll('.letter-group');
+    const noResults = document.getElementById('no-results');
+
+    searchInput.addEventListener('input', function() {
+      const q = this.value.trim().toLowerCase();
+      let totalVisible = 0;
+      cards.forEach(card => {
+        const terms = (card.dataset.terms || '').toLowerCase();
+        const name = card.querySelector('.term-name').textContent.toLowerCase();
+        const def = card.querySelector('.term-def').textContent.toLowerCase();
+        const match = !q || terms.includes(q) || name.includes(q) || def.includes(q);
+        card.classList.toggle('hidden', !match);
+        if (match) totalVisible++;
+      });
+      groups.forEach(group => {
+        const visible = group.querySelectorAll('.term-card:not(.hidden)').length;
+        group.style.display = visible === 0 ? 'none' : '';
+      });
+      noResults.style.display = totalVisible === 0 ? 'block' : 'none';
+    });
+  </script>
+</body>
+</html>

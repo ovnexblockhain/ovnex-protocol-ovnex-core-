@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>400 — Bad Request | OVNEX</title>
+  <meta name="description" content="The request could not be understood by the server." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="stylesheet" href="/assets/css/ovnex-theme.css" />
+  <style>
+    body { display:flex; flex-direction:column; min-height:100vh; justify-content:center; align-items:center; text-align:center; padding:2rem; }
+    .err-code { font-family:var(--font-mono,'JetBrains Mono',monospace); font-size:clamp(4rem,15vw,8rem); font-weight:900; color:var(--cyan); line-height:1; margin-bottom:1rem; text-shadow:0 0 40px rgba(0,245,255,0.4); }
+    .err-title { font-size:clamp(1.1rem,3vw,1.6rem); color:var(--text-primary); margin-bottom:.75rem; }
+    .err-msg { color:var(--text-secondary); max-width:40ch; margin:0 auto 2rem; font-size:.95rem; }
+    canvas.hex-bg { position:fixed; inset:0; z-index:-1; opacity:.18; }
+  </style>
+</head>
+<body>
+  <canvas class="hex-bg" id="hex-canvas" aria-hidden="true"></canvas>
+  <div class="err-code">400</div>
+  <h1 class="err-title">MALFORMED REQUEST</h1>
+  <p class="err-msg">The request could not be parsed. Check your input and try again.</p>
+  <div style="display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;">
+    <a href="/" class="btn btn-primary">↩ Return Home</a>
+    <a href="/status" class="btn btn-outline">System Status</a>
+  </div>
+  <script src="/assets/js/ovnex-fx.js"></script>
+  <script>if (typeof initHexRain === 'function') initHexRain();</script>
+</body>
+</html>

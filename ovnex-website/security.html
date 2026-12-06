@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Security Hub — OVNEX</title>
+  <meta name="description" content="OVNEX Security Hub: threat model, cold storage, seed security, clipboard safety, supply chain verification. Live network telemetry and responsible disclosure information." />
+  <link rel="canonical" href="https://ovnex.io/security" />
+  <meta property="og:title" content="Security Hub — OVNEX" />
+  <meta property="og:description" content="All OVNEX security resources: operational guides, threat model, and responsible disclosure." />
+  <meta property="og:image" content="https://ovnex.io/ovnex_logo.png" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="stylesheet" href="/assets/css/ovnex-theme.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg-900:#02040e; --cyan:#00f5ff; --purple:#9b30ff; --text-primary:#f0f4ff; --text-secondary:#94a3b8; }
+    body { background:var(--bg-900); color:var(--text-primary); font-family:'Inter',sans-serif; margin:0; }
+    h1,h2,h3 { font-family:'Orbitron',sans-serif; }
+    code,pre { font-family:'JetBrains Mono',monospace; }
+    .learn-breadcrumb { padding:1rem 2rem; font-size:0.85rem; color:var(--text-secondary); }
+    .learn-breadcrumb a { color:var(--cyan); text-decoration:none; }
+    .learn-breadcrumb a:hover { text-decoration:underline; }
+    .page-hero { padding:3rem 2rem 2rem; max-width:1100px; margin:0 auto; text-align:center; }
+    .page-hero h1 { font-size:clamp(2rem,5vw,3.5rem); background:linear-gradient(135deg,var(--cyan),var(--purple)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; margin-bottom:0.5rem; }
+    .content-section { max-width:1100px; margin:0 auto; padding:0 2rem 3rem; }
+    .content-section h2 { color:var(--cyan); font-size:1.4rem; margin-top:3rem; border-bottom:1px solid #ffffff15; padding-bottom:0.5rem; }
+    .content-section p { color:var(--text-secondary); line-height:1.8; margin-bottom:1rem; }
+    .security-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:1.5rem; margin-top:2rem; }
+    .security-card { background:#0a0d1a; border:1px solid #ffffff15; border-radius:16px; padding:1.75rem; text-decoration:none; transition:border-color 0.2s,transform 0.2s,background 0.2s; display:block; }
+    .security-card:hover { border-color:var(--cyan); background:#00f5ff06; transform:translateY(-2px); }
+    .security-card .card-icon { font-size:2rem; margin-bottom:1rem; }
+    .security-card h3 { font-family:'Orbitron',sans-serif; font-size:1rem; color:var(--cyan); margin-bottom:0.5rem; }
+    .security-card p { color:var(--text-secondary); font-size:0.9rem; margin:0; line-height:1.6; }
+    .security-card .tags { display:flex; flex-wrap:wrap; gap:0.4rem; margin-top:0.75rem; }
+    .security-card .tag { font-size:0.72rem; color:var(--purple); background:#9b30ff15; border:1px solid #9b30ff30; border-radius:4px; padding:0.15rem 0.5rem; font-family:'JetBrains Mono',monospace; }
+    .telemetry-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:1rem; margin-top:1rem; }
+    .telemetry-card { background:#0a0d1a; border:1px solid #ffffff15; border-radius:12px; padding:1.25rem; }
+    .telemetry-card .t-label { color:var(--text-secondary); font-size:0.8rem; margin-bottom:0.5rem; font-family:'Orbitron',sans-serif; }
+    .telemetry-card .t-value { color:var(--cyan); font-family:'JetBrains Mono',monospace; font-size:1rem; }
+    .telemetry-card .t-status { font-size:0.75rem; margin-top:0.4rem; }
+    .t-ok { color:#4ade80; }
+    .t-unavail { color:#94a3b8; font-style:italic; }
+    .disclosure-box { background:linear-gradient(135deg,#00f5ff08,#9b30ff08); border:1px solid #ffffff20; border-radius:16px; padding:2rem; margin-top:1rem; }
+    .disclosure-box h3 { font-family:'Orbitron',sans-serif; color:var(--cyan); margin-bottom:1rem; }
+    .disclosure-box p { color:var(--text-secondary); line-height:1.8; }
+    .disclosure-box a { color:var(--cyan); }
+    .disclosure-box ul { color:var(--text-secondary); padding-left:1.5rem; }
+  </style>
+</head>
+<body>
+  <div id="nav-slot"></div>
+
+  <main style="padding-top:7rem;">
+    <div class="learn-breadcrumb">
+      <a href="/">Home</a> › Security Hub
+    </div>
+
+    <div class="page-hero">
+      <h1>Security Hub</h1>
+      <p style="color:var(--text-secondary);font-size:1.1rem;line-height:1.7;max-width:700px;margin:0 auto;">
+        Security in a self-custody system is your responsibility. This hub collects the operational guides, threat analyses, and verification tools you need to use OVNEX safely.
+      </p>
+    </div>
+
+    <div class="content-section">
+
+      <h2>Security Guides</h2>
+
+      <div class="security-grid">
+        <a href="/threat-model" class="security-card">
+          <div class="card-icon">🛡</div>
+          <h3>Threat Model</h3>
+          <p>Operational, cryptographic, and infrastructure threats facing OVNEX users. Impact/Likelihood/Mitigation table for 12 threat categories.</p>
+          <div class="tags"><span class="tag">seed-theft</span><span class="tag">clipboard</span><span class="tag">51%-attack</span><span class="tag">HNDL</span></div>
+        </a>
+        <a href="/cold-storage" class="security-card">
+          <div class="card-icon">❄</div>
+          <h3>Cold Storage</h3>
+          <p>Air-gapped wallet creation, paper backup procedures, what cold storage protects against and what it doesn't. Step-by-step guide.</p>
+          <div class="tags"><span class="tag">air-gap</span><span class="tag">offline</span><span class="tag">backup</span></div>
+        </a>
+        <a href="/seed-security" class="security-card">
+          <div class="card-icon">🔑</div>
+          <h3>Seed Phrase Security</h3>
+          <p>25-word seed phrase generation, storage, and recovery. What happens if it's lost (unrecoverable) or stolen (move funds immediately).</p>
+          <div class="tags"><span class="tag">25-words</span><span class="tag">mnemonic</span><span class="tag">recovery</span></div>
+        </a>
+        <a href="/clipboard-safety" class="security-card">
+          <div class="card-icon">📋</div>
+          <h3>Clipboard Safety</h3>
+          <p>How clipboard hijacking malware substitutes wallet addresses. Why you must verify the last 4–5 characters. QR code spoofing explained.</p>
+          <div class="tags"><span class="tag">malware</span><span class="tag">address-check</span><span class="tag">QR</span></div>
+        </a>
+        <a href="/supply-chain" class="security-card">
+          <div class="card-icon">🔍</div>
+          <h3>Supply Chain Security</h3>
+          <p>SHA-256 checksum verification for OVNEX downloads. PowerShell Get-FileHash and bash sha256sum tutorials. SRI for web resources.</p>
+          <div class="tags"><span class="tag">SHA-256</span><span class="tag">checksum</span><span class="tag">GPG</span><span class="tag">SRI</span></div>
+        </a>
+        <a href="/post-quantum" class="security-card">
+          <div class="card-icon">⚛</div>
+          <h3>Post-Quantum Status</h3>
+          <p>Honest Research Phase assessment. NIST PQC 2024 standards (ML-KEM, ML-DSA, SLH-DSA). Why OVNEX is not quantum-proof today.</p>
+          <div class="tags"><span class="tag">PQC</span><span class="tag">ML-DSA</span><span class="tag">Shor</span><span class="tag">Research</span></div>
+        </a>
+      </div>
+
+      <h2>Network Telemetry</h2>
+      <p>Live data fetched from <code>/api/security.json</code>. If the API is unreachable, "Network telemetry unavailable" is displayed — no hardcoded values.</p>
+
+      <div class="telemetry-grid" id="telemetry-grid">
+        <div class="telemetry-card">
+          <div class="t-label">Node Status</div>
+          <div class="t-value" id="tel-node">—</div>
+          <div class="t-status t-unavail" id="tel-node-st">Fetching…</div>
+        </div>
+        <div class="telemetry-card">
+          <div class="t-label">Block Height</div>
+          <div class="t-value" id="tel-height">—</div>
+          <div class="t-status t-unavail" id="tel-height-st">Fetching…</div>
+        </div>
+        <div class="telemetry-card">
+          <div class="t-label">Network Hashrate</div>
+          <div class="t-value" id="tel-hash">—</div>
+          <div class="t-status t-unavail" id="tel-hash-st">Fetching…</div>
+        </div>
+        <div class="telemetry-card">
+          <div class="t-label">P2P Peers</div>
+          <div class="t-value" id="tel-peers">—</div>
+          <div class="t-status t-unavail" id="tel-peers-st">Fetching…</div>
+        </div>
+        <div class="telemetry-card">
+          <div class="t-label">Last Block Time</div>
+          <div class="t-value" id="tel-btime">—</div>
+          <div class="t-status t-unavail" id="tel-btime-st">Fetching…</div>
+        </div>
+        <div class="telemetry-card">
+          <div class="t-label">Circulating Supply</div>
+          <div class="t-value" id="tel-supply">—</div>
+          <div class="t-status t-unavail" id="tel-supply-st">Fetching…</div>
+        </div>
+      </div>
+
+      <h2>Responsible Disclosure</h2>
+
+      <div class="disclosure-box">
+        <h3>Found a Security Issue?</h3>
+        <p>
+          If you discover a security vulnerability in OVNEX software, the protocol, or this website, please report it responsibly. Do not post exploit details publicly before giving the team time to address the issue.
+        </p>
+        <ul>
+          <li>Open a <strong>private security advisory</strong> on GitHub: <a href="https://github.com/ovnexblockhain/ovnex-protocol-ovnex-core-/security/advisories">github.com/ovnexblockhain/ovnex-protocol-ovnex-core-/security/advisories</a></li>
+          <li>Alternatively, open a <strong>GitHub Issue</strong> marked <code>[SECURITY]</code> for lower-severity findings</li>
+          <li>Include: affected component, reproduction steps, potential impact, and your contact preference</li>
+        </ul>
+        <p style="margin-top:1rem;">
+          <strong>No bounty programme exists today.</strong> We will not advertise one until one is funded and committed. We do acknowledge valid reports in release notes and appreciate the community's efforts to keep OVNEX secure.
+        </p>
+        <p>
+          OVNEX is open-source. The source code is at <a href="https://github.com/ovnexblockhain/ovnex-protocol-ovnex-core-">github.com/ovnexblockhain/ovnex-protocol-ovnex-core-</a>. Code review and issue reporting are open to all.
+        </p>
+      </div>
+
+    </div>
+  </main>
+
+  <div id="footer-slot"></div>
+  <script src="/assets/js/nav-inject.js"></script>
+  <script src="/assets/js/i18n.js"></script>
+  <script src="/assets/js/ovnex-fx.js"></script>
+  <script>
+    if (typeof injectNav === 'function') injectNav();
+    if (typeof injectFooter === 'function') injectFooter();
+    if (typeof initI18n === 'function') initI18n();
+
+    // Fetch live telemetry — show "Network telemetry unavailable" on failure
+    async function loadTelemetry() {
+      const fields = {
+        'tel-node':   ['node_status', 'node_status_note'],
+        'tel-height': ['block_height', null],
+        'tel-hash':   ['hashrate_hr', 'hashrate_note'],
+        'tel-peers':  ['peer_count', null],
+        'tel-btime':  ['last_block_age', null],
+        'tel-supply': ['circulating_supply', null],
+      };
+      try {
+        const res = await fetch('/api/security.json');
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        for (const [id, [key, noteKey]] of Object.entries(fields)) {
+          const el = document.getElementById(id);
+          const st = document.getElementById(id + '-st');
+          if (data[key] !== undefined) {
+            el.textContent = data[key];
+            el.style.color = 'var(--cyan)';
+            if (st) {
+              st.textContent = noteKey && data[noteKey] ? data[noteKey] : 'Live';
+              st.className = 't-status t-ok';
+            }
+          } else {
+            el.textContent = '—';
+            if (st) { st.textContent = 'Field missing'; st.className = 't-status t-unavail'; }
+          }
+        }
+      } catch (e) {
+        for (const id of Object.keys(fields)) {
+          const el = document.getElementById(id);
+          const st = document.getElementById(id + '-st');
+          if (el) el.textContent = '—';
+          if (st) { st.textContent = 'Network telemetry unavailable'; st.className = 't-status t-unavail'; }
+        }
+      }
+    }
+    loadTelemetry();
+  </script>
+</body>
+</html>

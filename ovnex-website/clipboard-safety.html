@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clipboard Safety — OVNEX</title>
+  <meta name="description" content="Clipboard hijacking attacks: how malware substitutes wallet addresses, QR code spoofing, verifying last 4-5 characters before sending, and safe habits for large OVNEX transactions." />
+  <link rel="canonical" href="https://ovnex.io/clipboard-safety" />
+  <meta property="og:title" content="Clipboard Safety — OVNEX" />
+  <meta property="og:description" content="How clipboard hijacking works and how to protect every OVNEX transaction." />
+  <meta property="og:image" content="https://ovnex.io/ovnex_logo.png" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="stylesheet" href="/assets/css/ovnex-theme.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg-900:#02040e; --cyan:#00f5ff; --purple:#9b30ff; --text-primary:#f0f4ff; --text-secondary:#94a3b8; }
+    body { background:var(--bg-900); color:var(--text-primary); font-family:'Inter',sans-serif; margin:0; }
+    h1,h2,h3 { font-family:'Orbitron',sans-serif; }
+    code,pre { font-family:'JetBrains Mono',monospace; }
+    .learn-breadcrumb { padding:1rem 2rem; font-size:0.85rem; color:var(--text-secondary); }
+    .learn-breadcrumb a { color:var(--cyan); text-decoration:none; }
+    .learn-breadcrumb a:hover { text-decoration:underline; }
+    .page-hero { padding:3rem 2rem 2rem; max-width:900px; margin:0 auto; }
+    .page-hero h1 { font-size:clamp(1.8rem,4vw,3rem); background:linear-gradient(135deg,var(--cyan),var(--purple)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; margin-bottom:0.5rem; }
+    .content-section { max-width:900px; margin:0 auto; padding:0 2rem 3rem; }
+    .content-section h2 { color:var(--cyan); font-size:1.4rem; margin-top:2.5rem; border-bottom:1px solid #ffffff15; padding-bottom:0.5rem; }
+    .content-section h3 { color:var(--purple); font-size:1.1rem; margin-top:1.5rem; }
+    .content-section p { color:var(--text-secondary); line-height:1.8; margin-bottom:1rem; }
+    .content-section ul,.content-section ol { color:var(--text-secondary); line-height:1.8; padding-left:1.5rem; }
+    .content-section li { margin-bottom:0.4rem; }
+    .info-box { background:#00f5ff10; border-left:3px solid var(--cyan); border-radius:0 8px 8px 0; padding:1rem 1.5rem; margin:1.5rem 0; }
+    .warn-box { background:#ff3b3b10; border-left:3px solid #ff3b3b; border-radius:0 8px 8px 0; padding:1rem 1.5rem; margin:1.5rem 0; }
+    .warn-box p,.info-box p { margin:0; }
+    code { background:#ffffff10; padding:0.1em 0.4em; border-radius:4px; font-size:0.9em; color:var(--cyan); }
+    pre { background:#0a0d1a; border:1px solid #ffffff15; border-radius:8px; padding:1.5rem; overflow-x:auto; color:var(--text-secondary); line-height:1.6; }
+    .addr-demo { background:#0a0d1a; border:1px solid #ffffff15; border-radius:12px; padding:1.5rem; margin:1.5rem 0; }
+    .addr-demo h4 { color:var(--cyan); font-family:'Orbitron',sans-serif; font-size:0.85rem; margin-bottom:1rem; }
+    .addr-line { font-family:'JetBrains Mono',monospace; font-size:0.82rem; word-break:break-all; margin-bottom:1rem; padding:0.75rem; border-radius:6px; }
+    .addr-real { background:#4ade8015; border:1px solid #4ade8030; }
+    .addr-fake { background:#ff3b3b15; border:1px solid #ff3b3b30; }
+    .addr-line .same { color:var(--text-secondary); }
+    .addr-line .diff { color:#ff6b6b; font-weight:700; text-decoration:underline; }
+    .addr-line .ending { color:#4ade80; font-weight:700; }
+    .checklist { list-style:none; padding:0; }
+    .checklist li { display:flex; gap:1rem; align-items:flex-start; padding:0.75rem 0; border-bottom:1px solid #ffffff08; color:var(--text-secondary); }
+    .checklist li::before { content:'✓'; color:var(--cyan); font-weight:700; min-width:20px; }
+    .related-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:1rem; margin-top:1rem; }
+    .related-card { background:#ffffff08; border:1px solid #ffffff15; border-radius:10px; padding:1rem 1.2rem; text-decoration:none; transition:border-color 0.2s,background 0.2s; }
+    .related-card:hover { border-color:var(--cyan); background:#00f5ff08; }
+    .related-card span { display:block; color:var(--cyan); font-family:'Orbitron',sans-serif; font-size:0.85rem; margin-bottom:0.3rem; }
+    .related-card p { color:var(--text-secondary); font-size:0.85rem; margin:0; }
+  </style>
+</head>
+<body>
+  <div id="nav-slot"></div>
+
+  <main style="padding-top:7rem;">
+    <div class="learn-breadcrumb">
+      <a href="/">Home</a> › <a href="/security">Security</a> › Clipboard Safety
+    </div>
+
+    <div class="page-hero">
+      <h1>Clipboard Safety</h1>
+      <p style="color:var(--text-secondary);font-size:1.1rem;line-height:1.7;">
+        Clipboard hijacking is one of the most financially damaging attacks in cryptocurrency — simple, automated, and invisible to most users. The malware watches your clipboard for addresses that look like cryptocurrency addresses and replaces them with an attacker-controlled address in the fraction of a second between you copying and pasting.
+      </p>
+    </div>
+
+    <div class="content-section">
+
+      <h2>How Clipboard Hijacking Works</h2>
+      <p>
+        Clipboard hijackers are a category of malware typically bundled with pirated software, fake wallet downloads, game cheats, or cracked applications. Once installed, they run silently in the background and monitor the Windows/Linux/macOS clipboard using system APIs that require no elevated privileges.
+      </p>
+      <p>
+        The attack sequence:
+      </p>
+      <ol>
+        <li>You copy an OVNEX address (e.g., from a contact's website, an exchange withdrawal page, or your own note)</li>
+        <li>The malware detects a clipboard entry matching the pattern of a CryptoNote address (95 characters, starts with 'O', valid Base58 character set)</li>
+        <li>The malware replaces the clipboard content with one of its pre-registered attacker addresses — instantly, before you notice</li>
+        <li>You paste what you believe is the correct address into your wallet's send dialog</li>
+        <li>You send funds to the attacker's address</li>
+        <li>The transaction confirms. No reversal is possible.</li>
+      </ol>
+
+      <div class="warn-box">
+        <p><strong>This is not theoretical.</strong> Clipboard hijackers are among the most common malware distributed through fake cryptocurrency wallet sites, pirated software, and compromised downloads. The malware family CryptoShuffler alone has stolen millions of dollars across multiple cryptocurrencies.</p>
+      </div>
+
+      <h2>The Attack in Action: Address Comparison</h2>
+      <p>
+        Attackers generating fake addresses try to match the first several characters of a legitimate address (sometimes the same first 5–10 characters) to avoid casual detection. The difference is typically at the end. Here is an example illustrating the attack:
+      </p>
+
+      <div class="addr-demo">
+        <h4>Address Comparison Example</h4>
+        <div class="addr-line addr-real">
+          <div style="color:#4ade80;font-size:0.75rem;margin-bottom:0.5rem;">✓ REAL address (what you copied)</div>
+          <span class="same">OVnEX1qSmith3fGDPwHjXkz8LtVNcQ2Yz4mKsRdBpAu7Te9xJW6...</span><span class="ending">...gH2kY</span>
+        </div>
+        <div class="addr-line addr-fake">
+          <div style="color:#ff6b6b;font-size:0.75rem;margin-bottom:0.5rem;">✗ FAKE address (what the malware substituted)</div>
+          <span class="same">OVnEX1qSmith3fGDPwHjXkz8LtVNcQ2Yz4mKsRdBpAu7Te9xJW6...</span><span class="diff">...3mRxQ</span>
+        </div>
+        <p style="color:var(--text-secondary);font-size:0.85rem;margin-top:1rem;margin-bottom:0;">
+          The beginning looks identical. Only the last 5 characters differ — easily missed without deliberate verification. This is why you must check the end of the address, not just the beginning.
+        </p>
+      </div>
+
+      <h2>The Golden Rule: Verify the Last 4–5 Characters</h2>
+      <p>
+        The most effective countermeasure requires 5 seconds and is 100% under your control:
+      </p>
+      <p>
+        <strong>After pasting any address, visually compare the last 4–5 characters displayed in the send field against the last 4–5 characters of the address at its source.</strong>
+      </p>
+      <p>
+        Attackers can easily match the first several characters of an address (vanity address generation is fast). Matching the last 4–5 characters <em>and</em> the first 4–5 characters simultaneously would require generating an address with both constraints — exponentially harder. No clipboard hijacker does this in real-time.
+      </p>
+
+      <div class="info-box">
+        <p><strong>Why the end, not the beginning?</strong> Clipboard hijackers almost always match the beginning of the address (because that's what users glance at). They rarely match the end because it requires much more computation. Checking the end of the address catches the attack the beginning check would miss.</p>
+      </div>
+
+      <h2>QR Code Spoofing</h2>
+      <p>
+        QR codes encode addresses visually, but the encoded string can be manipulated:
+      </p>
+      <ul>
+        <li><strong>Malware-generated QR codes:</strong> Some malware intercepts QR code generation in wallets and replaces the encoded address with an attacker address. The QR code looks legitimate visually — you cannot distinguish a correctly encoded QR from a maliciously encoded one by looking at it.</li>
+        <li><strong>QR code overlays on websites:</strong> A compromised or spoofed website can display a QR code with an attacker address while showing legitimate-looking surrounding text.</li>
+        <li><strong>Print/physical overlay:</strong> Stickers covering QR codes on printed payment instructions are a known physical attack in retail settings.</li>
+      </ul>
+      <p>
+        The mitigation for QR spoofing is the same: after scanning a QR code, verify the last 4–5 characters of the decoded address match a trusted reference before confirming.
+      </p>
+
+      <h2>Safe Habits for Large Transactions</h2>
+      <p>
+        For transactions above a threshold you personally consider significant, apply these practices:
+      </p>
+
+      <ul class="checklist">
+        <li>Send a small test amount first (e.g., 0.1 OVNX). Verify receipt. Then send the main amount.</li>
+        <li>Verify the full destination address (all 95 characters) against the source, character by character, for very large amounts.</li>
+        <li>Use a dedicated, clean machine for large transactions — not the same machine you use for general browsing or gaming.</li>
+        <li>Reboot your computer before large transactions to terminate any clipboard monitoring processes.</li>
+        <li>Temporarily disable clipboard history features (Windows Clipboard History, clipboard managers) during transactions.</li>
+        <li>If your antivirus detects and removes clipboard hijacker malware, check all addresses you used in the recent past and move funds to a new wallet immediately.</li>
+        <li>For very large amounts, manually type the address (or scan a QR code from a trusted device), then verify every character. This is tedious but eliminates clipboard hijacking entirely.</li>
+      </ul>
+
+      <h2>Detecting Clipboard Hijackers</h2>
+      <p>
+        You can test whether your machine has a clipboard hijacker by copying your OVNEX address, opening a text editor, and pasting. If the pasted text differs from what you copied, your clipboard has been modified. Immediately:
+      </p>
+      <ol>
+        <li>Disconnect from the internet</li>
+        <li>Run an antivirus scan (Malwarebytes is effective for this malware category)</li>
+        <li>Do not send any cryptocurrency transactions until the machine is clean</li>
+        <li>Consider reinstalling your OS if infection is confirmed — some malware persists through antivirus removal</li>
+      </ol>
+
+      <h2>Related Topics</h2>
+      <div class="related-grid">
+        <a href="/base58" class="related-card"><span>Base58</span><p>How OVNEX addresses are structured and why the end matters</p></a>
+        <a href="/seed-security" class="related-card"><span>Seed Security</span><p>Protecting your keys beyond individual transactions</p></a>
+        <a href="/supply-chain" class="related-card"><span>Supply Chain</span><p>Verifying wallet software hasn't been tampered with</p></a>
+        <a href="/threat-model" class="related-card"><span>Threat Model</span><p>Clipboard hijacking in the full OVNEX threat context</p></a>
+        <a href="/cold-storage" class="related-card"><span>Cold Storage</span><p>Air-gapped transactions that eliminate clipboard risk</p></a>
+      </div>
+
+    </div>
+  </main>
+
+  <div id="footer-slot"></div>
+  <script src="/assets/js/nav-inject.js"></script>
+  <script src="/assets/js/i18n.js"></script>
+  <script src="/assets/js/ovnex-fx.js"></script>
+  <script>
+    if (typeof injectNav === 'function') injectNav();
+    if (typeof injectFooter === 'function') injectFooter();
+    if (typeof initI18n === 'function') initI18n();
+  </script>
+</body>
+</html>

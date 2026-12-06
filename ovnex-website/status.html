@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>System Status — OVNEX</title>
+  <meta name="description" content="OVNEX live system status: node health, block height, hashrate, circulating supply, website uptime, and GitHub status — fetched live, never hardcoded." />
+  <link rel="canonical" href="https://ovnex.io/status" />
+  <meta property="og:title" content="System Status — OVNEX" />
+  <meta property="og:description" content="Live OVNEX network and infrastructure status." />
+  <meta property="og:image" content="https://ovnex.io/ovnex_logo.png" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="stylesheet" href="/assets/css/ovnex-theme.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg-900:#02040e; --cyan:#00f5ff; --purple:#9b30ff; --text-primary:#f0f4ff; --text-secondary:#94a3b8; }
+    body { background:var(--bg-900); color:var(--text-primary); font-family:'Inter',sans-serif; margin:0; }
+    h1,h2,h3 { font-family:'Orbitron',sans-serif; }
+    code { font-family:'JetBrains Mono',monospace; background:#ffffff10; padding:0.1em 0.4em; border-radius:4px; font-size:0.9em; color:var(--cyan); }
+    .learn-breadcrumb { padding:1rem 2rem; font-size:0.85rem; color:var(--text-secondary); }
+    .learn-breadcrumb a { color:var(--cyan); text-decoration:none; }
+    .learn-breadcrumb a:hover { text-decoration:underline; }
+    .page-hero { padding:3rem 2rem 2rem; max-width:1000px; margin:0 auto; }
+    .page-hero h1 { font-size:clamp(1.8rem,4vw,3rem); background:linear-gradient(135deg,var(--cyan),var(--purple)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+    .content-section { max-width:1000px; margin:0 auto; padding:0 2rem 3rem; }
+    .content-section h2 { color:var(--cyan); font-size:1.2rem; margin-top:2.5rem; border-bottom:1px solid #ffffff15; padding-bottom:0.5rem; }
+    .content-section p { color:var(--text-secondary); line-height:1.8; }
+    .fetch-time { color:#64748b; font-size:0.82rem; font-family:'JetBrains Mono',monospace; margin-bottom:2rem; }
+    .status-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:1.25rem; margin:1.5rem 0; }
+    .status-card { background:#0a0d1a; border:1px solid #ffffff12; border-radius:14px; padding:1.4rem; }
+    .status-card .s-label { font-family:'Orbitron',sans-serif; font-size:0.75rem; color:var(--text-secondary); letter-spacing:0.08em; margin-bottom:0.6rem; }
+    .status-card .s-value { font-family:'JetBrains Mono',monospace; font-size:1.15rem; color:var(--cyan); margin-bottom:0.5rem; word-break:break-all; }
+    .status-card .s-status { font-size:0.8rem; display:flex; align-items:center; gap:0.4rem; }
+    .dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
+    .dot-green { background:#4ade80; box-shadow:0 0 6px #4ade80; }
+    .dot-yellow { background:#fbbf24; }
+    .dot-red { background:#ff3b3b; }
+    .dot-grey { background:#94a3b8; }
+    .s-ok { color:#4ade80; }
+    .s-warn { color:#fbbf24; }
+    .s-err { color:#ff6b6b; }
+    .s-unavail { color:#94a3b8; font-style:italic; }
+    .notice-box { background:#fbbf2410; border:1px solid #fbbf2430; border-radius:10px; padding:1rem 1.4rem; margin:1.5rem 0; color:#fbbf24; font-size:0.88rem; }
+    .related-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:1rem; margin-top:1rem; }
+    .related-card { background:#ffffff08; border:1px solid #ffffff15; border-radius:10px; padding:1rem 1.2rem; text-decoration:none; transition:border-color 0.2s,background 0.2s; }
+    .related-card:hover { border-color:var(--cyan); background:#00f5ff08; }
+    .related-card span { display:block; color:var(--cyan); font-family:'Orbitron',sans-serif; font-size:0.85rem; margin-bottom:0.3rem; }
+    .related-card p { color:var(--text-secondary); font-size:0.85rem; margin:0; }
+  </style>
+</head>
+<body>
+  <div id="nav-slot"></div>
+
+  <main style="padding-top:7rem;">
+    <div class="learn-breadcrumb">
+      <a href="/">Home</a> › Status
+    </div>
+
+    <div class="page-hero">
+      <h1>System Status</h1>
+      <p style="color:var(--text-secondary);font-size:1rem;line-height:1.7;">
+        Live data fetched from <code>/api/stats.json</code> and <code>/api/security.json</code>. Values shown are real network data or "Last reported: unavailable" — no hardcoded status is ever shown.
+      </p>
+    </div>
+
+    <div class="content-section">
+      <div class="fetch-time" id="fetch-time">Fetching data…</div>
+
+      <div class="notice-box" id="fetch-notice" style="display:none;">
+        One or more data sources are unreachable. Showing last known values where available, or "unavailable" for live metrics.
+      </div>
+
+      <h2>Network</h2>
+      <div class="status-grid">
+        <div class="status-card">
+          <div class="s-label">Node Status</div>
+          <div class="s-value" id="s-node">—</div>
+          <div class="s-status"><span class="dot dot-grey" id="d-node"></span><span class="s-unavail" id="st-node">Fetching…</span></div>
+        </div>
+        <div class="status-card">
+          <div class="s-label">Block Height</div>
+          <div class="s-value" id="s-height">—</div>
+          <div class="s-status"><span class="dot dot-grey" id="d-height"></span><span class="s-unavail" id="st-height">Fetching…</span></div>
+        </div>
+        <div class="status-card">
+          <div class="s-label">Network Hashrate</div>
+          <div class="s-value" id="s-hashrate">—</div>
+          <div class="s-status"><span class="dot dot-grey" id="d-hashrate"></span><span class="s-unavail" id="st-hashrate">Fetching…</span></div>
+        </div>
+        <div class="status-card">
+          <div class="s-label">Circulating Supply</div>
+          <div class="s-value" id="s-supply">—</div>
+          <div class="s-status"><span class="dot dot-grey" id="d-supply"></span><span class="s-unavail" id="st-supply">Fetching…</span></div>
+        </div>
+        <div class="status-card">
+          <div class="s-label">P2P Peer Count</div>
+          <div class="s-value" id="s-peers">—</div>
+          <div class="s-status"><span class="dot dot-grey" id="d-peers"></span><span class="s-unavail" id="st-peers">Fetching…</span></div>
+        </div>
+        <div class="status-card">
+          <div class="s-label">Last Block Age</div>
+          <div class="s-value" id="s-btime">—</div>
+          <div class="s-status"><span class="dot dot-grey" id="d-btime"></span><span class="s-unavail" id="st-btime">Fetching…</span></div>
+        </div>
+      </div>
+
+      <h2>Infrastructure</h2>
+      <div class="status-grid">
+        <div class="status-card">
+          <div class="s-label">Website</div>
+          <div class="s-value" id="s-website">—</div>
+          <div class="s-status"><span class="dot dot-grey" id="d-website"></span><span class="s-unavail" id="st-website">Fetching…</span></div>
+        </div>
+        <div class="status-card">
+          <div class="s-label">GitHub Repository</div>
+          <div class="s-value" id="s-github">—</div>
+          <div class="s-status"><span class="dot dot-grey" id="d-github"></span><span class="s-unavail" id="st-github">Fetching…</span></div>
+        </div>
+        <div class="status-card">
+          <div class="s-label">Mining Pool</div>
+          <div class="s-value" id="s-pool">pool.ovnex.io:3333</div>
+          <div class="s-status"><span class="dot dot-grey" id="d-pool"></span><span class="s-unavail" id="st-pool">Fetching…</span></div>
+        </div>
+        <div class="status-card">
+          <div class="s-label">Difficulty</div>
+          <div class="s-value" id="s-diff">—</div>
+          <div class="s-status"><span class="dot dot-grey" id="d-diff"></span><span class="s-unavail" id="st-diff">Fetching…</span></div>
+        </div>
+      </div>
+
+      <h2>Related Topics</h2>
+      <div class="related-grid">
+        <a href="/security" class="related-card"><span>Security Hub</span><p>Network telemetry and responsible disclosure</p></a>
+        <a href="/randomx" class="related-card"><span>RandomX</span><p>Mining algorithm and difficulty adjustment</p></a>
+        <a href="/faq" class="related-card"><span>FAQ</span><p>Node setup and port configuration</p></a>
+        <a href="/about" class="related-card"><span>About</span><p>OVNEX project and GitHub repository</p></a>
+      </div>
+
+    </div>
+  </main>
+
+  <div id="footer-slot"></div>
+  <script src="/assets/js/nav-inject.js"></script>
+  <script src="/assets/js/i18n.js"></script>
+  <script src="/assets/js/ovnex-fx.js"></script>
+  <script>
+    if (typeof injectNav === 'function') injectNav();
+    if (typeof injectFooter === 'function') injectFooter();
+    if (typeof initI18n === 'function') initI18n();
+
+    function setCard(id, value, dotClass, statusClass, statusText) {
+      const valEl = document.getElementById('s-' + id);
+      const dotEl = document.getElementById('d-' + id);
+      const stEl = document.getElementById('st-' + id);
+      if (valEl && value !== undefined) valEl.textContent = value;
+      if (dotEl) { dotEl.className = 'dot ' + dotClass; }
+      if (stEl) { stEl.textContent = statusText; stEl.className = statusClass; }
+    }
+
+    function setUnavailable(id) {
+      setCard(id, 'Unavailable', 'dot-grey', 's-unavail', 'Last reported: unavailable');
+    }
+
+    async function fetchStatus() {
+      let anyFailed = false;
+      const timeEl = document.getElementById('fetch-time');
+
+      // Fetch stats
+      try {
+        const r = await fetch('/api/stats.json');
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        const d = await r.json();
+        setCard('height', d.block_height !== undefined ? d.block_height.toLocaleString() : '—', d.block_height ? 'dot-green' : 'dot-grey', d.block_height ? 's-ok' : 's-unavail', d.block_height ? 'Live' : 'No data');
+        setCard('hashrate', d.hashrate_hr || '—', d.hashrate_hr ? 'dot-green' : 'dot-grey', d.hashrate_hr ? 's-ok' : 's-unavail', d.hashrate_hr ? 'Live' : 'No data');
+        setCard('supply', d.circulating_supply !== undefined ? d.circulating_supply.toLocaleString() + ' OVNX' : '—', d.circulating_supply ? 'dot-green' : 'dot-grey', d.circulating_supply ? 's-ok' : 's-unavail', d.circulating_supply ? 'Live' : 'No data');
+        setCard('peers', d.peer_count !== undefined ? d.peer_count : '—', d.peer_count ? 'dot-green' : 'dot-grey', d.peer_count ? 's-ok' : 's-unavail', d.peer_count ? 'Live' : 'No data');
+        setCard('btime', d.last_block_age || '—', d.last_block_age ? 'dot-green' : 'dot-grey', d.last_block_age ? 's-ok' : 's-unavail', d.last_block_age ? 'Live' : 'No data');
+        setCard('diff', d.difficulty || '—', d.difficulty ? 'dot-green' : 'dot-grey', d.difficulty ? 's-ok' : 's-unavail', d.difficulty ? 'Live' : 'No data');
+      } catch(e) {
+        anyFailed = true;
+        ['height','hashrate','supply','peers','btime','diff'].forEach(setUnavailable);
+      }
+
+      // Fetch security/node status
+      try {
+        const r = await fetch('/api/security.json');
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        const d = await r.json();
+        const ns = d.node_status || '';
+        const isOk = ns.toLowerCase().includes('ok') || ns.toLowerCase().includes('healthy') || ns.toLowerCase().includes('running');
+        setCard('node', ns || '—', isOk ? 'dot-green' : 'dot-yellow', isOk ? 's-ok' : 's-warn', d.node_status_note || (isOk ? 'Live' : 'Check required'));
+      } catch(e) {
+        anyFailed = true;
+        setUnavailable('node');
+      }
+
+      // Website self-check
+      setCard('website', 'ovnex.io', 'dot-green', 's-ok', 'This page loaded successfully');
+
+      // GitHub status
+      try {
+        const r = await fetch('https://www.githubstatus.com/api/v2/status.json');
+        if (!r.ok) throw new Error();
+        const d = await r.json();
+        const ind = d.status && d.status.indicator;
+        const desc = d.status && d.status.description;
+        const ok = ind === 'none';
+        setCard('github', desc || ind || 'Unknown', ok ? 'dot-green' : 'dot-yellow', ok ? 's-ok' : 's-warn', ok ? 'All Systems Operational' : 'Degraded');
+      } catch(e) {
+        setCard('github', 'github.com', 'dot-grey', 's-unavail', 'Status API unreachable');
+      }
+
+      // Pool check
+      setCard('pool', 'pool.ovnex.io:3333', 'dot-grey', 's-unavail', 'Cannot probe from browser');
+
+      if (anyFailed) document.getElementById('fetch-notice').style.display = 'block';
+      timeEl.textContent = 'Data fetched: ' + new Date().toUTCString();
+    }
+
+    fetchStatus();
+    // Refresh every 60 seconds
+    setInterval(fetchStatus, 60000);
+  </script>
+</body>
+</html>

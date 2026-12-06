@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OVNEX Threat Model — OVNEX</title>
+  <meta name="description" content="OVNEX threat model: operational threats (seed theft, clipboard hijacking, weak passwords), cryptographic threats (ECDLP quantum risk, HNDL), and infrastructure threats (51% attack, seed node attack). Impact, likelihood, and mitigations." />
+  <link rel="canonical" href="https://ovnex.io/threat-model" />
+  <meta property="og:title" content="OVNEX Threat Model" />
+  <meta property="og:description" content="Operational, cryptographic, and infrastructure threats facing OVNEX users, with mitigations." />
+  <meta property="og:image" content="https://ovnex.io/ovnex_logo.png" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="stylesheet" href="/assets/css/ovnex-theme.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg-900:#02040e; --cyan:#00f5ff; --purple:#9b30ff; --text-primary:#f0f4ff; --text-secondary:#94a3b8; }
+    body { background:var(--bg-900); color:var(--text-primary); font-family:'Inter',sans-serif; margin:0; }
+    h1,h2,h3 { font-family:'Orbitron',sans-serif; }
+    code,pre { font-family:'JetBrains Mono',monospace; }
+    .learn-breadcrumb { padding:1rem 2rem; font-size:0.85rem; color:var(--text-secondary); }
+    .learn-breadcrumb a { color:var(--cyan); text-decoration:none; }
+    .learn-breadcrumb a:hover { text-decoration:underline; }
+    .page-hero { padding:3rem 2rem 2rem; max-width:1100px; margin:0 auto; }
+    .page-hero h1 { font-size:clamp(1.8rem,4vw,3rem); background:linear-gradient(135deg,var(--cyan),var(--purple)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; margin-bottom:0.5rem; }
+    .content-section { max-width:1100px; margin:0 auto; padding:0 2rem 3rem; }
+    .content-section h2 { color:var(--cyan); font-size:1.4rem; margin-top:2.5rem; border-bottom:1px solid #ffffff15; padding-bottom:0.5rem; }
+    .content-section h3 { color:var(--purple); font-size:1.1rem; margin-top:1.5rem; }
+    .content-section p { color:var(--text-secondary); line-height:1.8; margin-bottom:1rem; }
+    .info-box { background:#00f5ff10; border-left:3px solid var(--cyan); border-radius:0 8px 8px 0; padding:1rem 1.5rem; margin:1.5rem 0; }
+    .info-box p { margin:0; }
+    .threat-table { width:100%; border-collapse:collapse; margin:1.5rem 0; font-size:0.88rem; }
+    .threat-table th { background:#0a0d1a; color:var(--cyan); font-family:'Orbitron',sans-serif; font-size:0.75rem; padding:0.85rem 1rem; text-align:left; border-bottom:2px solid #ffffff20; white-space:nowrap; }
+    .threat-table td { padding:0.85rem 1rem; border-bottom:1px solid #ffffff08; color:var(--text-secondary); vertical-align:top; line-height:1.6; }
+    .threat-table tr:hover td { background:#ffffff03; }
+    .threat-name { color:var(--text-primary); font-weight:600; display:block; margin-bottom:0.3rem; }
+    .impact-critical { color:#ff3b3b; font-weight:700; }
+    .impact-high { color:#ff6b35; font-weight:700; }
+    .impact-medium { color:#fbbf24; font-weight:700; }
+    .impact-low { color:#4ade80; font-weight:600; }
+    .like-high { background:#ff3b3b20; color:#ff6b6b; border-radius:4px; padding:0.15rem 0.5rem; font-size:0.8rem; white-space:nowrap; }
+    .like-med { background:#fbbf2420; color:#fbbf24; border-radius:4px; padding:0.15rem 0.5rem; font-size:0.8rem; white-space:nowrap; }
+    .like-low { background:#4ade8020; color:#4ade80; border-radius:4px; padding:0.15rem 0.5rem; font-size:0.8rem; white-space:nowrap; }
+    .like-vlow { background:#94a3b820; color:#94a3b8; border-radius:4px; padding:0.15rem 0.5rem; font-size:0.8rem; white-space:nowrap; }
+    .related-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:1rem; margin-top:1rem; }
+    .related-card { background:#ffffff08; border:1px solid #ffffff15; border-radius:10px; padding:1rem 1.2rem; text-decoration:none; transition:border-color 0.2s,background 0.2s; }
+    .related-card:hover { border-color:var(--cyan); background:#00f5ff08; }
+    .related-card span { display:block; color:var(--cyan); font-family:'Orbitron',sans-serif; font-size:0.85rem; margin-bottom:0.3rem; }
+    .related-card p { color:var(--text-secondary); font-size:0.85rem; margin:0; }
+  </style>
+</head>
+<body>
+  <div id="nav-slot"></div>
+
+  <main style="padding-top:7rem;">
+    <div class="learn-breadcrumb">
+      <a href="/">Home</a> › <a href="/security">Security</a> › Threat Model
+    </div>
+
+    <div class="page-hero">
+      <h1>OVNEX Threat Model</h1>
+      <p style="color:var(--text-secondary);font-size:1.1rem;line-height:1.7;">
+        A threat model is not a list of everything that could go wrong. It's a structured analysis of realistic adversaries, the assets they target, the attack paths available to them, and the controls that reduce risk. This document covers three threat categories: operational, cryptographic, and infrastructure.
+      </p>
+    </div>
+
+    <div class="content-section">
+
+      <div class="info-box">
+        <p><strong>Who is the adversary?</strong> OVNEX's threat model assumes adversaries ranging from opportunistic malware (automated, non-targeted) to targeted attackers (someone who specifically wants your funds) to nation-state actors (access to quantum computers in future scenarios). The likely adversary for most users is opportunistic malware — the controls against that threat are the same actions that protect against more targeted adversaries.</p>
+      </div>
+
+      <h2>Category 1: Operational Threats</h2>
+      <p>
+        Operational threats are attacks on how you use OVNEX — not on the cryptography itself. These are the most likely threats for ordinary users.
+      </p>
+
+      <table class="threat-table">
+        <thead>
+          <tr>
+            <th>Threat</th>
+            <th>Impact</th>
+            <th>Likelihood</th>
+            <th>Mitigation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="threat-name">Seed Phrase Theft (physical)</span>
+              Attacker finds your paper backup — in a desk drawer, photo, cloud note, or unshredded document.
+            </td>
+            <td><span class="impact-critical">Critical</span> — Full funds loss, unrecoverable</td>
+            <td><span class="like-high">High</span> (most common vector)</td>
+            <td>Store seed on fireproof metal plate; never photograph; never store in cloud, email, or password manager; use separate secure location from device</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="threat-name">Clipboard Hijacking</span>
+              Malware monitors clipboard and replaces a copied OVNEX address with an attacker-controlled address at paste time.
+            </td>
+            <td><span class="impact-critical">Critical</span> — Transaction is irreversible</td>
+            <td><span class="like-high">High</span> (widespread malware category)</td>
+            <td>Always verify last 4–5 characters of destination address after pasting; use QR codes from trusted sources; keep OS and antivirus updated. See <a href="/clipboard-safety" style="color:var(--cyan);">Clipboard Safety</a>.</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="threat-name">Weak Wallet Password</span>
+              Attacker steals wallet file and brute-forces the encryption password using GPU-accelerated dictionary attack.
+            </td>
+            <td><span class="impact-critical">Critical</span> — Full key exposure</td>
+            <td><span class="like-high">High</span> if password is weak</td>
+            <td>Use a passphrase of 4+ random words, or 16+ random characters. OVNEX wallet uses scrypt KDF — 1 guess/second rate-limits brute force. A strong password makes this attack infeasible.</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="threat-name">Compromised Download</span>
+              Attacker distributes a trojanised wallet binary that exfiltrates seed phrases or private keys.
+            </td>
+            <td><span class="impact-critical">Critical</span></td>
+            <td><span class="like-med">Medium</span> (requires user to run untrusted binary)</td>
+            <td>Download only from official sources (GitHub releases). Verify SHA-256 checksum before running. See <a href="/supply-chain" style="color:var(--cyan);">Supply Chain Security</a>.</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="threat-name">Screen Capture Malware</span>
+              Keylogger or screen capture malware records seed phrase during display or entry.
+            </td>
+            <td><span class="impact-critical">Critical</span></td>
+            <td><span class="like-med">Medium</span></td>
+            <td>Generate seed on air-gapped device. Never display seed on a machine connected to the internet. Use cold storage for significant holdings. See <a href="/cold-storage" style="color:var(--cyan);">Cold Storage</a>.</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="threat-name">Phishing / Fake Wallet Site</span>
+              User enters seed phrase on a site impersonating ovnex.io.
+            </td>
+            <td><span class="impact-critical">Critical</span></td>
+            <td><span class="like-med">Medium</span></td>
+            <td>Bookmark the official site. Check HTTPS certificate. Never enter seed in any web interface — the OVNEX web wallet (if any) never asks for your seed phrase.</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="threat-name">SIM Swap / 2FA Bypass</span>
+              Attacker takes over phone number to bypass SMS 2FA on exchange accounts holding OVNEX.
+            </td>
+            <td><span class="impact-high">High</span> (exchange funds only)</td>
+            <td><span class="like-med">Medium</span></td>
+            <td>Use TOTP (not SMS) for exchange 2FA. Use FIDO2 hardware key where possible. Keep minimal funds on exchanges — self-custody is the preferred model.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>Category 2: Cryptographic Threats</h2>
+      <p>
+        Cryptographic threats attack the mathematical foundations of OVNEX's security. Most are theoretical or long-term today; some are active.
+      </p>
+
+      <table class="threat-table">
+        <thead>
+          <tr>
+            <th>Threat</th>
+            <th>Impact</th>
+            <th>Likelihood (Today)</th>
+            <th>Mitigation / Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="threat-name">Hash Collision (Keccak-256)</span>
+              Finding two inputs that produce the same address hash, enabling address collision or forged address derivation.
+            </td>
+            <td><span class="impact-medium">Medium</span> (localised)</td>
+            <td><span class="like-vlow">Negligible</span> (requires 2<sup>128</sup> work)</td>
+            <td>Keccak-256 has 128-bit collision resistance — no known practical attack. Grover's algorithm does not reduce collision resistance to practical levels. No action required.</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="threat-name">ECDLP Quantum Attack (Shor's)</span>
+              A CRQC runs Shor's algorithm to recover private spend keys from public spend keys, enabling theft.
+            </td>
+            <td><span class="impact-critical">Critical</span> — All funds at risk</td>
+            <td><span class="like-low">Low today</span> (~10–30 year horizon)</td>
+            <td>OVNEX is in Research Phase for PQC migration (ML-DSA). No mainnet PQC today. See <a href="/post-quantum" style="color:var(--cyan);">Post-Quantum page</a>. Use fresh addresses; avoid reusing spent addresses.</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="threat-name">Harvest-Now-Decrypt-Later (HNDL)</span>
+              Adversary archives public blockchain data today; uses future CRQC to deanonymise historical transactions by breaking ECDLP.
+            </td>
+            <td><span class="impact-high">High</span> (retroactive privacy loss)</td>
+            <td><span class="like-high">Active now</span> (archiving is free)</td>
+            <td>Blockchain data is already public and permanently archived. Future PQC migration cannot retroactively protect historical transactions. This is a known limitation.</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="threat-name">Ring Signature Deanonymisation (Heuristic)</span>
+              Statistical analysis of ring member selection identifies likely real signer using timing or chain analysis heuristics.
+            </td>
+            <td><span class="impact-medium">Medium</span> (statistical, not certain)</td>
+            <td><span class="like-med">Medium</span></td>
+            <td>Ring size 11 provides anonymity set. Avoid obvious patterns (e.g. spending an output immediately after receiving it). Consider using multiple hops.</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="threat-name">Weak Random Number Generation</span>
+              Weak entropy during key generation produces predictable keys that an attacker can enumerate.
+            </td>
+            <td><span class="impact-critical">Critical</span></td>
+            <td><span class="like-low">Low</span> (affects early Android wallets, old hardware)</td>
+            <td>OVNEX wallet uses OS-provided CSPRNG (getrandom/CryptGenRandom). Never generate keys on a system with known weak entropy. Avoid very old hardware or VMs with poor entropy sources.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>Category 3: Infrastructure Threats</h2>
+      <p>
+        Infrastructure threats attack the OVNEX network itself rather than individual users.
+      </p>
+
+      <table class="threat-table">
+        <thead>
+          <tr>
+            <th>Threat</th>
+            <th>Impact</th>
+            <th>Likelihood</th>
+            <th>Mitigation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="threat-name">51% Attack</span>
+              Attacker gains majority of network hashrate and double-spends confirmed transactions or reorganises the chain.
+            </td>
+            <td><span class="impact-high">High</span> (for large transactions)</td>
+            <td><span class="like-med">Medium</span> (early network, low hashrate)</td>
+            <td>Wait for more confirmations on large transactions (10+ confirmations recommended for significant amounts). RandomX CPU-only mining limits attacker's ability to quickly acquire hash power via ASIC rental.</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="threat-name">Seed Node Attack / Sybil</span>
+              Attacker controls connections to a node, feeding false blockchain data or censoring transactions.
+            </td>
+            <td><span class="impact-medium">Medium</span> (transaction censorship, delayed sync)</td>
+            <td><span class="like-low">Low</span></td>
+            <td>Use multiple peer connections. Run your own full node. P2P port 28080 connects to diversified peers. Node operators should use static-node lists from trusted sources.</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="threat-name">DNS Hijacking / BGP Hijack</span>
+              Attacker redirects pool.ovnex.io or node DNS to malicious infrastructure.
+            </td>
+            <td><span class="impact-medium">Medium</span> (mining misdirection, not key theft)</td>
+            <td><span class="like-low">Low</span></td>
+            <td>Verify pool TLS certificate. Use direct IP if DNS is suspected compromised. Mining misdirection loses hashrate but does not expose wallet keys.</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="threat-name">Protocol Bug / Critical Vulnerability</span>
+              Undiscovered bug in the OVNEX daemon allows chain inflation, double-spend, or remote code execution.
+            </td>
+            <td><span class="impact-critical">Critical</span> (if exploited)</td>
+            <td><span class="like-low">Low</span> (inherits Monero codebase, well-audited)</td>
+            <td>OVNEX inherits the Monero/CryptoNote codebase (C++17). Responsible disclosure via GitHub Issues. Keep daemon updated promptly when security releases are published.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>Threat Priority Summary</h2>
+      <p>
+        For the vast majority of OVNEX users, the highest-priority threats to address are operational — specifically seed phrase physical security, clipboard hijacking, and wallet password strength. Cryptographic threats are real but require resources most adversaries don't have today. Infrastructure threats are largely mitigated by running a full node and using reasonable confirmation thresholds.
+      </p>
+
+      <h2>Related Topics</h2>
+      <div class="related-grid">
+        <a href="/cold-storage" class="related-card"><span>Cold Storage</span><p>Air-gapped wallets and physical seed protection</p></a>
+        <a href="/seed-security" class="related-card"><span>Seed Security</span><p>25-word phrase backup and storage guidance</p></a>
+        <a href="/clipboard-safety" class="related-card"><span>Clipboard Safety</span><p>How to detect and prevent address hijacking</p></a>
+        <a href="/supply-chain" class="related-card"><span>Supply Chain</span><p>Verifying OVNEX binary downloads</p></a>
+        <a href="/post-quantum" class="related-card"><span>Post-Quantum</span><p>ECDLP quantum risk and HNDL threat detail</p></a>
+      </div>
+
+    </div>
+  </main>
+
+  <div id="footer-slot"></div>
+  <script src="/assets/js/nav-inject.js"></script>
+  <script src="/assets/js/i18n.js"></script>
+  <script src="/assets/js/ovnex-fx.js"></script>
+  <script>
+    if (typeof injectNav === 'function') injectNav();
+    if (typeof injectFooter === 'function') injectFooter();
+    if (typeof initI18n === 'function') initI18n();
+  </script>
+</body>
+</html>

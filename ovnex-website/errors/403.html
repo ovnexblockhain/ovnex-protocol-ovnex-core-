@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<!--
+  OVNEX 403 Error Page
+  Apache usage: add to .htaccess → ErrorDocument 403 /errors/403.html
+  Apache serves this file with the correct HTTP 403 status automatically.
+-->
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>403 — Access Denied | OVNEX</title>
+  <meta name="description" content="Access denied. This encrypted area requires authorisation." />
+  <meta name="robots" content="noindex, nofollow" />
+
+  <!-- CSP -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self';
+                 script-src 'self' 'unsafe-inline';
+                 style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+                 font-src 'self' https://fonts.gstatic.com;
+                 img-src 'self' data:;
+                 connect-src 'self';
+                 frame-ancestors 'none';" />
+
+  <!-- Design system -->
+  <link rel="stylesheet" href="/assets/css/ovnex-theme.css" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/x-icon"  href="/favicon.ico" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <style>
+    /* ── 403 — red/pink colour overrides ── */
+    :root {
+      --accent: #ff2d78;
+      --accent-dim: rgba(255,45,120,0.6);
+      --accent-glow: 0 0 24px rgba(255,45,120,0.35);
+    }
+
+    .error-stage {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      text-align: center;
+      padding: 2rem 1.5rem;
+    }
+
+    /* Red radial glow */
+    .error-stage::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 55% 38% at 50% 50%, rgba(255,45,120,0.09) 0%, transparent 60%),
+        radial-gradient(ellipse 35% 25% at 20% 20%, rgba(155,48,255,0.05) 0%, transparent 55%);
+      pointer-events: none;
+    }
+
+    .error-code {
+      font-family: var(--font-display);
+      font-size: clamp(7rem, 22vw, 16rem);
+      font-weight: 900;
+      line-height: 1;
+      background: linear-gradient(135deg, var(--accent) 0%, #9b30ff 60%, rgba(255,255,255,0.3) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -.03em;
+      user-select: none;
+    }
+
+    .error-label {
+      font-family: var(--font-mono);
+      font-size: .72rem;
+      letter-spacing: .22em;
+      color: var(--accent);
+      opacity: .85;
+      margin-top: -.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .error-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.3rem, 4vw, 2rem);
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 1rem;
+    }
+
+    .error-body {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      max-width: 48ch;
+      margin: 0 auto 2rem;
+      line-height: 1.65;
+    }
+
+    /* Lock icon — large, animated pulse */
+    .lock-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,45,120,0.35);
+      background: rgba(255,45,120,0.07);
+      font-size: 2.5rem;
+      margin-bottom: 1.5rem;
+      animation: lock-pulse 3s ease-in-out infinite;
+    }
+
+    @keyframes lock-pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255,45,120,0); }
+      50%       { box-shadow: 0 0 0 16px rgba(255,45,120,0); }
+      25%       { box-shadow: 0 0 24px 4px rgba(255,45,120,0.25); }
+    }
+
+    /* Scanline layer */
+    .scanline-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 3px,
+        rgba(255,45,120,0.01) 3px,
+        rgba(255,45,120,0.01) 4px
+      );
+    }
+
+    .error-content {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      max-width: 600px;
+    }
+
+    .chain-divider {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      justify-content: center;
+      margin: 1.75rem 0;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: .72rem;
+      letter-spacing: .15em;
+    }
+    .chain-divider::before,
+    .chain-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      max-width: 120px;
+      background: linear-gradient(90deg, transparent, rgba(255,45,120,0.2));
+    }
+    .chain-divider::after {
+      background: linear-gradient(90deg, rgba(255,45,120,0.2), transparent);
+    }
+
+    /* Denied card styling */
+    .denied-card {
+      background: rgba(255,45,120,0.04);
+      border: 1px solid rgba(255,45,120,0.2);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      text-align: left;
+      margin-top: 2rem;
+    }
+
+    .denied-card .denied-row {
+      display: flex;
+      gap: .75rem;
+      align-items: flex-start;
+      padding: .4rem 0;
+      border-bottom: 1px solid rgba(255,45,120,0.1);
+    }
+    .denied-card .denied-row:last-child { border-bottom: none; }
+
+    .denied-key {
+      font-family: var(--font-mono);
+      font-size: .73rem;
+      color: var(--accent);
+      flex-shrink: 0;
+      min-width: 72px;
+    }
+    .denied-val {
+      font-family: var(--font-mono);
+      font-size: .73rem;
+      color: var(--text-secondary);
+    }
+
+    .quick-links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: .6rem;
+      max-width: 440px;
+      margin: 0 auto;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Skip link -->
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <!-- Scanline decorative overlay -->
+  <div class="scanline-layer" aria-hidden="true"></div>
+
+  <!-- Hex rain canvas — pink-tinted via CSS filter -->
+  <canvas id="hex-canvas" aria-hidden="true"
+    style="position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.12;filter:hue-rotate(165deg);"></canvas>
+
+  <!-- Navbar -->
+  <div id="nav-slot"></div>
+
+  <!-- ═══════════════════════════════════════════
+       ERROR CONTENT
+       ═══════════════════════════════════════════ -->
+  <main id="main" class="error-stage" style="padding-top:calc(var(--nav-h) + 3rem);">
+
+    <div class="error-content">
+
+      <!-- Lock icon -->
+      <div class="lock-icon" role="img" aria-label="Access denied — locked" aria-hidden="true">🔒</div>
+
+      <!-- Error number -->
+      <div class="error-code" aria-label="Error 403" data-i18n="err403_code">403</div>
+
+      <p class="error-label" data-i18n="err403_label">ACCESS DENIED — ENCRYPTED AREA</p>
+
+      <h1 class="error-title" data-i18n="err403_title">Access Denied — Encrypted Area</h1>
+
+      <p class="error-body" data-i18n="err403_body">
+        This area requires authorisation. Access has been denied. If you believe this is an error, verify your credentials or contact the OVNEX team.
+      </p>
+
+      <!-- Alert box -->
+      <div class="alert alert-danger" role="alert">
+        <span class="alert-icon" aria-hidden="true">🚫</span>
+        <div>
+          <strong data-i18n="err403_alert_title">Encrypted partition</strong>
+          <p style="margin-top:.3rem;font-size:.84rem;max-width:none;" data-i18n="err403_alert_body">Your session does not carry the required cryptographic token to access this resource. This incident has been logged.</p>
+        </div>
+      </div>
+
+      <!-- Primary CTA -->
+      <div style="margin-top:1.75rem;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+        <a href="/" class="btn btn-danger" data-i18n="err403_cta_home">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+          Return to Home
+        </a>
+        <a href="javascript:history.back()" class="btn btn-ghost" data-i18n="err403_cta_back">
+          ← Go Back
+        </a>
+      </div>
+
+      <div class="chain-divider" aria-hidden="true">ACCESSIBLE ZONES</div>
+
+      <!-- Quick navigation links -->
+      <nav class="quick-links" aria-label="Quick navigation">
+        <a href="/explorer"  class="btn btn-ghost btn-sm" data-i18n="nav_explorer">Explorer</a>
+        <a href="/whitepaper" class="btn btn-ghost btn-sm" data-i18n="nav_whitepaper">Whitepaper</a>
+        <a href="/wallet"    class="btn btn-ghost btn-sm" data-i18n="nav_wallet">Wallet</a>
+        <a href="/faq"       class="btn btn-ghost btn-sm" data-i18n="nav_faq">FAQ</a>
+      </nav>
+
+      <!-- Debug/status card -->
+      <div class="denied-card" aria-label="Access denied details">
+        <div class="denied-row">
+          <span class="denied-key">STATUS</span>
+          <span class="denied-val">403 Forbidden</span>
+        </div>
+        <div class="denied-row">
+          <span class="denied-key">PATH</span>
+          <span class="denied-val" id="err-path">/</span>
+        </div>
+        <div class="denied-row">
+          <span class="denied-key">REASON</span>
+          <span class="denied-val" data-i18n="err403_reason">Insufficient permissions or missing authentication token</span>
+        </div>
+        <div class="denied-row">
+          <span class="denied-key">NODE</span>
+          <span class="denied-val">ovnex.io — access control v1.2.0</span>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <div id="footer-slot"></div>
+
+  <!-- Scripts -->
+  <script src="/assets/js/nav-inject.js"></script>
+  <script src="/assets/js/ovnex-fx.js"></script>
+  <script src="/assets/js/i18n.js"></script>
+
+  <script>
+    document.getElementById('err-path').textContent = location.pathname + location.search;
+  </script>
+
+</body>
+</html>

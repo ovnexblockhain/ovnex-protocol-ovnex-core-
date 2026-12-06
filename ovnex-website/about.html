@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About OVNEX — OVNEX</title>
+  <meta name="description" content="About OVNEX: project overview, Zephyr/Monero fork codebase in C++17, key differences from Zephyr (oracle removed, 100M cap, CPU-only), GitHub link, open-source ethos." />
+  <link rel="canonical" href="https://ovnex.io/about" />
+  <meta property="og:title" content="About OVNEX" />
+  <meta property="og:description" content="OVNEX project history, codebase, and open-source development approach." />
+  <meta property="og:image" content="https://ovnex.io/ovnex_logo.png" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="stylesheet" href="/assets/css/ovnex-theme.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg-900:#02040e; --cyan:#00f5ff; --purple:#9b30ff; --text-primary:#f0f4ff; --text-secondary:#94a3b8; }
+    body { background:var(--bg-900); color:var(--text-primary); font-family:'Inter',sans-serif; margin:0; }
+    h1,h2,h3 { font-family:'Orbitron',sans-serif; }
+    code,pre { font-family:'JetBrains Mono',monospace; }
+    .learn-breadcrumb { padding:1rem 2rem; font-size:0.85rem; color:var(--text-secondary); }
+    .learn-breadcrumb a { color:var(--cyan); text-decoration:none; }
+    .learn-breadcrumb a:hover { text-decoration:underline; }
+    .page-hero { padding:3rem 2rem 2rem; max-width:900px; margin:0 auto; }
+    .page-hero h1 { font-size:clamp(1.8rem,4vw,3rem); background:linear-gradient(135deg,var(--cyan),var(--purple)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+    .content-section { max-width:900px; margin:0 auto; padding:0 2rem 3rem; }
+    .content-section h2 { color:var(--cyan); font-size:1.4rem; margin-top:2.5rem; border-bottom:1px solid #ffffff15; padding-bottom:0.5rem; }
+    .content-section h3 { color:var(--purple); font-size:1.1rem; margin-top:1.5rem; }
+    .content-section p { color:var(--text-secondary); line-height:1.8; margin-bottom:1rem; }
+    .content-section ul { color:var(--text-secondary); line-height:1.8; padding-left:1.5rem; }
+    .content-section li { margin-bottom:0.4rem; }
+    .info-box { background:#00f5ff10; border-left:3px solid var(--cyan); border-radius:0 8px 8px 0; padding:1rem 1.5rem; margin:1.5rem 0; }
+    .info-box p { margin:0; }
+    code { background:#ffffff10; padding:0.1em 0.4em; border-radius:4px; font-size:0.9em; color:var(--cyan); }
+    .diff-table { width:100%; border-collapse:collapse; margin:1.5rem 0; }
+    .diff-table th { background:#ffffff10; color:var(--cyan); font-family:'Orbitron',sans-serif; font-size:0.8rem; padding:0.75rem 1rem; text-align:left; border-bottom:1px solid #ffffff20; }
+    .diff-table td { padding:0.75rem 1rem; border-bottom:1px solid #ffffff08; color:var(--text-secondary); font-size:0.9rem; vertical-align:top; }
+    .diff-table td:first-child { color:var(--text-primary); font-weight:500; white-space:nowrap; }
+    .github-box { background:linear-gradient(135deg,#00f5ff08,#9b30ff08); border:1px solid var(--purple); border-radius:16px; padding:1.5rem 2rem; margin:1.5rem 0; display:flex; align-items:center; gap:1.5rem; }
+    .github-box .gh-icon { font-size:2.5rem; }
+    .github-box h3 { font-family:'Orbitron',sans-serif; color:var(--cyan); font-size:0.95rem; margin-bottom:0.4rem; }
+    .github-box a { color:var(--cyan); word-break:break-all; }
+    .github-box p { color:var(--text-secondary); font-size:0.9rem; margin:0; }
+    .tech-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:1rem; margin:1.5rem 0; }
+    .tech-card { background:#0a0d1a; border:1px solid #ffffff15; border-radius:10px; padding:1rem 1.2rem; }
+    .tech-card .tname { font-family:'Orbitron',sans-serif; font-size:0.8rem; color:var(--cyan); margin-bottom:0.4rem; }
+    .tech-card p { color:var(--text-secondary); font-size:0.85rem; margin:0; line-height:1.5; }
+    .related-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:1rem; margin-top:1rem; }
+    .related-card { background:#ffffff08; border:1px solid #ffffff15; border-radius:10px; padding:1rem 1.2rem; text-decoration:none; transition:border-color 0.2s,background 0.2s; }
+    .related-card:hover { border-color:var(--cyan); background:#00f5ff08; }
+    .related-card span { display:block; color:var(--cyan); font-family:'Orbitron',sans-serif; font-size:0.85rem; margin-bottom:0.3rem; }
+    .related-card p { color:var(--text-secondary); font-size:0.85rem; margin:0; }
+  </style>
+</head>
+<body>
+  <div id="nav-slot"></div>
+
+  <main style="padding-top:7rem;">
+    <div class="learn-breadcrumb">
+      <a href="/">Home</a> › About
+    </div>
+
+    <div class="page-hero">
+      <h1>About OVNEX</h1>
+      <p style="color:var(--text-secondary);font-size:1.1rem;line-height:1.7;">
+        OVNEX is a privacy-focused, CPU-mineable cryptocurrency built on the CryptoNote/Monero cryptographic stack. It is open-source, has no premine, and is designed to give individual users meaningful financial privacy without specialised hardware or trusted third parties.
+      </p>
+    </div>
+
+    <div class="content-section">
+
+      <h2>Codebase Origins</h2>
+      <p>
+        OVNEX is a fork of the Zephyr Protocol, which is itself a fork of Monero. The core codebase is written in C++17 and inherits approximately 10 years of Monero's cryptographic research, security audits, and battle-tested implementation.
+      </p>
+      <p>
+        The Monero lineage means OVNEX benefits from:
+      </p>
+      <ul>
+        <li>RandomX proof-of-work (CPU-optimised, ASIC-resistant)</li>
+        <li>RingCT privacy (ring signatures, stealth addresses, Pedersen commitments)</li>
+        <li>Bulletproofs+ range proofs for compact, verifiable amount hiding</li>
+        <li>Ed25519 / Curve25519 for transaction signing and key exchange</li>
+        <li>Keccak-256 and CryptoNote address scheme (25-word seeds, Base58Check)</li>
+        <li>An extensive, publicly reviewed cryptographic implementation in C++</li>
+      </ul>
+
+      <h2>Key Differences from Zephyr Protocol</h2>
+      <p>
+        OVNEX is not a simple rebrand of Zephyr. The following changes were made deliberately:
+      </p>
+      <table class="diff-table">
+        <thead><tr><th>Feature</th><th>Zephyr Protocol</th><th>OVNEX</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>Oracle System</td>
+            <td>Djed-based stablecoin with on-chain oracles and a reserve mechanism</td>
+            <td>Completely removed. No oracle, no stablecoin, no Djed. OVNEX is a single-asset coin.</td>
+          </tr>
+          <tr>
+            <td>Maximum Supply</td>
+            <td>Zephyr uses a Monero-style unlimited tail emission</td>
+            <td>Hard cap of 100,000,000 OVNX (100 million). After main emission, a tail emission secures the network.</td>
+          </tr>
+          <tr>
+            <td>Mining Focus</td>
+            <td>RandomX (inherited)</td>
+            <td>RandomX, with explicit CPU-only decentralisation as a design goal. Pool: pool.ovnex.io:3333</td>
+          </tr>
+          <tr>
+            <td>Developer Fee</td>
+            <td>Protocol-level fee</td>
+            <td>5% of block reward, hardcoded in protocol coinbase transaction</td>
+          </tr>
+          <tr>
+            <td>Network Ports</td>
+            <td>Zephyr ports</td>
+            <td>28080 (P2P), 28081 (RPC), 28082 (ZMQ) — distinct from Monero and Zephyr</td>
+          </tr>
+          <tr>
+            <td>Stablecoin Assets</td>
+            <td>ZEPH, ZEPHUSD, ZEPHRSV</td>
+            <td>OVNX only — single asset design</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>Technology Stack</h2>
+      <div class="tech-grid">
+        <div class="tech-card"><div class="tname">Language</div><p>C++17. Portable across Linux, Windows, macOS. Statically linked binaries available.</p></div>
+        <div class="tech-card"><div class="tname">Proof of Work</div><p>RandomX — CPU-optimised, 2 GB dataset, ASIC-resistant virtual machine PoW.</p></div>
+        <div class="tech-card"><div class="tname">Privacy Layer</div><p>RingCT: MLSAG ring signatures (11 members), stealth addresses, Pedersen commitments, Bulletproofs+.</p></div>
+        <div class="tech-card"><div class="tname">Cryptography</div><p>Ed25519 signatures, Curve25519 DH, Keccak-256, SHA-256, AES-256, scrypt KDF.</p></div>
+        <div class="tech-card"><div class="tname">Difficulty</div><p>LWMA — 60-block window, responsive to hashrate changes within 3–5 blocks.</p></div>
+        <div class="tech-card"><div class="tname">Addresses</div><p>95-character Base58Check, CryptoNote format. Spend key + view key public pair.</p></div>
+      </div>
+
+      <h2>Open Source</h2>
+
+      <div class="github-box">
+        <div class="gh-icon">⬡</div>
+        <div>
+          <h3>OVNEX Core Repository</h3>
+          <a href="https://github.com/ovnexblockhain/ovnex-protocol-ovnex-core-">github.com/ovnexblockhain/ovnex-protocol-ovnex-core-</a>
+          <p style="margin-top:0.5rem;">C++17 daemon, wallet CLI, and RPC interface. MIT licensed.</p>
+        </div>
+      </div>
+
+      <p>
+        OVNEX is fully open-source under the MIT licence. The codebase, build instructions, cryptographic specifications, and release binaries are all publicly available. Anyone can audit the code, build from source, run a node, or contribute.
+      </p>
+      <p>
+        Open-source is not just a development model for OVNEX — it is a security requirement. Cryptographic systems that cannot be independently audited require trust in the developers. "Trust the math, not the team" only holds if the math is public and verifiable.
+      </p>
+
+      <h2>No Premine</h2>
+      <p>
+        OVNEX has no premine. Zero coins were minted before the genesis block was opened to public mining. The 5% developer fee is an ongoing, transparent protocol allocation in every block — it is not a founder allocation, not a venture capital allocation, and not a reserve. It is funded continuously by the protocol and is auditable on-chain at any time.
+      </p>
+
+      <div class="info-box">
+        <p><strong>"Trust the math, not the team."</strong> The purpose of open-source cryptographic software is precisely that you do not need to trust any individual or organisation. The cryptographic constructions OVNEX uses are publicly documented and independently verifiable. The code is available for inspection. You are encouraged to audit, fork, and verify independently.</p>
+      </div>
+
+      <h2>Responsible Development Status</h2>
+      <p>
+        OVNEX acknowledges its limitations as an active, developing project:
+      </p>
+      <ul>
+        <li>Post-quantum cryptography: Research Phase — no mainnet PQC today</li>
+        <li>No formal cryptographic audit has been completed (inherits Monero's audit history, but OVNEX-specific changes have not been independently audited)</li>
+        <li>No bug bounty programme is currently funded or active</li>
+        <li>Network security grows with hashrate — early-stage networks have lower 51% attack cost</li>
+      </ul>
+      <p>
+        These limitations are stated clearly so users can make informed decisions about how they use OVNEX and what amounts they hold.
+      </p>
+
+      <h2>Related Topics</h2>
+      <div class="related-grid">
+        <a href="/mission" class="related-card"><span>Mission &amp; Vision</span><p>The principles guiding OVNEX development</p></a>
+        <a href="/post-quantum" class="related-card"><span>Post-Quantum</span><p>Honest quantum safety status</p></a>
+        <a href="/ringct" class="related-card"><span>RingCT</span><p>OVNEX's privacy layer explained</p></a>
+        <a href="/randomx" class="related-card"><span>RandomX</span><p>CPU mining algorithm and decentralisation design</p></a>
+        <a href="/supply-chain" class="related-card"><span>Supply Chain</span><p>How to verify OVNEX releases from GitHub</p></a>
+      </div>
+
+    </div>
+  </main>
+
+  <div id="footer-slot"></div>
+  <script src="/assets/js/nav-inject.js"></script>
+  <script src="/assets/js/i18n.js"></script>
+  <script src="/assets/js/ovnex-fx.js"></script>
+  <script>
+    if (typeof injectNav === 'function') injectNav();
+    if (typeof injectFooter === 'function') injectFooter();
+    if (typeof initI18n === 'function') initI18n();
+  </script>
+</body>
+</html>

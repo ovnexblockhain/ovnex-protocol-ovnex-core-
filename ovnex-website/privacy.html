@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — OVNEX</title>
+  <meta name="description" content="OVNEX privacy policy: what data the website collects (server logs, no cookies by default, no tracking scripts), what the blockchain collects vs doesn't (amounts hidden by RingCT, no KYC). Last updated December 2026." />
+  <link rel="canonical" href="https://ovnex.io/privacy" />
+  <meta property="og:title" content="Privacy Policy — OVNEX" />
+  <meta property="og:description" content="What data OVNEX website and blockchain collect. No tracking, no cookies, no KYC." />
+  <meta property="og:image" content="https://ovnex.io/ovnex_logo.png" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="stylesheet" href="/assets/css/ovnex-theme.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg-900:#02040e; --cyan:#00f5ff; --purple:#9b30ff; --text-primary:#f0f4ff; --text-secondary:#94a3b8; }
+    body { background:var(--bg-900); color:var(--text-primary); font-family:'Inter',sans-serif; margin:0; }
+    h1,h2,h3 { font-family:'Orbitron',sans-serif; }
+    .learn-breadcrumb { padding:1rem 2rem; font-size:0.85rem; color:var(--text-secondary); }
+    .learn-breadcrumb a { color:var(--cyan); text-decoration:none; }
+    .learn-breadcrumb a:hover { text-decoration:underline; }
+    .page-hero { padding:3rem 2rem 2rem; max-width:860px; margin:0 auto; }
+    .page-hero h1 { font-size:clamp(1.8rem,4vw,2.8rem); background:linear-gradient(135deg,var(--cyan),var(--purple)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+    .last-updated { color:#64748b; font-size:0.85rem; font-family:'JetBrains Mono',monospace; margin-top:0.5rem; }
+    .content-section { max-width:860px; margin:0 auto; padding:0 2rem 3rem; }
+    .content-section h2 { color:var(--cyan); font-size:1.2rem; margin-top:2.5rem; border-bottom:1px solid #ffffff15; padding-bottom:0.5rem; }
+    .content-section h3 { color:var(--purple); font-size:1rem; margin-top:1.5rem; }
+    .content-section p { color:var(--text-secondary); line-height:1.8; margin-bottom:1rem; }
+    .content-section ul { color:var(--text-secondary); line-height:1.8; padding-left:1.5rem; }
+    .content-section li { margin-bottom:0.4rem; }
+    .info-box { background:#00f5ff10; border-left:3px solid var(--cyan); border-radius:0 8px 8px 0; padding:1rem 1.5rem; margin:1.5rem 0; }
+    .info-box p { margin:0; }
+    .data-table { width:100%; border-collapse:collapse; margin:1.5rem 0; }
+    .data-table th { background:#ffffff10; color:var(--cyan); font-family:'Orbitron',sans-serif; font-size:0.75rem; padding:0.75rem 1rem; text-align:left; border-bottom:1px solid #ffffff20; }
+    .data-table td { padding:0.75rem 1rem; border-bottom:1px solid #ffffff08; color:var(--text-secondary); font-size:0.9rem; vertical-align:top; line-height:1.6; }
+    .yes-col { color:#4ade80; font-weight:600; }
+    .no-col { color:#ff6b6b; font-weight:600; }
+    .related-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:1rem; margin-top:1rem; }
+    .related-card { background:#ffffff08; border:1px solid #ffffff15; border-radius:10px; padding:1rem 1.2rem; text-decoration:none; transition:border-color 0.2s,background 0.2s; }
+    .related-card:hover { border-color:var(--cyan); background:#00f5ff08; }
+    .related-card span { display:block; color:var(--cyan); font-family:'Orbitron',sans-serif; font-size:0.85rem; margin-bottom:0.3rem; }
+    .related-card p { color:var(--text-secondary); font-size:0.85rem; margin:0; }
+  </style>
+</head>
+<body>
+  <div id="nav-slot"></div>
+
+  <main style="padding-top:7rem;">
+    <div class="learn-breadcrumb">
+      <a href="/">Home</a> › Privacy Policy
+    </div>
+
+    <div class="page-hero">
+      <h1>Privacy Policy</h1>
+      <div class="last-updated">Last updated: December 2026</div>
+      <p style="color:var(--text-secondary);line-height:1.8;margin-top:1rem;">
+        This policy describes what data the OVNEX website and OVNEX blockchain actually collect — not what we aspire to collect or might collect. If behaviour changes, the policy will be updated with a new date.
+      </p>
+    </div>
+
+    <div class="content-section">
+
+      <div class="info-box">
+        <p><strong>Summary:</strong> The OVNEX website collects standard server access logs. No cookies are set by default. No third-party tracking scripts are loaded. The OVNEX blockchain collects no personally identifiable information and has no KYC requirement. Transaction amounts are hidden by RingCT.</p>
+      </div>
+
+      <h2>Website Data Collection</h2>
+
+      <h3>Server Access Logs</h3>
+      <p>
+        When you request a page from ovnex.io, the web server records a standard access log entry including:
+      </p>
+      <ul>
+        <li>Your IP address (may be anonymised to /24 subnet depending on server configuration)</li>
+        <li>The URL path you requested</li>
+        <li>Your browser's User-Agent string</li>
+        <li>The HTTP status code returned</li>
+        <li>The timestamp of the request</li>
+        <li>The referring URL, if your browser sends one</li>
+      </ul>
+      <p>
+        These logs are used for server diagnostics and security monitoring (e.g., identifying DDoS attacks). They are not analysed for marketing, sold to third parties, or used to build profiles. Log retention is limited to 30 days.
+      </p>
+
+      <h3>Cookies</h3>
+      <p>
+        The ovnex.io website does not set any cookies by default. No session cookies, no analytics cookies, no tracking pixels. If you use a feature that requires a preference to be saved (e.g., language selection), a strictly functional cookie may be stored. This would be disclosed at that feature.
+      </p>
+
+      <h3>Third-Party Scripts</h3>
+      <p>
+        The OVNEX website does not load Google Analytics, Facebook Pixel, Mixpanel, Hotjar, or any other third-party analytics or tracking service. The only external resources loaded are:
+      </p>
+      <ul>
+        <li>Google Fonts (for typography: Orbitron, Inter, JetBrains Mono) — your browser sends a request to fonts.googleapis.com when these load. This is disclosed here. If this is a concern, you can block Google Fonts via browser extension; the site will fall back to system fonts.</li>
+      </ul>
+      <p>
+        OVNEX website pages use Subresource Integrity (SRI) attributes for any external resource, verifying file integrity before execution.
+      </p>
+
+      <h3>What We Do Not Collect</h3>
+      <ul>
+        <li>Your OVNEX wallet address</li>
+        <li>Your email address (there is no newsletter or registration)</li>
+        <li>Your name or any identity document</li>
+        <li>Payment information</li>
+        <li>Your location beyond what is implied by your IP address</li>
+      </ul>
+
+      <h2>Blockchain Data</h2>
+
+      <h3>What the OVNEX Blockchain Records</h3>
+      <p>
+        The OVNEX blockchain is a public ledger. Every transaction is recorded and replicated across all network nodes. What is permanently public:
+      </p>
+      <ul>
+        <li>Transaction hash (unique identifier for the transaction)</li>
+        <li>Transaction size in bytes</li>
+        <li>Transaction fee (in plaintext — miners verify this)</li>
+        <li>Block height and timestamp at which the transaction was included</li>
+        <li>Ring members (the 11 public keys involved in the ring, including 10 decoys)</li>
+        <li>Key image (determines uniqueness / prevents double spend, but does not reveal the UTXO or key)</li>
+        <li>Stealth address (one-time destination key — cannot be linked to a wallet address without the private view key)</li>
+        <li>Pedersen commitments (the amount in encrypted/committed form — reveals nothing about the actual value)</li>
+        <li>Bulletproofs+ range proof data</li>
+      </ul>
+
+      <h3>What the Blockchain Does NOT Record</h3>
+      <table class="data-table">
+        <thead><tr><th>Data Point</th><th>Recorded?</th><th>Reason</th></tr></thead>
+        <tbody>
+          <tr><td>Transaction amount</td><td class="no-col">No</td><td>Hidden by Pedersen commitments; only the sender and recipient know</td></tr>
+          <tr><td>Recipient's wallet address</td><td class="no-col">No</td><td>Stealth addresses are one-time keys unlinked to wallet addresses</td></tr>
+          <tr><td>Sender's identity</td><td class="no-col">No</td><td>Ring signatures hide the real signer among 11 ring members</td></tr>
+          <tr><td>Wallet balance</td><td class="no-col">No</td><td>No amount information is visible on-chain without the private view key</td></tr>
+          <tr><td>KYC / identity information</td><td class="no-col">Never</td><td>OVNEX has no registration, no KYC, no identity requirement</td></tr>
+          <tr><td>IP address when broadcasting</td><td class="no-col">No</td><td>Not recorded in blockchain, but may be visible to network peers at broadcast time</td></tr>
+        </tbody>
+      </table>
+
+      <h3>IP Address at Transaction Broadcast</h3>
+      <p>
+        When you broadcast a transaction from your wallet to the network, the first peer(s) you connect to may log your IP address alongside the transaction. This is not stored on-chain, but a network observer with many nodes could correlate transaction broadcasts to IP addresses. Using Tor or I2P when broadcasting transactions mitigates this.
+      </p>
+
+      <h2>Third-Party Services</h2>
+      <p>
+        OVNEX does not operate any exchange, custodial service, or KYC-required platform. If you use a third-party exchange or service to buy, sell, or convert OVNEX, that service's privacy policy governs what data they collect. OVNEX has no relationship with or control over those services.
+      </p>
+
+      <h2>Data Requests and Law</h2>
+      <p>
+        OVNEX is an open-source software project without incorporated entity status at the time of this policy. We do not hold personal data beyond server logs described above. We cannot respond to warrants for data we do not have. We cannot reveal the identity of OVNEX users because the protocol is designed not to record identities.
+      </p>
+      <p>
+        Server logs are retained for 30 days and then deleted. A law enforcement request for data older than 30 days would be impossible to fulfil — the data no longer exists.
+      </p>
+
+      <h2>Changes to This Policy</h2>
+      <p>
+        This policy describes current actual behaviour. If the website adds features that change data collection (e.g., a contact form, a forums registration, an API service), this policy will be updated with a new "Last updated" date and an explanation of what changed. We do not update policies silently.
+      </p>
+
+      <h2>Related Topics</h2>
+      <div class="related-grid">
+        <a href="/ringct" class="related-card"><span>RingCT</span><p>How transaction privacy works cryptographically</p></a>
+        <a href="/terms" class="related-card"><span>Terms</span><p>Software warranty and use terms</p></a>
+        <a href="/threat-model" class="related-card"><span>Threat Model</span><p>What OVNEX protects against on-chain</p></a>
+        <a href="/about" class="related-card"><span>About</span><p>Project background and open-source code</p></a>
+      </div>
+
+    </div>
+  </main>
+
+  <div id="footer-slot"></div>
+  <script src="/assets/js/nav-inject.js"></script>
+  <script src="/assets/js/i18n.js"></script>
+  <script src="/assets/js/ovnex-fx.js"></script>
+  <script>
+    if (typeof injectNav === 'function') injectNav();
+    if (typeof injectFooter === 'function') injectFooter();
+    if (typeof initI18n === 'function') initI18n();
+  </script>
+</body>
+</html>

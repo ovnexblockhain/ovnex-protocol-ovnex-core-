@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RingCT Privacy — OVNEX</title>
+  <meta name="description" content="RingCT privacy explained: ring signatures with 11-member rings, key images for double-spend prevention, stealth addresses, Pedersen commitments for amount hiding, and Bulletproofs+ range proofs." />
+  <link rel="canonical" href="https://ovnex.io/ringct" />
+  <meta property="og:title" content="RingCT — OVNEX" />
+  <meta property="og:description" content="How RingCT hides senders, recipients, and amounts in OVNEX transactions." />
+  <meta property="og:image" content="https://ovnex.io/ovnex_logo.png" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="stylesheet" href="/assets/css/ovnex-theme.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg-900:#02040e; --cyan:#00f5ff; --purple:#9b30ff; --text-primary:#f0f4ff; --text-secondary:#94a3b8; }
+    body { background:var(--bg-900); color:var(--text-primary); font-family:'Inter',sans-serif; margin:0; }
+    h1,h2,h3 { font-family:'Orbitron',sans-serif; }
+    code,pre { font-family:'JetBrains Mono',monospace; }
+    .learn-breadcrumb { padding:1rem 2rem; font-size:0.85rem; color:var(--text-secondary); }
+    .learn-breadcrumb a { color:var(--cyan); text-decoration:none; }
+    .learn-breadcrumb a:hover { text-decoration:underline; }
+    .page-hero { padding:3rem 2rem 2rem; max-width:900px; margin:0 auto; }
+    .page-hero h1 { font-size:clamp(1.8rem,4vw,3rem); background:linear-gradient(135deg,var(--cyan),var(--purple)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; margin-bottom:0.5rem; }
+    .status-badge { display:inline-block; background:#fbbf2422; border:1px solid #fbbf24; color:#fbbf24; border-radius:20px; padding:0.3rem 1rem; font-size:0.8rem; font-family:'Orbitron',sans-serif; letter-spacing:0.05em; margin-bottom:1.5rem; }
+    .content-section { max-width:900px; margin:0 auto; padding:0 2rem 3rem; }
+    .content-section h2 { color:var(--cyan); font-size:1.4rem; margin-top:2.5rem; border-bottom:1px solid #ffffff15; padding-bottom:0.5rem; }
+    .content-section h3 { color:var(--purple); font-size:1.1rem; margin-top:1.5rem; }
+    .content-section p { color:var(--text-secondary); line-height:1.8; margin-bottom:1rem; }
+    .content-section ul,.content-section ol { color:var(--text-secondary); line-height:1.8; padding-left:1.5rem; }
+    .content-section li { margin-bottom:0.4rem; }
+    .info-box { background:#00f5ff10; border-left:3px solid var(--cyan); border-radius:0 8px 8px 0; padding:1rem 1.5rem; margin:1.5rem 0; }
+    .warn-box { background:#ff3b3b10; border-left:3px solid #ff3b3b; border-radius:0 8px 8px 0; padding:1rem 1.5rem; margin:1.5rem 0; }
+    .research-box { background:#9b30ff15; border-left:3px solid var(--purple); border-radius:0 8px 8px 0; padding:1rem 1.5rem; margin:1.5rem 0; }
+    .warn-box p,.info-box p,.research-box p { margin:0; }
+    code { background:#ffffff10; padding:0.1em 0.4em; border-radius:4px; font-size:0.9em; color:var(--cyan); }
+    pre { background:#0a0d1a; border:1px solid #ffffff15; border-radius:8px; padding:1.5rem; overflow-x:auto; color:var(--text-secondary); line-height:1.6; }
+    .related-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:1rem; margin-top:1rem; }
+    .related-card { background:#ffffff08; border:1px solid #ffffff15; border-radius:10px; padding:1rem 1.2rem; text-decoration:none; transition:border-color 0.2s,background 0.2s; }
+    .related-card:hover { border-color:var(--cyan); background:#00f5ff08; }
+    .related-card span { display:block; color:var(--cyan); font-family:'Orbitron',sans-serif; font-size:0.85rem; margin-bottom:0.3rem; }
+    .related-card p { color:var(--text-secondary); font-size:0.85rem; margin:0; }
+    .privacy-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:1.5rem; margin:1.5rem 0; }
+    .privacy-card { background:#0a0d1a; border:1px solid #ffffff15; border-radius:12px; padding:1.5rem; }
+    .privacy-card h4 { font-family:'Orbitron',sans-serif; font-size:0.9rem; color:var(--cyan); margin-bottom:0.75rem; }
+    .privacy-card p { color:var(--text-secondary); font-size:0.88rem; margin:0; line-height:1.6; }
+    .privacy-card .protects { color:#4ade80; font-size:0.8rem; display:block; margin-top:0.5rem; }
+    .key-table { width:100%; border-collapse:collapse; margin:1.5rem 0; }
+    .key-table th { background:#ffffff10; color:var(--cyan); font-family:'Orbitron',sans-serif; font-size:0.8rem; padding:0.75rem 1rem; text-align:left; border-bottom:1px solid #ffffff20; }
+    .key-table td { padding:0.75rem 1rem; border-bottom:1px solid #ffffff08; color:var(--text-secondary); font-size:0.9rem; }
+  </style>
+</head>
+<body>
+  <div id="nav-slot"></div>
+
+  <main style="padding-top:7rem;">
+    <div class="learn-breadcrumb">
+      <a href="/">Home</a> › <a href="/learn">Learn</a> › <a href="/privacy">Privacy</a> › RingCT
+    </div>
+
+    <div class="page-hero">
+      <div class="status-badge">⚠ Elliptic Components Face Quantum Risk</div>
+      <h1>RingCT Privacy</h1>
+      <p style="color:var(--text-secondary);font-size:1.1rem;line-height:1.7;">
+        RingCT — Ring Confidential Transactions — is OVNEX's privacy layer. It simultaneously hides the sender (ring signatures), recipient (stealth addresses), and transaction amount (Pedersen commitments + Bulletproofs+). No single layer alone is sufficient; RingCT's strength comes from the combination.
+      </p>
+    </div>
+
+    <div class="content-section">
+
+      <h2>What RingCT Hides</h2>
+      <div class="privacy-grid">
+        <div class="privacy-card">
+          <h4>Sender Identity</h4>
+          <p>Ring signatures mix your transaction with 10 decoys from other public outputs, making it impossible for an external observer to determine which of the 11 ring members is the actual signer.</p>
+          <span class="protects">Protected by: Ring Signatures</span>
+        </div>
+        <div class="privacy-card">
+          <h4>Recipient Identity</h4>
+          <p>Each transaction generates a unique one-time destination key (stealth address) specific to that payment. No two transactions to the same wallet share an observable destination.</p>
+          <span class="protects">Protected by: Stealth Addresses</span>
+        </div>
+        <div class="privacy-card">
+          <h4>Transaction Amounts</h4>
+          <p>Amounts are encoded as Pedersen commitments — cryptographic values that allow verifying conservation (inputs = outputs + fee) without revealing the actual numbers.</p>
+          <span class="protects">Protected by: Pedersen Commitments</span>
+        </div>
+        <div class="privacy-card">
+          <h4>No Negative Amounts</h4>
+          <p>Bulletproofs+ range proofs ensure each committed amount is between 0 and 2^64 — proving legitimacy without revealing the value. This prevents inflation attacks.</p>
+          <span class="protects">Protected by: Bulletproofs+</span>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <p><strong>You cannot determine any wallet's real balance from the OVNEX public ledger.</strong> Incoming amounts are hidden, outgoing amounts are hidden, and the association between UTXOs and wallets is obscured. Only the wallet holder (using the private view key) can scan and identify their own outputs.</p>
+      </div>
+
+      <h2>Ring Signatures: 11-Member Rings</h2>
+      <p>
+        A ring signature allows a signer to prove that they control one of a set of public keys, without revealing which one. The signer is anonymous within the ring.
+      </p>
+      <p>
+        OVNEX uses rings of 11 members: 1 real input (the UTXO being spent) and 10 decoys (selected from public outputs on the blockchain). The decoys are real transactions — they were actual past transactions, now being used as cover. From an external observer's perspective, any of the 11 ring members could be the spender.
+      </p>
+
+      <h3>How Ring Signature Verification Works</h3>
+      <p>
+        OVNEX uses MLSAG (Multilayer Linkable Spontaneous Anonymous Group signatures), a variant that supports multiple inputs and links key images across the ring:
+      </p>
+      <pre>Transaction signer knows:
+  - Real public key P_i = a×G  (their spend key derivation)
+  - Corresponding private key a_i
+
+Ring signature proves:
+  - Signer knows ONE private key among {a_1, ..., a_11}
+  - Without revealing which index
+
+Verifier checks:
+  - Signature is valid for the ring
+  - Key image was not seen before (double-spend check)</pre>
+
+      <h3>Ring Size and Anonymity</h3>
+      <p>
+        A ring of 11 gives an anonymity set of 11 (1-in-11 probability of identifying the real signer if rings are selected uniformly). Monero moved from ring size 7 to ring size 11 to increase the anonymity set. Larger rings increase transaction size and verification time proportionally.
+      </p>
+
+      <h2>Key Images: Double-Spend Prevention</h2>
+      <p>
+        Ring signatures create an anonymity problem for double-spend detection: if the signer is hidden, how does the network know the same UTXO hasn't been spent twice?
+      </p>
+      <p>
+        Key images solve this. Each UTXO has a unique key image:
+      </p>
+      <pre>key_image = a × H_p(P)   where:
+  a   = private spend key (scalar)
+  P   = one-time public key of the output
+  H_p = hash-to-point function (maps bytes to Ed25519 curve point)</pre>
+      <p>
+        The key image is deterministic — the same UTXO always produces the same key image — but doesn't reveal the private key. The network maintains a set of all seen key images. If a transaction includes a key image that's already in the set, it's a double-spend and is rejected. The signer cannot hide a double-spend because the key image is always the same for a given UTXO, regardless of which decoys are used.
+      </p>
+
+      <h2>Stealth Addresses: One-Time Destinations</h2>
+      <p>
+        A Bitcoin address can be reused — every payment to it is publicly linked on the blockchain. OVNEX stealth addresses ensure that every payment to your wallet creates a new, unique public key for that specific transaction.
+      </p>
+      <p>
+        The sender uses your published address (public spend key A and public view key B) with a fresh random scalar r:
+      </p>
+      <pre>Sender computes:
+  R = r×G                              (published in tx)
+  shared_secret = r×B                  (Diffie-Hellman, only recipient can compute)
+  P = H(r×B)×G + A                     (one-time destination key)
+
+Recipient with view key (b):
+  shared_secret = b×R  (= b×r×G = r×b×G = r×B ✓)
+  P_check = H(b×R)×G + A
+  Match! This output belongs to me.
+
+Recipient with spend key (a):
+  private_key_for_P = H(b×R) + a       (can now spend)</pre>
+      <p>
+        External observers see R and P, but cannot compute <em>b×R</em> without the private view key. Each transaction to the same wallet generates a different P, so outputs cannot be linked to each other or to the wallet address.
+      </p>
+
+      <h2>Pedersen Commitments: Hidden Amounts</h2>
+      <p>
+        A Pedersen commitment hides a value v while still allowing mathematical proofs about it. The commitment is:
+      </p>
+      <pre>C = v×G + r×H   where:
+  v = the amount (integer)
+  r = random blinding factor (keeps v secret)
+  G, H = two independent elliptic curve base points
+         (H = nothing-up-my-sleeve point from H_p(G))</pre>
+      <p>
+        Commitments are homomorphic: <em>C(v1) + C(v2) = C(v1 + v2)</em> (with appropriate blinding factor handling). This means verifiers can check that transaction inputs equal outputs without knowing the actual amounts:
+      </p>
+      <pre>Verification: sum(input_commitments) = sum(output_commitments) + fee×G</pre>
+      <p>
+        If this equation holds, the transaction is balanced. The fee is in plaintext so miners can verify they're being paid correctly.
+      </p>
+
+      <h2>Bulletproofs+: Range Proofs</h2>
+      <p>
+        Pedersen commitments have a problem: a negative amount wrapped in a commitment looks valid when checked against the balance equation. An attacker who creates a commitment to -1,000,000 OVNX and a commitment to +1,000,001 OVNX would appear to have a balanced transaction while creating coins from nothing.
+      </p>
+      <p>
+        Bulletproofs+ are zero-knowledge range proofs that prove each committed amount is in the range [0, 2<sup>64</sup>) without revealing the amount. They are compact (~674 bytes per output for a 64-bit range) and fast to verify.
+      </p>
+      <p>
+        Bulletproofs replaced the earlier Borromean range proof scheme in Monero (and OVNEX inherits this). Bulletproofs+ further improved proof size by approximately 96 bytes per output compared to original Bulletproofs. For a typical 2-output transaction, Bulletproofs+ saves about 192 bytes.
+      </p>
+
+      <h2>What RingCT Does NOT Protect</h2>
+      <p>
+        RingCT is powerful but not omniscient. Important limitations:
+      </p>
+      <ul>
+        <li><strong>Transaction graph timing:</strong> If you receive funds and spend them immediately, timing analysis can correlate inputs and outputs even without amount or identity information.</li>
+        <li><strong>Network-level metadata:</strong> Your IP address when broadcasting a transaction may be visible to network observers. Use Tor or I2P to protect this.</li>
+        <li><strong>Exchange and KYC linkage:</strong> If you deposit OVNEX to a KYC exchange, that exchange knows your address and amounts. No on-chain privacy survives off-chain disclosure.</li>
+        <li><strong>Small ring size theoretical attack:</strong> With ring size 11, there's a 1/11 chance the real signer is guessed by an adversary making a random guess. Historical chain analysis can refine these guesses using heuristics about decoy selection.</li>
+        <li><strong>View key disclosure:</strong> Sharing your private view key allows full incoming transaction history to be audited.</li>
+      </ul>
+
+      <h2>Quantum Risk on Elliptic Components</h2>
+
+      <div class="research-box">
+        <p><strong>Honest assessment:</strong> RingCT's ring signatures, stealth address scheme, Pedersen commitments, and Bulletproofs all rely on elliptic curve operations (ECDLP hardness on Ed25519/Curve25519). A cryptographically relevant quantum computer running Shor's algorithm could break ECDLP and potentially: (1) identify the real signer in ring signatures by recovering private keys from public keys; (2) link stealth addresses to wallet addresses; (3) recover blinding factors from Pedersen commitments, revealing amounts. This is an active area of OVNEX research. See the <a href="/post-quantum" style="color:var(--cyan);">Post-Quantum page</a> for the migration roadmap.</p>
+      </div>
+
+      <h2>Related Topics</h2>
+      <div class="related-grid">
+        <a href="/ecc" class="related-card"><span>ECC / Ed25519</span><p>The elliptic curve foundation of RingCT</p></a>
+        <a href="/post-quantum" class="related-card"><span>Post-Quantum</span><p>Research into quantum-safe alternatives for RingCT</p></a>
+        <a href="/keccak" class="related-card"><span>Keccak-256</span><p>Hash function used in key image and address derivation</p></a>
+        <a href="/threat-model" class="related-card"><span>Threat Model</span><p>What RingCT protects against and what it doesn't</p></a>
+        <a href="/ecc" class="related-card"><span>Spend &amp; View Keys</span><p>The key architecture that powers stealth addresses</p></a>
+      </div>
+
+    </div>
+  </main>
+
+  <div id="footer-slot"></div>
+  <script src="/assets/js/nav-inject.js"></script>
+  <script src="/assets/js/i18n.js"></script>
+  <script src="/assets/js/ovnex-fx.js"></script>
+  <script>
+    if (typeof injectNav === 'function') injectNav();
+    if (typeof injectFooter === 'function') injectFooter();
+    if (typeof initI18n === 'function') initI18n();
+  </script>
+</body>
+</html>

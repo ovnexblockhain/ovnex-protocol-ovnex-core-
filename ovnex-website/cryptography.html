@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cryptography Hub — OVNEX Security Knowledge Base</title>
+  <meta name="description" content="Learn cryptography: AES, hashing, elliptic curves, digital signatures, post-quantum algorithms, and how they protect the OVNEX blockchain." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://ovnex.io/cryptography" />
+  <meta property="og:title" content="OVNEX Cryptography Hub" />
+  <meta property="og:image" content="https://ovnex.io/ovnex_logo.png" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="stylesheet" href="/assets/css/ovnex-theme.css" />
+  <style>
+    .algo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.25rem; margin: 2rem 0; }
+    .algo-card { background: var(--bg-700); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; text-decoration: none; display: block; transition: border-color .2s, transform .15s; }
+    .algo-card:hover { border-color: var(--cyan); transform: translateY(-2px); }
+    .algo-card .algo-icon { font-size: 1.8rem; margin-bottom: .75rem; display: block; }
+    .algo-card h3 { font-size: .95rem; margin-bottom: .4rem; color: var(--text-primary); }
+    .algo-card p { font-size: .82rem; color: var(--text-secondary); line-height: 1.6; }
+    .algo-card .tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .9rem; }
+    .algo-card .tag { font-size: .7rem; background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: 4px; padding: .2rem .5rem; color: var(--text-muted); }
+    .algo-card .tag.qt-safe { color: var(--green); border-color: rgba(0,255,136,0.3); }
+    .algo-card .tag.qt-risk { color: var(--yellow); border-color: rgba(255,210,10,0.3); }
+  </style>
+</head>
+<body>
+  <div id="nav-slot"></div>
+
+  <main id="main">
+    <section class="section" style="padding-top:7rem;">
+      <div class="container">
+
+        <p class="section-label">KNOWLEDGE BASE</p>
+        <h1 data-i18n="crypto_hub_heading">Cryptography Hub</h1>
+        <p style="color:var(--text-secondary);max-width:60ch;margin:.75rem 0 1rem;">
+          Accurate, accessible explanations of the cryptographic algorithms that underpin OVNEX and modern security. Each article covers how it works, what problems it solves, what it doesn't solve, and its quantum resistance status.
+        </p>
+
+        <div style="background:rgba(0,245,255,0.05);border:1px solid var(--border);border-radius:var(--radius);padding:1rem 1.25rem;font-size:.88rem;color:var(--text-secondary);margin-bottom:2rem;">
+          <strong style="color:var(--cyan);">Terminology note:</strong> Hashing, symmetric encryption, asymmetric encryption, and digital signatures are distinct concepts. Each article is careful to distinguish them. Quantum resistance markers below reflect current NIST guidance.
+        </div>
+
+        <!-- Symmetric encryption -->
+        <h2 style="font-size:1rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted);margin:2rem 0 1rem;">Symmetric Encryption</h2>
+        <div class="algo-grid">
+          <a href="/aes" class="algo-card">
+            <span class="algo-icon">🔐</span>
+            <h3>AES-256</h3>
+            <p>The Advanced Encryption Standard. How 128-bit blocks get encrypted in 14 rounds. Nonce importance in GCM mode.</p>
+            <div class="tags"><span class="tag qt-safe">Quantum: moderate risk (Grover → 128-bit eff.)</span><span class="tag">FIPS 197</span></div>
+          </a>
+          <a href="/des" class="algo-card">
+            <span class="algo-icon">🏛️</span>
+            <h3>DES &amp; 3DES</h3>
+            <p>56-bit key — why DES is broken. 3DES as a band-aid. Lessons for understanding modern symmetric security.</p>
+            <div class="tags"><span class="tag qt-risk">Legacy — Not for new systems</span></div>
+          </a>
+        </div>
+
+        <!-- Hashing -->
+        <h2 style="font-size:1rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted);margin:2rem 0 1rem;">Hash Functions</h2>
+        <div class="algo-grid">
+          <a href="/keccak" class="algo-card">
+            <span class="algo-icon">#️⃣</span>
+            <h3>Keccak-256</h3>
+            <p>Sponge construction. Why Keccak-256 and SHA3-256 are not the same. How OVNEX uses it in address derivation.</p>
+            <div class="tags"><span class="tag qt-safe">Quantum: low risk</span><span class="tag">FIPS 202</span></div>
+          </a>
+          <a href="/sha" class="algo-card">
+            <span class="algo-icon">🔗</span>
+            <h3>SHA-2 Family</h3>
+            <p>SHA-256 and SHA-512 internals. Merkle-Damgård construction. Grover's impact on hash security margins.</p>
+            <div class="tags"><span class="tag qt-safe">Quantum: low risk</span></div>
+          </a>
+        </div>
+
+        <!-- Asymmetric / Signatures -->
+        <h2 style="font-size:1rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted);margin:2rem 0 1rem;">Asymmetric Cryptography &amp; Signatures</h2>
+        <div class="algo-grid">
+          <a href="/ecc" class="algo-card">
+            <span class="algo-icon">📈</span>
+            <h3>Elliptic Curve Cryptography</h3>
+            <p>ECDLP. Curve25519 / Ed25519. How OVNEX spend and view keys work. Honest quantum risk assessment.</p>
+            <div class="tags"><span class="tag qt-risk">Quantum: HIGH risk (Shor)</span></div>
+          </a>
+          <a href="/rsa" class="algo-card">
+            <span class="algo-icon">🔑</span>
+            <h3>RSA</h3>
+            <p>Prime factorisation problem. Why RSA-2048 is threatened by Shor. Harvest-now-decrypt-later attacks.</p>
+            <div class="tags"><span class="tag qt-risk">Quantum: HIGH risk (Shor)</span></div>
+          </a>
+        </div>
+
+        <!-- Blockchain-specific -->
+        <h2 style="font-size:1rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted);margin:2rem 0 1rem;">Blockchain-Specific Primitives</h2>
+        <div class="algo-grid">
+          <a href="/ringct" class="algo-card">
+            <span class="algo-icon">💍</span>
+            <h3>RingCT Privacy</h3>
+            <p>Ring signatures, key images, Pedersen commitments, and Bulletproofs+. How OVNEX transactions stay private.</p>
+            <div class="tags"><span class="tag qt-risk">Quantum: risk on elliptic components</span></div>
+          </a>
+          <a href="/randomx" class="algo-card">
+            <span class="algo-icon">⛏️</span>
+            <h3>RandomX PoW</h3>
+            <p>CPU-friendly proof-of-work. ASIC resistance mechanism. OVNEX mining and pool configuration.</p>
+            <div class="tags"><span class="tag qt-safe">Quantum: low risk</span></div>
+          </a>
+          <a href="/base58" class="algo-card">
+            <span class="algo-icon">📝</span>
+            <h3>Base58 Encoding</h3>
+            <p>Why Base58 (not Base64). Checksum in wallet addresses. How an OVNEX address is built from keys.</p>
+            <div class="tags"><span class="tag">Encoding — not encryption</span></div>
+          </a>
+          <a href="/scrypt" class="algo-card">
+            <span class="algo-icon">🔧</span>
+            <h3>Key Derivation (KDF)</h3>
+            <p>Scrypt, Argon2. Why KDFs are essential for password-based wallet encryption. Memory-hard resistance to brute-force.</p>
+            <div class="tags"><span class="tag qt-safe">Quantum: low risk</span></div>
+          </a>
+        </div>
+
+        <!-- Post-Quantum -->
+        <h2 style="font-size:1rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted);margin:2rem 0 1rem;">Post-Quantum Cryptography</h2>
+        <div class="algo-grid">
+          <a href="/post-quantum" class="algo-card" style="border-color:rgba(155,48,255,0.3);">
+            <span class="algo-icon">⚛️</span>
+            <h3>Post-Quantum Overview</h3>
+            <p>What PQC means. Shor vs Grover. NIST FIPS 203/204/205. Honest status for OVNEX.</p>
+            <div class="tags"><span class="tag" style="color:var(--purple-dim);border-color:rgba(155,48,255,0.3);">NIST 2024 Standards</span><span class="tag badge-research" style="font-size:.7rem;">Research Phase</span></div>
+          </a>
+        </div>
+
+        <div style="margin-top:2.5rem;text-align:center;">
+          <a href="/faq" class="btn btn-outline">FAQ →</a>
+          &nbsp;
+          <a href="/glossary" class="btn btn-outline">Glossary →</a>
+          &nbsp;
+          <a href="/security" class="btn btn-outline">Security Hub →</a>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <div id="footer-slot"></div>
+  <script src="/assets/js/nav-inject.js"></script>
+  <script src="/assets/js/i18n.js"></script>
+  <script src="/assets/js/ovnex-fx.js"></script>
+  <script>
+    if (typeof injectNav === 'function') injectNav();
+    if (typeof injectFooter === 'function') injectFooter();
+    if (typeof initI18n === 'function') initI18n();
+  </script>
+</body>
+</html>

@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<!--
+  OVNEX 404 Error Page
+  Apache usage: add to .htaccess → ErrorDocument 404 /errors/404.html
+  Apache serves this file with the correct HTTP 404 status automatically.
+  No server-side scripting needed; the browser receives a real 404 response.
+-->
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>404 — Block Not Found | OVNEX</title>
+  <meta name="description" content="The block at this address doesn't exist in the OVNEX ledger." />
+  <meta name="robots" content="noindex, nofollow" />
+
+  <!-- CSP — same policy as main site -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self';
+                 script-src 'self' 'unsafe-inline';
+                 style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+                 font-src 'self' https://fonts.gstatic.com;
+                 img-src 'self' data:;
+                 connect-src 'self';
+                 frame-ancestors 'none';" />
+
+  <!-- Design system -->
+  <link rel="stylesheet" href="/assets/css/ovnex-theme.css" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/x-icon"  href="/favicon.ico" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <style>
+    /* ── 404-specific overrides ── */
+    .error-stage {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      text-align: center;
+      padding: 2rem 1.5rem;
+    }
+
+    /* Radial glow behind the number */
+    .error-stage::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 40% at 50% 50%, rgba(0,245,255,0.07) 0%, transparent 65%),
+        radial-gradient(ellipse 40% 30% at 70% 30%, rgba(155,48,255,0.05) 0%, transparent 55%);
+      pointer-events: none;
+    }
+
+    .error-code {
+      font-family: var(--font-display);
+      font-size: clamp(7rem, 22vw, 16rem);
+      font-weight: 900;
+      line-height: 1;
+      background: linear-gradient(135deg, var(--cyan) 0%, var(--purple) 60%, rgba(255,255,255,0.4) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -.03em;
+      /* Subtle flicker animation */
+      animation: flicker 6s ease-in-out infinite;
+      user-select: none;
+    }
+
+    @keyframes flicker {
+      0%, 95%, 100% { opacity: 1; }
+      96%           { opacity: 0.75; }
+      97%           { opacity: 1; }
+      98%           { opacity: 0.6; }
+      99%           { opacity: 1; }
+    }
+
+    .error-label {
+      font-family: var(--font-mono);
+      font-size: .72rem;
+      letter-spacing: .22em;
+      color: var(--cyan);
+      opacity: .8;
+      margin-top: -.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .error-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.4rem, 4vw, 2.2rem);
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 1rem;
+    }
+
+    .error-body {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      max-width: 48ch;
+      margin: 0 auto 2rem;
+      line-height: 1.65;
+    }
+
+    .error-search {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      max-width: 440px;
+      width: 100%;
+      margin: 0 auto 2rem;
+    }
+
+    .error-search .search-box {
+      flex: 1;
+      max-width: none;
+    }
+
+    /* Scan-line effect across the whole page */
+    .scanline-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 3px,
+        rgba(0, 245, 255, 0.012) 3px,
+        rgba(0, 245, 255, 0.012) 4px
+      );
+    }
+
+    .error-content {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      max-width: 600px;
+    }
+
+    /* Chain-link decorative divider */
+    .chain-divider {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      justify-content: center;
+      margin: 1.75rem 0;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: .72rem;
+      letter-spacing: .15em;
+    }
+    .chain-divider::before,
+    .chain-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      max-width: 120px;
+      background: linear-gradient(90deg, transparent, var(--border));
+    }
+    .chain-divider::after {
+      background: linear-gradient(90deg, var(--border), transparent);
+    }
+
+    /* Quick links grid */
+    .quick-links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: .6rem;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Skip link -->
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <!-- Scanline decorative overlay -->
+  <div class="scanline-layer" aria-hidden="true"></div>
+
+  <!-- Hex rain canvas -->
+  <canvas id="hex-canvas" aria-hidden="true" style="position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.18;"></canvas>
+
+  <!-- Navbar -->
+  <div id="nav-slot"></div>
+
+  <!-- ═══════════════════════════════════════════
+       ERROR CONTENT
+       ═══════════════════════════════════════════ -->
+  <main id="main" class="error-stage" style="padding-top:calc(var(--nav-h) + 3rem);">
+
+    <div class="error-content">
+
+      <!-- Error number -->
+      <div class="error-code" aria-label="Error 404" data-i18n="err404_code">404</div>
+
+      <p class="error-label" data-i18n="err404_label">BLOCK NOT FOUND IN THE CHAIN</p>
+
+      <h1 class="error-title" data-i18n="err404_title">Lost in the Blockchain</h1>
+
+      <p class="error-body" data-i18n="err404_body">
+        The block at this address doesn't exist in our ledger. It may have been reorganised out of the chain, the URL may be incorrect, or this block was never mined.
+      </p>
+
+      <!-- Search box -->
+      <div class="error-search" role="search" aria-label="Search the blockchain">
+        <div class="search-box" style="flex:1;max-width:none;">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input
+            type="text"
+            id="error-search-input"
+            placeholder="Search blocks, addresses, tx hashes…"
+            data-i18n="err_search_placeholder"
+            aria-label="Search blocks, addresses, or transaction hashes"
+            autocomplete="off"
+            spellcheck="false"
+          />
+        </div>
+        <button
+          class="btn btn-primary btn-sm"
+          id="error-search-btn"
+          aria-label="Search"
+          data-i18n="err_search_btn"
+        >Go</button>
+      </div>
+
+      <!-- Primary CTA -->
+      <a href="/" class="btn btn-primary" data-i18n="err404_cta">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+          <polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+        Return to Genesis Block
+      </a>
+
+      <div class="chain-divider" aria-hidden="true">OR EXPLORE</div>
+
+      <!-- Quick navigation links -->
+      <nav class="quick-links" aria-label="Quick navigation">
+        <a href="/explorer" class="btn btn-ghost btn-sm" data-i18n="nav_explorer">Explorer</a>
+        <a href="/pool"     class="btn btn-ghost btn-sm" data-i18n="nav_pool">Pool</a>
+        <a href="/wallet"   class="btn btn-ghost btn-sm" data-i18n="nav_wallet">Wallet</a>
+        <a href="/faq"      class="btn btn-ghost btn-sm" data-i18n="nav_faq">FAQ</a>
+      </nav>
+
+      <!-- Debug info block -->
+      <div style="margin-top:2.5rem;padding:1rem 1.25rem;background:rgba(0,245,255,0.03);border:1px solid var(--border);border-radius:var(--radius);text-align:left;">
+        <p style="font-family:var(--font-mono);font-size:.75rem;color:var(--text-muted);margin-bottom:.4rem;">
+          <span style="color:var(--cyan);">STATUS</span> 404 Not Found
+        </p>
+        <p style="font-family:var(--font-mono);font-size:.75rem;color:var(--text-muted);margin-bottom:.4rem;">
+          <span style="color:var(--cyan);">PATH</span> <span id="err-path" style="color:var(--text-secondary);"></span>
+        </p>
+        <p style="font-family:var(--font-mono);font-size:.75rem;color:var(--text-muted);">
+          <span style="color:var(--cyan);">NODE</span> ovnex.io — block ledger v1.2.0
+        </p>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <div id="footer-slot"></div>
+
+  <!-- Scripts -->
+  <script src="/assets/js/nav-inject.js"></script>
+  <script src="/assets/js/ovnex-fx.js"></script>
+  <script src="/assets/js/i18n.js"></script>
+
+  <script>
+    // Show current path in debug block
+    document.getElementById('err-path').textContent = location.pathname + location.search;
+
+    // Wire up inline search → redirect to explorer
+    (function() {
+      var input = document.getElementById('error-search-input');
+      var btn   = document.getElementById('error-search-btn');
+      if (!input || !btn) return;
+
+      function doSearch() {
+        var q = input.value.trim();
+        if (q) window.location.href = '/explorer?q=' + encodeURIComponent(q);
+      }
+
+      btn.addEventListener('click', doSearch);
+      input.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') doSearch();
+      });
+    })();
+  </script>
+
+</body>
+</html>

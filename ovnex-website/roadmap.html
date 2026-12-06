@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Development Roadmap — OVNEX Protocol</title>
+  <meta name="description" content="OVNEX development roadmap: milestones for wallet security, infrastructure, post-quantum research, and protocol evolution. Acceptance-criteria based, not date-locked." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://ovnex.io/roadmap" />
+  <meta property="og:title" content="OVNEX Development Roadmap" />
+  <meta property="og:image" content="https://ovnex.io/ovnex_logo.png" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="stylesheet" href="/assets/css/ovnex-theme.css" />
+  <style>
+    .roadmap-phase { position: relative; padding-left: 2.5rem; margin-bottom: 2.5rem; }
+    .roadmap-phase::before { content:''; position:absolute; left:.85rem; top:2.2rem; bottom:-1rem; width:2px; background: linear-gradient(to bottom, var(--cyan), transparent); }
+    .roadmap-phase:last-child::before { display:none; }
+    .phase-dot { position:absolute; left:0; top:.4rem; width:1.7rem; height:1.7rem; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:.8rem; border:2px solid; }
+    .phase-dot.done { background: rgba(0,255,136,0.15); border-color: var(--green); }
+    .phase-dot.active { background: rgba(0,245,255,0.15); border-color: var(--cyan); }
+    .phase-dot.planned { background: rgba(155,48,255,0.15); border-color: var(--purple); }
+    .phase-dot.research { background: rgba(255,210,10,0.1); border-color: var(--yellow); }
+    .phase-card { background: var(--bg-700); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; }
+    .phase-card h3 { margin-bottom: .5rem; font-size: 1.05rem; }
+    .phase-meta { display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:1rem; }
+    .criteria-list { margin:.75rem 0 0; padding-left: 1.25rem; }
+    .criteria-list li { font-size:.88rem; color:var(--text-secondary); margin:.35rem 0; }
+    .dep-note { font-size:.8rem; color:var(--text-muted); margin-top:.75rem; font-style:italic; }
+  </style>
+</head>
+<body>
+  <div id="nav-slot"></div>
+
+  <main id="main">
+    <section class="section" style="padding-top:7rem;">
+      <div class="container" style="max-width:860px;">
+
+        <p class="section-label" data-i18n="roadmap_label">DEVELOPMENT ROADMAP</p>
+        <h1 data-i18n="roadmap_heading">Where We Are and Where We're Going</h1>
+        <p style="color:var(--text-secondary);max-width:65ch;margin:.75rem 0 1.5rem;" data-i18n="roadmap_intro">
+          Milestones here are defined by acceptance criteria, not calendar dates. We report honest status — not aspirational green checkmarks.
+        </p>
+
+        <div style="background:rgba(255,210,10,0.07);border:1px solid rgba(255,210,10,0.25);border-radius:var(--radius);padding:1rem 1.25rem;margin-bottom:2.5rem;font-size:.9rem;">
+          ⚠ <strong style="color:var(--yellow);">Post-quantum migration</strong> is a research roadmap item, not a deployed mainnet guarantee. OVNEX is not currently quantum-proof.
+        </div>
+
+        <!-- Phase 1 -->
+        <div class="roadmap-phase">
+          <div class="phase-dot done">✓</div>
+          <div class="phase-card">
+            <div class="phase-meta">
+              <span class="badge badge-active">Implemented</span>
+              <span style="font-size:.8rem;color:var(--text-muted);">Phase 1</span>
+            </div>
+            <h3>Website &amp; Documentation Foundation</h3>
+            <p style="font-size:.88rem;color:var(--text-secondary);">Public web presence, technical documentation, download infrastructure, and explorer.</p>
+            <ul class="criteria-list">
+              <li>✓ Mainnet binary v1.0.0 released on GitHub Actions</li>
+              <li>✓ Website live at ovnex.io with explorer, pool, wallet pages</li>
+              <li>✓ Technical whitepaper published</li>
+              <li>✓ Block explorer serving live stats via /api/stats.json</li>
+              <li>✓ Download integrity: SHA256 checksums published</li>
+              <li>✓ Responsible disclosure contact established</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Phase 2 -->
+        <div class="roadmap-phase">
+          <div class="phase-dot active">→</div>
+          <div class="phase-card" style="border-color:rgba(0,245,255,0.2);">
+            <div class="phase-meta">
+              <span class="badge" style="background:rgba(0,245,255,0.1);color:var(--cyan);border:1px solid rgba(0,245,255,0.3);">In Progress</span>
+              <span style="font-size:.8rem;color:var(--text-muted);">Phase 2</span>
+            </div>
+            <h3>Wallet Reliability &amp; Security Validation</h3>
+            <p style="font-size:.88rem;color:var(--text-secondary);">Desktop and browser wallets hardened, tested, and security-reviewed before broad promotion.</p>
+            <ul class="criteria-list">
+              <li>✓ Desktop wallet v1.2.0 available for download</li>
+              <li>✓ Chrome extension (beta) in testing</li>
+              <li>→ Independent review of key derivation and seed generation</li>
+              <li>→ Reproducible build process documented</li>
+              <li>→ Seed phrase backup guide published and prominently linked</li>
+              <li>→ Wallet audit report published (findings + remediation)</li>
+            </ul>
+            <p class="dep-note">Dependency: Phase 1 completion. Audit engagement requires stable codebase.</p>
+          </div>
+        </div>
+
+        <!-- Phase 3 -->
+        <div class="roadmap-phase">
+          <div class="phase-dot planned">◦</div>
+          <div class="phase-card">
+            <div class="phase-meta">
+              <span class="badge badge-planned">Planned</span>
+              <span style="font-size:.8rem;color:var(--text-muted);">Phase 3</span>
+            </div>
+            <h3>Infrastructure Resilience</h3>
+            <p style="font-size:.88rem;color:var(--text-secondary);">Seed nodes, mining pool stability, and monitoring for sustained mainnet operation.</p>
+            <ul class="criteria-list">
+              <li>Minimum 3 geographically distributed seed nodes</li>
+              <li>Pool software with documented uptime and payout audit trail</li>
+              <li>Automated stats telemetry replacing manual push</li>
+              <li>Incident response playbook documented</li>
+            </ul>
+            <p class="dep-note">Dependency: Phase 2 wallet stability; seed node server provisioning.</p>
+          </div>
+        </div>
+
+        <!-- Phase 4 -->
+        <div class="roadmap-phase">
+          <div class="phase-dot planned">◦</div>
+          <div class="phase-card">
+            <div class="phase-meta">
+              <span class="badge badge-planned">Planned</span>
+              <span style="font-size:.8rem;color:var(--text-muted);">Phase 4</span>
+            </div>
+            <h3>Independent Review &amp; Remediation</h3>
+            <p style="font-size:.88rem;color:var(--text-secondary);">External cryptography and security review of core protocol code.</p>
+            <ul class="criteria-list">
+              <li>Engagement of qualified independent reviewer(s)</li>
+              <li>Scope: key derivation, ring signature implementation, RPC endpoint security</li>
+              <li>All critical/high findings remediated before proceeding to Phase 5</li>
+              <li>Review report published in full</li>
+            </ul>
+            <p class="dep-note">Dependency: Stable Phase 2/3 codebase. No review commenced while protocol is in active flux.</p>
+          </div>
+        </div>
+
+        <!-- Phase 5 -->
+        <div class="roadmap-phase">
+          <div class="phase-dot research">⚗</div>
+          <div class="phase-card" style="border-color:rgba(155,48,255,0.2);">
+            <div class="phase-meta">
+              <span class="badge badge-research">Research</span>
+              <span style="font-size:.8rem;color:var(--text-muted);">Phase 5</span>
+            </div>
+            <h3>Post-Quantum Protocol Research</h3>
+            <p style="font-size:.88rem;color:var(--text-secondary);">Algorithm evaluation and design for PQC integration into the CryptoNote model.</p>
+            <ul class="criteria-list">
+              <li>Evaluation of ML-KEM (FIPS 203) for key encapsulation</li>
+              <li>Evaluation of ML-DSA (FIPS 204) for transaction signing</li>
+              <li>Analysis of hybrid schemes: legacy + PQC key during transition</li>
+              <li>Transaction size and fee impact analysis</li>
+              <li>Peer review of proposed approach</li>
+            </ul>
+            <p class="dep-note">Dependency: Phase 4 completion. PQC work begins after core cryptography is reviewed.</p>
+          </div>
+        </div>
+
+        <!-- Phase 6 -->
+        <div class="roadmap-phase">
+          <div class="phase-dot research">⚗</div>
+          <div class="phase-card" style="border-color:rgba(155,48,255,0.2);">
+            <div class="phase-meta">
+              <span class="badge badge-research">Research</span>
+              <span style="font-size:.8rem;color:var(--text-muted);">Phase 6</span>
+            </div>
+            <h3>Isolated Testnet Prototype</h3>
+            <p style="font-size:.88rem;color:var(--text-secondary);">Prototype PQC-hybrid scheme on a dedicated testnet. No mainnet impact.</p>
+            <ul class="criteria-list">
+              <li>Testnet with hybrid Ed25519 + ML-DSA signing functional</li>
+              <li>Performance benchmarks published</li>
+              <li>Known attack surface documented</li>
+              <li>External review of prototype before mainnet proposal</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Phase 7 -->
+        <div class="roadmap-phase" style="margin-bottom:0;">
+          <div class="phase-dot research">⚗</div>
+          <div class="phase-card" style="border-color:rgba(155,48,255,0.2);">
+            <div class="phase-meta">
+              <span class="badge badge-research">Research</span>
+              <span style="font-size:.8rem;color:var(--text-muted);">Phase 7</span>
+            </div>
+            <h3>Migration Proposal, Review &amp; Community Decision</h3>
+            <p style="font-size:.88rem;color:var(--text-secondary);">Hard fork proposal for community review. No mainnet change without community agreement.</p>
+            <ul class="criteria-list">
+              <li>Full technical specification published for community review (minimum 90 days)</li>
+              <li>Migration guide for wallet holders</li>
+              <li>Coordinated hard fork with community consensus</li>
+              <li>Post-migration monitoring and rollback plan</li>
+            </ul>
+            <p class="dep-note">No timeline commitment until Phase 6 prototype review completes.</p>
+          </div>
+        </div>
+
+        <div style="margin-top:3rem;text-align:center;">
+          <a href="/post-quantum" class="btn btn-outline">Post-Quantum Details →</a>
+          &nbsp;
+          <a href="/whitepaper" class="btn btn-outline">Read Whitepaper →</a>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <div id="footer-slot"></div>
+  <script src="/assets/js/nav-inject.js"></script>
+  <script src="/assets/js/i18n.js"></script>
+  <script src="/assets/js/ovnex-fx.js"></script>
+  <script>
+    if (typeof injectNav === 'function') injectNav();
+    if (typeof injectFooter === 'function') injectFooter();
+    if (typeof initI18n === 'function') initI18n();
+  </script>
+</body>
+</html>

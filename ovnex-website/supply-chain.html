@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Supply Chain Security — OVNEX</title>
+  <meta name="description" content="Software supply chain security for OVNEX: SHA-256 checksum verification tutorial, Subresource Integrity (SRI), signed releases, and step-by-step PowerShell and bash commands to verify OVNEX downloads." />
+  <link rel="canonical" href="https://ovnex.io/supply-chain" />
+  <meta property="og:title" content="Supply Chain Security — OVNEX" />
+  <meta property="og:description" content="How to verify OVNEX downloads using SHA-256 checksums and signed releases." />
+  <meta property="og:image" content="https://ovnex.io/ovnex_logo.png" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="stylesheet" href="/assets/css/ovnex-theme.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg-900:#02040e; --cyan:#00f5ff; --purple:#9b30ff; --text-primary:#f0f4ff; --text-secondary:#94a3b8; }
+    body { background:var(--bg-900); color:var(--text-primary); font-family:'Inter',sans-serif; margin:0; }
+    h1,h2,h3 { font-family:'Orbitron',sans-serif; }
+    code,pre { font-family:'JetBrains Mono',monospace; }
+    .learn-breadcrumb { padding:1rem 2rem; font-size:0.85rem; color:var(--text-secondary); }
+    .learn-breadcrumb a { color:var(--cyan); text-decoration:none; }
+    .learn-breadcrumb a:hover { text-decoration:underline; }
+    .page-hero { padding:3rem 2rem 2rem; max-width:900px; margin:0 auto; }
+    .page-hero h1 { font-size:clamp(1.8rem,4vw,3rem); background:linear-gradient(135deg,var(--cyan),var(--purple)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; margin-bottom:0.5rem; }
+    .content-section { max-width:900px; margin:0 auto; padding:0 2rem 3rem; }
+    .content-section h2 { color:var(--cyan); font-size:1.4rem; margin-top:2.5rem; border-bottom:1px solid #ffffff15; padding-bottom:0.5rem; }
+    .content-section h3 { color:var(--purple); font-size:1.1rem; margin-top:1.5rem; }
+    .content-section p { color:var(--text-secondary); line-height:1.8; margin-bottom:1rem; }
+    .content-section ul,.content-section ol { color:var(--text-secondary); line-height:1.8; padding-left:1.5rem; }
+    .content-section li { margin-bottom:0.4rem; }
+    .info-box { background:#00f5ff10; border-left:3px solid var(--cyan); border-radius:0 8px 8px 0; padding:1rem 1.5rem; margin:1.5rem 0; }
+    .warn-box { background:#ff3b3b10; border-left:3px solid #ff3b3b; border-radius:0 8px 8px 0; padding:1rem 1.5rem; margin:1.5rem 0; }
+    .warn-box p,.info-box p { margin:0; }
+    code { background:#ffffff10; padding:0.1em 0.4em; border-radius:4px; font-size:0.9em; color:var(--cyan); }
+    pre { background:#0a0d1a; border:1px solid #ffffff15; border-radius:8px; padding:1.5rem; overflow-x:auto; color:var(--text-secondary); line-height:1.6; }
+    pre .comment { color:#4a5568; }
+    pre .cmd { color:var(--cyan); }
+    pre .output { color:#4ade80; }
+    pre .bad-output { color:#ff6b6b; }
+    .tab-buttons { display:flex; gap:0.5rem; margin-bottom:-1px; }
+    .tab-btn { background:#0a0d1a; border:1px solid #ffffff15; border-bottom:none; border-radius:8px 8px 0 0; padding:0.5rem 1.2rem; color:var(--text-secondary); cursor:pointer; font-size:0.85rem; }
+    .tab-btn.active { background:#ffffff10; color:var(--cyan); border-color:var(--cyan); }
+    .tab-content { display:none; }
+    .tab-content.active { display:block; }
+    .related-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:1rem; margin-top:1rem; }
+    .related-card { background:#ffffff08; border:1px solid #ffffff15; border-radius:10px; padding:1rem 1.2rem; text-decoration:none; transition:border-color 0.2s,background 0.2s; }
+    .related-card:hover { border-color:var(--cyan); background:#00f5ff08; }
+    .related-card span { display:block; color:var(--cyan); font-family:'Orbitron',sans-serif; font-size:0.85rem; margin-bottom:0.3rem; }
+    .related-card p { color:var(--text-secondary); font-size:0.85rem; margin:0; }
+  </style>
+</head>
+<body>
+  <div id="nav-slot"></div>
+
+  <main style="padding-top:7rem;">
+    <div class="learn-breadcrumb">
+      <a href="/">Home</a> › <a href="/security">Security</a> › Supply Chain
+    </div>
+
+    <div class="page-hero">
+      <h1>Supply Chain Security</h1>
+      <p style="color:var(--text-secondary);font-size:1.1rem;line-height:1.7;">
+        Downloading and running a trojaned wallet binary is the fastest way to lose everything. Supply chain attacks — tampering with software between the developer and you — are a documented real-world threat. Checksum verification is the technical control that catches it.
+      </p>
+    </div>
+
+    <div class="content-section">
+
+      <h2>The Supply Chain Threat</h2>
+      <p>
+        A supply chain attack means an attacker intercepts software between the legitimate publisher and the end user, inserting malicious code. For cryptocurrency wallets, the modified software typically:
+      </p>
+      <ul>
+        <li>Exfiltrates the seed phrase immediately upon entry</li>
+        <li>Exfiltrates the wallet file and its password</li>
+        <li>Replaces outgoing transaction addresses with attacker addresses</li>
+        <li>Monitors clipboard for addresses (a combined clipboard hijack)</li>
+      </ul>
+      <p>
+        Supply chain attacks on cryptocurrency software are not theoretical. The Atomic Wallet hack (2023, $35M), the Ledger Connect Kit compromise (2023), and multiple fake wallet sites serve as examples where end users ran software that appeared legitimate but exfiltrated keys.
+      </p>
+
+      <h2>How SHA-256 Checksums Work</h2>
+      <p>
+        A SHA-256 checksum is a 64-character hexadecimal string that uniquely fingerprints a file. Any modification to the file — even a single bit — produces a completely different SHA-256 hash (the avalanche effect). If the hash of your download matches the hash published on the official release page, the file is byte-for-byte identical to what the developer published.
+      </p>
+      <p>
+        The key requirement: the expected hash must come from a trusted source (the official GitHub release page, the official website) over HTTPS. A download page that also hosts the checksums can be compromised to serve both a modified binary and a modified checksum. Cross-reference checksums from at least two independent sources when possible.
+      </p>
+
+      <div class="info-box">
+        <p><strong>SHA-256 is the standard for release verification.</strong> SHA-256 produces a 256-bit (64 hex character) digest. It is collision-resistant: no attacker can produce a modified file with the same SHA-256 hash as the legitimate file. MD5 and SHA-1 checksums in download verification are inadequate — both have demonstrated collision attacks.</p>
+      </div>
+
+      <h2>Verifying OVNEX Downloads</h2>
+      <p>
+        OVNEX releases are hosted on GitHub: <a href="https://github.com/ovnexblockhain/ovnex-protocol-ovnex-core-" style="color:var(--cyan);">https://github.com/ovnexblockhain/ovnex-protocol-ovnex-core-</a>
+      </p>
+      <p>
+        Each release includes a <code>SHA256SUMS</code> file listing expected hashes for every binary. Here is how to verify on each platform:
+      </p>
+
+      <h3>Windows (PowerShell)</h3>
+      <pre><span class="comment"># Step 1: Download the binary and SHA256SUMS file from GitHub releases</span>
+<span class="comment"># Step 2: Open PowerShell and navigate to your Downloads folder</span>
+<span class="cmd">cd $env:USERPROFILE\Downloads</span>
+
+<span class="comment"># Step 3: Compute the SHA-256 hash of the downloaded file</span>
+<span class="cmd">Get-FileHash .\ovnex-cli-windows-x64.zip -Algorithm SHA256</span>
+
+<span class="comment"># Output looks like:</span>
+<span class="output">Algorithm  Hash                                                              Path
+---------  ----                                                              ----
+SHA256     a1b2c3d4e5f6...0987654321fedcba...                               .\ovnex-cli-windows-x64.zip</span>
+
+<span class="comment"># Step 4: Compare with the expected hash from the SHA256SUMS file</span>
+<span class="comment"># Read the expected hash from the SHA256SUMS file:</span>
+<span class="cmd">Get-Content .\SHA256SUMS | Select-String "ovnex-cli-windows-x64.zip"</span>
+
+<span class="comment"># Step 5: Verify they match character by character
+# Faster: automate the comparison</span>
+<span class="cmd">$expected = (Get-Content .\SHA256SUMS | Select-String "ovnex-cli-windows-x64.zip") -split '\s+' | Select-Object -First 1
+$actual = (Get-FileHash .\ovnex-cli-windows-x64.zip -Algorithm SHA256).Hash
+if ($actual -eq $expected.ToUpper()) {
+    Write-Host "CHECKSUM MATCH - file is authentic" -ForegroundColor Green
+} else {
+    Write-Host "CHECKSUM MISMATCH - DO NOT RUN THIS FILE" -ForegroundColor Red
+}</span></pre>
+
+      <h3>Linux / macOS (Bash)</h3>
+      <pre><span class="comment"># Navigate to download directory</span>
+<span class="cmd">cd ~/Downloads</span>
+
+<span class="comment"># Compute SHA-256 hash</span>
+<span class="cmd">sha256sum ovnex-cli-linux-x64.tar.gz</span>
+<span class="comment"># or on macOS:</span>
+<span class="cmd">shasum -a 256 ovnex-cli-macos-x64.tar.gz</span>
+
+<span class="comment"># Automated verification using the SHA256SUMS file</span>
+<span class="cmd">sha256sum --check SHA256SUMS 2>&1 | grep ovnex</span>
+
+<span class="comment"># Expected output if authentic:</span>
+<span class="output">ovnex-cli-linux-x64.tar.gz: OK</span>
+
+<span class="comment"># If modified:</span>
+<span class="bad-output">ovnex-cli-linux-x64.tar.gz: FAILED
+sha256sum: WARNING: 1 computed checksum did NOT match</span></pre>
+
+      <h3>What to Do If the Checksum Doesn't Match</h3>
+      <div class="warn-box">
+        <p><strong>If the checksum fails, do not run the binary.</strong> Discard the downloaded file. Try downloading again from the official GitHub releases page directly (not from any mirror or third-party host). If the hash consistently fails from the official source, check GitHub issues for any announcements of a release problem. Contact the team via GitHub if you believe the official release has been tampered with.</p>
+      </div>
+
+      <h2>Subresource Integrity (SRI)</h2>
+      <p>
+        Subresource Integrity is a browser security feature that verifies JavaScript and CSS files loaded from CDNs haven't been modified. For OVNEX web pages, scripts and stylesheets loaded from external sources include an <code>integrity</code> attribute:
+      </p>
+      <pre>&lt;script 
+  src="https://cdn.example.com/library.min.js"
+  integrity="sha256-abc123...base64encodedHash..."
+  crossorigin="anonymous"
+&gt;&lt;/script&gt;</pre>
+      <p>
+        The browser computes the SHA-256 hash of the fetched file and compares it against the declared integrity attribute. If they differ (meaning the CDN was compromised or the file was modified in transit), the browser refuses to execute the script.
+      </p>
+      <p>
+        OVNEX website pages use SRI attributes for any third-party script dependencies. The OVNEX wallet binary itself is not a browser resource and uses the SHA-256 manual verification process described above.
+      </p>
+
+      <h2>Signed Releases</h2>
+      <p>
+        In addition to SHA-256 checksums, OVNEX release packages include GPG-signed hashes. The signing key fingerprint is published in the repository's README and should be verified independently of the release:
+      </p>
+      <pre><span class="comment"># Import the OVNEX signing key from GitHub</span>
+<span class="cmd">gpg --recv-keys [OVNEX_KEY_FINGERPRINT]</span>
+
+<span class="comment"># Verify the signature on the SHA256SUMS file</span>
+<span class="cmd">gpg --verify SHA256SUMS.sig SHA256SUMS</span>
+
+<span class="comment"># Expected output:</span>
+<span class="output">gpg: Good signature from "OVNEX Release Signing Key"</span>
+<span class="output">Primary key fingerprint: [matches key from README]</span></pre>
+      <p>
+        GPG signature verification is stronger than checksum-only verification because it proves the hash file was signed by the private key holder — an attacker who compromised only the release hosting cannot create a valid signature without the private key.
+      </p>
+
+      <h2>Download Checklist</h2>
+      <ul>
+        <li>Download only from the official GitHub releases page or ovnex.io/download</li>
+        <li>Verify the HTTPS certificate of the download page</li>
+        <li>Download the SHA256SUMS file alongside the binary</li>
+        <li>Run Get-FileHash (Windows) or sha256sum (Linux/macOS) on the binary</li>
+        <li>Compare the computed hash against SHA256SUMS character by character</li>
+        <li>Optionally verify the GPG signature on SHA256SUMS</li>
+        <li>Only run the binary after successful checksum verification</li>
+      </ul>
+
+      <h2>Related Topics</h2>
+      <div class="related-grid">
+        <a href="/sha" class="related-card"><span>SHA-256</span><p>How SHA-256 checksums work cryptographically</p></a>
+        <a href="/clipboard-safety" class="related-card"><span>Clipboard Safety</span><p>What happens if you run a compromised binary</p></a>
+        <a href="/cold-storage" class="related-card"><span>Cold Storage</span><p>Verifying binaries before use on air-gapped machines</p></a>
+        <a href="/threat-model" class="related-card"><span>Threat Model</span><p>Compromised download in the full threat context</p></a>
+        <a href="/seed-security" class="related-card"><span>Seed Security</span><p>Protecting keys from trojaned software</p></a>
+      </div>
+
+    </div>
+  </main>
+
+  <div id="footer-slot"></div>
+  <script src="/assets/js/nav-inject.js"></script>
+  <script src="/assets/js/i18n.js"></script>
+  <script src="/assets/js/ovnex-fx.js"></script>
+  <script>
+    if (typeof injectNav === 'function') injectNav();
+    if (typeof injectFooter === 'function') injectFooter();
+    if (typeof initI18n === 'function') initI18n();
+  </script>
+</body>
+</html>

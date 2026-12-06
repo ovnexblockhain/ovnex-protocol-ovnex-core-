@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>502 — Bad Gateway | OVNEX</title>
+  <meta name="description" content="Gateway error. The upstream server returned an invalid response." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="stylesheet" href="/assets/css/ovnex-theme.css" />
+  <style>
+    body { display:flex; flex-direction:column; min-height:100vh; justify-content:center; align-items:center; text-align:center; padding:2rem; background:#02040e; color:#f0f4ff; font-family:Inter,sans-serif; }
+    .err-code { font-family:'JetBrains Mono',monospace; font-size:clamp(4rem,15vw,8rem); font-weight:900; color:#9b30ff; line-height:1; margin-bottom:1rem; text-shadow:0 0 40px rgba(155,48,255,0.4); }
+    .err-title { font-size:clamp(1.1rem,3vw,1.6rem); margin-bottom:.75rem; }
+    .err-msg { color:#94a3b8; max-width:45ch; margin:0 auto 2rem; font-size:.95rem; line-height:1.7; }
+    .note { font-size:.8rem; color:#4a5568; margin-top:1.5rem; }
+  </style>
+</head>
+<body>
+  <div class="err-code">502</div>
+  <h1 class="err-title">GATEWAY ERROR</h1>
+  <p class="err-msg">The upstream server returned an invalid response. This may be a temporary issue — please try again shortly.</p>
+  <div style="display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;">
+    <a href="/" class="btn btn-primary" style="display:inline-block;padding:.75rem 1.5rem;background:#00f5ff;color:#02040e;border-radius:.5rem;text-decoration:none;font-weight:600;">↩ Return Home</a>
+    <a href="/status" class="btn btn-outline" style="display:inline-block;padding:.75rem 1.5rem;border:1px solid rgba(0,245,255,0.3);color:#00f5ff;border-radius:.5rem;text-decoration:none;">System Status</a>
+  </div>
+  <p class="note">Note: CDN or proxy-layer 502 errors may not be interceptable by application error pages.</p>
+</body>
+</html>

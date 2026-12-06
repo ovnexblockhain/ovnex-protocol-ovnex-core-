@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAQ — OVNEX</title>
+  <meta name="description" content="OVNEX frequently asked questions: mining setup, max supply, SHA-256 verification, quantum safety, spend vs view keys, block time, RingCT, developer fee, node ports, and more." />
+  <link rel="canonical" href="https://ovnex.io/faq" />
+  <meta property="og:title" content="FAQ — OVNEX" />
+  <meta property="og:description" content="Answers to the most common OVNEX questions." />
+  <meta property="og:image" content="https://ovnex.io/ovnex_logo.png" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="stylesheet" href="/assets/css/ovnex-theme.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do I mine OVNEX?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "OVNEX uses the RandomX proof-of-work algorithm and is CPU-only. Use XMRig with pool address pool.ovnex.io:3333, algorithm rx/ovnex, and your OVNEX wallet address as the username."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the maximum supply of OVNEX?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The maximum supply of OVNEX (OVNX) is 100,000,000 coins (100 million). There is no premine."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is OVNEX quantum-proof?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. OVNEX is currently in a Research Phase for post-quantum cryptography. The elliptic curve components (Ed25519 signatures, ring signatures, stealth addresses) are threatened by Shor's algorithm. Hash functions (Keccak-256, SHA-256) are quantum-adequate. No mainnet PQC deployment exists today."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the block time?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "OVNEX targets a 60-second block time, enforced by the LWMA difficulty adjustment algorithm."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What ports does the OVNEX node use?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "OVNEX node uses port 28080 for P2P networking, port 28081 for RPC, and port 28082 for ZMQ."
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root { --bg-900:#02040e; --cyan:#00f5ff; --purple:#9b30ff; --text-primary:#f0f4ff; --text-secondary:#94a3b8; }
+    body { background:var(--bg-900); color:var(--text-primary); font-family:'Inter',sans-serif; margin:0; }
+    h1,h2 { font-family:'Orbitron',sans-serif; }
+    code,pre { font-family:'JetBrains Mono',monospace; }
+    .learn-breadcrumb { padding:1rem 2rem; font-size:0.85rem; color:var(--text-secondary); }
+    .learn-breadcrumb a { color:var(--cyan); text-decoration:none; }
+    .learn-breadcrumb a:hover { text-decoration:underline; }
+    .page-hero { padding:3rem 2rem 2rem; max-width:860px; margin:0 auto; }
+    .page-hero h1 { font-size:clamp(1.8rem,4vw,3rem); background:linear-gradient(135deg,var(--cyan),var(--purple)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+    .content-section { max-width:860px; margin:0 auto; padding:0 2rem 3rem; }
+    .content-section h2 { color:var(--cyan); font-size:1.2rem; margin-top:2rem; }
+    .faq-list { margin-top:1.5rem; }
+    details { background:#0a0d1a; border:1px solid #ffffff12; border-radius:12px; margin-bottom:0.75rem; overflow:hidden; transition:border-color 0.2s; }
+    details[open] { border-color:var(--cyan); }
+    summary { padding:1.1rem 1.5rem; cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center; color:var(--text-primary); font-weight:500; font-size:0.95rem; }
+    summary::-webkit-details-marker { display:none; }
+    summary::after { content:'＋'; color:var(--cyan); font-size:1.2rem; transition:transform 0.2s; flex-shrink:0; margin-left:1rem; }
+    details[open] summary::after { transform:rotate(45deg); }
+    .faq-answer { padding:0 1.5rem 1.25rem; color:var(--text-secondary); line-height:1.8; }
+    .faq-answer p { margin-bottom:0.75rem; }
+    .faq-answer p:last-child { margin-bottom:0; }
+    .faq-answer code { background:#ffffff10; padding:0.1em 0.4em; border-radius:4px; font-size:0.9em; color:var(--cyan); }
+    .faq-answer pre { background:#02040e; border:1px solid #ffffff15; border-radius:8px; padding:1.2rem; overflow-x:auto; font-size:0.85rem; margin:0.75rem 0; }
+    .faq-answer a { color:var(--cyan); }
+    .warn-inline { background:#ff3b3b10; border-left:3px solid #ff3b3b; padding:0.75rem 1rem; border-radius:0 6px 6px 0; margin:0.5rem 0; font-size:0.9rem; }
+    .related-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:1rem; margin-top:1rem; }
+    .related-card { background:#ffffff08; border:1px solid #ffffff15; border-radius:10px; padding:1rem 1.2rem; text-decoration:none; transition:border-color 0.2s,background 0.2s; }
+    .related-card:hover { border-color:var(--cyan); background:#00f5ff08; }
+    .related-card span { display:block; color:var(--cyan); font-family:'Orbitron',sans-serif; font-size:0.85rem; margin-bottom:0.3rem; }
+    .related-card p { color:var(--text-secondary); font-size:0.85rem; margin:0; }
+  </style>
+</head>
+<body>
+  <div id="nav-slot"></div>
+
+  <main style="padding-top:7rem;">
+    <div class="learn-breadcrumb">
+      <a href="/">Home</a> › FAQ
+    </div>
+
+    <div class="page-hero">
+      <h1>Frequently Asked Questions</h1>
+      <p style="color:var(--text-secondary);font-size:1rem;line-height:1.7;">
+        Answers to the most common questions about OVNEX mining, cryptography, security, and node operation.
+      </p>
+    </div>
+
+    <div class="content-section">
+
+      <h2>Mining</h2>
+      <div class="faq-list">
+
+        <details>
+          <summary>How do I mine OVNEX?</summary>
+          <div class="faq-answer">
+            <p>OVNEX uses the RandomX proof-of-work algorithm, which is optimised for general-purpose CPUs. No ASIC or GPU provides a meaningful advantage over a modern CPU.</p>
+            <p>To start mining:</p>
+            <p>1. Download XMRig from <a href="https://github.com/xmrig/xmrig/releases">github.com/xmrig/xmrig/releases</a>. Verify the SHA-256 checksum before running.</p>
+            <p>2. Configure XMRig with the OVNEX pool:</p>
+            <pre>"url": "pool.ovnex.io:3333",
+"user": "YOUR_OVNEX_ADDRESS",
+"pass": "worker_name",
+"algo": "rx/ovnex"</pre>
+            <p>3. For best performance, enable huge pages on Linux and allocate one thread per physical core (not logical/hyperthreaded). The 2 GB RandomX dataset is memory-bandwidth-bound, so faster RAM helps.</p>
+            <p>Developer fee: 5% of each block reward goes to protocol development. This is applied by the pool, not XMRig.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>What is the maximum supply of OVNEX?</summary>
+          <div class="faq-answer">
+            <p>The maximum supply of OVNEX (OVNX) is <strong>100,000,000 coins (100 million)</strong>. There is no premine — all coins are distributed through mining. The emission schedule follows a smooth curve similar to Monero's, with block rewards decreasing as the supply approaches the cap.</p>
+            <p>After the main emission is complete, a tail emission (similar to Monero's 0.6 XMR/block) ensures miners continue to have an incentive to secure the network.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>What is the block time?</summary>
+          <div class="faq-answer">
+            <p>OVNEX targets a <strong>60-second block time</strong> (1 minute). Difficulty is adjusted continuously using the LWMA (Linearly Weighted Moving Average) algorithm, which uses a 60-block window and assigns higher weight to recent blocks. This allows rapid adjustment to hashrate changes without the oscillation problems of simpler algorithms.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>What is the developer fee?</summary>
+          <div class="faq-answer">
+            <p>OVNEX allocates <strong>5% of each block reward</strong> to a developer address for protocol development funding. This is embedded in the coinbase transaction of each block — the mining pool distributes 95% to the winning miner and 5% to the developer address. The developer address is hardcoded in the protocol and is auditable on-chain.</p>
+          </div>
+        </details>
+
+      </div>
+
+      <h2>Security &amp; Keys</h2>
+      <div class="faq-list">
+
+        <details>
+          <summary>What is the difference between the spend key and view key?</summary>
+          <div class="faq-answer">
+            <p>OVNEX uses two key pairs per wallet, following the CryptoNote standard:</p>
+            <p><strong>Private spend key:</strong> Authorises outgoing transactions. Required to construct and sign any OVNEX transaction. Never share this key — anyone with it can spend all your funds.</p>
+            <p><strong>Private view key:</strong> Allows scanning the blockchain to identify which outputs belong to your wallet. Sharing the view key grants read-only access — the recipient can see your incoming transaction history but cannot spend your funds.</p>
+            <p>The view key is derived deterministically from the spend key: <code>view_key = Keccak256(spend_key) mod l</code>. You cannot have one without the other; they always come from the same seed phrase. See the <a href="/ecc">ECC / Keys page</a> for the full derivation.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Is OVNEX quantum-proof?</summary>
+          <div class="faq-answer">
+            <div class="warn-inline">No. OVNEX is not quantum-proof. Any claim to the contrary is false.</div>
+            <p>OVNEX's current status is <strong>Research Phase</strong> for post-quantum cryptography. Here is what that means concretely:</p>
+            <p>✓ <strong>Hash functions</strong> (Keccak-256, SHA-256) are quantum-adequate: Grover's algorithm halves effective security from 256 bits to 128 bits, which remains infeasible.</p>
+            <p>✗ <strong>Elliptic curve components</strong> (Ed25519 signatures, ring signatures, stealth address Diffie-Hellman, Pedersen commitments) are threatened by Shor's algorithm running on a future cryptographically relevant quantum computer.</p>
+            <p>NIST published ML-KEM, ML-DSA, and SLH-DSA in 2024 as post-quantum standards. OVNEX is evaluating these for future integration. No mainnet PQC deployment date has been announced. See the <a href="/post-quantum">Post-Quantum page</a> for full detail.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>How do I back up my wallet?</summary>
+          <div class="faq-answer">
+            <p>Your wallet is fully recoverable from the <strong>25-word seed phrase</strong>. To back up:</p>
+            <p>1. In the OVNEX CLI wallet: type <code>seed</code> at the wallet prompt to display your 25 words.</p>
+            <p>2. Write all 25 words on paper, in order, by hand. Number them.</p>
+            <p>3. Verify by restoring the wallet from the written words before sending any funds to it.</p>
+            <p>4. Store the paper in a fireproof, waterproof location. Never photograph it. Never type it into any app or website.</p>
+            <p>The wallet <code>.keys</code> file is an encrypted backup of the same keys. It requires your password to open. The seed phrase requires no password and is the ultimate recovery mechanism. See the <a href="/seed-security">Seed Security page</a> for complete guidance.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>How do I verify a downloaded file's SHA-256 checksum?</summary>
+          <div class="faq-answer">
+            <p><strong>Windows (PowerShell):</strong></p>
+            <pre>Get-FileHash .\ovnex-cli-windows-x64.zip -Algorithm SHA256</pre>
+            <p><strong>Linux/macOS (Bash):</strong></p>
+            <pre>sha256sum ovnex-cli-linux-x64.tar.gz
+# or on macOS:
+shasum -a 256 ovnex-cli-macos-x64.tar.gz</pre>
+            <p>Compare the output hash against the expected hash published in the <code>SHA256SUMS</code> file on the GitHub release page. If they match exactly (all 64 hex characters), the file is authentic. If they differ, discard the file and re-download. See the <a href="/supply-chain">Supply Chain Security page</a> for the full verification workflow.</p>
+          </div>
+        </details>
+
+      </div>
+
+      <h2>Protocol &amp; Node</h2>
+      <div class="faq-list">
+
+        <details>
+          <summary>What is RingCT?</summary>
+          <div class="faq-answer">
+            <p>RingCT — Ring Confidential Transactions — is OVNEX's privacy layer. It combines three cryptographic techniques:</p>
+            <p><strong>Ring signatures</strong> — your transaction is mixed with 10 decoy inputs (11-member ring), making the actual sender anonymous within the ring.</p>
+            <p><strong>Stealth addresses</strong> — each payment generates a one-time destination key, so no two transactions to the same wallet share an observable destination address.</p>
+            <p><strong>Pedersen commitments + Bulletproofs+</strong> — transaction amounts are hidden using homomorphic commitments. Bulletproofs+ range proofs verify amounts are non-negative without revealing them.</p>
+            <p>An external observer cannot determine who sent a transaction, who received it, or the amount transferred. See the <a href="/ringct">RingCT page</a> for full technical detail.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>What ports does the OVNEX node use?</summary>
+          <div class="faq-answer">
+            <p>The OVNEX daemon uses three ports:</p>
+            <p><strong>28080</strong> — P2P networking. This is how nodes find and communicate with each other. Open this port in your firewall if you want to contribute to network connectivity and allow incoming connections.</p>
+            <p><strong>28081</strong> — RPC interface. Used by the wallet CLI to communicate with the local daemon, and by tools querying the blockchain (block explorers, mining pools). Should not be exposed publicly unless intentionally running a public RPC node.</p>
+            <p><strong>28082</strong> — ZMQ publish socket. Used for real-time event notifications (new blocks, transactions). Used by mining pool software and monitoring tools.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>How do I set up a full node?</summary>
+          <div class="faq-answer">
+            <p>Running a full node validates the entire OVNEX blockchain independently and contributes to network decentralisation.</p>
+            <p>1. Download the OVNEX daemon binary from <a href="https://github.com/ovnexblockhain/ovnex-protocol-ovnex-core-">GitHub releases</a> and verify the SHA-256 checksum.</p>
+            <p>2. Run the daemon: <code>ovnexd --data-dir ~/.ovnex</code></p>
+            <p>3. Wait for initial blockchain sync (this downloads the full chain — may take hours depending on your connection).</p>
+            <p>4. Open port <strong>28080</strong> in your firewall to allow inbound P2P connections.</p>
+            <p>5. For a public RPC node, also open port <strong>28081</strong>: <code>ovnexd --rpc-bind-ip 0.0.0.0 --confirm-external-bind</code></p>
+            <p>Minimum recommended specs: 4-core CPU, 8 GB RAM, 100 GB SSD, stable internet connection.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>What is OVNEX's relationship to Monero and Zephyr?</summary>
+          <div class="faq-answer">
+            <p>OVNEX is a fork of the Zephyr Protocol codebase, which itself is a fork of Monero. The core cryptographic stack (CryptoNote, RingCT, RandomX, Ed25519, Keccak-256, Base58Check) is inherited from this lineage and benefits from Monero's extensive security research and audit history.</p>
+            <p>Key differences from Zephyr: OVNEX removes the oracle-based stablecoin system (Djed mechanism) entirely, sets a 100 million coin hard cap, and focuses on CPU-only mining for decentralisation. OVNEX does not have Zephyr's oracle price feeds or multi-asset design.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>What happens if I send OVNEX to the wrong address?</summary>
+          <div class="faq-answer">
+            <div class="warn-inline">Cryptocurrency transactions are irreversible. There is no undo, no support ticket, and no refund mechanism.</div>
+            <p>If you send to a wrong but valid OVNEX address: the recipient controls those funds. If it's an address no one controls (randomly generated), those funds are permanently inaccessible.</p>
+            <p>If you send to an invalid address: the wallet software will reject it before broadcasting — an invalid checksum in the Base58Check encoding is detected by the wallet. The transaction will not be created.</p>
+            <p>Always verify at least the last 4–5 characters of the destination address after pasting. See <a href="/clipboard-safety">Clipboard Safety</a>.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>What is the circulating supply currently?</summary>
+          <div class="faq-answer">
+            <p>Circulating supply changes with every block (approximately every 60 seconds). Query the live supply from a running node:</p>
+            <pre>curl http://127.0.0.1:28081/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"get_info"}' | jq '.result.circulating_supply'</pre>
+            <p>Or check the <a href="/status">Status page</a> which fetches live data from <code>/api/stats.json</code>. The maximum supply is 100,000,000 OVNX.</p>
+          </div>
+        </details>
+
+      </div>
+
+      <h2>Related Topics</h2>
+      <div class="related-grid">
+        <a href="/randomx" class="related-card"><span>RandomX</span><p>Mining algorithm technical deep dive</p></a>
+        <a href="/ringct" class="related-card"><span>RingCT</span><p>Privacy layer full explanation</p></a>
+        <a href="/seed-security" class="related-card"><span>Seed Security</span><p>Wallet backup and recovery guide</p></a>
+        <a href="/post-quantum" class="related-card"><span>Post-Quantum</span><p>Honest quantum safety assessment</p></a>
+        <a href="/glossary" class="related-card"><span>Glossary</span><p>Definitions for all OVNEX technical terms</p></a>
+      </div>
+
+    </div>
+  </main>
+
+  <div id="footer-slot"></div>
+  <script src="/assets/js/nav-inject.js"></script>
+  <script src="/assets/js/i18n.js"></script>
+  <script src="/assets/js/ovnex-fx.js"></script>
+  <script>
+    if (typeof injectNav === 'function') injectNav();
+    if (typeof injectFooter === 'function') injectFooter();
+    if (typeof initI18n === 'function') initI18n();
+  </script>
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DES &amp; 3DES — OVNEX</title>
+  <meta name="description" content="A deep dive into DES and Triple-DES: the 56-bit key problem, why DES is broken, how 3DES was a band-aid, and the lessons modern cryptography learned from these failures." />
+  <link rel="canonical" href="https://ovnex.io/des" />
+  <meta property="og:title" content="DES &amp; 3DES — OVNEX" />
+  <meta property="og:description" content="History, weaknesses, and lessons of DES and Triple-DES." />
+  <meta property="og:image" content="https://ovnex.io/ovnex_logo.png" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="stylesheet" href="/assets/css/ovnex-theme.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-900: #02040e;
+      --cyan: #00f5ff;
+      --purple: #9b30ff;
+      --text-primary: #f0f4ff;
+      --text-secondary: #94a3b8;
+    }
+    body { background: var(--bg-900); color: var(--text-primary); font-family: 'Inter', sans-serif; margin: 0; }
+    h1, h2, h3 { font-family: 'Orbitron', sans-serif; }
+    code, pre { font-family: 'JetBrains Mono', monospace; }
+    .learn-breadcrumb { padding: 1rem 2rem; font-size: 0.85rem; color: var(--text-secondary); }
+    .learn-breadcrumb a { color: var(--cyan); text-decoration: none; }
+    .learn-breadcrumb a:hover { text-decoration: underline; }
+    .page-hero { padding: 3rem 2rem 2rem; max-width: 900px; margin: 0 auto; }
+    .page-hero h1 { font-size: clamp(1.8rem, 4vw, 3rem); background: linear-gradient(135deg, var(--cyan), var(--purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 0.5rem; }
+    .status-badge { display: inline-block; background: #ff3b3b22; border: 1px solid #ff3b3b; color: #ff6b6b; border-radius: 20px; padding: 0.3rem 1rem; font-size: 0.8rem; font-family: 'Orbitron', sans-serif; letter-spacing: 0.05em; margin-bottom: 1.5rem; }
+    .content-section { max-width: 900px; margin: 0 auto; padding: 0 2rem 3rem; }
+    .content-section h2 { color: var(--cyan); font-size: 1.4rem; margin-top: 2.5rem; border-bottom: 1px solid #ffffff15; padding-bottom: 0.5rem; }
+    .content-section h3 { color: var(--purple); font-size: 1.1rem; margin-top: 1.5rem; }
+    .content-section p { color: var(--text-secondary); line-height: 1.8; margin-bottom: 1rem; }
+    .content-section ul, .content-section ol { color: var(--text-secondary); line-height: 1.8; padding-left: 1.5rem; }
+    .content-section li { margin-bottom: 0.4rem; }
+    .info-box { background: #00f5ff10; border-left: 3px solid var(--cyan); border-radius: 0 8px 8px 0; padding: 1rem 1.5rem; margin: 1.5rem 0; }
+    .warn-box { background: #ff3b3b10; border-left: 3px solid #ff3b3b; border-radius: 0 8px 8px 0; padding: 1rem 1.5rem; margin: 1.5rem 0; }
+    .warn-box p, .info-box p { margin: 0; }
+    code { background: #ffffff10; padding: 0.1em 0.4em; border-radius: 4px; font-size: 0.9em; color: var(--cyan); }
+    pre { background: #0a0d1a; border: 1px solid #ffffff15; border-radius: 8px; padding: 1.5rem; overflow-x: auto; color: var(--text-secondary); line-height: 1.6; }
+    .related-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; margin-top: 1rem; }
+    .related-card { background: #ffffff08; border: 1px solid #ffffff15; border-radius: 10px; padding: 1rem 1.2rem; text-decoration: none; transition: border-color 0.2s, background 0.2s; }
+    .related-card:hover { border-color: var(--cyan); background: #00f5ff08; }
+    .related-card span { display: block; color: var(--cyan); font-family: 'Orbitron', sans-serif; font-size: 0.85rem; margin-bottom: 0.3rem; }
+    .related-card p { color: var(--text-secondary); font-size: 0.85rem; margin: 0; }
+    .key-table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; }
+    .key-table th { background: #ffffff10; color: var(--cyan); font-family: 'Orbitron', sans-serif; font-size: 0.8rem; padding: 0.75rem 1rem; text-align: left; border-bottom: 1px solid #ffffff20; }
+    .key-table td { padding: 0.75rem 1rem; border-bottom: 1px solid #ffffff08; color: var(--text-secondary); font-size: 0.9rem; }
+    .key-table tr:hover td { background: #ffffff05; }
+    .broken { color: #ff6b6b; font-weight: 600; }
+    .ok { color: #4ade80; font-weight: 600; }
+    .legacy { color: #fbbf24; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div id="nav-slot"></div>
+
+  <main style="padding-top:7rem;">
+    <div class="learn-breadcrumb">
+      <a href="/">Home</a> › <a href="/learn">Learn</a> › <a href="/cryptography">Cryptography</a> › DES &amp; 3DES
+    </div>
+
+    <div class="page-hero">
+      <div class="status-badge">⚠ Legacy / Broken — Not for New Systems</div>
+      <h1>DES &amp; Triple-DES</h1>
+      <p style="color:var(--text-secondary);font-size:1.1rem;line-height:1.7;">
+        The Data Encryption Standard defined an era of symmetric cryptography. Understanding why it failed — and how Triple-DES attempted to rescue it — reveals the fundamental lesson every cryptographer learns: key size is not optional.
+      </p>
+    </div>
+
+    <div class="content-section">
+
+      <h2>What Is DES?</h2>
+      <p>
+        The Data Encryption Standard (DES) was published by NIST (then NBS) in 1977 as a US federal standard for symmetric-key encryption. It was the first publicly standardized cipher, designed to protect unclassified government data and quickly adopted by banks and industry worldwide.
+      </p>
+      <p>
+        DES is a Feistel network operating on 64-bit blocks. It applies 16 rounds of permutation and substitution using a 56-bit key (the standard specifies 64 bits, but 8 bits are parity, leaving 56 effective bits). Each round uses a 48-bit subkey derived from the master key via a key schedule.
+      </p>
+      <p>
+        The S-boxes — eight substitution boxes each mapping 6 bits to 4 bits — are the non-linear core of DES. The specific S-box values were controversial for decades because they were chosen by the NSA. Researchers initially feared they contained a backdoor. Post-publication analysis showed the NSA had actually improved the S-boxes to resist differential cryptanalysis, a technique not publicly known until 1990. The NSA was ahead of academic cryptography by roughly 15 years on that specific attack.
+      </p>
+
+      <h2>The 56-Bit Key Problem</h2>
+      <p>
+        A 56-bit key yields 2<sup>56</sup> possible keys — approximately 72 quadrillion combinations. In 1977 that seemed adequate. By 1998 it was not.
+      </p>
+      <p>
+        The Electronic Frontier Foundation built "Deep Crack" for $250,000. It was a custom ASIC cluster that exhaustively searched the DES keyspace in 56 hours. DES was officially dead for any adversary with modest resources.
+      </p>
+
+      <div class="warn-box">
+        <p><strong>DES is broken.</strong> Exhaustive key search is practical on commodity hardware. Do not use DES for any purpose. If you encounter DES in legacy systems, treat the data as unprotected.</p>
+      </div>
+
+      <p>
+        The fundamental problem was not algorithmic — DES's block cipher structure was sound for its time. The problem was key length. 56 bits was a deliberate compromise. IBM's original proposal used 64-bit keys; NSA pushed for 56. Whether this was backdoor intent or export-control posturing remains debated, but the result was a cipher that aged badly against Moore's Law.
+      </p>
+
+      <h2>How DES Works Internally</h2>
+
+      <h3>Feistel Structure</h3>
+      <p>
+        DES splits its 64-bit block into two 32-bit halves, L and R. Each round computes:
+      </p>
+      <pre>L_new = R
+R_new = L XOR F(R, K_i)</pre>
+      <p>
+        where <code>F</code> is the round function and <code>K_i</code> is the 48-bit round subkey. The round function expands R from 32 to 48 bits, XORs with the subkey, passes through the eight S-boxes (reducing to 32 bits), then applies a fixed permutation P.
+      </p>
+
+      <h3>Key Schedule</h3>
+      <p>
+        The 64-bit input key (56 effective bits after parity removal) goes through a Permuted Choice 1 (PC-1) that selects 56 bits and splits them into two 28-bit halves, C and D. Each round rotates C and D left by 1 or 2 positions, then PC-2 selects 48 bits to form the round subkey. This means every bit of the key participates in multiple round keys.
+      </p>
+
+      <h3>Attacks on DES</h3>
+      <table class="key-table">
+        <thead><tr><th>Attack</th><th>Complexity</th><th>Year</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Exhaustive Key Search</td><td>2<sup>56</sup></td><td>1998</td><td class="broken">Practical ($250K hardware)</td></tr>
+          <tr><td>Differential Cryptanalysis</td><td>2<sup>47</sup> chosen plaintexts</td><td>1990</td><td class="legacy">Theoretical (requires chosen plaintext)</td></tr>
+          <tr><td>Linear Cryptanalysis</td><td>2<sup>43</sup> known plaintexts</td><td>1993</td><td class="legacy">Faster than brute force but academic</td></tr>
+          <tr><td>DES Cracker (EFF)</td><td>56 hours</td><td>1998</td><td class="broken">Demonstrated in public</td></tr>
+          <tr><td>Distributed.net + EFF</td><td>22 hours</td><td>1999</td><td class="broken">$10,000 RSA DES challenge prize</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Triple-DES: A Band-Aid</h2>
+      <p>
+        Rather than retire DES immediately, the industry adopted Triple-DES (3DES or TDEA — Triple Data Encryption Algorithm). The idea is to apply DES three times with either two or three independent keys.
+      </p>
+
+      <h3>EDE Mode (Encrypt-Decrypt-Encrypt)</h3>
+      <pre>Ciphertext = E(K3, D(K2, E(K1, Plaintext)))</pre>
+      <p>
+        Using three distinct 56-bit keys (3TDEA) gives an effective key length of 168 bits. However, a meet-in-the-middle attack reduces the effective security to roughly 112 bits — which is acceptable by pre-quantum standards but far from elegant.
+      </p>
+      <p>
+        The two-key variant (2TDEA, K1 = K3) uses only 112 bits of key material and achieves approximately 80 bits of security after meet-in-the-middle attacks. 80-bit security is marginal today.
+      </p>
+
+      <div class="warn-box">
+        <p><strong>3DES is deprecated.</strong> NIST deprecated 3DES for new use in 2017 and disallowed it after 2023 (NIST SP 800-131A Rev. 2). The 64-bit block size creates a "Sweet32" birthday attack risk in long sessions (~68GB of data). Do not use 3DES in new systems.</p>
+      </div>
+
+      <h3>The Sweet32 Attack (2016)</h3>
+      <p>
+        Even with a strong key, 3DES encrypts 64-bit blocks. By the birthday paradox, after encrypting 2<sup>32</sup> blocks (~32 GB) with the same key, two blocks are likely to share a ciphertext. An attacker who can observe ~68 GB of traffic encrypted under the same 3DES key can recover plaintext — without ever breaking the key. This forced deprecation of 3DES from TLS and other protocols.
+      </p>
+
+      <h2>DES vs Modern Ciphers</h2>
+      <table class="key-table">
+        <thead><tr><th>Cipher</th><th>Key Size</th><th>Block Size</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>DES</td><td>56-bit</td><td>64-bit</td><td class="broken">Broken</td></tr>
+          <tr><td>2TDEA (3DES)</td><td>112-bit</td><td>64-bit</td><td class="broken">Deprecated/Disallowed</td></tr>
+          <tr><td>3TDEA (3DES)</td><td>168-bit</td><td>64-bit</td><td class="legacy">Deprecated/Disallowed</td></tr>
+          <tr><td>AES-128</td><td>128-bit</td><td>128-bit</td><td class="ok">Approved (classical)</td></tr>
+          <tr><td>AES-256</td><td>256-bit</td><td>128-bit</td><td class="ok">Approved (quantum-resistant key size)</td></tr>
+          <tr><td>ChaCha20</td><td>256-bit</td><td>stream</td><td class="ok">Modern, used in TLS 1.3</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Lessons for Modern Cryptography</h2>
+      <p>
+        The DES story teaches several enduring lessons that inform how OVNEX and every serious cryptographic system is designed:
+      </p>
+      <ul>
+        <li><strong>Key size must anticipate future compute power.</strong> 56 bits was fine in 1977. Projecting Moore's Law 20 years forward would have revealed it was insufficient. OVNEX uses AES-256 and 256-bit ECC keys with this future-proofing in mind.</li>
+        <li><strong>Block size matters independently of key size.</strong> 3DES had a "long enough" key but its 64-bit block size introduced the Sweet32 vulnerability. OVNEX uses AES with 128-bit blocks.</li>
+        <li><strong>Standardization can lag behind cryptanalysis.</strong> DES was broken theoretically before it was broken practically. By the time Deep Crack operated, the academic community had known DES was vulnerable for years.</li>
+        <li><strong>Backwards compatibility creates long-tail risk.</strong> 3DES lingered in banking systems for decades after AES was available. Migration cost kept broken cryptography in production. OVNEX designs for clean migration paths from day one.</li>
+        <li><strong>Transparent design is better than secret design.</strong> The NSA's modifications to DES S-boxes turned out to improve security. But the secrecy created 30 years of suspicion. Open, peer-reviewed cryptographic standards — the foundation of everything OVNEX uses — are more trustworthy than any black-box design.</li>
+      </ul>
+
+      <h2>AES: The Successor</h2>
+      <p>
+        NIST ran an open competition from 1997 to 2001 to replace DES. The winner was Rijndael, published by Joan Daemen and Vincent Rijmen. Renamed AES (Advanced Encryption Standard), it became FIPS 197 in 2001. AES-256 — the variant with the 256-bit key — is what OVNEX uses for local wallet encryption, providing 128-bit security against quantum brute-force (Grover's algorithm halves the effective key bits).
+      </p>
+
+      <div class="info-box">
+        <p><strong>Remember:</strong> AES-256 provides strong encryption, but a weak password feeding the key derivation function undermines all of that protection. OVNEX uses scrypt with tuned parameters to derive AES keys from user passwords. See the <a href="/scrypt" style="color:var(--cyan);">KDF / scrypt page</a> for details.</p>
+      </div>
+
+      <h2>Related Topics</h2>
+      <div class="related-grid">
+        <a href="/aes" class="related-card"><span>AES-256</span><p>The modern symmetric cipher that replaced DES</p></a>
+        <a href="/scrypt" class="related-card"><span>scrypt / KDFs</span><p>How passwords become AES keys safely</p></a>
+        <a href="/sha" class="related-card"><span>SHA-2 Family</span><p>Hash functions — a different cryptographic primitive</p></a>
+        <a href="/post-quantum" class="related-card"><span>Post-Quantum</span><p>The next migration: defending against quantum computers</p></a>
+        <a href="/threat-model" class="related-card"><span>Threat Model</span><p>What OVNEX is actually designed to protect against</p></a>
+      </div>
+
+    </div>
+  </main>
+
+  <div id="footer-slot"></div>
+  <script src="/assets/js/nav-inject.js"></script>
+  <script src="/assets/js/i18n.js"></script>
+  <script src="/assets/js/ovnex-fx.js"></script>
+  <script>
+    if (typeof injectNav === 'function') injectNav();
+    if (typeof injectFooter === 'function') injectFooter();
+    if (typeof initI18n === 'function') initI18n();
+  </script>
+</body>
+</html>

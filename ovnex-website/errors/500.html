@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<!--
+  OVNEX 500 Error Page
+  Apache usage: add to .htaccess → ErrorDocument 500 /errors/500.html
+  Apache serves this file with the correct HTTP 500 status automatically.
+  Note: static files are always servable even when the application layer is down.
+-->
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>500 — Protocol Failure | OVNEX</title>
+  <meta name="description" content="Node synchronisation error. OVNEX engineers have been notified." />
+  <meta name="robots" content="noindex, nofollow" />
+
+  <!-- CSP -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self';
+                 script-src 'self' 'unsafe-inline';
+                 style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+                 font-src 'self' https://fonts.gstatic.com;
+                 img-src 'self' data:;
+                 connect-src 'self';
+                 frame-ancestors 'none';" />
+
+  <!-- Design system -->
+  <link rel="stylesheet" href="/assets/css/ovnex-theme.css" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/x-icon"  href="/favicon.ico" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <style>
+    /* ── 500 — purple / error colour scheme ── */
+    :root {
+      --accent: #9b30ff;
+      --accent-alt: #bf00ff;
+      --accent-dim: rgba(155,48,255,0.6);
+    }
+
+    .error-stage {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      text-align: center;
+      padding: 2rem 1.5rem;
+    }
+
+    /* Purple radial glow */
+    .error-stage::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 55% 38% at 50% 50%, rgba(155,48,255,0.1) 0%, transparent 60%),
+        radial-gradient(ellipse 35% 25% at 80% 25%, rgba(0,245,255,0.04) 0%, transparent 55%);
+      pointer-events: none;
+    }
+
+    .error-code {
+      font-family: var(--font-display);
+      font-size: clamp(7rem, 22vw, 16rem);
+      font-weight: 900;
+      line-height: 1;
+      background: linear-gradient(135deg, #9b30ff 0%, #bf00ff 40%, rgba(255,255,255,0.35) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -.03em;
+      /* Glitch animation */
+      animation: glitch 7s ease-in-out infinite;
+      user-select: none;
+    }
+
+    @keyframes glitch {
+      0%, 90%, 100% {
+        transform: translate(0, 0);
+        filter: none;
+      }
+      91% {
+        transform: translate(-3px, 1px);
+        filter: hue-rotate(90deg);
+      }
+      92% {
+        transform: translate(3px, -1px);
+        filter: hue-rotate(-90deg);
+      }
+      93% {
+        transform: translate(0, 0);
+        filter: none;
+      }
+      95% {
+        transform: translate(2px, 2px);
+        filter: saturate(3);
+      }
+      96% {
+        transform: translate(-2px, 0);
+        filter: none;
+      }
+    }
+
+    .error-label {
+      font-family: var(--font-mono);
+      font-size: .72rem;
+      letter-spacing: .22em;
+      color: var(--accent);
+      opacity: .85;
+      margin-top: -.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .error-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.3rem, 4vw, 2rem);
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 1rem;
+    }
+
+    .error-body {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      max-width: 50ch;
+      margin: 0 auto 2rem;
+      line-height: 1.65;
+    }
+
+    /* Scanline layer — purple tint */
+    .scanline-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 3px,
+        rgba(155,48,255,0.014) 3px,
+        rgba(155,48,255,0.014) 4px
+      );
+    }
+
+    .error-content {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      max-width: 620px;
+    }
+
+    /* Warning icon — spinning cog + pulse */
+    .fault-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      border: 2px solid rgba(155,48,255,0.4);
+      background: rgba(155,48,255,0.07);
+      font-size: 2.5rem;
+      margin-bottom: 1.5rem;
+      animation: fault-pulse 2.5s ease-in-out infinite;
+    }
+
+    .fault-icon span {
+      display: inline-block;
+      animation: spin-slow 8s linear infinite;
+    }
+
+    @keyframes spin-slow {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    @keyframes fault-pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(155,48,255,0.0); }
+      50%       { box-shadow: 0 0 32px 6px rgba(155,48,255,0.2); }
+    }
+
+    /* Status indicator */
+    .status-indicator {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      font-family: var(--font-mono);
+      font-size: .78rem;
+      color: var(--text-secondary);
+      justify-content: center;
+      margin-bottom: 1.75rem;
+    }
+
+    .status-dot-err {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+      animation: blink-err 1s step-end infinite;
+    }
+
+    @keyframes blink-err {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.1; }
+    }
+
+    .chain-divider {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      justify-content: center;
+      margin: 1.75rem 0;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: .72rem;
+      letter-spacing: .15em;
+    }
+    .chain-divider::before,
+    .chain-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      max-width: 120px;
+      background: linear-gradient(90deg, transparent, rgba(155,48,255,0.25));
+    }
+    .chain-divider::after {
+      background: linear-gradient(90deg, rgba(155,48,255,0.25), transparent);
+    }
+
+    /* Debug terminal card */
+    .terminal-card {
+      background: var(--bg-700);
+      border: 1px solid rgba(155,48,255,0.2);
+      border-radius: var(--radius);
+      padding: 1rem 1.25rem;
+      text-align: left;
+      font-family: var(--font-mono);
+      font-size: .78rem;
+      margin-top: 2rem;
+    }
+
+    .terminal-card .t-row {
+      display: grid;
+      grid-template-columns: 90px 1fr;
+      gap: .5rem;
+      padding: .3rem 0;
+      border-bottom: 1px solid rgba(155,48,255,0.08);
+    }
+    .terminal-card .t-row:last-child { border-bottom: none; }
+
+    .t-key  { color: var(--accent); }
+    .t-val  { color: var(--text-secondary); word-break: break-all; }
+
+    /* Progress bar during retry */
+    .retry-bar-wrap {
+      height: 3px;
+      background: rgba(155,48,255,0.1);
+      border-radius: 2px;
+      overflow: hidden;
+      margin-top: 1rem;
+      display: none;
+    }
+    .retry-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--cyan));
+      border-radius: 2px;
+      transition: width .05s linear;
+    }
+
+    .quick-links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: .6rem;
+      max-width: 440px;
+      margin: 0 auto;
+    }
+
+    .btn-purple {
+      background: linear-gradient(135deg, var(--accent), #bf00ff);
+      color: white;
+      box-shadow: 0 4px 20px rgba(155,48,255,0.3);
+    }
+    .btn-purple:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(155,48,255,0.45);
+      color: white;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Skip link -->
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <!-- Scanline decorative overlay -->
+  <div class="scanline-layer" aria-hidden="true"></div>
+
+  <!-- Hex rain canvas — purple-tinted -->
+  <canvas id="hex-canvas" aria-hidden="true"
+    style="position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.15;filter:hue-rotate(55deg);"></canvas>
+
+  <!-- Navbar -->
+  <div id="nav-slot"></div>
+
+  <!-- ═══════════════════════════════════════════
+       ERROR CONTENT
+       ═══════════════════════════════════════════ -->
+  <main id="main" class="error-stage" style="padding-top:calc(var(--nav-h) + 3rem);">
+
+    <div class="error-content">
+
+      <!-- Fault icon -->
+      <div class="fault-icon" role="img" aria-label="Protocol failure — system error" aria-hidden="true">
+        <span>⚙</span>
+      </div>
+
+      <!-- Error number -->
+      <div class="error-code" aria-label="Error 500" data-i18n="err500_code">500</div>
+
+      <p class="error-label" data-i18n="err500_label">PROTOCOL FAILURE</p>
+
+      <h1 class="error-title" data-i18n="err500_title">Node Synchronisation Error</h1>
+
+      <!-- Blinking status indicator -->
+      <div class="status-indicator" aria-live="polite">
+        <div class="status-dot-err" aria-hidden="true"></div>
+        <span data-i18n="err500_status">Node offline — attempting resync</span>
+      </div>
+
+      <p class="error-body" data-i18n="err500_body">
+        Our engineers have been notified. The node experienced an unexpected fault during synchronisation. Please wait a moment and try again, or check our status page for a service update.
+      </p>
+
+      <!-- Alert box -->
+      <div class="alert alert-danger" role="alert">
+        <span class="alert-icon" aria-hidden="true">⚠️</span>
+        <div>
+          <strong data-i18n="err500_alert_title">Internal server error</strong>
+          <p style="margin-top:.3rem;font-size:.84rem;max-width:none;" data-i18n="err500_alert_body">This is a server-side fault, not a problem with your connection. The incident has been automatically logged and our team has been paged.</p>
+        </div>
+      </div>
+
+      <!-- Action buttons -->
+      <div style="margin-top:1.75rem;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+        <button
+          class="btn btn-purple"
+          id="retry-btn"
+          onclick="startRetry()"
+          data-i18n="err500_cta_retry"
+          aria-label="Retry — reload the page"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polyline points="23 4 23 10 17 10"/>
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+          </svg>
+          Retry
+        </button>
+        <a href="/status" class="btn btn-ghost" data-i18n="err500_cta_status">
+          Status Page →
+        </a>
+        <a href="/" class="btn btn-ghost" data-i18n="err500_cta_home">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+          Home
+        </a>
+      </div>
+
+      <!-- Retry progress bar (shown during countdown) -->
+      <div class="retry-bar-wrap" id="retry-bar-wrap" aria-hidden="true">
+        <div class="retry-bar-fill" id="retry-bar-fill"></div>
+      </div>
+      <p id="retry-label" style="font-family:var(--font-mono);font-size:.72rem;color:var(--text-muted);margin-top:.5rem;min-height:1.2em;" aria-live="polite"></p>
+
+      <div class="chain-divider" aria-hidden="true">AVAILABLE ROUTES</div>
+
+      <!-- Quick links -->
+      <nav class="quick-links" aria-label="Quick navigation">
+        <a href="/explorer"  class="btn btn-ghost btn-sm" data-i18n="nav_explorer">Explorer</a>
+        <a href="/pool"      class="btn btn-ghost btn-sm" data-i18n="nav_pool">Pool</a>
+        <a href="/wallet"    class="btn btn-ghost btn-sm" data-i18n="nav_wallet">Wallet</a>
+        <a href="/whitepaper" class="btn btn-ghost btn-sm" data-i18n="nav_whitepaper">Whitepaper</a>
+      </nav>
+
+      <!-- Debug terminal -->
+      <div class="terminal-card" aria-label="Error details">
+        <div class="t-row">
+          <span class="t-key">STATUS</span>
+          <span class="t-val">500 Internal Server Error</span>
+        </div>
+        <div class="t-row">
+          <span class="t-key">PATH</span>
+          <span class="t-val" id="err-path">/</span>
+        </div>
+        <div class="t-row">
+          <span class="t-key">TIME</span>
+          <span class="t-val" id="err-time"></span>
+        </div>
+        <div class="t-row">
+          <span class="t-key">NODE</span>
+          <span class="t-val">ovnex.io — protocol core v1.2.0</span>
+        </div>
+        <div class="t-row">
+          <span class="t-key">ACTION</span>
+          <span class="t-val" data-i18n="err500_action">Incident logged. Engineers notified via automated alert.</span>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <div id="footer-slot"></div>
+
+  <!-- Scripts -->
+  <script src="/assets/js/nav-inject.js"></script>
+  <script src="/assets/js/ovnex-fx.js"></script>
+  <script src="/assets/js/i18n.js"></script>
+
+  <script>
+    // Populate debug info
+    document.getElementById('err-path').textContent = location.pathname + location.search;
+    document.getElementById('err-time').textContent = new Date().toISOString();
+
+    // Retry with progress bar countdown
+    var retryTimer = null;
+
+    function startRetry() {
+      var btn        = document.getElementById('retry-btn');
+      var barWrap    = document.getElementById('retry-bar-wrap');
+      var barFill    = document.getElementById('retry-bar-fill');
+      var retryLabel = document.getElementById('retry-label');
+      var DURATION   = 3000; // ms
+      var INTERVAL   = 50;   // ms per tick
+      var elapsed    = 0;
+
+      if (retryTimer) return; // already counting down
+
+      btn.disabled = true;
+      barWrap.style.display = 'block';
+
+      retryTimer = setInterval(function() {
+        elapsed += INTERVAL;
+        var pct = Math.min(100, (elapsed / DURATION) * 100);
+        barFill.style.width = pct + '%';
+
+        var remaining = Math.ceil((DURATION - elapsed) / 1000);
+        retryLabel.textContent = 'Reloading in ' + remaining + 's…';
+
+        if (elapsed >= DURATION) {
+          clearInterval(retryTimer);
+          retryTimer = null;
+          window.location.reload();
+        }
+      }, INTERVAL);
+    }
+  </script>
+
+</body>
+</html>

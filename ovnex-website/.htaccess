@@ -1,0 +1,97 @@
+# ════════════════════════════════════════════════════════════════
+#  OVNEX Website — Apache/.htaccess
+#  FAZ 18 — Clean URLs + Error Pages + Security Headers
+#  CRITICAL: .php and /api/ and /downloads/ are NEVER rewritten
+# ════════════════════════════════════════════════════════════════
+
+Options -Indexes
+Options +FollowSymLinks
+
+# ── Character encoding ──────────────────────────────────────────
+AddDefaultCharset UTF-8
+
+# ── Security headers ────────────────────────────────────────────
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  # CSP — allows self + Google Fonts + inline styles/scripts (required for existing pages)
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self'; connect-src 'self'; frame-ancestors 'none';"
+</IfModule>
+
+# ── MIME types ──────────────────────────────────────────────────
+<IfModule mod_mime.c>
+  AddType application/json .json
+  AddType video/mp4 .mp4
+  AddType video/webm .webm
+  AddType image/webp .webp
+  AddType font/woff2 .woff2
+  AddType application/manifest+json .webmanifest
+</IfModule>
+
+# ── Compression ─────────────────────────────────────────────────
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json text/xml application/xml
+</IfModule>
+
+# ── Cache control ───────────────────────────────────────────────
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 1 hour"
+  ExpiresByType application/json "access plus 5 minutes"
+  ExpiresByType text/css "access plus 30 days"
+  ExpiresByType application/javascript "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/ico "access plus 30 days"
+  ExpiresByType video/mp4 "access plus 7 days"
+  ExpiresByType font/woff2 "access plus 365 days"
+</IfModule>
+
+# ════════════════════════════════════════════════════════════════
+#  URL ROUTING — mod_rewrite
+# ════════════════════════════════════════════════════════════════
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # ── STEP 1: Protect PHP, API, downloads — NEVER rewrite ──────
+  RewriteRule ^api/ - [L]
+  RewriteRule ^downloads/ - [L]
+  RewriteRule \.php$ - [L]
+
+  # ── STEP 2: 301 redirects — .html extensions → clean URLs ────
+  # Match real browser requests (not internal rewrites) with .html
+  RewriteCond %{THE_REQUEST} \s/([^?#]*?)\.html([?#\s]|$) [NC]
+  RewriteRule ^ /%1 [R=301,L,NE]
+
+  # ── STEP 3: index.html at root → 301 / ───────────────────────
+  RewriteCond %{THE_REQUEST} \s/index(\.html)?([?#\s]|$) [NC]
+  RewriteRule ^ / [R=301,L,NE]
+
+  # ── STEP 4: Serve real files/dirs as-is ──────────────────────
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # ── STEP 5: Extensionless → serve .html file (internal) ──────
+  RewriteCond %{REQUEST_FILENAME}.html -f
+  RewriteRule ^(.+?)/?$ $1.html [L]
+
+  # ── STEP 6: /errors/* extensionless → serve error .html ──────
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_URI} ^/errors/
+  RewriteRule ^errors/(.+)$ errors/$1.html [L]
+
+</IfModule>
+
+# ── Custom error documents ──────────────────────────────────────
+ErrorDocument 400 /errors/400.html
+ErrorDocument 401 /errors/401.html
+ErrorDocument 403 /errors/403.html
+ErrorDocument 404 /errors/404.html
+ErrorDocument 429 /errors/429.html
+ErrorDocument 500 /errors/500.html
+ErrorDocument 502 /errors/502.html
+ErrorDocument 503 /errors/503.html

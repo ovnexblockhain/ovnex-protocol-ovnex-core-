@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Base58 Encoding — OVNEX</title>
+  <meta name="description" content="Base58 encoding explained: why not Base64, removed ambiguous characters (0/O/I/l), checksum in CryptoNote addresses, and step-by-step OVNEX address construction from spend and view keys." />
+  <link rel="canonical" href="https://ovnex.io/base58" />
+  <meta property="og:title" content="Base58 Encoding — OVNEX" />
+  <meta property="og:description" content="How Base58Check encoding builds human-readable OVNEX addresses from elliptic curve keys." />
+  <meta property="og:image" content="https://ovnex.io/ovnex_logo.png" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="stylesheet" href="/assets/css/ovnex-theme.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg-900:#02040e; --cyan:#00f5ff; --purple:#9b30ff; --text-primary:#f0f4ff; --text-secondary:#94a3b8; }
+    body { background:var(--bg-900); color:var(--text-primary); font-family:'Inter',sans-serif; margin:0; }
+    h1,h2,h3 { font-family:'Orbitron',sans-serif; }
+    code,pre { font-family:'JetBrains Mono',monospace; }
+    .learn-breadcrumb { padding:1rem 2rem; font-size:0.85rem; color:var(--text-secondary); }
+    .learn-breadcrumb a { color:var(--cyan); text-decoration:none; }
+    .learn-breadcrumb a:hover { text-decoration:underline; }
+    .page-hero { padding:3rem 2rem 2rem; max-width:900px; margin:0 auto; }
+    .page-hero h1 { font-size:clamp(1.8rem,4vw,3rem); background:linear-gradient(135deg,var(--cyan),var(--purple)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; margin-bottom:0.5rem; }
+    .status-badge { display:inline-block; background:#4ade8022; border:1px solid #4ade80; color:#4ade80; border-radius:20px; padding:0.3rem 1rem; font-size:0.8rem; font-family:'Orbitron',sans-serif; letter-spacing:0.05em; margin-bottom:1.5rem; }
+    .content-section { max-width:900px; margin:0 auto; padding:0 2rem 3rem; }
+    .content-section h2 { color:var(--cyan); font-size:1.4rem; margin-top:2.5rem; border-bottom:1px solid #ffffff15; padding-bottom:0.5rem; }
+    .content-section h3 { color:var(--purple); font-size:1.1rem; margin-top:1.5rem; }
+    .content-section p { color:var(--text-secondary); line-height:1.8; margin-bottom:1rem; }
+    .content-section ul,.content-section ol { color:var(--text-secondary); line-height:1.8; padding-left:1.5rem; }
+    .content-section li { margin-bottom:0.4rem; }
+    .info-box { background:#00f5ff10; border-left:3px solid var(--cyan); border-radius:0 8px 8px 0; padding:1rem 1.5rem; margin:1.5rem 0; }
+    .warn-box { background:#ff3b3b10; border-left:3px solid #ff3b3b; border-radius:0 8px 8px 0; padding:1rem 1.5rem; margin:1.5rem 0; }
+    .warn-box p,.info-box p { margin:0; }
+    code { background:#ffffff10; padding:0.1em 0.4em; border-radius:4px; font-size:0.9em; color:var(--cyan); }
+    pre { background:#0a0d1a; border:1px solid #ffffff15; border-radius:8px; padding:1.5rem; overflow-x:auto; color:var(--text-secondary); line-height:1.6; }
+    .related-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:1rem; margin-top:1rem; }
+    .related-card { background:#ffffff08; border:1px solid #ffffff15; border-radius:10px; padding:1rem 1.2rem; text-decoration:none; transition:border-color 0.2s,background 0.2s; }
+    .related-card:hover { border-color:var(--cyan); background:#00f5ff08; }
+    .related-card span { display:block; color:var(--cyan); font-family:'Orbitron',sans-serif; font-size:0.85rem; margin-bottom:0.3rem; }
+    .related-card p { color:var(--text-secondary); font-size:0.85rem; margin:0; }
+    .alphabet-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(120px,1fr)); gap:0.5rem; margin:1rem 0; }
+    .alphabet-cell { background:#ffffff08; border:1px solid #ffffff10; border-radius:6px; padding:0.5rem; text-align:center; font-family:'JetBrains Mono',monospace; font-size:0.85rem; }
+    .alphabet-cell.removed { background:#ff3b3b15; border-color:#ff3b3b30; color:#ff6b6b; text-decoration:line-through; }
+    .address-breakdown { background:#0a0d1a; border:1px solid #ffffff15; border-radius:12px; padding:1.5rem; margin:1.5rem 0; font-family:'JetBrains Mono',monospace; font-size:0.82rem; }
+    .addr-segment { margin-bottom:0.8rem; }
+    .addr-label { color:var(--cyan); font-weight:600; margin-right:0.5rem; display:inline-block; min-width:180px; }
+    .addr-bytes { color:var(--text-secondary); }
+    .addr-desc { color:#64748b; font-size:0.78rem; display:block; margin-left:185px; margin-top:0.2rem; }
+  </style>
+</head>
+<body>
+  <div id="nav-slot"></div>
+
+  <main style="padding-top:7rem;">
+    <div class="learn-breadcrumb">
+      <a href="/">Home</a> › <a href="/learn">Learn</a> › <a href="/cryptography">Cryptography</a> › Base58
+    </div>
+
+    <div class="page-hero">
+      <div class="status-badge">✓ Address Encoding Standard</div>
+      <h1>Base58 Encoding</h1>
+      <p style="color:var(--text-secondary);font-size:1.1rem;line-height:1.7;">
+        Base58 is the encoding scheme that turns 65 bytes of raw cryptographic key material into the 95-character human-readable addresses you see in OVNEX wallets. It's not just compression — the character set choices and checksum were specifically designed to prevent costly transcription errors.
+      </p>
+    </div>
+
+    <div class="content-section">
+
+      <h2>Why Not Base64?</h2>
+      <p>
+        Base64 is the most common binary-to-text encoding and uses 64 characters: A–Z, a–z, 0–9, +, and /. It's efficient (every 3 bytes become 4 characters) and widely supported. So why don't cryptocurrency addresses use Base64?
+      </p>
+      <p>
+        Three problems make Base64 unsuitable for cryptocurrency addresses that humans must type, copy, or verify:
+      </p>
+      <ul>
+        <li><strong>Visually ambiguous characters.</strong> The digit <code>0</code> and the capital letter <code>O</code> look identical in many fonts. The capital letter <code>I</code> and the lowercase letter <code>l</code> (and sometimes the digit <code>1</code>) are indistinguishable in common sans-serif fonts. A single character error in a destination address sends funds to an incorrect or non-existent address — permanently and irreversibly.</li>
+        <li><strong>Non-URL-safe characters.</strong> Base64's <code>+</code> and <code>/</code> require encoding in URLs, QR codes, and many text fields. This creates unnecessary friction when sharing addresses as links.</li>
+        <li><strong>No error detection.</strong> Base64 has no built-in checksum. A single typo produces a silently wrong address.</li>
+      </ul>
+
+      <h2>The Base58 Alphabet</h2>
+      <p>
+        Base58 removes the four ambiguous characters from the alphanumeric set:
+      </p>
+      <div class="alphabet-grid">
+        <div class="alphabet-cell removed">0 (zero)</div>
+        <div class="alphabet-cell removed">O (capital o)</div>
+        <div class="alphabet-cell removed">I (capital i)</div>
+        <div class="alphabet-cell removed">l (lowercase L)</div>
+        <div class="alphabet-cell removed">+ (plus)</div>
+        <div class="alphabet-cell removed">/ (slash)</div>
+      </div>
+      <p>
+        The resulting 58-character alphabet is:
+      </p>
+      <pre>123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz
+^                                                           ^
+Value 0                                             Value 57</pre>
+      <p>
+        Note that <code>1</code> (digit one) has value 0 in Base58. This means leading zero bytes in the binary data become leading <code>1</code> characters in the encoded output.
+      </p>
+
+      <h2>How Base58 Encoding Works</h2>
+      <p>
+        Base58 treats the input bytes as a large big-endian integer, then repeatedly divides by 58 and takes the remainder as the next character (from the right). This is equivalent to converting a number from base 256 to base 58.
+      </p>
+      <pre>function base58encode(bytes):
+    n = bytes_to_integer(bytes)   # treat as big-endian integer
+    result = []
+    while n > 0:
+        n, remainder = divmod(n, 58)
+        result.prepend(ALPHABET[remainder])
+    # Preserve leading zero bytes
+    for b in bytes:
+        if b == 0x00: result.prepend('1')
+        else: break
+    return result.join()</pre>
+      <p>
+        Unlike Base64, Base58 is not block-based — it encodes the entire byte array as one number. This means it's slightly slower but produces addresses without padding characters.
+      </p>
+
+      <h2>CryptoNote Base58: A Variant</h2>
+      <p>
+        OVNEX inherits CryptoNote's Base58 implementation, which differs slightly from Bitcoin's Base58Check. CryptoNote processes the payload in 8-byte blocks (plus a remainder block), encoding each block independently. This was done for performance reasons in embedded systems and maintains the same character set and checksum approach.
+      </p>
+      <p>
+        The practical difference is that CryptoNote Base58 and Bitcoin Base58Check are not interchangeable — they produce different encoded strings from the same binary input. Do not cross-decode them.
+      </p>
+
+      <h2>Base58Check: Checksum Protection</h2>
+      <p>
+        Base58Check appends a 4-byte checksum before encoding. The checksum is derived from the payload using Keccak-256 (in OVNEX) or double-SHA256 (in Bitcoin):
+      </p>
+      <pre>checksum = Keccak256(prefix + spend_key + view_key)[0:4]
+payload  = prefix + spend_key + view_key + checksum
+address  = Base58(payload)</pre>
+      <p>
+        The 4-byte checksum gives a 1 in 2<sup>32</sup> chance (~1 in 4 billion) that a random typo produces a valid-looking address. Any wallet software decoding an address verifies the checksum and rejects the address if it doesn't match — protecting against single-character transcription errors.
+      </p>
+
+      <h2>OVNEX Address Construction: Step by Step</h2>
+      <p>
+        A complete OVNEX address is built from the spend key pair and view key pair. Here is the full process:
+      </p>
+
+      <div class="address-breakdown">
+        <div class="addr-segment">
+          <span class="addr-label">Step 1: Generate seed</span>
+          <span class="addr-bytes">25-word mnemonic → Keccak-256 → 32 bytes</span>
+          <span class="addr-desc">The seed is generated offline using secure entropy. Never generated online.</span>
+        </div>
+        <div class="addr-segment">
+          <span class="addr-label">Step 2: Private spend key</span>
+          <span class="addr-bytes">seed → reduce_sc mod l → 32 bytes</span>
+          <span class="addr-desc">Scalar reduction against Ed25519 group order l ≈ 2^252 + 27742...</span>
+        </div>
+        <div class="addr-segment">
+          <span class="addr-label">Step 3: Private view key</span>
+          <span class="addr-bytes">Keccak-256(spend_key) → reduce_sc → 32 bytes</span>
+          <span class="addr-desc">Deterministic derivation — view key is always recoverable from spend key</span>
+        </div>
+        <div class="addr-segment">
+          <span class="addr-label">Step 4: Public keys</span>
+          <span class="addr-bytes">spend_pub = spend_priv × G (32 bytes)</span>
+          <span class="addr-desc">view_pub = view_priv × G (32 bytes) — elliptic curve scalar multiplication</span>
+        </div>
+        <div class="addr-segment">
+          <span class="addr-label">Step 5: Address payload</span>
+          <span class="addr-bytes">[0x12] + [spend_pub 32B] + [view_pub 32B] = 65 bytes</span>
+          <span class="addr-desc">0x12 is the OVNEX mainnet network prefix byte</span>
+        </div>
+        <div class="addr-segment">
+          <span class="addr-label">Step 6: Checksum</span>
+          <span class="addr-bytes">Keccak-256(payload)[0:4] = 4 bytes</span>
+          <span class="addr-desc">First 4 bytes of the hash of the 65-byte payload</span>
+        </div>
+        <div class="addr-segment">
+          <span class="addr-label">Step 7: Base58 encode</span>
+          <span class="addr-bytes">Base58CryptoNote(payload + checksum) → 95 chars</span>
+          <span class="addr-desc">Final address. Always starts with 'O' on OVNEX mainnet (network prefix 0x12)</span>
+        </div>
+      </div>
+
+      <h3>Address Length</h3>
+      <p>
+        A standard OVNEX address is exactly 95 characters. This is predictable from the payload size:
+      </p>
+      <ul>
+        <li>1 byte prefix + 32 bytes spend key + 32 bytes view key + 4 bytes checksum = 69 bytes</li>
+        <li>log(256<sup>69</sup>) / log(58) ≈ 95 characters</li>
+      </ul>
+
+      <h2>Detecting Clipboard Hijacking with Base58</h2>
+      <p>
+        Because OVNEX addresses are human-readable Base58 strings, you can partially verify an address by visual inspection. The last 4–5 characters of the address are part of the checksum region — checking them against the address you intended to paste is a quick sanity check against clipboard hijacking attacks where malware substitutes a different address.
+      </p>
+
+      <div class="warn-box">
+        <p><strong>Always verify at least the last 4–5 characters of a destination address before confirming a transaction.</strong> Clipboard hijacking malware typically generates addresses that look similar in the first few characters but differ at the end. See the <a href="/clipboard-safety" style="color:#ff6b6b;">Clipboard Safety page</a> for the full threat analysis.</p>
+      </div>
+
+      <h2>Related Topics</h2>
+      <div class="related-grid">
+        <a href="/ecc" class="related-card"><span>ECC / Ed25519</span><p>The key pairs that Base58 encodes into an address</p></a>
+        <a href="/keccak" class="related-card"><span>Keccak-256</span><p>Hash function used in address checksum computation</p></a>
+        <a href="/clipboard-safety" class="related-card"><span>Clipboard Safety</span><p>How to verify Base58 addresses against hijacking</p></a>
+        <a href="/ringct" class="related-card"><span>RingCT</span><p>Stealth addresses and how they relate to wallet addresses</p></a>
+        <a href="/seed-security" class="related-card"><span>Seed Security</span><p>Protecting the 25-word phrase that generates your keys</p></a>
+      </div>
+
+    </div>
+  </main>
+
+  <div id="footer-slot"></div>
+  <script src="/assets/js/nav-inject.js"></script>
+  <script src="/assets/js/i18n.js"></script>
+  <script src="/assets/js/ovnex-fx.js"></script>
+  <script>
+    if (typeof injectNav === 'function') injectNav();
+    if (typeof injectFooter === 'function') injectFooter();
+    if (typeof initI18n === 'function') initI18n();
+  </script>
+</body>
+</html>

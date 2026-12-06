@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RandomX Mining Algorithm — OVNEX</title>
+  <meta name="description" content="RandomX algorithm deep dive: VM-based proof of work, random program execution, 2GB dataset, ASIC resistance, CPU-only mining, OVNEX pool address, and LWMA difficulty adjustment." />
+  <link rel="canonical" href="https://ovnex.io/randomx" />
+  <meta property="og:title" content="RandomX — OVNEX" />
+  <meta property="og:description" content="How RandomX achieves CPU-only mining and why it matters for decentralization." />
+  <meta property="og:image" content="https://ovnex.io/ovnex_logo.png" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="stylesheet" href="/assets/css/ovnex-theme.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg-900:#02040e; --cyan:#00f5ff; --purple:#9b30ff; --text-primary:#f0f4ff; --text-secondary:#94a3b8; }
+    body { background:var(--bg-900); color:var(--text-primary); font-family:'Inter',sans-serif; margin:0; }
+    h1,h2,h3 { font-family:'Orbitron',sans-serif; }
+    code,pre { font-family:'JetBrains Mono',monospace; }
+    .learn-breadcrumb { padding:1rem 2rem; font-size:0.85rem; color:var(--text-secondary); }
+    .learn-breadcrumb a { color:var(--cyan); text-decoration:none; }
+    .learn-breadcrumb a:hover { text-decoration:underline; }
+    .page-hero { padding:3rem 2rem 2rem; max-width:900px; margin:0 auto; }
+    .page-hero h1 { font-size:clamp(1.8rem,4vw,3rem); background:linear-gradient(135deg,var(--cyan),var(--purple)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; margin-bottom:0.5rem; }
+    .status-badge { display:inline-block; background:#4ade8022; border:1px solid #4ade80; color:#4ade80; border-radius:20px; padding:0.3rem 1rem; font-size:0.8rem; font-family:'Orbitron',sans-serif; letter-spacing:0.05em; margin-bottom:1.5rem; }
+    .content-section { max-width:900px; margin:0 auto; padding:0 2rem 3rem; }
+    .content-section h2 { color:var(--cyan); font-size:1.4rem; margin-top:2.5rem; border-bottom:1px solid #ffffff15; padding-bottom:0.5rem; }
+    .content-section h3 { color:var(--purple); font-size:1.1rem; margin-top:1.5rem; }
+    .content-section p { color:var(--text-secondary); line-height:1.8; margin-bottom:1rem; }
+    .content-section ul,.content-section ol { color:var(--text-secondary); line-height:1.8; padding-left:1.5rem; }
+    .content-section li { margin-bottom:0.4rem; }
+    .info-box { background:#00f5ff10; border-left:3px solid var(--cyan); border-radius:0 8px 8px 0; padding:1rem 1.5rem; margin:1.5rem 0; }
+    .warn-box { background:#ff3b3b10; border-left:3px solid #ff3b3b; border-radius:0 8px 8px 0; padding:1rem 1.5rem; margin:1.5rem 0; }
+    .warn-box p,.info-box p { margin:0; }
+    code { background:#ffffff10; padding:0.1em 0.4em; border-radius:4px; font-size:0.9em; color:var(--cyan); }
+    pre { background:#0a0d1a; border:1px solid #ffffff15; border-radius:8px; padding:1.5rem; overflow-x:auto; color:var(--text-secondary); line-height:1.6; }
+    .related-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:1rem; margin-top:1rem; }
+    .related-card { background:#ffffff08; border:1px solid #ffffff15; border-radius:10px; padding:1rem 1.2rem; text-decoration:none; transition:border-color 0.2s,background 0.2s; }
+    .related-card:hover { border-color:var(--cyan); background:#00f5ff08; }
+    .related-card span { display:block; color:var(--cyan); font-family:'Orbitron',sans-serif; font-size:0.85rem; margin-bottom:0.3rem; }
+    .related-card p { color:var(--text-secondary); font-size:0.85rem; margin:0; }
+    .key-table { width:100%; border-collapse:collapse; margin:1.5rem 0; }
+    .key-table th { background:#ffffff10; color:var(--cyan); font-family:'Orbitron',sans-serif; font-size:0.8rem; padding:0.75rem 1rem; text-align:left; border-bottom:1px solid #ffffff20; }
+    .key-table td { padding:0.75rem 1rem; border-bottom:1px solid #ffffff08; color:var(--text-secondary); font-size:0.9rem; }
+    .pool-box { background:linear-gradient(135deg,#00f5ff10,#9b30ff10); border:1px solid var(--purple); border-radius:12px; padding:1.5rem 2rem; margin:1.5rem 0; }
+    .pool-box h3 { color:var(--cyan); font-family:'Orbitron',sans-serif; font-size:1rem; margin-bottom:1rem; }
+    .pool-box code { font-size:1rem; color:var(--cyan); display:block; margin-bottom:0.5rem; }
+    .pool-box p { color:var(--text-secondary); font-size:0.9rem; margin:0.3rem 0; }
+  </style>
+</head>
+<body>
+  <div id="nav-slot"></div>
+
+  <main style="padding-top:7rem;">
+    <div class="learn-breadcrumb">
+      <a href="/">Home</a> › <a href="/learn">Learn</a> › <a href="/mining">Mining</a> › RandomX
+    </div>
+
+    <div class="page-hero">
+      <div class="status-badge">⛏ CPU-Only Proof of Work</div>
+      <h1>RandomX</h1>
+      <p style="color:var(--text-secondary);font-size:1.1rem;line-height:1.7;">
+        RandomX is a proof-of-work algorithm designed from the ground up to be CPU-friendly and ASIC-hostile. By executing randomly generated programs on a virtual machine with a large 2GB dataset, it makes custom hardware economically impractical — keeping mining accessible to ordinary computers.
+      </p>
+    </div>
+
+    <div class="content-section">
+
+      <h2>Why CPU-Only Mining Matters</h2>
+      <p>
+        Bitcoin's SHA-256 proof of work is now mined almost exclusively by dedicated ASICs (Application-Specific Integrated Circuits) that are 100,000× more efficient than a CPU. This concentrates mining power in large data centres, undermines geographic distribution, and creates supply chain dependencies on a small number of chip manufacturers.
+      </p>
+      <p>
+        OVNEX uses RandomX specifically to prevent this outcome. CPU-based mining means anyone with a standard computer participates on roughly equal footing. No specialised hardware advantage exists. The network hash rate is distributed across thousands of independent miners rather than concentrated in a handful of industrial farms.
+      </p>
+
+      <h2>RandomX Architecture</h2>
+
+      <h3>The Virtual Machine</h3>
+      <p>
+        RandomX executes programs on a custom virtual machine with:
+      </p>
+      <ul>
+        <li>8 × 64-bit integer registers (R0–R7)</li>
+        <li>8 × 64-bit IEEE 754 floating-point registers (F0–F7)</li>
+        <li>8 × 64-bit conditional registers (E0–E7) for memory addressing</li>
+        <li>256 KB scratchpad (L3 cache working set)</li>
+        <li>An instruction set of 29 operations including integer arithmetic, bit shifts, multiplication, division, and floating-point operations</li>
+      </ul>
+      <p>
+        A new, random program of 256 instructions is derived from the block header data being hashed. The randomness of the program is what defeats ASICs — a chip optimised to run one fixed set of operations efficiently cannot run all possible 256-instruction random programs efficiently.
+      </p>
+
+      <h3>The Dataset (2 GB)</h3>
+      <p>
+        The dataset is a 2,080 MB array initialised from the current RandomX key (which changes with each new 2048-block epoch, roughly every 2.8 days). Generating the dataset requires about 60 seconds on a modern CPU and fills L3 cache. The dataset is used as the backing memory for the VM's scratchpad reads.
+      </p>
+      <p>
+        The 2 GB size is carefully chosen because:
+      </p>
+      <ul>
+        <li>DRAM bandwidth is the bottleneck on CPUs (they have 2–4 GB memory channels)</li>
+        <li>ASICs cannot integrate 2 GB of fast memory on-chip (SRAM at that scale costs thousands of dollars per chip)</li>
+        <li>GPUs have high memory bandwidth but their SIMD architecture is a poor match for the branching, non-uniform instruction sequences RandomX executes</li>
+        <li>Standard CPUs with DDR4/DDR5 get maximum performance because the dataset fits in addressable NUMA memory</li>
+      </ul>
+
+      <h3>Program Execution and Chaining</h3>
+      <p>
+        A single RandomX hash executes 8 chained programs, each 256 instructions. The scratchpad is modified and re-read across all 8 iterations. The chaining ensures the full scratchpad must be read and written repeatedly — preventing an attacker from using a small cache with repeated reads.
+      </p>
+      <pre>seed = block_header + nonce
+program_seed = Blake2b(seed)
+for i in 0..8:
+    program = generate_program(program_seed, i)
+    scratchpad = execute_vm(program, dataset, scratchpad)
+    program_seed = Blake2b(scratchpad[0:64])
+result = Keccak-256(scratchpad_final)</pre>
+
+      <h3>Light Mode vs Fast Mode</h3>
+      <p>
+        RandomX has two operating modes:
+      </p>
+      <ul>
+        <li><strong>Fast mode:</strong> Requires the full 2 GB dataset loaded in RAM. Achieves peak performance (~6,000–10,000 H/s on modern desktop CPUs). Recommended for mining.</li>
+        <li><strong>Light mode:</strong> Does not require the 2 GB dataset — computes dataset values on demand from the 256 KB seed. Performance is roughly 10–20× slower than fast mode (~300–800 H/s). Suitable for nodes that need to verify PoW without committing 2 GB of RAM.</li>
+      </ul>
+
+      <h2>ASIC Resistance in Detail</h2>
+      <p>
+        ASICs achieve their efficiency by hardwiring a fixed computational graph into silicon. For SHA-256, every computation follows the same path: the ASIC literally is the SHA-256 function at the transistor level, eliminating the fetch-decode-execute overhead of a general-purpose CPU.
+      </p>
+      <p>
+        RandomX defeats this because:
+      </p>
+      <ul>
+        <li><strong>Random instruction sequences</strong> mean every block candidate exercises a different computational path. An ASIC would need to implement every possible instruction at full speed — which is just a CPU.</li>
+        <li><strong>Memory latency requirement</strong> means the bottleneck is DRAM bandwidth, not compute throughput. ASICs cannot have fast DRAM on-chip at 2 GB scale.</li>
+        <li><strong>Floating-point operations</strong> require IEEE 754 compliance, which is expensive in silicon and not needed for typical cryptocurrency ASIC designs.</li>
+        <li><strong>Branch prediction</strong> affects performance because the generated programs include conditional branches. CPUs have sophisticated branch predictors. ASICs optimised for data-parallel work handle branches poorly.</li>
+      </ul>
+
+      <h2>Mining OVNEX with XMRig</h2>
+      <p>
+        XMRig is the standard open-source miner for RandomX-based coins. It supports all major operating systems.
+      </p>
+
+      <div class="pool-box">
+        <h3>OVNEX Mining Pool</h3>
+        <code>pool.ovnex.io:3333</code>
+        <p>Algorithm: RandomX (rx/ovnex variant)</p>
+        <p>Stratum protocol: Stratum+TCP</p>
+        <p>Developer fee: 5% per block reward goes to protocol development</p>
+      </div>
+
+      <pre># XMRig config (config.json excerpt)
+{
+  "pools": [
+    {
+      "url": "pool.ovnex.io:3333",
+      "user": "YOUR_OVNEX_ADDRESS",
+      "pass": "worker_name",
+      "algo": "rx/ovnex"
+    }
+  ],
+  "randomx": {
+    "init": -1,
+    "mode": "auto",
+    "1gb-pages": false,
+    "rdmsr": true,
+    "wrmsr": true,
+    "cache_qos": false,
+    "numa": true,
+    "scratchpad_prefetch_mode": 1
+  }
+}</pre>
+
+      <h3>Performance Tips</h3>
+      <ul>
+        <li><strong>Enable huge pages (Linux):</strong> <code>sudo sh -c 'echo madvise > /sys/kernel/mm/transparent_hugepage/enabled'</code> — reduces TLB misses and can improve hashrate 15–20%</li>
+        <li><strong>Disable NUMA if single-socket:</strong> improves memory locality</li>
+        <li><strong>Thread count:</strong> start with one thread per physical core (not logical/HT). Hyperthreading often hurts RandomX performance due to L3 cache contention</li>
+        <li><strong>Memory speed:</strong> faster DDR4/DDR5 speeds give meaningful gains because RandomX is memory-bandwidth-bound</li>
+      </ul>
+
+      <h2>Difficulty Adjustment: LWMA</h2>
+      <p>
+        OVNEX uses the Linearly Weighted Moving Average (LWMA) algorithm for difficulty adjustment, originally developed for Zcash Classic and refined for Monero-fork coins. LWMA addresses a problem with simple moving averages: they respond slowly to sudden hashrate drops, leaving windows for timestamp manipulation and "flash mining."
+      </p>
+
+      <h3>How LWMA Works</h3>
+      <p>
+        LWMA assigns larger weight to recent blocks in the solve-time window. For a window of N blocks (OVNEX: N = 60, one window ≈ 1 hour):
+      </p>
+      <pre>LWMA = (∑ i × solveTime_i) / (∑ i)    for i = 1 to N (most recent = N)
+nextDifficulty = targetTime × hashrate_estimate / LWMA</pre>
+      <p>
+        Properties of LWMA:
+      </p>
+      <ul>
+        <li>Responds within 3–5 blocks to sudden hashrate changes (vs 72+ blocks for a simple 72-block window)</li>
+        <li>Resistant to timestamp manipulation because outlier block times have diminished weight</li>
+        <li>Smooth — doesn't oscillate like oscillating difficulty algorithms can</li>
+        <li>Prevents "selfish mining" amplification through difficulty, since difficulty adjusts before large reward windows accumulate</li>
+      </ul>
+
+      <h2>RandomX vs Other PoW Algorithms</h2>
+      <table class="key-table">
+        <thead><tr><th>Algorithm</th><th>Coin</th><th>Memory Required</th><th>ASIC Status</th><th>GPU Efficiency</th></tr></thead>
+        <tbody>
+          <tr><td>SHA-256</td><td>Bitcoin</td><td>None</td><td>ASIC-dominated</td><td>Negligible</td></tr>
+          <tr><td>Ethash</td><td>Ethereum Classic</td><td>~4 GB DAG</td><td>ASICs exist</td><td>High (retired)</td></tr>
+          <tr><td>Scrypt</td><td>Litecoin</td><td>128 KB</td><td>ASICs exist</td><td>Moderate</td></tr>
+          <tr><td>Equihash</td><td>Zcash</td><td>~1 GB</td><td>ASICs exist</td><td>Some</td></tr>
+          <tr><td>RandomX</td><td>Monero, OVNEX</td><td>2 GB dataset</td><td>No practical ASIC</td><td>Low (CPU wins)</td></tr>
+          <tr><td>KawPoW</td><td>Ravencoin</td><td>~4 GB DAG</td><td>No ASIC (yet)</td><td>High</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Related Topics</h2>
+      <div class="related-grid">
+        <a href="/faq" class="related-card"><span>FAQ</span><p>Mining setup questions and pool configuration</p></a>
+        <a href="/sha" class="related-card"><span>SHA-2</span><p>Hash functions used in block verification</p></a>
+        <a href="/keccak" class="related-card"><span>Keccak-256</span><p>Final hash in RandomX output stage</p></a>
+        <a href="/threat-model" class="related-card"><span>Threat Model</span><p>51% attack risk and difficulty manipulation</p></a>
+        <a href="/glossary" class="related-card"><span>Glossary</span><p>LWMA, ASIC, difficulty, hashrate definitions</p></a>
+      </div>
+
+    </div>
+  </main>
+
+  <div id="footer-slot"></div>
+  <script src="/assets/js/nav-inject.js"></script>
+  <script src="/assets/js/i18n.js"></script>
+  <script src="/assets/js/ovnex-fx.js"></script>
+  <script>
+    if (typeof injectNav === 'function') injectNav();
+    if (typeof injectFooter === 'function') injectFooter();
+    if (typeof initI18n === 'function') initI18n();
+  </script>
+</body>
+</html>

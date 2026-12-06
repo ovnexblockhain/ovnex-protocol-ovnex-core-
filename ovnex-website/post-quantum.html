@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Post-Quantum Cryptography — OVNEX</title>
+  <meta name="description" content="NIST PQC standards 2024: ML-KEM (FIPS 203, key encapsulation), ML-DSA (FIPS 204, lattice signatures), SLH-DSA (FIPS 205, hash-based signatures). Shor vs Grover. HNDL threat. OVNEX honest Research Phase status." />
+  <link rel="canonical" href="https://ovnex.io/post-quantum" />
+  <meta property="og:title" content="Post-Quantum Cryptography — OVNEX" />
+  <meta property="og:description" content="NIST PQC 2024 standards, Shor vs Grover, HNDL, and OVNEX's honest Research Phase status." />
+  <meta property="og:image" content="https://ovnex.io/ovnex_logo.png" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="stylesheet" href="/assets/css/ovnex-theme.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg-900:#02040e; --cyan:#00f5ff; --purple:#9b30ff; --text-primary:#f0f4ff; --text-secondary:#94a3b8; }
+    body { background:var(--bg-900); color:var(--text-primary); font-family:'Inter',sans-serif; margin:0; }
+    h1,h2,h3 { font-family:'Orbitron',sans-serif; }
+    code,pre { font-family:'JetBrains Mono',monospace; }
+    .learn-breadcrumb { padding:1rem 2rem; font-size:0.85rem; color:var(--text-secondary); }
+    .learn-breadcrumb a { color:var(--cyan); text-decoration:none; }
+    .learn-breadcrumb a:hover { text-decoration:underline; }
+    .page-hero { padding:3rem 2rem 2rem; max-width:900px; margin:0 auto; }
+    .page-hero h1 { font-size:clamp(1.8rem,4vw,3rem); background:linear-gradient(135deg,var(--cyan),var(--purple)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; margin-bottom:0.5rem; }
+    .status-badge { display:inline-block; background:#fbbf2422; border:1px solid #fbbf24; color:#fbbf24; border-radius:20px; padding:0.3rem 1rem; font-size:0.8rem; font-family:'Orbitron',sans-serif; letter-spacing:0.05em; margin-bottom:1.5rem; }
+    .content-section { max-width:900px; margin:0 auto; padding:0 2rem 3rem; }
+    .content-section h2 { color:var(--cyan); font-size:1.4rem; margin-top:2.5rem; border-bottom:1px solid #ffffff15; padding-bottom:0.5rem; }
+    .content-section h3 { color:var(--purple); font-size:1.1rem; margin-top:1.5rem; }
+    .content-section p { color:var(--text-secondary); line-height:1.8; margin-bottom:1rem; }
+    .content-section ul,.content-section ol { color:var(--text-secondary); line-height:1.8; padding-left:1.5rem; }
+    .content-section li { margin-bottom:0.4rem; }
+    .info-box { background:#00f5ff10; border-left:3px solid var(--cyan); border-radius:0 8px 8px 0; padding:1rem 1.5rem; margin:1.5rem 0; }
+    .warn-box { background:#ff3b3b10; border-left:3px solid #ff3b3b; border-radius:0 8px 8px 0; padding:1rem 1.5rem; margin:1.5rem 0; }
+    .research-box { background:#9b30ff15; border-left:3px solid var(--purple); border-radius:0 8px 8px 0; padding:1rem 1.5rem; margin:1.5rem 0; }
+    .warn-box p,.info-box p,.research-box p { margin:0; }
+    code { background:#ffffff10; padding:0.1em 0.4em; border-radius:4px; font-size:0.9em; color:var(--cyan); }
+    pre { background:#0a0d1a; border:1px solid #ffffff15; border-radius:8px; padding:1.5rem; overflow-x:auto; color:var(--text-secondary); line-height:1.6; }
+    .related-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:1rem; margin-top:1rem; }
+    .related-card { background:#ffffff08; border:1px solid #ffffff15; border-radius:10px; padding:1rem 1.2rem; text-decoration:none; transition:border-color 0.2s,background 0.2s; }
+    .related-card:hover { border-color:var(--cyan); background:#00f5ff08; }
+    .related-card span { display:block; color:var(--cyan); font-family:'Orbitron',sans-serif; font-size:0.85rem; margin-bottom:0.3rem; }
+    .related-card p { color:var(--text-secondary); font-size:0.85rem; margin:0; }
+    .key-table { width:100%; border-collapse:collapse; margin:1.5rem 0; }
+    .key-table th { background:#ffffff10; color:var(--cyan); font-family:'Orbitron',sans-serif; font-size:0.8rem; padding:0.75rem 1rem; text-align:left; border-bottom:1px solid #ffffff20; }
+    .key-table td { padding:0.75rem 1rem; border-bottom:1px solid #ffffff08; color:var(--text-secondary); font-size:0.9rem; }
+    .pqc-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:1.5rem; margin:1.5rem 0; }
+    .pqc-card { background:#0a0d1a; border:1px solid var(--purple); border-radius:12px; padding:1.5rem; }
+    .pqc-card h4 { font-family:'Orbitron',sans-serif; font-size:0.9rem; color:var(--cyan); margin-bottom:0.5rem; }
+    .pqc-card .fips { font-size:0.75rem; color:var(--purple); margin-bottom:0.75rem; display:block; }
+    .pqc-card p { color:var(--text-secondary); font-size:0.88rem; margin:0 0 0.5rem; line-height:1.6; }
+    .pqc-card .purpose { color:#fbbf24; font-size:0.8rem; font-weight:600; }
+    .ok { color:#4ade80; }
+    .warn { color:#fbbf24; }
+    .broken { color:#ff6b6b; }
+  </style>
+</head>
+<body>
+  <div id="nav-slot"></div>
+
+  <main style="padding-top:7rem;">
+    <div class="learn-breadcrumb">
+      <a href="/">Home</a> › <a href="/learn">Learn</a> › <a href="/cryptography">Cryptography</a> › Post-Quantum
+    </div>
+
+    <div class="page-hero">
+      <div class="status-badge">🔬 Research Phase — No Mainnet PQC Today</div>
+      <h1>Post-Quantum Cryptography</h1>
+      <p style="color:var(--text-secondary);font-size:1.1rem;line-height:1.7;">
+        NIST finalised three post-quantum cryptographic standards in August 2024: ML-KEM (FIPS 203), ML-DSA (FIPS 204), and SLH-DSA (FIPS 205). OVNEX is studying these standards for integration. No mainnet PQC deployment exists today. We state this clearly so you can make informed decisions.
+      </p>
+    </div>
+
+    <div class="content-section">
+
+      <div class="warn-box">
+        <p><strong>OVNEX is not quantum-proof today.</strong> The elliptic curve components of OVNEX — Ed25519 signatures, Curve25519 key exchange, ring signatures, Pedersen commitments — are threatened by Shor's algorithm running on a future cryptographically relevant quantum computer (CRQC). OVNEX's post-quantum work is in a research phase. Any claim that OVNEX is "quantum-proof" or "quantum-resistant" is false.</p>
+      </div>
+
+      <h2>Shor vs Grover: The Two Quantum Threats</h2>
+      <p>
+        Not all quantum threats are equal. The two relevant quantum algorithms have very different implications:
+      </p>
+
+      <table class="key-table">
+        <thead><tr><th>Algorithm</th><th>What It Attacks</th><th>Speedup</th><th>Impact</th></tr></thead>
+        <tbody>
+          <tr><td>Shor's Algorithm</td><td>RSA, ECC, Diffie-Hellman, any discrete log / factoring</td><td>Exponential → Polynomial</td><td class="broken">Complete break — key size irrelevant</td></tr>
+          <tr><td>Grover's Algorithm</td><td>Symmetric ciphers (AES), hash functions (SHA-256)</td><td>Quadratic (2× more bits needed)</td><td class="warn">Manageable — double the key/output size</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Shor's Algorithm: Existential Threat to Asymmetric Crypto</h3>
+      <p>
+        Shor's algorithm runs on a fault-tolerant quantum computer and factors large integers (breaking RSA) and solves discrete logarithms (breaking ECC, DSA, DH) in polynomial time. For RSA-2048, Shor's algorithm requires O(n³) quantum gate operations — roughly 10<sup>13</sup> gates for n=2048. Current estimates suggest 4 million+ physical qubits are required for a fault-tolerant CRQC capable of breaking RSA-2048.
+      </p>
+      <p>
+        The critical point: no key size can fix this. RSA-16384 falls as quickly as RSA-2048 on a sufficiently powerful quantum computer — Shor's algorithm is polynomial in the key size, not exponential. The only solution is to abandon RSA and ECC entirely and move to post-quantum algorithms.
+      </p>
+
+      <h3>Grover's Algorithm: Manageable Threat to Symmetric Crypto</h3>
+      <p>
+        Grover's algorithm provides a quadratic speedup for unstructured search. For a symmetric cipher with k-bit key, Grover reduces brute-force from 2<sup>k</sup> to 2<sup>k/2</sup> operations. For hash preimage search, it reduces from 2<sup>n</sup> to 2<sup>n/2</sup>.
+      </p>
+      <p>
+        The response is straightforward: use 256-bit keys and 256-bit hashes. After Grover's attack, effective security is 128 bits — still considered computationally infeasible for any foreseeable quantum computer. NIST classifies 128-bit quantum security as adequate in NIST SP 800-57.
+      </p>
+      <ul>
+        <li>AES-128 → 64-bit quantum security (marginal, upgrade recommended)</li>
+        <li>AES-256 → 128-bit quantum security (adequate)</li>
+        <li>SHA-256 → ~128-bit preimage quantum security (adequate)</li>
+        <li>SHA-512 → ~256-bit preimage quantum security (excellent)</li>
+      </ul>
+
+      <h2>NIST PQC Standards 2024</h2>
+      <p>
+        After a seven-year competition (2017–2024), NIST published three final post-quantum standards in August 2024:
+      </p>
+
+      <div class="pqc-grid">
+        <div class="pqc-card">
+          <h4>ML-KEM</h4>
+          <span class="fips">FIPS 203 — Key Encapsulation</span>
+          <p>Module Lattice Key Encapsulation Mechanism. Based on the Module-LWE (Learning With Errors) problem over module lattices. Standardised from CRYSTALS-Kyber.</p>
+          <p class="purpose">Purpose: Key exchange, key transport — NOT signatures</p>
+          <p>Key sizes: ML-KEM-512 (AES-128 equivalent), ML-KEM-768 (AES-192), ML-KEM-1024 (AES-256). Public keys: 800–1568 bytes. Ciphertexts: 768–1568 bytes.</p>
+        </div>
+        <div class="pqc-card">
+          <h4>ML-DSA</h4>
+          <span class="fips">FIPS 204 — Digital Signatures</span>
+          <p>Module Lattice Digital Signature Algorithm. Based on the Module-LWE and Module-SIS (Short Integer Solution) problems. Standardised from CRYSTALS-Dilithium.</p>
+          <p class="purpose">Purpose: Digital signatures (signing + verification)</p>
+          <p>Signature sizes: 2420–4595 bytes (vs 64 bytes for Ed25519). Public keys: 1312–2592 bytes. Signing is fast; verification is fast.</p>
+        </div>
+        <div class="pqc-card">
+          <h4>SLH-DSA</h4>
+          <span class="fips">FIPS 205 — Hash-Based Signatures</span>
+          <p>Stateless Hash-Based Digital Signature Algorithm. Based entirely on hash function security (SPHINCS+). No lattice assumptions — security rests only on hash collision resistance.</p>
+          <p class="purpose">Purpose: Digital signatures with minimal cryptographic assumptions</p>
+          <p>Large signatures (7856–49856 bytes). Conservative security: if SHA-256/SHA-3 is broken, we have bigger problems. Good for long-term key material.</p>
+        </div>
+      </div>
+
+      <div class="warn-box">
+        <p><strong>ML-KEM is key encapsulation, not a signature.</strong> ML-KEM (FIPS 203) produces an encapsulated symmetric key — it cannot sign a message or prove authorship. ML-DSA (FIPS 204) and SLH-DSA (FIPS 205) are the signature algorithms. This distinction matters for protocol design: signing a blockchain transaction requires ML-DSA or SLH-DSA, not ML-KEM.</p>
+      </div>
+
+      <h2>Lattice Cryptography: Why It's Quantum-Safe</h2>
+      <p>
+        ML-KEM and ML-DSA are based on the hardness of lattice problems, specifically the Learning With Errors (LWE) problem. A lattice is a periodic grid of points in high-dimensional space. The LWE problem is roughly: given many noisy linear equations modulo a prime, find the secret vector.
+      </p>
+      <p>
+        Neither Shor's algorithm nor any known quantum algorithm provides more than a polynomial speedup on lattice problems. The best known quantum algorithms for LWE offer no meaningful improvement over classical algorithms — lattice problems are believed to be "quantum-hard."
+      </p>
+      <p>
+        Module-LWE improves efficiency by working over polynomial rings rather than plain vectors, reducing key sizes significantly compared to plain LWE while maintaining the same security assumptions.
+      </p>
+
+      <h2>Harvest-Now-Decrypt-Later (HNDL)</h2>
+      <p>
+        HNDL is not a future concern — it is an ongoing threat to data with long-term confidentiality requirements. The attack model:
+      </p>
+      <ol>
+        <li>An adversary (national intelligence service, well-funded criminal organisation) intercepts and archives encrypted traffic today</li>
+        <li>The data is encrypted with RSA or ECC-based key exchange — unbreakable with today's computers</li>
+        <li>In 10–30 years, a CRQC becomes available</li>
+        <li>Shor's algorithm decrypts the archived traffic retroactively</li>
+      </ol>
+      <p>
+        For blockchain specifically, HNDL has a unique property: blockchain data is already public and permanently archived. Every OVNEX transaction is on a public ledger that anyone can archive. If a CRQC becomes available in 2040, the entire OVNEX transaction history from today is available for quantum cryptanalysis.
+      </p>
+      <p>
+        This means privacy features that rely on ECDLP (ring signatures, stealth address unlinking) may not protect historical transactions once a CRQC exists, even if OVNEX has migrated to PQC by then.
+      </p>
+
+      <h2>OVNEX's Honest Status: Research Phase</h2>
+      <p>
+        Here is what OVNEX is actually doing in the post-quantum area, as of the current release:
+      </p>
+      <ul>
+        <li><strong>Evaluating ML-DSA (FIPS 204)</strong> as a candidate replacement for Ed25519 in transaction signing. The main challenge is signature size: ML-DSA-44 signatures are 2420 bytes vs Ed25519's 64 bytes, increasing transaction size ~38×. This has significant implications for blockchain storage and synchronisation.</li>
+        <li><strong>Evaluating hybrid signatures</strong> (Ed25519 + ML-DSA in parallel) as a migration path that maintains backwards compatibility while adding quantum resistance</li>
+        <li><strong>No timeline committed</strong> for mainnet PQC deployment. Deployment requires consensus on the protocol change, compatibility testing, and careful migration design</li>
+        <li><strong>No mainnet PQC today.</strong> Any wallet or tool claiming current OVNEX transactions are quantum-safe is incorrect</li>
+      </ul>
+
+      <div class="research-box">
+        <p><strong>When will OVNEX be quantum-safe?</strong> There is no announced date. The team's position is: honesty about current limitations is better than false assurance. When a PQC migration is ready for mainnet, it will be announced with full technical documentation, source code, and security audit. Until then: Research Phase.</p>
+      </div>
+
+      <h2>What You Can Do Today</h2>
+      <p>
+        While OVNEX's on-chain cryptography cannot be made quantum-safe by individual users today, you can reduce HNDL exposure:
+      </p>
+      <ul>
+        <li><strong>Generate fresh wallet addresses regularly.</strong> Old addresses accumulate a public spend key that a future quantum computer could attack. Addresses never publicly reused reduce the exposed attack surface.</li>
+        <li><strong>Use cold storage for large holdings.</strong> An air-gapped wallet that never broadcasts a public key to the network cannot have its key targeted by HNDL (the public key is not broadcast until you spend — but once you spend from an address, the key is on-chain permanently).</li>
+        <li><strong>Stay informed.</strong> When OVNEX announces a PQC migration, migrate promptly. Early migrants maximise the period their funds are protected by quantum-safe cryptography.</li>
+      </ul>
+
+      <h2>Related Topics</h2>
+      <div class="related-grid">
+        <a href="/rsa" class="related-card"><span>RSA</span><p>Shor's algorithm and integer factorisation threat</p></a>
+        <a href="/ecc" class="related-card"><span>ECC / Ed25519</span><p>Elliptic curve Shor's algorithm threat</p></a>
+        <a href="/ringct" class="related-card"><span>RingCT</span><p>Elliptic components of OVNEX privacy layer</p></a>
+        <a href="/threat-model" class="related-card"><span>Threat Model</span><p>HNDL and quantum threats in operational context</p></a>
+        <a href="/sha" class="related-card"><span>SHA-2 / Keccak</span><p>Hash functions — quantum-adequate with Grover analysis</p></a>
+      </div>
+
+    </div>
+  </main>
+
+  <div id="footer-slot"></div>
+  <script src="/assets/js/nav-inject.js"></script>
+  <script src="/assets/js/i18n.js"></script>
+  <script src="/assets/js/ovnex-fx.js"></script>
+  <script>
+    if (typeof injectNav === 'function') injectNav();
+    if (typeof injectFooter === 'function') injectFooter();
+    if (typeof initI18n === 'function') initI18n();
+  </script>
+</body>
+</html>

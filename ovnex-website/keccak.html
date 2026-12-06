@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Keccak-256 — OVNEX</title>
+  <meta name="description" content="Keccak-256 sponge construction, the critical padding difference between Keccak-256 (0x01) and NIST SHA3-256 (0x06), OVNEX address derivation, and Grover's algorithm quantum analysis." />
+  <link rel="canonical" href="https://ovnex.io/keccak" />
+  <meta property="og:title" content="Keccak-256 — OVNEX" />
+  <meta property="og:description" content="Keccak-256 vs SHA3-256: sponge construction, padding differences, and OVNEX address derivation." />
+  <meta property="og:image" content="https://ovnex.io/ovnex_logo.png" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="stylesheet" href="/assets/css/ovnex-theme.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg-900:#02040e; --cyan:#00f5ff; --purple:#9b30ff; --text-primary:#f0f4ff; --text-secondary:#94a3b8; }
+    body { background:var(--bg-900); color:var(--text-primary); font-family:'Inter',sans-serif; margin:0; }
+    h1,h2,h3 { font-family:'Orbitron',sans-serif; }
+    code,pre { font-family:'JetBrains Mono',monospace; }
+    .learn-breadcrumb { padding:1rem 2rem; font-size:0.85rem; color:var(--text-secondary); }
+    .learn-breadcrumb a { color:var(--cyan); text-decoration:none; }
+    .learn-breadcrumb a:hover { text-decoration:underline; }
+    .page-hero { padding:3rem 2rem 2rem; max-width:900px; margin:0 auto; }
+    .page-hero h1 { font-size:clamp(1.8rem,4vw,3rem); background:linear-gradient(135deg,var(--cyan),var(--purple)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; margin-bottom:0.5rem; }
+    .status-badge { display:inline-block; background:#4ade8022; border:1px solid #4ade80; color:#4ade80; border-radius:20px; padding:0.3rem 1rem; font-size:0.8rem; font-family:'Orbitron',sans-serif; letter-spacing:0.05em; margin-bottom:1.5rem; }
+    .content-section { max-width:900px; margin:0 auto; padding:0 2rem 3rem; }
+    .content-section h2 { color:var(--cyan); font-size:1.4rem; margin-top:2.5rem; border-bottom:1px solid #ffffff15; padding-bottom:0.5rem; }
+    .content-section h3 { color:var(--purple); font-size:1.1rem; margin-top:1.5rem; }
+    .content-section p { color:var(--text-secondary); line-height:1.8; margin-bottom:1rem; }
+    .content-section ul,.content-section ol { color:var(--text-secondary); line-height:1.8; padding-left:1.5rem; }
+    .content-section li { margin-bottom:0.4rem; }
+    .info-box { background:#00f5ff10; border-left:3px solid var(--cyan); border-radius:0 8px 8px 0; padding:1rem 1.5rem; margin:1.5rem 0; }
+    .warn-box { background:#ff3b3b10; border-left:3px solid #ff3b3b; border-radius:0 8px 8px 0; padding:1rem 1.5rem; margin:1.5rem 0; }
+    .warn-box p,.info-box p { margin:0; }
+    code { background:#ffffff10; padding:0.1em 0.4em; border-radius:4px; font-size:0.9em; color:var(--cyan); }
+    pre { background:#0a0d1a; border:1px solid #ffffff15; border-radius:8px; padding:1.5rem; overflow-x:auto; color:var(--text-secondary); line-height:1.6; }
+    .related-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:1rem; margin-top:1rem; }
+    .related-card { background:#ffffff08; border:1px solid #ffffff15; border-radius:10px; padding:1rem 1.2rem; text-decoration:none; transition:border-color 0.2s,background 0.2s; }
+    .related-card:hover { border-color:var(--cyan); background:#00f5ff08; }
+    .related-card span { display:block; color:var(--cyan); font-family:'Orbitron',sans-serif; font-size:0.85rem; margin-bottom:0.3rem; }
+    .related-card p { color:var(--text-secondary); font-size:0.85rem; margin:0; }
+    .key-table { width:100%; border-collapse:collapse; margin:1.5rem 0; }
+    .key-table th { background:#ffffff10; color:var(--cyan); font-family:'Orbitron',sans-serif; font-size:0.8rem; padding:0.75rem 1rem; text-align:left; border-bottom:1px solid #ffffff20; }
+    .key-table td { padding:0.75rem 1rem; border-bottom:1px solid #ffffff08; color:var(--text-secondary); font-size:0.9rem; }
+    .padding-compare { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin:1.5rem 0; }
+    .padding-box { background:#0a0d1a; border:1px solid #ffffff15; border-radius:10px; padding:1.5rem; }
+    .padding-box h4 { font-family:'Orbitron',sans-serif; font-size:0.9rem; margin-bottom:1rem; }
+    .padding-box.eth h4 { color:var(--cyan); }
+    .padding-box.nist h4 { color:var(--purple); }
+    .padding-box code { display:block; font-size:0.85rem; margin-bottom:0.5rem; }
+    .padding-box p { font-size:0.85rem; color:var(--text-secondary); margin:0; }
+    @media(max-width:600px) { .padding-compare { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <div id="nav-slot"></div>
+
+  <main style="padding-top:7rem;">
+    <div class="learn-breadcrumb">
+      <a href="/">Home</a> › <a href="/learn">Learn</a> › <a href="/cryptography">Cryptography</a> › Keccak-256
+    </div>
+
+    <div class="page-hero">
+      <div class="status-badge">✓ Quantum-Adequate (256-bit output)</div>
+      <h1>Keccak-256</h1>
+      <p style="color:var(--text-secondary);font-size:1.1rem;line-height:1.7;">
+        Keccak-256 is the hash function at the heart of OVNEX address derivation and Ethereum addresses. It is <strong>not</strong> the same as NIST SHA3-256 — a critical distinction for anyone verifying cross-chain compatibility or implementing cryptographic tools.
+      </p>
+    </div>
+
+    <div class="content-section">
+
+      <h2>The Keccak Sponge Construction</h2>
+      <p>
+        Unlike SHA-1 and SHA-2 which use Merkle-Damgård construction, Keccak uses a sponge construction. The sponge has two phases: absorbing and squeezing.
+      </p>
+      <p>
+        The core permutation is Keccak-f[1600], operating on a 5×5×64 bit state (1600 bits total). The state is manipulated by five sub-steps in each round (there are 24 rounds for Keccak-256):
+      </p>
+      <ul>
+        <li><strong>θ (theta):</strong> XOR each bit with the parity of two adjacent columns</li>
+        <li><strong>ρ (rho):</strong> Rotate each of the 25 lanes by a fixed offset</li>
+        <li><strong>π (pi):</strong> Permute the positions of the 25 lanes</li>
+        <li><strong>χ (chi):</strong> The non-linear step — XOR each bit with a function of two neighbouring bits in the same row</li>
+        <li><strong>ι (iota):</strong> XOR the first lane with a round constant (breaks symmetry, prevents slide attacks)</li>
+      </ul>
+
+      <h3>Rate and Capacity</h3>
+      <p>
+        For Keccak-256, the 1600-bit state is split into:
+      </p>
+      <ul>
+        <li><strong>Rate (r) = 1088 bits:</strong> The portion that absorbs message blocks and from which output is squeezed</li>
+        <li><strong>Capacity (c) = 512 bits:</strong> The portion that never directly absorbs input or produces output — this is where the security margin lives</li>
+      </ul>
+      <p>
+        Security level is c/2 = 256 bits against collision attacks. This equals AES-256's security level, which is why 256-bit Keccak output is considered "quantum-adequate" — Grover's algorithm halves the effective preimage security to 128 bits, still considered adequate.
+      </p>
+
+      <h3>Absorbing Phase</h3>
+      <p>
+        The message is padded to a multiple of the rate (1088 bits). Each 1088-bit block is XORed into the first 1088 bits of the state, then the full Keccak-f permutation is applied. After all blocks are absorbed, padding is applied.
+      </p>
+
+      <h3>Squeezing Phase</h3>
+      <p>
+        Output bits are read from the first r bits of the state. For 256-bit output, only one squeeze is needed (256 &lt; 1088). The 256-bit output is the hash.
+      </p>
+
+      <h2>Keccak-256 vs SHA3-256: A Critical Difference</h2>
+      <p>
+        Keccak won the NIST SHA-3 competition in 2012. When NIST standardised it as SHA-3 (FIPS 202, 2015), they made one change: the padding scheme. This seemingly minor modification produces completely different outputs for the same input.
+      </p>
+
+      <div class="warn-box">
+        <p><strong>Keccak-256 and SHA3-256 produce different hashes for the same input.</strong> They share the same sponge construction but differ in padding. Never substitute one for the other. Libraries that say "SHA3" may mean either, depending on when they were written.</p>
+      </div>
+
+      <div class="padding-compare">
+        <div class="padding-box eth">
+          <h4>Keccak-256 (Original)</h4>
+          <code>Padding byte: 0x01</code>
+          <code>Delimiter: 0x01 ... 0x80</code>
+          <p>Used by: Ethereum addresses, OVNEX address derivation, early Monero, most CryptoNote coins</p>
+        </div>
+        <div class="padding-box nist">
+          <h4>SHA3-256 (NIST FIPS 202)</h4>
+          <code>Padding byte: 0x06</code>
+          <code>Delimiter: 0x06 ... 0x80</code>
+          <p>Used by: NIST-compliant implementations, newer Go stdlib crypto/sha3, OpenSSL SHA3 mode</p>
+        </div>
+      </div>
+
+      <p>
+        A concrete example with the empty string:
+      </p>
+      <pre>Keccak-256(""):
+  c5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470
+
+SHA3-256(""):  [NIST FIPS 202]
+  a7ffc6f8bf1ed76651c14756a061d662f580ff4de43b49fa82d80a4b80f8434a</pre>
+
+      <p>
+        These are entirely different hashes. Code that uses a library's SHA3-256 will produce the wrong result for Ethereum addresses or OVNEX address verification. Always check which variant a library implements — look for explicit "Keccak" naming or test against the known empty-string vectors above.
+      </p>
+
+      <h2>OVNEX Address Derivation</h2>
+      <p>
+        OVNEX follows the CryptoNote address derivation scheme. The network uses Keccak-256 as its primary hash function (the original 0x01 padding variant), consistent with Monero. Here is the full derivation:
+      </p>
+      <pre>Step 1: Generate seed
+  - 25-word mnemonic (256-bit entropy + 1 checksum word)
+  - Keccak-256(mnemonic bytes) → 32-byte seed
+
+Step 2: Derive private spend key
+  - seed → scalar reduction mod l (Ed25519 group order)
+  - private_spend_key = reduce_sc(seed)
+
+Step 3: Derive private view key
+  - Keccak-256(private_spend_key) → 32 bytes
+  - private_view_key = reduce_sc(keccak256(private_spend_key))
+
+Step 4: Compute public keys
+  - public_spend_key = private_spend_key × G  (Ed25519 base point)
+  - public_view_key  = private_view_key  × G
+
+Step 5: Construct address payload
+  - [network_prefix (1 byte)] + [public_spend_key (32 bytes)] + [public_view_key (32 bytes)]
+  = 65 bytes total
+
+Step 6: Compute checksum
+  - checksum = Keccak-256(payload)[0:4]  (first 4 bytes)
+
+Step 7: Base58 encode
+  - Base58(payload + checksum) → 95-character address</pre>
+
+      <h2>Quantum Resistance Analysis</h2>
+      <p>
+        Hash functions like Keccak-256 are affected by Grover's algorithm, not Shor's. The difference matters:
+      </p>
+      <ul>
+        <li><strong>Shor's algorithm</strong> breaks integer factorisation and discrete logarithms in polynomial time — a catastrophic speedup. It breaks RSA and ECC entirely.</li>
+        <li><strong>Grover's algorithm</strong> provides a quadratic speedup for unstructured search. For a 256-bit preimage search requiring 2<sup>256</sup> operations classically, Grover reduces this to 2<sup>128</sup> operations on a quantum computer.</li>
+      </ul>
+      <p>
+        2<sup>128</sup> operations remains computationally infeasible for any foreseeable quantum computer. NIST's post-quantum analysis (SP 800-57 Part 1 Rev. 5) classifies 128-bit quantum security as adequate. Keccak-256's 256-bit output provides exactly this margin.
+      </p>
+
+      <div class="info-box">
+        <p><strong>Summary:</strong> Keccak-256 addresses do not need to be changed in a post-quantum migration. The hash function component of OVNEX's cryptographic stack is quantum-adequate. The elliptic curve components (spend key, view key, stealth addresses, ring signatures) are not — see the <a href="/post-quantum" style="color:var(--cyan);">Post-Quantum page</a>.</p>
+      </div>
+
+      <h2>Keccak-256 in Context</h2>
+      <table class="key-table">
+        <thead><tr><th>Hash Function</th><th>Output Bits</th><th>Construction</th><th>Quantum Security</th><th>Used In</th></tr></thead>
+        <tbody>
+          <tr><td>MD5</td><td>128</td><td>Merkle-Damgård</td><td>Broken (classical)</td><td>Legacy only</td></tr>
+          <tr><td>SHA-1</td><td>160</td><td>Merkle-Damgård</td><td>Broken (classical)</td><td>Legacy/deprecated</td></tr>
+          <tr><td>SHA-256</td><td>256</td><td>Merkle-Damgård</td><td>~128-bit (Grover)</td><td>Bitcoin, TLS, etc.</td></tr>
+          <tr><td>SHA-512</td><td>512</td><td>Merkle-Damgård</td><td>~256-bit (Grover)</td><td>Ed25519 internally</td></tr>
+          <tr><td>Keccak-256</td><td>256</td><td>Sponge</td><td>~128-bit (Grover)</td><td>Ethereum, OVNEX</td></tr>
+          <tr><td>SHA3-256</td><td>256</td><td>Sponge (0x06)</td><td>~128-bit (Grover)</td><td>NIST-compliant apps</td></tr>
+          <tr><td>BLAKE3</td><td>256+</td><td>Merkle tree</td><td>~128-bit (Grover)</td><td>Modern systems</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Related Topics</h2>
+      <div class="related-grid">
+        <a href="/sha" class="related-card"><span>SHA-2 Family</span><p>Merkle-Damgård construction, compression function, length extension</p></a>
+        <a href="/ecc" class="related-card"><span>ECC / Ed25519</span><p>The elliptic curve keys that Keccak-256 helps derive</p></a>
+        <a href="/base58" class="related-card"><span>Base58</span><p>Final encoding step in OVNEX address generation</p></a>
+        <a href="/post-quantum" class="related-card"><span>Post-Quantum</span><p>Grover vs Shor — why hashes survive but ECC doesn't</p></a>
+        <a href="/ringct" class="related-card"><span>RingCT</span><p>How hashing integrates with OVNEX privacy layer</p></a>
+      </div>
+
+    </div>
+  </main>
+
+  <div id="footer-slot"></div>
+  <script src="/assets/js/nav-inject.js"></script>
+  <script src="/assets/js/i18n.js"></script>
+  <script src="/assets/js/ovnex-fx.js"></script>
+  <script>
+    if (typeof injectNav === 'function') injectNav();
+    if (typeof injectFooter === 'function') injectFooter();
+    if (typeof initI18n === 'function') initI18n();
+  </script>
+</body>
+</html>
