@@ -1,158 +1,33 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OVNEX — Quantum-Ready Roadmap</title>
-  <meta name="description" content="OVNEX Blockchain'in Post-Quantum kriptografi yol haritası ve güvenlik durumu. STATUS: Research Phase — mainnet henüz kuantum korumalı değildir." />
-  <link rel="canonical" href="https://ovnex.io/quantum.html" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.ico" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <style>
-    :root {
-      --neon-cyan: #00f5ff;
-      --neon-purple: #bf00ff;
-      --neon-pink: #ff00aa;
-      --bg-dark: #03060f;
-    }
-    * { box-sizing: border-box; }
-    body {
-      background: var(--bg-dark);
-      color: #e2e8f0;
-      font-family: 'Inter', sans-serif;
-      min-height: 100vh;
-    }
-    .font-orbitron { font-family: 'Orbitron', monospace; }
-    .navbar {
-      background: rgba(3,6,15,0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(0,245,255,0.08);
-    }
-    .neon-text { color: var(--neon-cyan); text-shadow: 0 0 20px rgba(0,245,255,0.5); }
-    .neon-purple { color: var(--neon-purple); }
-    .card {
-      background: rgba(255,255,255,0.03);
-      border: 1px solid rgba(0,245,255,0.12);
-      border-radius: 1rem;
-      padding: 1.5rem;
-    }
-    .card:hover { border-color: rgba(0,245,255,0.3); background: rgba(255,255,255,0.05); }
-    .status-badge {
-      display: inline-block;
-      padding: 0.35rem 1rem;
-      border-radius: 9999px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      font-family: 'Orbitron', monospace;
-      letter-spacing: 0.05em;
-    }
-    .status-research {
-      background: rgba(234,179,8,0.15);
-      border: 1px solid rgba(234,179,8,0.4);
-      color: #fbbf24;
-    }
-    .status-safe {
-      background: rgba(16,185,129,0.1);
-      border: 1px solid rgba(16,185,129,0.3);
-      color: #34d399;
-    }
-    .status-risk {
-      background: rgba(239,68,68,0.1);
-      border: 1px solid rgba(239,68,68,0.3);
-      color: #f87171;
-    }
-    .phase-card {
-      background: rgba(0,245,255,0.03);
-      border: 1px solid rgba(0,245,255,0.1);
-      border-radius: 1rem;
-      padding: 1.5rem;
-      transition: all 0.3s;
-    }
-    .phase-card.active {
-      border-color: rgba(0,245,255,0.4);
-      background: rgba(0,245,255,0.07);
-      box-shadow: 0 0 30px rgba(0,245,255,0.1);
-    }
-    table { width: 100%; border-collapse: collapse; }
-    th, td { padding: 0.75rem 1rem; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 0.875rem; }
-    th { font-weight: 600; color: #94a3b8; font-family: 'Orbitron', monospace; font-size: 0.75rem; }
-    td:first-child { font-family: monospace; }
-    .timeline-item { position: relative; padding-left: 2rem; }
-    .timeline-item::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 0.4rem;
-      width: 0.6rem;
-      height: 0.6rem;
-      border-radius: 50%;
-      background: var(--neon-cyan);
-      box-shadow: 0 0 8px var(--neon-cyan);
-    }
-    .timeline-item::after {
-      content: '';
-      position: absolute;
-      left: 0.28rem;
-      top: 1rem;
-      bottom: -1rem;
-      width: 1px;
-      background: rgba(0,245,255,0.2);
-    }
-    .timeline-item:last-child::after { display: none; }
-    .hero-gradient {
-      background: radial-gradient(ellipse at top, rgba(0,245,255,0.1) 0%, transparent 60%),
-                  radial-gradient(ellipse at bottom right, rgba(191,0,255,0.08) 0%, transparent 60%);
-    }
-    .rule-card {
-      background: rgba(255,255,255,0.02);
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 0.75rem;
-      padding: 1rem 1.25rem;
-      display: flex;
-      gap: 1rem;
-      align-items: flex-start;
-      transition: border-color 0.3s;
-    }
-    .rule-card:hover { border-color: rgba(0,245,255,0.25); }
-    .rule-num {
-      flex-shrink: 0;
-      width: 2rem;
-      height: 2rem;
-      border-radius: 50%;
-      background: rgba(0,245,255,0.1);
-      border: 1px solid rgba(0,245,255,0.3);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Orbitron', monospace;
-      font-weight: 700;
-      font-size: 0.75rem;
-      color: var(--neon-cyan);
-    }
-  </style>
+  <title>Quantum-Ready Roadmap — OVNEX Protocol</title>
+  <meta name="description" content="OVNEX post-quantum cryptography research roadmap. STATUS: Research Phase — mainnet is not yet quantum-proof. ML-KEM, ML-DSA migration planning." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://ovnex.io/quantum" />
+  <meta property="og:title" content="OVNEX Quantum Roadmap — STATUS: Research Phase" />
+  <meta property="og:description" content="OVNEX post-quantum cryptography research roadmap. STATUS: Research Phase — mainnet is not yet quantum-proof. ML-KEM, ML-DSA migration planning." />
+  <meta property="og:url" content="https://ovnex.io/quantum" />
+  <meta property="og:image" content="https://ovnex.io/ovnex_logo.png" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <!-- OVNEX Design System -->
+  <link rel="stylesheet" href="/assets/css/ovnex-theme.css" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#02040e" />
 </head>
 <body>
 
+  <div id="nav-slot"></div>
+
+
+  <main id="main" style="padding-top:4.5rem;">
 <!-- NAVBAR -->
-<nav class="navbar fixed top-0 left-0 right-0 z-50 px-6 py-4">
-  <div class="max-w-7xl mx-auto flex items-center justify-between">
-    <a href="/" class="flex items-center gap-3">
-      <img src="/ovnex_logo.png" alt="OVNEX" class="w-8 h-8 rounded-full" />
-      <span class="font-orbitron font-bold text-lg neon-text">OVNEX</span>
-    </a>
-    <div class="hidden md:flex items-center gap-6">
-      <a href="/explorer.html" class="text-sm text-slate-400 hover:text-cyan-400 transition-colors font-medium">Explorer</a>
-      <a href="/pool.html"     class="text-sm text-slate-400 hover:text-cyan-400 transition-colors font-medium">Pool</a>
-      <a href="/bridge.html"   class="text-sm text-slate-400 hover:text-cyan-400 transition-colors font-medium">Bridge</a>
-      <a href="/quantum.html"  class="text-sm text-cyan-400 font-semibold border-b border-cyan-400/50 pb-0.5">Quantum</a>
-      <a href="/presale.html"  class="text-sm font-bold text-white px-4 py-2 rounded-lg" style="background:linear-gradient(135deg,#ff6a00,#ee0979);">Presale</a>
-      <a href="/wallet.html"   class="text-sm text-cyan-400 font-semibold border border-cyan-400/40 px-4 py-1.5 rounded-lg hover:bg-cyan-400/10 transition-all">Wallet</a>
-    </div>
-  </div>
-</nav>
+
 
 <!-- HERO -->
 <section class="hero-gradient pt-32 pb-20 px-6 text-center">
@@ -501,5 +376,18 @@
       if (el) el.innerHTML = '<div class="text-xs text-slate-500">Güvenlik verisi yüklenemedi.</div>';
     });
 </script>
+  </main>
+
+
+  <div id="footer-slot"></div>
+
+  <script src="/assets/js/nav-inject.js"></script>
+  <script src="/assets/js/i18n.js"></script>
+  <script src="/assets/js/ovnex-fx.js"></script>
+  <script>
+    if (typeof injectNav    === 'function') injectNav();
+    if (typeof injectFooter === 'function') injectFooter();
+    if (typeof initI18n     === 'function') initI18n();
+  </script>
 </body>
 </html>
