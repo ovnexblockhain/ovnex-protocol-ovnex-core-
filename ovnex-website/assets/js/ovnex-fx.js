@@ -1,5 +1,5 @@
-/**
- * OVNEX FX Engine v6.0 — FAZ 22
+﻿/**
+ * OVNEX FX Engine v6.1 — FAZ 22b
  *
  * YENİLİKLER:
  *  - Sinematik intro v3: 3D WebGL parçacık evreni + cipher-to-OVNEX decode + curtain
@@ -51,8 +51,8 @@ var CRYPTO_WORDS = [
    sessionStorage ile oturumda 1 kez oynar.
 ═══════════════════════════════════════════════════════════════ */
 function initCinematicIntro() {
-  if (sessionStorage.getItem('ovnx_v6_intro')) return;
-  sessionStorage.setItem('ovnx_v6_intro', '1');
+  if (sessionStorage.getItem('ovnx_v7_intro')) return;
+  sessionStorage.setItem('ovnx_v7_intro', '1');
 
   /* ── Stiller ── */
   var st = document.createElement('style');
@@ -358,19 +358,19 @@ function initCinematicIntro() {
         if (overlay) {
           overlay.style.pointerEvents = 'none';
           overlay.style.opacity = '0';
-          overlay.style.transition = 'opacity .25s';
+          overlay.style.transition = 'opacity .3s';
           setTimeout(function() {
             if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
             /* Inject replay button into navbar */
             setTimeout(function() {
               var navInner = document.querySelector('.nav-inner');
-              if (navInner) {
+              if (navInner && !navInner.querySelector('.ovnx-replay-btn')) {
                 var rb = document.createElement('button');
                 rb.className = 'ovnx-replay-btn';
                 rb.title = 'Replay intro animation';
                 rb.textContent = '◈ INTRO';
                 rb.addEventListener('click', function() {
-                  sessionStorage.removeItem('ovnx_v6_intro');
+                  sessionStorage.removeItem('ovnx_v7_intro');
                   location.reload();
                 });
                 navInner.appendChild(rb);
