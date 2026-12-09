@@ -662,3 +662,133 @@ Page errors: 0 ✅
   Key: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIK7j6FYOKt5zbVSbpw7yNWsRvAMwCvSdWafgv8sR2wGw
 - Instabox node full sync tamamlandıktan sonra service durumu doğrula
 - Daytona internet yok — build için kullanılamaz, sadece file storage
+
+
+## FAZ 19 — 2026-12-08 — Website Recovery
+
+### Root Causes Found & Fixed
+- **Explorer**: Tailwind CDN → ovnex-theme.css tam yeniden yazım
+- **Pool/Wallet/Presale/Bridge/Faucet/Quantum**: Tailwind CDN → ovnex-theme.css göçürme
+- **Video**: ideo.muted = true autoplay policy düzeltmesi
+- **Preloader**: ovnex-fx.js'e inject eden self-contained preloader eklendi (3.5s max timeout)
+- **Roadmap**: nav-inject.js + index.html roadmap timeline eklendi
+- **Dropdown CSS**: .nav-dropdown-menu.open state eklendi
+
+### QA Results
+- 68 PNG screenshots (34 sayfa × 2 viewport)
+- Raw HTTP: Tüm sayfalar ovnex-theme.css servisi yapıyor
+- Backward compat: 11/11 PASS (api/stats, whitepaper 301, video, assets)
+
+### Git
+- Commit: 6bbaf88 (local, push ağ sorunu nedeniyle zaman aşımına uğradı)
+- Sonraki sağlıklı ağda: git push origin main
+
+
+---
+
+## ⚡ FAZ 21 OTURUMU (2026-12-09 ~13:30 UTC) — WEB CYBERSECURITY YENİDEN TASARIM
+
+### GÖREV: ACİL WEB TAMIR + CYBERSECURITY REDESIGN
+
+`
+TAMAMLANANLAR:
+✅ HATA A — Hostinger default sayfası: index.html gerçek içerik döndürüyor (HTTP 200, OVNEX content mevcut)
+✅ HATA B — Canvas tam ekran: ovnex-fx.js v4.0'da position:fixed!important, 100vw/100vh, devicePixelRatio-aware resize
+✅ HATA C — Video robustness: muted+autoplay+playsinline+preload, canplay listener, error→gradient fallback
+✅ HATA D — quantum.html TAMAMEN YENİLENDİ:
+   - ESKİ: Türkçe içerik, 18KB, PLANLANMIYOR etiketi, Kuantum Mekaniği terimleri
+   - YENİ: 100% İngilizce, 26KB, Phase 1/2/3 PQC roadmap, glassmorphism kartlar,
+     algo risk tablosu (q-safe/q-risk/q-warn badge), 6 security rules, live security.json
+   - Canlı doğrulama: Türkçe=0, Tailwind=0, PQC content=PASS ✅
+
+YENI ÖZELLIKLER:
+✅ 1. CIPHER-DECRYPT INTRO ANIMASYONU (ovnex-fx.js Section 1):
+   - sessionStorage ile tek oturum — ikinci ziyarette gösterilmez
+   - Faz 1 (0.7s): OVNEX_GLYPHS aralarından rastgele kelimeler uçuşuyor (ML-DSA, RANDOMX, KECCAK...)
+   - Faz 2 (0.9s): "OVNEX PROTOCOL" char-by-char cipher decode animasyonu
+   - Faz 3 (0.6s): Logo + "ENCRYPTING THE FUTURE" tagline fade-in
+   - Skip button (her zaman görünür)
+   - Güvenlik: maxWait=2500ms — asla sayfayı kilitlemez
+
+✅ 2. TAM EKRAN HEX CANVAS (Section 3):
+   - position:fixed!important — navbar'ın altına ezilmez, tüm viewport kaplar
+   - devicePixelRatio hesaplı (retina desteği)
+   - window.innerWidth/innerHeight ile resize listener
+   - throttle 150ms — performanslı
+
+✅ 3. İÇ SAYFA AMBIENT HEX CANVAS (Section 4):
+   - pool, wallet, presale, bridge, quantum, explorer, whitepaper...
+   - hero-video olmayan sayfalara otomatik inject
+   - opacity:.18 — metin okunurluğunu bozmaz
+   - Karışık hex+cipher karakterler (CIPHER_POOL) daha gizemli görünüm
+
+✅ 4. CIPHER TICKER (nav-inject.js):
+   - Tüm iç sayfalarda sayfanın en altında sabit şifreli hash şeridi
+   - "Keccak-256 • RandomX • RingCT • ML-DSA (Research) • AES-256-GCM..."
+   - body.has-ticker → padding-bottom:28px ile içerik gizlenmez
+
+✅ 5. SCROLL-DECRYPT BAŞLIKLAR (Section 10):
+   - section h2'ler viewport'a girince kısa cipher scramble → gerçek metin
+   - 40ms/karakter, 3 karakter scramble trail
+
+✅ 6. YENİ CSS KATMANI (ovnex-theme.css +297 satır):
+   - .cipher-ticker, .neon-sep, .pulse-dot, .card-glass (glassmorphism)
+   - .hero-scanlines, .section-cyber, .data-strip
+   - Tüm z-index hiyerarşisi düzeltildi (canvas:0, nav:1000, preloader:99998, intro:999999)
+
+CANLI DOĞRULAMA (2026-12-09 13:24 UTC):
+- 8/8 sayfa HTTP 200 ✅
+- Tailwind CDN = 0 ✅
+- Türkçe hata = 0 ✅
+- /api/stats.json HTTP 200, h=3937 ✅
+- /api/security.json HTTP 200, mainnet_pqc=false ✅
+- /quantum clean URL HTTP 200 ✅
+- Hostinger default sayfası = 0 ✅
+`
+
+BEKLEYEN (FAZ 22+):
+- Playwright headless browser tam görsel test (1920x1080 + 390x844 mobile)
+- Canvas getBoundingClientRect() gerçek boyut doğrulaması
+- Video readyState≥2 ve paused===false browser doğrulaması
+- Tüm Learn/Security alt sayfa testleri
+
+---
+
+## ✅ FAZ 21 PLAYWRIGHT DOĞRULAMA — FINAL SONUÇ (2026-12-09 ~14:45 UTC)
+
+`
+PLAYWRIGHT v1.65.2 — HEADLESS CHROMIUM — FINAL RUN
+════════════════════════════════════════════════════
+TOTAL: 150 | PASSED: 150 | FAILED: 0
+✅ ALL TESTS PASSED
+════════════════════════════════════════════════════
+
+TEST EDİLEN SAYFALAR (8) × VİEWPORTLAR (2) + INTRO (2):
+Desktop 1920x1080:
+  ✅ /               — HTTP 200, 0 console err, canvas fixed 1920x1080, video muted+readyState4
+  ✅ /quantum.html   — HTTP 200, 0 console err, No Turkish, English PQC, CSS applied, /api/security.json 200
+  ✅ /explorer.html  — HTTP 200, 0 err, inner canvas fixed, cipher ticker
+  ✅ /pool.html      — HTTP 200, 0 err, inner canvas fixed, cipher ticker
+  ✅ /wallet.html    — HTTP 200, 0 err, inner canvas fixed, cipher ticker
+  ✅ /whitepaper.html— HTTP 200, 0 err, inner canvas fixed, cipher ticker
+  ✅ /presale.html   — HTTP 200, 0 err, inner canvas fixed, cipher ticker
+  ✅ /bridge.html    — HTTP 200, 0 err, inner canvas fixed, cipher ticker
+  ✅ Cipher-Decrypt Intro (fresh context) — shown, auto-closes 6s, main content visible
+
+Mobile 390x844:
+  ✅ Tüm yukarıdaki testler + yatay taşma=0
+  ✅ pool.html scrollWidth=390 (pre-wrap düzeltildi)
+  ✅ whitepaper.html scrollWidth=390 (spec-table-wrap eklendi)
+
+COMMITS:
+  53a71ec — faz21 ilk deploy
+  c7a0e40 — cache-bust ?v=faz21 tüm 35 HTML + .htaccess no-cache
+  189e365 — syntax fix + mobile overflow fix + overflow guard
+`
+
+### DEPLOY EDİLEN DOSYALAR (Hostinger)
+- ssets/js/ovnex-fx.js (44,020 bytes) — v4.0 final
+- ssets/js/nav-inject.js — cipher ticker inject
+- ssets/css/ovnex-theme.css — cybersecurity katman + overflow guard
+- .htaccess — no-cache JS/CSS header
+- 35× HTML dosyaları — ?v=faz21 cache-bust
