@@ -1,16 +1,16 @@
-ï»¿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>System Status â€” OVNEX</title>
-  <meta name="description" content="OVNEX live system status: node health, block height, hashrate, circulating supply, website uptime, and GitHub status â€” fetched live, never hardcoded." />
+  <title>System Status — OVNEX</title>
+  <meta name="description" content="OVNEX live system status: node health, block height, hashrate, circulating supply, website uptime, and GitHub status — fetched live, never hardcoded." />
   <link rel="canonical" href="https://ovnex.io/status" />
-  <meta property="og:title" content="System Status â€” OVNEX" />
+  <meta property="og:title" content="System Status — OVNEX" />
   <meta property="og:description" content="Live OVNEX network and infrastructure status." />
   <meta property="og:image" content="https://ovnex.io/ovnex_logo.png" />
   <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-  <link rel="stylesheet" href="/assets/css/ovnex-theme.css?v=faz21" />
+  <link rel="stylesheet" href="/assets/css/ovnex-theme.css?v=faz22" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
@@ -54,18 +54,18 @@
 
   <main style="padding-top:7rem;">
     <div class="learn-breadcrumb">
-      <a href="/">Home</a> â€º Status
+      <a href="/">Home</a> › Status
     </div>
 
     <div class="page-hero">
       <h1>System Status</h1>
       <p style="color:var(--text-secondary);font-size:1rem;line-height:1.7;">
-        Live data fetched from <code>/api/stats.json</code> and <code>/api/security.json</code>. Values shown are real network data or "Last reported: unavailable" â€” no hardcoded status is ever shown.
+        Live data fetched from <code>/api/stats.json</code> and <code>/api/security.json</code>. Values shown are real network data or "Last reported: unavailable" — no hardcoded status is ever shown.
       </p>
     </div>
 
     <div class="content-section">
-      <div class="fetch-time" id="fetch-time">Fetching dataâ€¦</div>
+      <div class="fetch-time" id="fetch-time">Fetching data…</div>
 
       <div class="notice-box" id="fetch-notice" style="display:none;">
         One or more data sources are unreachable. Showing last known values where available, or "unavailable" for live metrics.
@@ -75,33 +75,33 @@
       <div class="status-grid">
         <div class="status-card">
           <div class="s-label">Node Status</div>
-          <div class="s-value" id="s-node">â€”</div>
-          <div class="s-status"><span class="dot dot-grey" id="d-node"></span><span class="s-unavail" id="st-node">Fetchingâ€¦</span></div>
+          <div class="s-value" id="s-node">—</div>
+          <div class="s-status"><span class="dot dot-grey" id="d-node"></span><span class="s-unavail" id="st-node">Fetching…</span></div>
         </div>
         <div class="status-card">
           <div class="s-label">Block Height</div>
-          <div class="s-value" id="s-height">â€”</div>
-          <div class="s-status"><span class="dot dot-grey" id="d-height"></span><span class="s-unavail" id="st-height">Fetchingâ€¦</span></div>
+          <div class="s-value" id="s-height">—</div>
+          <div class="s-status"><span class="dot dot-grey" id="d-height"></span><span class="s-unavail" id="st-height">Fetching…</span></div>
         </div>
         <div class="status-card">
           <div class="s-label">Network Hashrate</div>
-          <div class="s-value" id="s-hashrate">â€”</div>
-          <div class="s-status"><span class="dot dot-grey" id="d-hashrate"></span><span class="s-unavail" id="st-hashrate">Fetchingâ€¦</span></div>
+          <div class="s-value" id="s-hashrate">—</div>
+          <div class="s-status"><span class="dot dot-grey" id="d-hashrate"></span><span class="s-unavail" id="st-hashrate">Fetching…</span></div>
         </div>
         <div class="status-card">
           <div class="s-label">Circulating Supply</div>
-          <div class="s-value" id="s-supply">â€”</div>
-          <div class="s-status"><span class="dot dot-grey" id="d-supply"></span><span class="s-unavail" id="st-supply">Fetchingâ€¦</span></div>
+          <div class="s-value" id="s-supply">—</div>
+          <div class="s-status"><span class="dot dot-grey" id="d-supply"></span><span class="s-unavail" id="st-supply">Fetching…</span></div>
         </div>
         <div class="status-card">
           <div class="s-label">P2P Peer Count</div>
-          <div class="s-value" id="s-peers">â€”</div>
-          <div class="s-status"><span class="dot dot-grey" id="d-peers"></span><span class="s-unavail" id="st-peers">Fetchingâ€¦</span></div>
+          <div class="s-value" id="s-peers">—</div>
+          <div class="s-status"><span class="dot dot-grey" id="d-peers"></span><span class="s-unavail" id="st-peers">Fetching…</span></div>
         </div>
         <div class="status-card">
           <div class="s-label">Last Block Age</div>
-          <div class="s-value" id="s-btime">â€”</div>
-          <div class="s-status"><span class="dot dot-grey" id="d-btime"></span><span class="s-unavail" id="st-btime">Fetchingâ€¦</span></div>
+          <div class="s-value" id="s-btime">—</div>
+          <div class="s-status"><span class="dot dot-grey" id="d-btime"></span><span class="s-unavail" id="st-btime">Fetching…</span></div>
         </div>
       </div>
 
@@ -109,23 +109,23 @@
       <div class="status-grid">
         <div class="status-card">
           <div class="s-label">Website</div>
-          <div class="s-value" id="s-website">â€”</div>
-          <div class="s-status"><span class="dot dot-grey" id="d-website"></span><span class="s-unavail" id="st-website">Fetchingâ€¦</span></div>
+          <div class="s-value" id="s-website">—</div>
+          <div class="s-status"><span class="dot dot-grey" id="d-website"></span><span class="s-unavail" id="st-website">Fetching…</span></div>
         </div>
         <div class="status-card">
           <div class="s-label">GitHub Repository</div>
-          <div class="s-value" id="s-github">â€”</div>
-          <div class="s-status"><span class="dot dot-grey" id="d-github"></span><span class="s-unavail" id="st-github">Fetchingâ€¦</span></div>
+          <div class="s-value" id="s-github">—</div>
+          <div class="s-status"><span class="dot dot-grey" id="d-github"></span><span class="s-unavail" id="st-github">Fetching…</span></div>
         </div>
         <div class="status-card">
           <div class="s-label">Mining Pool</div>
           <div class="s-value" id="s-pool">pool.ovnex.io:3333</div>
-          <div class="s-status"><span class="dot dot-grey" id="d-pool"></span><span class="s-unavail" id="st-pool">Fetchingâ€¦</span></div>
+          <div class="s-status"><span class="dot dot-grey" id="d-pool"></span><span class="s-unavail" id="st-pool">Fetching…</span></div>
         </div>
         <div class="status-card">
           <div class="s-label">Difficulty</div>
-          <div class="s-value" id="s-diff">â€”</div>
-          <div class="s-status"><span class="dot dot-grey" id="d-diff"></span><span class="s-unavail" id="st-diff">Fetchingâ€¦</span></div>
+          <div class="s-value" id="s-diff">—</div>
+          <div class="s-status"><span class="dot dot-grey" id="d-diff"></span><span class="s-unavail" id="st-diff">Fetching…</span></div>
         </div>
       </div>
 
@@ -141,9 +141,9 @@
   </main>
 
   <div id="footer-slot"></div>
-  <script src="/assets/js/nav-inject.js?v=faz21" ></script>
-  <script src="/assets/js/i18n.js?v=faz21" ></script>
-  <script src="/assets/js/ovnex-fx.js?v=faz21" ></script>
+  <script src="/assets/js/nav-inject.js?v=faz22" ></script>
+  <script src="/assets/js/i18n.js?v=faz22" ></script>
+  <script src="/assets/js/ovnex-fx.js?v=faz22" ></script>
   <script>
     if (typeof injectNav === 'function') injectNav();
     if (typeof injectFooter === 'function') injectFooter();
@@ -171,12 +171,12 @@
         const r = await fetch('/api/stats.json');
         if (!r.ok) throw new Error('HTTP ' + r.status);
         const d = await r.json();
-        setCard('height', d.block_height !== undefined ? d.block_height.toLocaleString() : 'â€”', d.block_height ? 'dot-green' : 'dot-grey', d.block_height ? 's-ok' : 's-unavail', d.block_height ? 'Live' : 'No data');
-        setCard('hashrate', d.hashrate_hr || 'â€”', d.hashrate_hr ? 'dot-green' : 'dot-grey', d.hashrate_hr ? 's-ok' : 's-unavail', d.hashrate_hr ? 'Live' : 'No data');
-        setCard('supply', d.circulating_supply !== undefined ? d.circulating_supply.toLocaleString() + ' OVNX' : 'â€”', d.circulating_supply ? 'dot-green' : 'dot-grey', d.circulating_supply ? 's-ok' : 's-unavail', d.circulating_supply ? 'Live' : 'No data');
-        setCard('peers', d.peer_count !== undefined ? d.peer_count : 'â€”', d.peer_count ? 'dot-green' : 'dot-grey', d.peer_count ? 's-ok' : 's-unavail', d.peer_count ? 'Live' : 'No data');
-        setCard('btime', d.last_block_age || 'â€”', d.last_block_age ? 'dot-green' : 'dot-grey', d.last_block_age ? 's-ok' : 's-unavail', d.last_block_age ? 'Live' : 'No data');
-        setCard('diff', d.difficulty || 'â€”', d.difficulty ? 'dot-green' : 'dot-grey', d.difficulty ? 's-ok' : 's-unavail', d.difficulty ? 'Live' : 'No data');
+        setCard('height', d.block_height !== undefined ? d.block_height.toLocaleString() : '—', d.block_height ? 'dot-green' : 'dot-grey', d.block_height ? 's-ok' : 's-unavail', d.block_height ? 'Live' : 'No data');
+        setCard('hashrate', d.hashrate_hr || '—', d.hashrate_hr ? 'dot-green' : 'dot-grey', d.hashrate_hr ? 's-ok' : 's-unavail', d.hashrate_hr ? 'Live' : 'No data');
+        setCard('supply', d.circulating_supply !== undefined ? d.circulating_supply.toLocaleString() + ' OVNX' : '—', d.circulating_supply ? 'dot-green' : 'dot-grey', d.circulating_supply ? 's-ok' : 's-unavail', d.circulating_supply ? 'Live' : 'No data');
+        setCard('peers', d.peer_count !== undefined ? d.peer_count : '—', d.peer_count ? 'dot-green' : 'dot-grey', d.peer_count ? 's-ok' : 's-unavail', d.peer_count ? 'Live' : 'No data');
+        setCard('btime', d.last_block_age || '—', d.last_block_age ? 'dot-green' : 'dot-grey', d.last_block_age ? 's-ok' : 's-unavail', d.last_block_age ? 'Live' : 'No data');
+        setCard('diff', d.difficulty || '—', d.difficulty ? 'dot-green' : 'dot-grey', d.difficulty ? 's-ok' : 's-unavail', d.difficulty ? 'Live' : 'No data');
       } catch(e) {
         anyFailed = true;
         ['height','hashrate','supply','peers','btime','diff'].forEach(setUnavailable);
@@ -189,7 +189,7 @@
         const d = await r.json();
         const ns = d.node_status || '';
         const isOk = ns.toLowerCase().includes('ok') || ns.toLowerCase().includes('healthy') || ns.toLowerCase().includes('running');
-        setCard('node', ns || 'â€”', isOk ? 'dot-green' : 'dot-yellow', isOk ? 's-ok' : 's-warn', d.node_status_note || (isOk ? 'Live' : 'Check required'));
+        setCard('node', ns || '—', isOk ? 'dot-green' : 'dot-yellow', isOk ? 's-ok' : 's-warn', d.node_status_note || (isOk ? 'Live' : 'Check required'));
       } catch(e) {
         anyFailed = true;
         setUnavailable('node');
