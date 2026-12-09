@@ -1,16 +1,16 @@
-ï»¿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FAQ â€” OVNEX</title>
+  <title>FAQ — OVNEX</title>
   <meta name="description" content="OVNEX frequently asked questions: mining setup, max supply, SHA-256 verification, quantum safety, spend vs view keys, block time, RingCT, developer fee, node ports, and more." />
   <link rel="canonical" href="https://ovnex.io/faq" />
-  <meta property="og:title" content="FAQ â€” OVNEX" />
+  <meta property="og:title" content="FAQ — OVNEX" />
   <meta property="og:description" content="Answers to the most common OVNEX questions." />
   <meta property="og:image" content="https://ovnex.io/ovnex_logo.png" />
   <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-  <link rel="stylesheet" href="/assets/css/ovnex-theme.css?v=faz21" />
+  <link rel="stylesheet" href="/assets/css/ovnex-theme.css?v=faz22" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <script type="application/ld+json">
@@ -78,7 +78,7 @@
     details[open] { border-color:var(--cyan); }
     summary { padding:1.1rem 1.5rem; cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center; color:var(--text-primary); font-weight:500; font-size:0.95rem; }
     summary::-webkit-details-marker { display:none; }
-    summary::after { content:'ï¼‹'; color:var(--cyan); font-size:1.2rem; transition:transform 0.2s; flex-shrink:0; margin-left:1rem; }
+    summary::after { content:'+'; color:var(--cyan); font-size:1.2rem; transition:transform 0.2s; flex-shrink:0; margin-left:1rem; }
     details[open] summary::after { transform:rotate(45deg); }
     .faq-answer { padding:0 1.5rem 1.25rem; color:var(--text-secondary); line-height:1.8; }
     .faq-answer p { margin-bottom:0.75rem; }
@@ -99,7 +99,7 @@
 
   <main style="padding-top:7rem;">
     <div class="learn-breadcrumb">
-      <a href="/">Home</a> â€º FAQ
+      <a href="/">Home</a> › FAQ
     </div>
 
     <div class="page-hero">
@@ -133,7 +133,7 @@
         <details>
           <summary>What is the maximum supply of OVNEX?</summary>
           <div class="faq-answer">
-            <p>The maximum supply of OVNEX (OVNX) is <strong>100,000,000 coins (100 million)</strong>. There is no premine â€” all coins are distributed through mining. The emission schedule follows a smooth curve similar to Monero's, with block rewards decreasing as the supply approaches the cap.</p>
+            <p>The maximum supply of OVNEX (OVNX) is <strong>100,000,000 coins (100 million)</strong>. There is no premine — all coins are distributed through mining. The emission schedule follows a smooth curve similar to Monero's, with block rewards decreasing as the supply approaches the cap.</p>
             <p>After the main emission is complete, a tail emission (similar to Monero's 0.6 XMR/block) ensures miners continue to have an incentive to secure the network.</p>
           </div>
         </details>
@@ -148,7 +148,7 @@
         <details>
           <summary>What is the developer fee?</summary>
           <div class="faq-answer">
-            <p>OVNEX allocates <strong>5% of each block reward</strong> to a developer address for protocol development funding. This is embedded in the coinbase transaction of each block â€” the mining pool distributes 95% to the winning miner and 5% to the developer address. The developer address is hardcoded in the protocol and is auditable on-chain.</p>
+            <p>OVNEX allocates <strong>5% of each block reward</strong> to a developer address for protocol development funding. This is embedded in the coinbase transaction of each block — the mining pool distributes 95% to the winning miner and 5% to the developer address. The developer address is hardcoded in the protocol and is auditable on-chain.</p>
           </div>
         </details>
 
@@ -161,8 +161,8 @@
           <summary>What is the difference between the spend key and view key?</summary>
           <div class="faq-answer">
             <p>OVNEX uses two key pairs per wallet, following the CryptoNote standard:</p>
-            <p><strong>Private spend key:</strong> Authorises outgoing transactions. Required to construct and sign any OVNEX transaction. Never share this key â€” anyone with it can spend all your funds.</p>
-            <p><strong>Private view key:</strong> Allows scanning the blockchain to identify which outputs belong to your wallet. Sharing the view key grants read-only access â€” the recipient can see your incoming transaction history but cannot spend your funds.</p>
+            <p><strong>Private spend key:</strong> Authorises outgoing transactions. Required to construct and sign any OVNEX transaction. Never share this key — anyone with it can spend all your funds.</p>
+            <p><strong>Private view key:</strong> Allows scanning the blockchain to identify which outputs belong to your wallet. Sharing the view key grants read-only access — the recipient can see your incoming transaction history but cannot spend your funds.</p>
             <p>The view key is derived deterministically from the spend key: <code>view_key = Keccak256(spend_key) mod l</code>. You cannot have one without the other; they always come from the same seed phrase. See the <a href="/ecc">ECC / Keys page</a> for the full derivation.</p>
           </div>
         </details>
@@ -172,8 +172,8 @@
           <div class="faq-answer">
             <div class="warn-inline">No. OVNEX is not quantum-proof. Any claim to the contrary is false.</div>
             <p>OVNEX's current status is <strong>Research Phase</strong> for post-quantum cryptography. Here is what that means concretely:</p>
-            <p>âœ“ <strong>Hash functions</strong> (Keccak-256, SHA-256) are quantum-adequate: Grover's algorithm halves effective security from 256 bits to 128 bits, which remains infeasible.</p>
-            <p>âœ— <strong>Elliptic curve components</strong> (Ed25519 signatures, ring signatures, stealth address Diffie-Hellman, Pedersen commitments) are threatened by Shor's algorithm running on a future cryptographically relevant quantum computer.</p>
+            <p>? <strong>Hash functions</strong> (Keccak-256, SHA-256) are quantum-adequate: Grover's algorithm halves effective security from 256 bits to 128 bits, which remains infeasible.</p>
+            <p>? <strong>Elliptic curve components</strong> (Ed25519 signatures, ring signatures, stealth address Diffie-Hellman, Pedersen commitments) are threatened by Shor's algorithm running on a future cryptographically relevant quantum computer.</p>
             <p>NIST published ML-KEM, ML-DSA, and SLH-DSA in 2024 as post-quantum standards. OVNEX is evaluating these for future integration. No mainnet PQC deployment date has been announced. See the <a href="/post-quantum">Post-Quantum page</a> for full detail.</p>
           </div>
         </details>
@@ -211,10 +211,10 @@ shasum -a 256 ovnex-cli-macos-x64.tar.gz</pre>
         <details>
           <summary>What is RingCT?</summary>
           <div class="faq-answer">
-            <p>RingCT â€” Ring Confidential Transactions â€” is OVNEX's privacy layer. It combines three cryptographic techniques:</p>
-            <p><strong>Ring signatures</strong> â€” your transaction is mixed with 10 decoy inputs (11-member ring), making the actual sender anonymous within the ring.</p>
-            <p><strong>Stealth addresses</strong> â€” each payment generates a one-time destination key, so no two transactions to the same wallet share an observable destination address.</p>
-            <p><strong>Pedersen commitments + Bulletproofs+</strong> â€” transaction amounts are hidden using homomorphic commitments. Bulletproofs+ range proofs verify amounts are non-negative without revealing them.</p>
+            <p>RingCT — Ring Confidential Transactions — is OVNEX's privacy layer. It combines three cryptographic techniques:</p>
+            <p><strong>Ring signatures</strong> — your transaction is mixed with 10 decoy inputs (11-member ring), making the actual sender anonymous within the ring.</p>
+            <p><strong>Stealth addresses</strong> — each payment generates a one-time destination key, so no two transactions to the same wallet share an observable destination address.</p>
+            <p><strong>Pedersen commitments + Bulletproofs+</strong> — transaction amounts are hidden using homomorphic commitments. Bulletproofs+ range proofs verify amounts are non-negative without revealing them.</p>
             <p>An external observer cannot determine who sent a transaction, who received it, or the amount transferred. See the <a href="/ringct">RingCT page</a> for full technical detail.</p>
           </div>
         </details>
@@ -223,9 +223,9 @@ shasum -a 256 ovnex-cli-macos-x64.tar.gz</pre>
           <summary>What ports does the OVNEX node use?</summary>
           <div class="faq-answer">
             <p>The OVNEX daemon uses three ports:</p>
-            <p><strong>28080</strong> â€” P2P networking. This is how nodes find and communicate with each other. Open this port in your firewall if you want to contribute to network connectivity and allow incoming connections.</p>
-            <p><strong>28081</strong> â€” RPC interface. Used by the wallet CLI to communicate with the local daemon, and by tools querying the blockchain (block explorers, mining pools). Should not be exposed publicly unless intentionally running a public RPC node.</p>
-            <p><strong>28082</strong> â€” ZMQ publish socket. Used for real-time event notifications (new blocks, transactions). Used by mining pool software and monitoring tools.</p>
+            <p><strong>28080</strong> — P2P networking. This is how nodes find and communicate with each other. Open this port in your firewall if you want to contribute to network connectivity and allow incoming connections.</p>
+            <p><strong>28081</strong> — RPC interface. Used by the wallet CLI to communicate with the local daemon, and by tools querying the blockchain (block explorers, mining pools). Should not be exposed publicly unless intentionally running a public RPC node.</p>
+            <p><strong>28082</strong> — ZMQ publish socket. Used for real-time event notifications (new blocks, transactions). Used by mining pool software and monitoring tools.</p>
           </div>
         </details>
 
@@ -235,7 +235,7 @@ shasum -a 256 ovnex-cli-macos-x64.tar.gz</pre>
             <p>Running a full node validates the entire OVNEX blockchain independently and contributes to network decentralisation.</p>
             <p>1. Download the OVNEX daemon binary from <a href="https://github.com/ovnexblockhain/ovnex-protocol-ovnex-core-">GitHub releases</a> and verify the SHA-256 checksum.</p>
             <p>2. Run the daemon: <code>ovnexd --data-dir ~/.ovnex</code></p>
-            <p>3. Wait for initial blockchain sync (this downloads the full chain â€” may take hours depending on your connection).</p>
+            <p>3. Wait for initial blockchain sync (this downloads the full chain — may take hours depending on your connection).</p>
             <p>4. Open port <strong>28080</strong> in your firewall to allow inbound P2P connections.</p>
             <p>5. For a public RPC node, also open port <strong>28081</strong>: <code>ovnexd --rpc-bind-ip 0.0.0.0 --confirm-external-bind</code></p>
             <p>Minimum recommended specs: 4-core CPU, 8 GB RAM, 100 GB SSD, stable internet connection.</p>
@@ -255,8 +255,8 @@ shasum -a 256 ovnex-cli-macos-x64.tar.gz</pre>
           <div class="faq-answer">
             <div class="warn-inline">Cryptocurrency transactions are irreversible. There is no undo, no support ticket, and no refund mechanism.</div>
             <p>If you send to a wrong but valid OVNEX address: the recipient controls those funds. If it's an address no one controls (randomly generated), those funds are permanently inaccessible.</p>
-            <p>If you send to an invalid address: the wallet software will reject it before broadcasting â€” an invalid checksum in the Base58Check encoding is detected by the wallet. The transaction will not be created.</p>
-            <p>Always verify at least the last 4â€“5 characters of the destination address after pasting. See <a href="/clipboard-safety">Clipboard Safety</a>.</p>
+            <p>If you send to an invalid address: the wallet software will reject it before broadcasting — an invalid checksum in the Base58Check encoding is detected by the wallet. The transaction will not be created.</p>
+            <p>Always verify at least the last 4–5 characters of the destination address after pasting. See <a href="/clipboard-safety">Clipboard Safety</a>.</p>
           </div>
         </details>
 
@@ -284,9 +284,9 @@ shasum -a 256 ovnex-cli-macos-x64.tar.gz</pre>
   </main>
 
   <div id="footer-slot"></div>
-  <script src="/assets/js/nav-inject.js?v=faz21" ></script>
-  <script src="/assets/js/i18n.js?v=faz21" ></script>
-  <script src="/assets/js/ovnex-fx.js?v=faz21" ></script>
+  <script src="/assets/js/nav-inject.js?v=faz22" ></script>
+  <script src="/assets/js/i18n.js?v=faz22" ></script>
+  <script src="/assets/js/ovnex-fx.js?v=faz22" ></script>
   <script>
     if (typeof injectNav === 'function') injectNav();
     if (typeof injectFooter === 'function') injectFooter();
