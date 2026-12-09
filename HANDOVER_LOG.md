@@ -792,3 +792,53 @@ COMMITS:
 - ssets/css/ovnex-theme.css — cybersecurity katman + overflow guard
 - .htaccess — no-cache JS/CSS header
 - 35× HTML dosyaları — ?v=faz21 cache-bust
+
+---
+
+## ⚡ GÜNCEL TL;DR — FAZ 22 (2026-12-09 ~18:30 UTC)
+
+```
+FAZ 22: Sinematik Intro v3 + Ambient Parçacık + Bug Fix Deploy
+
+TAMAMLANANLAR:
+✅ 1. .htaccess GÜNCELLENDİ:
+      DirectoryIndex index.html index.htm eklendi
+      Hostinger default sayfası çakışması kalıcı olarak önlendi
+
+✅ 2. SİNEMATİK AÇILIŞ ANİMASYONU v3:
+      ovnex-fx.js v6.0 — FAZ 22
+      - 3D WebGL/Canvas parçacık evreni (420 nokta, z-eksen perspektif)
+      - Particle constellation bağlantı çizgileri
+      - Cipher kelimeler: ML-DSA, RANDOMX, 0xA9F3, PQC vb. flash efekti
+      - Convergence: parçacıklar merkezde toplanarak OVNEX başlığını oluşturur
+      - Logo + "ENCRYPTING THE FUTURE" karakter karakter belirir
+      - Perde açılışı (curtain split) ile sahneye bağlanır
+      - SKIP butonu belirgin, sessionStorage ile oturumda 1 kez
+      - Navbar'a "◈ INTRO" replay butonu otomatik enjekte
+      - ~2.8s toplam süre, mobil performans dostu
+
+✅ 3. AMBIENT PARÇACIK ALTYAPI:
+      initAmbientParticles() — .ambient-particle-bg class'ına sahip
+      elementlere otomatik Canvas parçacık ağı ekler
+      quantum, explorer, pool, wallet, bridge, presale hero'larında aktif
+
+✅ 4. 34 HTML DOSYASI faz21 → faz22 CACHE-BUST güncellendi
+
+✅ 5. HOSTINGER DEPLOY:
+      37 dosya SFTP ile yüklendi (0 hata)
+      Canli doğrulama: 7/7 URL HTTP 200 ✅
+      ovnex-fx.js v6.0: 33021 bytes, tüm bileşenler doğrulandı
+
+CANLÍ DURUM:
+- https://ovnex.io/ → HTTP 200, OVNEX içeriği, faz22 ✅
+- https://ovnex.io/quantum → HTTP 200, faz22, ambient-particle-bg ✅
+- ovnex-fx.js v6.0 → v6_intro + convergeFactor + initAmbientParticles ✅
+- DirectoryIndex → .htaccess'te mevcut ✅
+
+SONRAKI ADIMLAR:
+- GitHub commit/push
+- Video altyapısı (assets/video/ dizini, gerçek cyber video upload)
+- Hostinger cron panel: stats_pusher.php aktive et
+- Yeni açık portlu VPS SSH bilgisi (mainnet ikinci node)
+```
+
