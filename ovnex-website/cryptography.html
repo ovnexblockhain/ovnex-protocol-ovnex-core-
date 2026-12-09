@@ -1,16 +1,16 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cryptography Hub — OVNEX Security Knowledge Base</title>
+  <title>Cryptography Hub � OVNEX Security Knowledge Base</title>
   <meta name="description" content="Learn cryptography: AES, hashing, elliptic curves, digital signatures, post-quantum algorithms, and how they protect the OVNEX blockchain." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://ovnex.io/cryptography" />
   <meta property="og:title" content="OVNEX Cryptography Hub" />
   <meta property="og:image" content="https://ovnex.io/ovnex_logo.png" />
   <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-  <link rel="stylesheet" href="/assets/css/ovnex-theme.css?v=faz21" />
+  <link rel="stylesheet" href="/assets/css/ovnex-theme.css?v=faz22" />
   <style>
     .algo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.25rem; margin: 2rem 0; }
     .algo-card { background: var(--bg-700); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; text-decoration: none; display: block; transition: border-color .2s, transform .15s; }
@@ -45,16 +45,16 @@
         <h2 style="font-size:1rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted);margin:2rem 0 1rem;">Symmetric Encryption</h2>
         <div class="algo-grid">
           <a href="/aes" class="algo-card">
-            <span class="algo-icon">🔐</span>
+            <span class="algo-icon">??</span>
             <h3>AES-256</h3>
             <p>The Advanced Encryption Standard. How 128-bit blocks get encrypted in 14 rounds. Nonce importance in GCM mode.</p>
-            <div class="tags"><span class="tag qt-safe">Quantum: moderate risk (Grover → 128-bit eff.)</span><span class="tag">FIPS 197</span></div>
+            <div class="tags"><span class="tag qt-safe">Quantum: moderate risk (Grover � 128-bit eff.)</span><span class="tag">FIPS 197</span></div>
           </a>
           <a href="/des" class="algo-card">
-            <span class="algo-icon">🏛️</span>
+            <span class="algo-icon">???</span>
             <h3>DES &amp; 3DES</h3>
-            <p>56-bit key — why DES is broken. 3DES as a band-aid. Lessons for understanding modern symmetric security.</p>
-            <div class="tags"><span class="tag qt-risk">Legacy — Not for new systems</span></div>
+            <p>56-bit key � why DES is broken. 3DES as a band-aid. Lessons for understanding modern symmetric security.</p>
+            <div class="tags"><span class="tag qt-risk">Legacy � Not for new systems</span></div>
           </a>
         </div>
 
@@ -62,15 +62,15 @@
         <h2 style="font-size:1rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted);margin:2rem 0 1rem;">Hash Functions</h2>
         <div class="algo-grid">
           <a href="/keccak" class="algo-card">
-            <span class="algo-icon">#️⃣</span>
+            <span class="algo-icon">#??</span>
             <h3>Keccak-256</h3>
             <p>Sponge construction. Why Keccak-256 and SHA3-256 are not the same. How OVNEX uses it in address derivation.</p>
             <div class="tags"><span class="tag qt-safe">Quantum: low risk</span><span class="tag">FIPS 202</span></div>
           </a>
           <a href="/sha" class="algo-card">
-            <span class="algo-icon">🔗</span>
+            <span class="algo-icon">??</span>
             <h3>SHA-2 Family</h3>
-            <p>SHA-256 and SHA-512 internals. Merkle-Damgård construction. Grover's impact on hash security margins.</p>
+            <p>SHA-256 and SHA-512 internals. Merkle-Damg�rd construction. Grover's impact on hash security margins.</p>
             <div class="tags"><span class="tag qt-safe">Quantum: low risk</span></div>
           </a>
         </div>
@@ -79,13 +79,13 @@
         <h2 style="font-size:1rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted);margin:2rem 0 1rem;">Asymmetric Cryptography &amp; Signatures</h2>
         <div class="algo-grid">
           <a href="/ecc" class="algo-card">
-            <span class="algo-icon">📈</span>
+            <span class="algo-icon">??</span>
             <h3>Elliptic Curve Cryptography</h3>
             <p>ECDLP. Curve25519 / Ed25519. How OVNEX spend and view keys work. Honest quantum risk assessment.</p>
             <div class="tags"><span class="tag qt-risk">Quantum: HIGH risk (Shor)</span></div>
           </a>
           <a href="/rsa" class="algo-card">
-            <span class="algo-icon">🔑</span>
+            <span class="algo-icon">??</span>
             <h3>RSA</h3>
             <p>Prime factorisation problem. Why RSA-2048 is threatened by Shor. Harvest-now-decrypt-later attacks.</p>
             <div class="tags"><span class="tag qt-risk">Quantum: HIGH risk (Shor)</span></div>
@@ -96,25 +96,25 @@
         <h2 style="font-size:1rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted);margin:2rem 0 1rem;">Blockchain-Specific Primitives</h2>
         <div class="algo-grid">
           <a href="/ringct" class="algo-card">
-            <span class="algo-icon">💍</span>
+            <span class="algo-icon">??</span>
             <h3>RingCT Privacy</h3>
             <p>Ring signatures, key images, Pedersen commitments, and Bulletproofs+. How OVNEX transactions stay private.</p>
             <div class="tags"><span class="tag qt-risk">Quantum: risk on elliptic components</span></div>
           </a>
           <a href="/randomx" class="algo-card">
-            <span class="algo-icon">⛏️</span>
+            <span class="algo-icon">??</span>
             <h3>RandomX PoW</h3>
             <p>CPU-friendly proof-of-work. ASIC resistance mechanism. OVNEX mining and pool configuration.</p>
             <div class="tags"><span class="tag qt-safe">Quantum: low risk</span></div>
           </a>
           <a href="/base58" class="algo-card">
-            <span class="algo-icon">📝</span>
+            <span class="algo-icon">??</span>
             <h3>Base58 Encoding</h3>
             <p>Why Base58 (not Base64). Checksum in wallet addresses. How an OVNEX address is built from keys.</p>
-            <div class="tags"><span class="tag">Encoding — not encryption</span></div>
+            <div class="tags"><span class="tag">Encoding � not encryption</span></div>
           </a>
           <a href="/scrypt" class="algo-card">
-            <span class="algo-icon">🔧</span>
+            <span class="algo-icon">??</span>
             <h3>Key Derivation (KDF)</h3>
             <p>Scrypt, Argon2. Why KDFs are essential for password-based wallet encryption. Memory-hard resistance to brute-force.</p>
             <div class="tags"><span class="tag qt-safe">Quantum: low risk</span></div>
@@ -125,7 +125,7 @@
         <h2 style="font-size:1rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted);margin:2rem 0 1rem;">Post-Quantum Cryptography</h2>
         <div class="algo-grid">
           <a href="/post-quantum" class="algo-card" style="border-color:rgba(155,48,255,0.3);">
-            <span class="algo-icon">⚛️</span>
+            <span class="algo-icon">??</span>
             <h3>Post-Quantum Overview</h3>
             <p>What PQC means. Shor vs Grover. NIST FIPS 203/204/205. Honest status for OVNEX.</p>
             <div class="tags"><span class="tag" style="color:var(--purple-dim);border-color:rgba(155,48,255,0.3);">NIST 2024 Standards</span><span class="tag badge-research" style="font-size:.7rem;">Research Phase</span></div>
@@ -133,11 +133,11 @@
         </div>
 
         <div style="margin-top:2.5rem;text-align:center;">
-          <a href="/faq" class="btn btn-outline">FAQ →</a>
+          <a href="/faq" class="btn btn-outline">FAQ �</a>
           &nbsp;
-          <a href="/glossary" class="btn btn-outline">Glossary →</a>
+          <a href="/glossary" class="btn btn-outline">Glossary �</a>
           &nbsp;
-          <a href="/security" class="btn btn-outline">Security Hub →</a>
+          <a href="/security" class="btn btn-outline">Security Hub �</a>
         </div>
 
       </div>
@@ -145,9 +145,9 @@
   </main>
 
   <div id="footer-slot"></div>
-  <script src="/assets/js/nav-inject.js?v=faz21" ></script>
-  <script src="/assets/js/i18n.js?v=faz21" ></script>
-  <script src="/assets/js/ovnex-fx.js?v=faz21" ></script>
+  <script src="/assets/js/nav-inject.js?v=faz22" ></script>
+  <script src="/assets/js/i18n.js?v=faz22" ></script>
+  <script src="/assets/js/ovnex-fx.js?v=faz22" ></script>
   <script>
     if (typeof injectNav === 'function') injectNav();
     if (typeof injectFooter === 'function') injectFooter();
