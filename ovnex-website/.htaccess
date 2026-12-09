@@ -35,18 +35,28 @@ AddDefaultCharset UTF-8
   AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json text/xml application/xml
 </IfModule>
 
-# ── Cache control ───────────────────────────────────────────────
+# ── Cache control — FAZ 21: JS/CSS short TTL for active dev ────
 <IfModule mod_expires.c>
   ExpiresActive On
-  ExpiresByType text/html "access plus 1 hour"
-  ExpiresByType application/json "access plus 5 minutes"
-  ExpiresByType text/css "access plus 30 days"
-  ExpiresByType application/javascript "access plus 30 days"
-  ExpiresByType image/png "access plus 30 days"
-  ExpiresByType image/jpeg "access plus 30 days"
-  ExpiresByType image/ico "access plus 30 days"
-  ExpiresByType video/mp4 "access plus 7 days"
-  ExpiresByType font/woff2 "access plus 365 days"
+  ExpiresByType text/html              "access plus 1 hour"
+  ExpiresByType application/json       "access plus 5 minutes"
+  # JS/CSS: 1 hour during active dev (versioned with ?v= in HTML)
+  ExpiresByType text/css               "access plus 1 hour"
+  ExpiresByType application/javascript "access plus 1 hour"
+  ExpiresByType image/png              "access plus 30 days"
+  ExpiresByType image/jpeg             "access plus 30 days"
+  ExpiresByType image/ico              "access plus 30 days"
+  ExpiresByType video/mp4              "access plus 7 days"
+  ExpiresByType font/woff2             "access plus 365 days"
+</IfModule>
+
+# ── Force no-cache for JS/CSS assets (FAZ 21 cache-bust) ───────
+<IfModule mod_headers.c>
+  <FilesMatch "\.(js|css)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+    Header unset ETag
+    FileETag None
+  </FilesMatch>
 </IfModule>
 
 # ════════════════════════════════════════════════════════════════
