@@ -1,385 +1,464 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mining Pool — OVNEX Protocol</title>
-  <meta name="description" content="Mine OVNX with any CPU. RandomX algorithm, ASIC-resistant. Connect XMRig to pool.ovnex.io:3333. 60-second blocks, 0% fee." />
+  <meta name="description" content="Mine OVNX with any CPU. RandomX algorithm, ASIC-resistant. Connect XMRig to 172.174.131.15:3333. 60-second blocks, 1% fee." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://ovnex.io/pool" />
   <meta property="og:title" content="OVNEX Mining Pool — CPU Mine OVNX" />
-  <meta property="og:description" content="Mine OVNX with any CPU. RandomX algorithm, ASIC-resistant. Connect XMRig to pool.ovnex.io:3333. 60-second blocks, 0% fee." />
+  <meta property="og:description" content="Mine OVNX with any CPU. RandomX algorithm, ASIC-resistant. 60-second blocks, 1% fee." />
   <meta property="og:url" content="https://ovnex.io/pool" />
   <meta property="og:image" content="https://ovnex.io/ovnex_logo.png" />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
-  <!-- OVNEX Design System -->
-  <link rel="stylesheet" href="/assets/css/ovnex-theme.css" />
   <link rel="icon" type="image/x-icon" href="/favicon.ico" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/manifest.json" />
   <meta name="theme-color" content="#02040e" />
+  <link rel="stylesheet" href="/assets/css/ovnex-theme.css?v=faz21" />
+  <style>
+    .pool-step {
+      display: grid;
+      grid-template-columns: 2.5rem 1fr;
+      gap: 1.25rem;
+      margin-bottom: 1.5rem;
+      align-items: start;
+    }
+    .pool-step-num {
+      width: 2.5rem; height: 2.5rem; border-radius: 50%;
+      border: 2px solid var(--cyan);
+      background: rgba(0,245,255,0.07);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display); font-weight: 900;
+      font-size: .9rem; color: var(--cyan);
+      flex-shrink: 0;
+    }
+    .pool-step-num.green { border-color: var(--green); background: rgba(0,255,136,0.07); color: var(--green); }
+    .pool-step-num.purple { border-color: var(--purple); background: rgba(155,48,255,0.07); color: var(--purple); }
+    .pool-code {
+      background: rgba(0,0,0,0.5);
+      border: 1px solid rgba(0,255,136,0.2);
+      border-radius: var(--radius);
+      padding: 1rem 1.25rem;
+      font-family: var(--font-mono);
+      font-size: .82rem;
+      color: var(--green);
+      overflow-x: auto; max-width: 100%; word-break: break-all;
+      white-space: pre-wrap;
+      margin: .75rem 0;
+    }
+    .pool-table { width: 100%; border-collapse: collapse; }
+    .pool-table th {
+      text-align: left; padding: .75rem 1.25rem;
+      background: rgba(0,245,255,0.04);
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-display); font-size: .72rem;
+      letter-spacing: .1em; color: var(--text-secondary);
+    }
+    .pool-table td {
+      padding: .85rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      font-size: .88rem; color: var(--text-secondary);
+    }
+    .pool-table tr:last-child td { border-bottom: none; }
+    .pool-table tr:hover td { background: rgba(255,255,255,0.02); }
+    .pool-table td:first-child { color: var(--text-primary); font-weight: 600; }
+    .pool-table .mono { font-family: var(--font-mono); color: var(--green); }
+    .pool-status-pill {
+      display: inline-flex; align-items: center; gap: .4rem;
+      font-size: .72rem; padding: .3rem .8rem; border-radius: 999px;
+      font-family: var(--font-display); font-weight: 700;
+    }
+    .pool-status-pill.live { background: rgba(0,255,136,0.1); border: 1px solid rgba(0,255,136,0.3); color: var(--green); }
+    .pool-status-pill.pending { background: rgba(100,116,139,0.1); border: 1px solid rgba(100,116,139,0.3); color: var(--text-muted); }
+    .miner-result-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 1rem; margin-top: 1.25rem;
+    }
+    .miner-stat {
+      background: rgba(0,0,0,0.3);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem; text-align: center;
+    }
+    .miner-stat .label { font-size: .7rem; color: var(--text-muted); letter-spacing: .08em; margin-bottom: .4rem; }
+    .miner-stat .value { font-family: var(--font-display); font-size: 1.3rem; font-weight: 900; color: var(--cyan); }
+    .miner-stat .value.green { color: var(--green); }
+    .miner-stat .value.purple { color: var(--purple); }
+    details summary { cursor: pointer; list-style: none; }
+    details summary::-webkit-details-marker { display: none; }
+    .faq-item { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+    .faq-item summary {
+      padding: 1rem 1.25rem; font-weight: 600; color: var(--text-primary);
+      display: flex; justify-content: space-between; align-items: center;
+      transition: background .2s;
+    }
+    .faq-item summary:hover { background: rgba(255,255,255,0.03); }
+    .faq-item[open] summary { color: var(--cyan); }
+    .faq-item .faq-body { padding: 1rem 1.25rem; color: var(--text-secondary); font-size: .9rem; border-top: 1px solid var(--border);   overflow-x: hidden;`n}
+  </style>
 </head>
 <body>
-
   <div id="nav-slot"></div>
 
+  <main id="main">
 
-  <main id="main" style="padding-top:4.5rem;">
-<!-- NAVBAR -->
-  
+    <!-- ── HERO ─────────────────────────────────────────────── -->
+    <section class="page-header" aria-labelledby="pool-heading">
+      <div class="container">
+        <div style="display:inline-flex;align-items:center;gap:.5rem;background:rgba(0,255,136,0.08);border:1px solid rgba(0,255,136,0.3);border-radius:999px;padding:.35rem 1rem;font-size:.8rem;color:var(--green);font-family:var(--font-mono);margin-bottom:1.5rem;">
+          <span style="width:.6rem;height:.6rem;border-radius:50%;background:var(--green);display:inline-block;"></span>
+          Mainnet Active — Seed Node Online (172.174.131.15:28080)
+        </div>
+        <h1 id="pool-heading">Mining <span class="text-gradient">Pool</span></h1>
+        <p class="lead">Mine OVNX with any CPU. No GPU required. RandomX algorithm — ASIC resistant by design.</p>
+      </div>
+    </section>
 
-  <!-- HERO -->
-  <section class="relative min-h-[40vh] flex items-center justify-center pt-24 pb-12">
-    <div class="relative z-10 text-center max-w-4xl mx-auto px-6 fade-in-up">
-      <div class="inline-flex items-center gap-2 border border-green-400/30 bg-green-400/5 px-4 py-2 rounded-full text-green-400 text-sm font-mono-code mb-6">
-        <span class="w-2 h-2 bg-green-400 rounded-full pulse-dot"></span>
-        🟢 Mainnet Active — Seed Node Online (172.174.131.15:28080)
-      </div>
-      <h1 class="font-orbitron font-black text-5xl md:text-6xl text-white mb-4">
-        Mining <span class="text-cyan-400 glow-cyan">Pool</span>
-      </h1>
-      <p class="text-xl text-slate-400 max-w-2xl mx-auto">
-        Mine OVNX with any CPU. No GPU required. RandomX algorithm — ASIC resistant by design.
-      </p>
-    </div>
-  </section>
+    <div class="divider"></div>
 
-  <div class="sep"></div>
+    <!-- ── POOL STATS ──────────────────────────────────────── -->
+    <section class="section-sm" aria-label="Pool statistics">
+      <div class="container">
 
-  <!-- POOL STATS (live from stats.json) -->
-  <section class="relative z-10 py-12 px-6">
-    <div class="max-w-6xl mx-auto mb-6">
-      <div class="border-glow-cyan rounded-xl p-4 text-center bg-[#080d1a]">
-        <div class="text-sm text-slate-400">Official Seed Node</div>
-        <div class="text-cyan-400 font-mono-code font-semibold text-lg">172.174.131.15:28080</div>
+        <div class="card" style="text-align:center;margin-bottom:1.5rem;padding:1rem 1.5rem;">
+          <span class="section-label" style="margin:0;">Official Seed Node</span>
+          <div style="font-family:var(--font-mono);color:var(--cyan);font-size:1.05rem;margin-top:.35rem;">172.174.131.15:28080</div>
+        </div>
+
+        <div class="stats-bar" role="list">
+          <div class="stat-item" role="listitem">
+            <span class="stat-num ltr-force" id="pool-hashrate">—</span>
+            <span class="stat-label">Network Hashrate</span>
+          </div>
+          <div class="stat-item" role="listitem">
+            <span class="stat-num ltr-force" id="pool-height">—</span>
+            <span class="stat-label">Chain Height</span>
+          </div>
+          <div class="stat-item" role="listitem">
+            <span class="stat-num ltr-force" id="pool-lastblock">—</span>
+            <span class="stat-label">Last Block Found</span>
+          </div>
+          <div class="stat-item" role="listitem">
+            <span class="stat-num">1%</span>
+            <span class="stat-label">Pool Fee</span>
+          </div>
+          <div class="stat-item" role="listitem">
+            <span class="stat-num">60s</span>
+            <span class="stat-label">Block Time</span>
+          </div>
+          <div class="stat-item" role="listitem">
+            <span class="stat-num">RandomX</span>
+            <span class="stat-label">Algorithm</span>
+          </div>
+        </div>
+
+        <p class="text-center" id="pool-status-line" style="font-size:.78rem;color:var(--text-muted);margin-top:.75rem;" aria-live="polite">Connecting to chain...</p>
       </div>
-    </div>
-    <div class="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6">
-      <div class="border-glow-cyan rounded-xl p-6 text-center bg-[#080d1a]">
-        <div id="pool-hashrate" class="text-3xl font-orbitron font-black text-cyan-400 glow-cyan">—</div>
-        <div class="text-sm text-slate-400 mt-1">Network Hashrate</div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ── QUICK START ─────────────────────────────────────── -->
+    <section class="section" id="quickstart" aria-labelledby="qs-heading">
+      <div class="container" style="max-width:860px;">
+
+        <p class="section-label text-center">QUICK START</p>
+        <h2 id="qs-heading" class="text-center" style="margin-bottom:.5rem;">3 Steps to Start Mining</h2>
+        <p class="text-center" style="color:var(--text-secondary);margin-bottom:2.5rem;">
+          Mainnet is LIVE — Connect your XMRig or OVNEX Miner now!<br>
+          Pool address: <span style="font-family:var(--font-mono);color:var(--green);">172.174.131.15:3333</span>
+        </p>
+
+        <!-- Step 1 -->
+        <div class="card pool-step" style="margin-bottom:1.25rem;">
+          <div class="pool-step-num">1</div>
+          <div>
+            <h3 style="margin-bottom:.5rem;">Download OVNEX Node &amp; Wallet</h3>
+            <p style="color:var(--text-secondary);font-size:.9rem;margin-bottom:.75rem;">
+              Download the official binaries from the <a href="/#download">Downloads</a> section. Run <code>ovnexd</code> and wait for full sync.
+            </p>
+            <div class="pool-code"># Linux / macOS
+./ovnexd --data-dir ~/.ovnex --detach
+
+# Windows (PowerShell)
+.\ovnexd.exe --data-dir %APPDATA%\ovnex --detach</div>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="card pool-step" style="margin-bottom:1.25rem;">
+          <div class="pool-step-num green">2</div>
+          <div>
+            <h3 style="margin-bottom:.5rem;">Generate Your OVNX Wallet Address</h3>
+            <p style="color:var(--text-secondary);font-size:.9rem;margin-bottom:.75rem;">
+              Easiest way: use the one-click wallet creator in the <a href="/downloads/ovnex-miner-kit-v2.zip">OVNEX Miner Kit v2.0</a>
+              (<code>create_wallet.bat</code> on Windows, <code>create_wallet.sh</code> on Linux).
+              Your address starts with <code>Wt</code> — this is where your mining rewards go.
+            </p>
+            <div class="pool-code"># Linux — after downloading the OVNEX package:
+./ovnex-wallet-cli --generate-new-wallet my_wallet --password "yourpassword"
+# After creation, view your address:
+./ovnex-wallet-cli --wallet-file my_wallet --password "yourpassword"
+[wallet Wt...]: address</div>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="card pool-step">
+          <div class="pool-step-num purple">3</div>
+          <div>
+            <h3 style="margin-bottom:.5rem;">Configure XMRig for OVNEX Pool</h3>
+            <p style="color:var(--text-secondary);font-size:.9rem;margin-bottom:.75rem;">
+              Download <a href="https://xmrig.com/download" target="_blank" rel="noopener">XMRig</a> or grab our
+              <a href="/downloads/ovnex-miner-kit-v2.zip">OVNEX Miner Kit v2.0</a>
+              (ready-made config, donate-level 0).
+              Replace <code style="color:var(--yellow);">YOUR_OVNX_ADDRESS</code> with your wallet address.
+            </p>
+            <div class="pool-code">{
+  "pools": [
+    {
+      "url":  "172.174.131.15:3333",
+      "user": "YOUR_OVNX_ADDRESS",
+      "pass": "x",
+      "algo": "rx/0",
+      "coin": "ovnex"
+    }
+  ],
+  "cpu": { "enabled": true, "max-threads-hint": 75 }
+}</div>
+          </div>
+        </div>
+
       </div>
-      <div class="border-glow-green rounded-xl p-6 text-center bg-[#080d1a]">
-        <div id="pool-height" class="text-3xl font-orbitron font-black text-green-400 glow-green">—</div>
-        <div class="text-sm text-slate-400 mt-1">Chain Height</div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ── AVAILABLE POOLS ─────────────────────────────────── -->
+    <section class="section-sm" aria-labelledby="pools-heading">
+      <div class="container" style="max-width:860px;">
+
+        <p class="section-label text-center">POOLS</p>
+        <h2 id="pools-heading" class="text-center" style="margin-bottom:.5rem;">Available Pools</h2>
+        <p class="text-center" style="color:var(--text-secondary);margin-bottom:2rem;">Official and community pools. All pools are permissionless.</p>
+
+        <div class="card" style="padding:0;overflow:hidden;">
+          <table class="pool-table" role="table">
+            <thead>
+              <tr>
+                <th>Pool</th>
+                <th>URL</th>
+                <th>Fee</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>OVNEX Official Pool</td>
+                <td class="mono">172.174.131.15:3333</td>
+                <td>1%</td>
+                <td><span class="pool-status-pill live">● LIVE</span></td>
+              </tr>
+              <tr>
+                <td>Community Pools</td>
+                <td class="mono" style="color:var(--text-muted);">—</td>
+                <td style="color:var(--text-muted);">Varies</td>
+                <td><span class="pool-status-pill pending">Submit yours →</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p style="font-size:.78rem;color:var(--text-muted);text-align:center;margin-top:1rem;">
+          To list your pool: <a href="mailto:info@ovnex.io">info@ovnex.io</a>
+        </p>
       </div>
-      <div class="border-glow-purple rounded-xl p-6 text-center bg-[#080d1a]">
-        <div id="pool-lastblock" class="text-3xl font-orbitron font-black text-purple-400">—</div>
-        <div class="text-sm text-slate-400 mt-1">Last Block Found</div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ── MINER LOOKUP ────────────────────────────────────── -->
+    <section class="section-sm" aria-labelledby="lookup-heading">
+      <div class="container" style="max-width:720px;">
+
+        <p class="section-label text-center">MINER STATS</p>
+        <h2 id="lookup-heading" class="text-center" style="margin-bottom:.5rem;">Lookup Miner Stats</h2>
+        <p class="text-center" style="color:var(--text-secondary);margin-bottom:2rem;">Enter your OVNX wallet address to see your live pool hashrate and payouts.</p>
+
+        <div class="card">
+          <div class="search-wrap" style="max-width:100%;">
+            <input id="minerAddr" type="text" placeholder="WtTSWhEY... your OVNX address"
+              style="flex:1;background:rgba(0,0,0,0.3);border:1px solid var(--border);border-radius:var(--radius);
+                     color:var(--text-primary);padding:.75rem 1rem;font-family:var(--font-mono);font-size:.85rem;
+                     outline:none;transition:border-color .2s;"
+              onfocus="this.style.borderColor='var(--cyan)'"
+              onblur="this.style.borderColor='var(--border)'"
+            />
+            <button onclick="lookupMiner()" class="btn btn-primary btn-sm" style="white-space:nowrap;">Search</button>
+          </div>
+
+          <div id="minerResult" class="hidden" style="margin-top:1.25rem;">
+            <div class="miner-result-grid">
+              <div class="miner-stat">
+                <div class="label">CURRENT HASHRATE</div>
+                <div class="value" id="mHash">—</div>
+              </div>
+              <div class="miner-stat">
+                <div class="label">VALID SHARES</div>
+                <div class="value green" id="mShares">—</div>
+              </div>
+              <div class="miner-stat">
+                <div class="label">TOTAL PAID</div>
+                <div class="value" style="color:var(--yellow);" id="mPaid">—</div>
+              </div>
+              <div class="miner-stat">
+                <div class="label">WORKERS</div>
+                <div class="value purple" id="mWorkers">—</div>
+              </div>
+            </div>
+            <p id="mNote" style="font-size:.75rem;color:var(--text-muted);margin-top:.75rem;text-align:center;"></p>
+          </div>
+        </div>
+
       </div>
-      <div class="border-glow-cyan rounded-xl p-6 text-center bg-[#080d1a]">
-        <div class="text-3xl font-orbitron font-black text-cyan-400">1%</div>
-        <div class="text-sm text-slate-400 mt-1">Pool Fee</div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ── FAQ ────────────────────────────────────────────── -->
+    <section class="section-sm" aria-labelledby="faq-heading">
+      <div class="container" style="max-width:720px;">
+
+        <p class="section-label text-center">FAQ</p>
+        <h2 id="faq-heading" class="text-center" style="margin-bottom:2rem;">Mining FAQ</h2>
+
+        <div style="display:flex;flex-direction:column;gap:.75rem;">
+
+          <details class="faq-item">
+            <summary>What algorithm does OVNEX use? <span style="color:var(--cyan);font-size:1.1rem;">↓</span></summary>
+            <div class="faq-body">
+              RandomX — the same ASIC-resistant, CPU-optimized algorithm used by Monero. Any modern CPU can mine OVNX competitively.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Do I need a full node to mine? <span style="color:var(--cyan);font-size:1.1rem;">↓</span></summary>
+            <div class="faq-body">
+              For solo mining yes. For pool mining, just point XMRig at <code>172.174.131.15:3333</code> — no local node required.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>What is the block reward? <span style="color:var(--cyan);font-size:1.1rem;">↓</span></summary>
+            <div class="faq-body">
+              Block reward follows a tail emission schedule starting at 50 OVNX per block, with gradual reduction. Max supply: 100 million OVNX.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Can I mine with a GPU or ASIC? <span style="color:var(--cyan);font-size:1.1rem;">↓</span></summary>
+            <div class="faq-body">
+              RandomX is intentionally ASIC-resistant. GPU mining is possible but significantly less efficient than CPU mining on RandomX.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>How long does it take to receive a payout? <span style="color:var(--cyan);font-size:1.1rem;">↓</span></summary>
+            <div class="faq-body">
+              Pool payouts depend on the pool operator configuration. With the official pool, rewards are credited per found block (60-second target).
+            </div>
+          </details>
+
+        </div>
       </div>
-    </div>
-    <div class="max-w-6xl mx-auto mt-4 text-center text-xs text-slate-500" id="pool-status-line">Connecting to chain...</div>
-  </section>
+    </section>
+
+  </main>
+
+  <div id="footer-slot"></div>
+
+  <script src="/assets/js/nav-inject.js?v=faz21" ></script>
+  <script src="/assets/js/ovnex-fx.js?v=faz21" ></script>
+  <script src="/assets/js/i18n.js?v=faz21" ></script>
+
   <script>
+  /* Pool stats */
   (function(){
-    function fmtHashrate(h){if(h>=1000000)return(h/1000000).toFixed(2)+' MH/s';if(h>=1000)return(h/1000).toFixed(2)+' KH/s';return (h||0)+' H/s';}
-    // Server-side age: stats.json icindeki last_block_age_sec kullan
-    // Date.now() KULLANMA — istemci sistem saati yanlis olabilir
+    function fmtHashrate(h){
+      if(h>=1000000) return (h/1000000).toFixed(2)+' MH/s';
+      if(h>=1000)    return (h/1000).toFixed(2)+' KH/s';
+      return (h||0)+' H/s';
+    }
     function fmtAge(ageSec){
-      if(ageSec===undefined||ageSec===null)return'—';
+      if(ageSec===undefined||ageSec===null) return '—';
       ageSec=parseInt(ageSec)||0;
-      if(ageSec<0)return'just now';
-      if(ageSec<60)return ageSec+'s ago';
-      if(ageSec<3600)return Math.floor(ageSec/60)+'m ago';
+      if(ageSec<0)    return 'just now';
+      if(ageSec<60)   return ageSec+'s ago';
+      if(ageSec<3600) return Math.floor(ageSec/60)+'m ago';
       if(ageSec<86400)return Math.floor(ageSec/3600)+'h ago';
       return Math.floor(ageSec/86400)+'d ago';
     }
     function loadStats(){
       fetch('/api/stats.json?_='+Math.random())
-        .then(function(r){return r.json();})
+        .then(function(r){ return r.json(); })
         .then(function(d){
-          var hr=document.getElementById('pool-hashrate');
-          var ht=document.getElementById('pool-height');
-          var lb=document.getElementById('pool-lastblock');
-          var sl=document.getElementById('pool-status-line');
-          var total_hr=(d.hashrate||0)+(d.pool_hashrate||0);
-          if(hr)hr.textContent=fmtHashrate(total_hr);
-          if(ht)ht.textContent=(d.height||0).toLocaleString();
-          if(lb)lb.textContent=typeof d.last_block_age_sec==='number'?fmtAge(d.last_block_age_sec):'—';
-          var miners=d.miners_online||0;
-          var ms=miners>0?' | Miners: '+miners:'';
-          if(sl)sl.textContent='Live — Height: '+(d.height||0)+' | Diff: '+(d.difficulty||0).toLocaleString()+ms;
+          var hr = document.getElementById('pool-hashrate');
+          var ht = document.getElementById('pool-height');
+          var lb = document.getElementById('pool-lastblock');
+          var sl = document.getElementById('pool-status-line');
+          var total_hr = (d.hashrate||0)+(d.pool_hashrate||0);
+          if(hr) hr.textContent = fmtHashrate(total_hr);
+          if(ht) ht.textContent = (d.height||0).toLocaleString();
+          if(lb) lb.textContent = typeof d.last_block_age_sec==='number' ? fmtAge(d.last_block_age_sec) : '—';
+          var miners = d.miners_online||0;
+          var ms = miners>0 ? ' | Miners: '+miners : '';
+          if(sl) sl.textContent = 'Live — Height: '+(d.height||0)+' | Diff: '+(d.difficulty||0).toLocaleString()+ms;
         })
         .catch(function(){
-          var sl=document.getElementById('pool-status-line');
-          if(sl)sl.textContent='Could not reach node — retrying...';
+          var sl = document.getElementById('pool-status-line');
+          if(sl) sl.textContent = 'Could not reach node — retrying...';
         });
     }
     loadStats();
     setInterval(loadStats, 20000);
   })();
-  </script>
 
-  <div class="sep"></div>
-
-  <!-- QUICK START -->
-  <section class="relative z-10 py-16 px-6">
-    <div class="max-w-4xl mx-auto">
-      <h2 class="font-orbitron font-bold text-3xl text-white mb-2 text-center">
-        Quick Start — <span class="text-green-400 glow-green">3 Steps</span>
-      </h2>
-      <p class="text-slate-400 text-center mb-10">Mainnet is LIVE — Connect your XMRig or OVNEX Miner now! Pool address: <span class="text-green-400 font-mono-code">172.174.131.15:3333</span></p>
-
-      <!-- Step 1 -->
-      <div class="border-glow-cyan rounded-xl p-6 bg-[#080d1a] mb-6">
-        <div class="flex items-start gap-4">
-          <div class="w-10 h-10 rounded-full bg-cyan-400/10 border border-cyan-400/40 flex items-center justify-center font-orbitron font-black text-cyan-400 flex-shrink-0">1</div>
-          <div class="flex-1">
-            <h3 class="font-orbitron font-bold text-white text-lg mb-2">Download OVNEX Node &amp; Wallet</h3>
-            <p class="text-slate-400 text-sm mb-3">Download the official binaries from the <a href="/#download" class="text-cyan-400 hover:underline">Downloads</a> section. Run <code class="text-green-400 font-mono-code text-xs bg-black/40 px-2 py-0.5 rounded">ovnexd</code> and wait for full sync.</p>
-            <pre class="font-mono-code text-xs text-green-400 bg-black/50 border border-green-400/20 rounded-lg p-4">
-# Linux / macOS
-./ovnexd --data-dir ~/.ovnex --detach
-
-# Windows (PowerShell)
-.\ovnexd.exe --data-dir %APPDATA%\ovnex --detach</pre>
-          </div>
-        </div>
-      </div>
-
-      <!-- Step 2 -->
-      <div class="border-glow-green rounded-xl p-6 bg-[#080d1a] mb-6">
-        <div class="flex items-start gap-4">
-          <div class="w-10 h-10 rounded-full bg-green-400/10 border border-green-400/40 flex items-center justify-center font-orbitron font-black text-green-400 flex-shrink-0">2</div>
-          <div class="flex-1">
-            <h3 class="font-orbitron font-bold text-white text-lg mb-2">Generate Your OVNX Wallet Address</h3>
-            <p class="text-slate-400 text-sm mb-3">Easiest way: run the one-click wallet creator included in the <a href="/downloads/ovnex-miner-kit-v2.zip" class="text-cyan-400 hover:underline font-semibold">OVNEX Miner Kit v2.0</a> (<code class="text-cyan-400 font-mono-code text-xs">create_wallet.bat</code> on Windows, <code class="text-cyan-400 font-mono-code text-xs">create_wallet.sh</code> on Linux). Or create one manually — your address starts with <code class="text-cyan-400 font-mono-code text-xs bg-black/40 px-1 rounded">W</code>. This is where your mining rewards go.</p>
-            <pre class="font-mono-code text-xs text-green-400 bg-black/50 border border-green-400/20 rounded-lg p-4">
-# Linux (after downloading the OVNEX package):
-./ovnex-wallet-cli --generate-new-wallet my_wallet --password "yourpassword"
-# After creation, view your address:
-./ovnex-wallet-cli --wallet-file my_wallet --password "yourpassword"
-[wallet W...]: address</pre>
-          </div>
-        </div>
-      </div>
-
-      <!-- Step 3 -->
-      <div class="border-glow-purple rounded-xl p-6 bg-[#080d1a] mb-6">
-        <div class="flex items-start gap-4">
-          <div class="w-10 h-10 rounded-full bg-purple-400/10 border border-purple-400/40 flex items-center justify-center font-orbitron font-black text-purple-400 flex-shrink-0">3</div>
-          <div class="flex-1">
-            <h3 class="font-orbitron font-bold text-white text-lg mb-2">Configure XMRig for OVNEX Pool</h3>
-            <p class="text-slate-400 text-sm mb-3">Download <a href="https://xmrig.com/download" target="_blank" rel="noopener" class="text-cyan-400 hover:underline">XMRig</a> — or grab our ready-made <a href="/downloads/ovnex-miner-kit-v2.zip" class="text-cyan-400 hover:underline font-semibold">OVNEX Miner Kit v2.0</a> (Windows + Linux start scripts, 100% transparent, donate-level 0). Replace <code class="text-yellow-400 font-mono-code text-xs">YOUR_OVNX_ADDRESS</code> with your wallet address.</p>
-            <pre class="font-mono-code text-xs text-green-400 bg-black/50 border border-green-400/20 rounded-lg p-4">
-{
-  "pools": [
-    {
-      "url":   "172.174.131.15:3333",
-      "user":  "YOUR_OVNX_ADDRESS",
-      "pass":  "x",
-      "algo":  "rx/0",
-      "coin":  "ovnex"
-    }
-  ],
-  "cpu": { "enabled": true, "max-threads-hint": 75 }
-}</pre>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <div class="sep"></div>
-
-  <!-- POOL LIST -->
-  <section class="relative z-10 py-16 px-6">
-    <div class="max-w-4xl mx-auto">
-      <h2 class="font-orbitron font-bold text-3xl text-white mb-2 text-center">
-        Available <span class="text-cyan-400 glow-cyan">Pools</span>
-      </h2>
-      <p class="text-slate-400 text-center mb-10">Official and community pools. All pools are permissionless — anyone can mine.</p>
-
-      <div class="overflow-x-auto rounded-xl border border-cyan-400/20">
-        <table class="w-full text-sm">
-          <thead>
-            <tr class="border-b border-cyan-400/20 bg-[#0c1226]">
-              <th class="text-left px-6 py-4 text-cyan-400 font-orbitron font-semibold text-xs uppercase tracking-wider">Pool</th>
-              <th class="text-left px-6 py-4 text-cyan-400 font-orbitron font-semibold text-xs uppercase tracking-wider">URL</th>
-              <th class="text-left px-6 py-4 text-cyan-400 font-orbitron font-semibold text-xs uppercase tracking-wider">Fee</th>
-              <th class="text-left px-6 py-4 text-cyan-400 font-orbitron font-semibold text-xs uppercase tracking-wider">Status</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr class="border-b border-cyan-400/10 bg-[#080d1a] hover:bg-[#0c1226] transition-colors">
-              <td class="px-6 py-4 font-semibold text-white">OVNEX Official Pool</td>
-              <td class="px-6 py-4 font-mono-code text-green-400">172.174.131.15:3333</td>
-              <td class="px-6 py-4 text-slate-300">1%</td>
-              <td class="px-6 py-4"><span class="text-xs bg-green-500/10 text-green-400 border border-green-400/30 px-2 py-1 rounded-full">🟢 LIVE</span></td>
-            </tr>
-            <tr class="bg-[#080d1a] hover:bg-[#0c1226] transition-colors">
-              <td class="px-6 py-4 font-semibold text-white">Community Pools</td>
-              <td class="px-6 py-4 font-mono-code text-slate-500">—</td>
-              <td class="px-6 py-4 text-slate-500">Varies</td>
-              <td class="px-6 py-4"><span class="text-xs bg-slate-500/10 text-slate-400 border border-slate-400/30 px-2 py-1 rounded-full">Submit yours →</span></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <p class="text-xs text-slate-500 mt-4 text-center">
-        To list your pool: <a href="mailto:info@ovnex.io" class="text-cyan-400 hover:underline">info@ovnex.io</a>
-      </p>
-    </div>
-  </section>
-
-  <div class="sep"></div>
-
-  <!-- MINER LOOKUP -->
-  <section class="relative z-10 py-16 px-6">
-    <div class="max-w-3xl mx-auto">
-      <h2 class="font-orbitron font-bold text-3xl text-white mb-2 text-center">
-        Lookup <span class="text-cyan-400 glow-cyan">Miner Stats</span>
-      </h2>
-      <p class="text-slate-400 text-center mb-8">Enter your OVNX wallet address to see your live pool hashrate and payouts.</p>
-
-      <div class="border-glow-cyan rounded-xl p-6 bg-[#080d1a]">
-        <div class="flex flex-col md:flex-row gap-3 mb-4">
-          <input id="minerAddr" type="text" class="flex-1 bg-black/40 border border-cyan-400/30 rounded-lg px-4 py-3 text-sm font-mono-code text-green-400 outline-none focus:border-cyan-400/60" placeholder="WtTSWhEY... your OVNX address" />
-          <button onclick="lookupMiner()" class="font-orbitron font-bold text-xs uppercase tracking-wider bg-gradient-to-r from-cyan-500 to-violet-600 text-white rounded-lg px-8 py-3 hover:opacity-90 transition-opacity">Search</button>
-        </div>
-
-        <div id="minerResult" class="hidden">
-          <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
-            <div class="bg-black/30 border border-cyan-400/20 rounded-lg p-4">
-              <div class="text-xs text-slate-500 uppercase tracking-wider mb-1">Current Hashrate</div>
-              <div class="font-orbitron font-black text-xl text-cyan-400" id="mHash">—</div>
-            </div>
-            <div class="bg-black/30 border border-cyan-400/20 rounded-lg p-4">
-              <div class="text-xs text-slate-500 uppercase tracking-wider mb-1">Valid Shares</div>
-              <div class="font-orbitron font-black text-xl text-green-400" id="mShares">—</div>
-            </div>
-            <div class="bg-black/30 border border-cyan-400/20 rounded-lg p-4">
-              <div class="text-xs text-slate-500 uppercase tracking-wider mb-1">Total Paid</div>
-              <div class="font-orbitron font-black text-xl text-orange-400" id="mPaid">—</div>
-            </div>
-            <div class="bg-black/30 border border-cyan-400/20 rounded-lg p-4">
-              <div class="text-xs text-slate-500 uppercase tracking-wider mb-1">Workers</div>
-              <div class="font-orbitron font-black text-xl text-purple-400" id="mWorkers">—</div>
-            </div>
-          </div>
-          <div class="text-xs text-slate-500 mt-4 text-center" id="mNote">Data updates every 15 seconds via pool_stats.json</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <script>
+  /* Miner lookup */
   function lookupMiner() {
     var addr = document.getElementById('minerAddr').value.trim();
-    if (!addr || addr.length < 60) { alert('Please enter a valid OVNX address (starts with Wt, ~95 chars).'); return; }
-    fetch('/api/pool_stats.json?_=' + Math.random())
+    if(!addr || addr.length < 60){
+      alert('Please enter a valid OVNX address (starts with Wt, ~95 chars).');
+      return;
+    }
+    fetch('/api/pool_stats.json?_='+Math.random())
       .then(function(r){ return r.json(); })
-      .then(function(ps) {
+      .then(function(ps){
         var found = null;
-        var miners = ps.miners || [];
-        for (var i = 0; i < miners.length; i++) {
-          if (miners[i].address === addr) { found = miners[i]; break; }
+        var miners = ps.miners||[];
+        for(var i=0;i<miners.length;i++){
+          if(miners[i].address===addr){ found=miners[i]; break; }
         }
-        var box = document.getElementById('minerResult');
-        box.classList.remove('hidden');
-        if (found) {
-          document.getElementById('mHash').textContent   = (found.hashrate || 0) + ' H/s';
-          document.getElementById('mShares').textContent = (found.valid_shares || 0).toLocaleString();
-          document.getElementById('mPaid').textContent    = (found.total_paid || 0) + ' OVNX';
-          document.getElementById('mWorkers').textContent = found.workers || 1;
-          document.getElementById('mNote').textContent   = 'Live from pool — last update: ' + (ps._updated || '—');
+        document.getElementById('minerResult').classList.remove('hidden');
+        if(found){
+          document.getElementById('mHash').textContent    = (found.hashrate||0)+' H/s';
+          document.getElementById('mShares').textContent  = (found.valid_shares||0).toLocaleString();
+          document.getElementById('mPaid').textContent    = (found.total_paid||0)+' OVNX';
+          document.getElementById('mWorkers').textContent = found.workers||1;
+          document.getElementById('mNote').textContent    = 'Live from pool — last update: '+(ps._updated||'—');
         } else {
-          document.getElementById('mHash').textContent   = '0 H/s';
-          document.getElementById('mShares').textContent = '—';
-          document.getElementById('mPaid').textContent   = '—';
+          document.getElementById('mHash').textContent    = '0 H/s';
+          document.getElementById('mShares').textContent  = '—';
+          document.getElementById('mPaid').textContent    = '—';
           document.getElementById('mWorkers').textContent = '—';
-          document.getElementById('mNote').textContent   = 'No pool data for this address yet. Connect your miner to 172.174.131.15:3333 with this address as username.';
+          document.getElementById('mNote').textContent    = 'No pool data for this address yet. Connect your miner to 172.174.131.15:3333 with this address as username.';
         }
       })
       .catch(function(){ alert('Could not fetch pool stats.'); });
   }
   </script>
 
-  <div class="sep"></div>
-
-  <!-- FAQ -->
-  <section class="relative z-10 py-16 px-6">
-    <div class="max-w-3xl mx-auto">
-      <h2 class="font-orbitron font-bold text-3xl text-white mb-10 text-center">
-        Mining <span class="text-green-400 glow-green">FAQ</span>
-      </h2>
-
-      <div class="space-y-4">
-        <details class="border-glow-cyan rounded-xl bg-[#080d1a] group">
-          <summary class="cursor-pointer px-6 py-4 font-semibold text-white flex justify-between items-center">
-            What algorithm does OVNEX use?
-            <svg class="w-5 h-5 text-cyan-400 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-          </summary>
-          <div class="px-6 pb-4 text-slate-400 text-sm">RandomX — the same ASIC-resistant, CPU-optimized algorithm used by Monero. Any modern CPU can mine OVNX competitively.</div>
-        </details>
-        <details class="border-glow-green rounded-xl bg-[#080d1a] group">
-          <summary class="cursor-pointer px-6 py-4 font-semibold text-white flex justify-between items-center">
-            Can I mine solo (without a pool)?
-            <svg class="w-5 h-5 text-green-400 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-          </summary>
-          <div class="px-6 pb-4 text-slate-400 text-sm">Yes. Run <code class="text-green-400 font-mono-code text-xs bg-black/40 px-1 rounded">ovnex-miner</code> pointing to your local node RPC. Early in the network when difficulty is low, solo mining is very viable.</div>
-        </details>
-        <details class="border-glow-purple rounded-xl bg-[#080d1a] group">
-          <summary class="cursor-pointer px-6 py-4 font-semibold text-white flex justify-between items-center">
-            What is the block reward?
-            <svg class="w-5 h-5 text-purple-400 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-          </summary>
-          <div class="px-6 pb-4 text-slate-400 text-sm">OVNEX uses a tail emission curve (inherited from Monero/Zephyr). Block reward decreases smoothly as supply approaches 100M OVNX. Miners receive 95% of each block reward; 5% goes to the dev fund via protocol-enforced output.</div>
-        </details>
-        <details class="border-glow-cyan rounded-xl bg-[#080d1a] group">
-          <summary class="cursor-pointer px-6 py-4 font-semibold text-white flex justify-between items-center">
-            What is the block time?
-            <svg class="w-5 h-5 text-cyan-400 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-          </summary>
-          <div class="px-6 pb-4 text-slate-400 text-sm">60 seconds (target). Difficulty adjusts every block using LWMA algorithm, so block time stays stable as hashrate changes.</div>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer class="relative z-10 border-t border-cyan-400/10 py-10 px-6 mt-10">
-    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-      <div class="flex items-center gap-3">
-        <div class="w-7 h-7 rounded flex items-center justify-center border border-cyan-400/40 bg-cyan-400/10">
-          <span class="font-orbitron font-black text-cyan-400 text-xs">OX</span>
-        </div>
-        <span class="font-orbitron text-sm text-slate-400">OVNEX Protocol</span>
-      </div>
-      <div class="flex gap-6 text-sm text-slate-500">
-        <a href="/" class="hover:text-cyan-400 transition-colors">Home</a>
-        <a href="/explorer.html" class="hover:text-cyan-400 transition-colors">Explorer</a>
-        <a href="/bridge.html"   class="hover:text-cyan-400 transition-colors">Bridge</a>
-        <a href="/whitepaper.html" class="hover:text-cyan-400 transition-colors">Whitepaper</a>
-        <a href="mailto:info@ovnex.io" class="hover:text-cyan-400 transition-colors">Contact</a>
-      </div>
-      <span class="text-xs text-slate-600 font-mono-code">© 2026 OVNEX Protocol — All rights reserved</span>
-    </div>
-  </footer>
-
-  <script>
-    document.getElementById('menuBtn').addEventListener('click', () => {
-      document.getElementById('mobileMenu').classList.toggle('hidden');
-    });
-  </script>
-  </main>
-
-
-  <div id="footer-slot"></div>
-
-  <script src="/assets/js/nav-inject.js"></script>
-  <script src="/assets/js/i18n.js"></script>
-  <script src="/assets/js/ovnex-fx.js"></script>
-  <script>
-    if (typeof injectNav    === 'function') injectNav();
-    if (typeof injectFooter === 'function') injectFooter();
-    if (typeof initI18n     === 'function') initI18n();
-  </script>
 </body>
 </html>
