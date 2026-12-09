@@ -1,16 +1,16 @@
-ï»¿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AES-256 â€” Advanced Encryption Standard | OVNEX Learn</title>
+  <title>AES-256 — Advanced Encryption Standard | OVNEX Learn</title>
   <meta name="description" content="How AES-256 works: Rijndael block cipher, SubBytes/ShiftRows/MixColumns rounds, GCM mode nonce requirements, and Grover's algorithm impact on symmetric security." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://ovnex.io/aes" />
-  <meta property="og:title" content="AES-256 Explained â€” OVNEX Cryptography Hub" />
+  <meta property="og:title" content="AES-256 Explained — OVNEX Cryptography Hub" />
   <meta property="og:image" content="https://ovnex.io/ovnex_logo.png" />
   <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-  <link rel="stylesheet" href="/assets/css/ovnex-theme.css?v=faz21" />
+  <link rel="stylesheet" href="/assets/css/ovnex-theme.css?v=faz22" />
   <style>
     .learn-breadcrumb { font-size:.82rem; color:var(--text-muted); margin-bottom:2rem; }
     .learn-breadcrumb a { color:var(--cyan-dim); text-decoration:none; }
@@ -36,12 +36,12 @@
       <div class="container" style="max-width:860px;">
 
         <div class="learn-breadcrumb">
-          <a href="/">Home</a> â€º <a href="/cryptography">Cryptography Hub</a> â€º AES-256
+          <a href="/">Home</a> › <a href="/cryptography">Cryptography Hub</a> › AES-256
         </div>
 
         <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem;flex-wrap:wrap;">
           <span class="badge badge-active">Symmetric Encryption</span>
-          <span class="badge" style="background:rgba(0,255,136,0.1);color:var(--green);border:1px solid rgba(0,255,136,0.25);">âœ“ Quantum: Low risk</span>
+          <span class="badge" style="background:rgba(0,255,136,0.1);color:var(--green);border:1px solid rgba(0,255,136,0.25);">? Quantum: Low risk</span>
           <span style="font-size:.8rem;color:var(--text-muted);">NIST FIPS 197</span>
         </div>
 
@@ -61,7 +61,7 @@
 
         <div class="rounds-visual">
           <div class="round-step">SubBytes<span>Non-linear byte substitution via S-box lookup</span></div>
-          <div class="round-step">ShiftRows<span>Cyclic shift of rows in the 4Ã—4 state matrix</span></div>
+          <div class="round-step">ShiftRows<span>Cyclic shift of rows in the 4×4 state matrix</span></div>
           <div class="round-step">MixColumns<span>Linear mixing across columns (skipped in final round)</span></div>
           <div class="round-step">AddRoundKey<span>XOR with derived round key</span></div>
         </div>
@@ -69,8 +69,8 @@
         <p>Before the first round, an initial AddRoundKey is applied. The 256-bit key is expanded into 15 round keys (one per round plus the initial key) through the AES key schedule. Each operation contributes distinct security properties: SubBytes provides non-linearity; ShiftRows and MixColumns together provide diffusion so that changing one input bit affects all output bytes.</p>
 
         <div class="info-box">
-          <h4>AES-GCM Mode â€” Nonce is Critical</h4>
-          <p style="font-size:.9rem;color:var(--text-secondary);margin:0;">AES-256 is a block cipher, not a complete encryption scheme. It must be used in a mode of operation. AES-GCM (Galois/Counter Mode) is the standard for authenticated encryption â€” it both encrypts and authenticates data. <strong style="color:var(--pink);">Reusing a nonce (initialisation vector) with the same key completely breaks GCM confidentiality.</strong> Every encryption must use a fresh, random 96-bit nonce. OVNEX wallet software handles this automatically, but developers building integrations must never reuse nonces.</p>
+          <h4>AES-GCM Mode — Nonce is Critical</h4>
+          <p style="font-size:.9rem;color:var(--text-secondary);margin:0;">AES-256 is a block cipher, not a complete encryption scheme. It must be used in a mode of operation. AES-GCM (Galois/Counter Mode) is the standard for authenticated encryption — it both encrypts and authenticates data. <strong style="color:var(--pink);">Reusing a nonce (initialisation vector) with the same key completely breaks GCM confidentiality.</strong> Every encryption must use a fresh, random 96-bit nonce. OVNEX wallet software handles this automatically, but developers building integrations must never reuse nonces.</p>
         </div>
 
         <!-- Strengths and weaknesses -->
@@ -79,19 +79,19 @@
           <li>No known practical attacks on correctly implemented AES-256 in a secure mode</li>
           <li>Hardware acceleration (AES-NI) on modern CPUs makes it fast with no security trade-off</li>
           <li>Thoroughly studied over 20+ years; independent cryptanalysis worldwide</li>
-          <li>Standardised (FIPS 197) â€” well-defined test vectors for implementation verification</li>
+          <li>Standardised (FIPS 197) — well-defined test vectors for implementation verification</li>
         </ul>
 
         <h2>Limitations</h2>
         <ul style="color:var(--text-secondary);font-size:.9rem;line-height:2;">
-          <li>Requires secure key management â€” a compromised key breaks all data protected by it</li>
+          <li>Requires secure key management — a compromised key breaks all data protected by it</li>
           <li>Mode matters: AES in ECB mode is insecure; GCM or CBC with proper IV is required</li>
-          <li>Key derivation matters: encrypting a file with AES-256 and a weak password does not provide 256-bit security â€” it provides security proportional to the password entropy</li>
+          <li>Key derivation matters: encrypting a file with AES-256 and a weak password does not provide 256-bit security — it provides security proportional to the password entropy</li>
           <li>AES protects data at rest or in transit; it does not protect key material during signing operations (a separate concern for OVNEX's Ed25519 keys)</li>
         </ul>
 
         <div class="misconception">
-          <strong>âš  Common misconception:</strong> "My wallet uses AES-256, so my password doesn't matter." Wrong. AES-256 is as strong as the key used. If the key is derived from a 6-character password, an attacker needs to try only ~hundreds of millions of combinations â€” well within reach of modern hardware. Use a strong, unique passphrase with a proper KDF. See <a href="/scrypt" style="color:var(--cyan-dim);">Key Derivation Functions</a>.
+          <strong>? Common misconception:</strong> "My wallet uses AES-256, so my password doesn't matter." Wrong. AES-256 is as strong as the key used. If the key is derived from a 6-character password, an attacker needs to try only ~hundreds of millions of combinations — well within reach of modern hardware. Use a strong, unique passphrase with a proper KDF. See <a href="/scrypt" style="color:var(--cyan-dim);">Key Derivation Functions</a>.
         </div>
 
         <!-- Quantum resistance -->
@@ -99,7 +99,7 @@
         <div style="background:rgba(0,255,136,0.07);border:1px solid rgba(0,255,136,0.2);border-radius:var(--radius);padding:1rem 1.25rem;margin:1rem 0;">
           <strong style="color:var(--green);">Verdict: Low quantum risk (with 256-bit keys)</strong>
         </div>
-        <p style="color:var(--text-secondary);font-size:.9rem;">Grover's algorithm gives a quadratic speedup for brute-force search over symmetric keys. Applied to AES-256, this reduces the effective security from 256 bits to approximately 128 bits against a quantum adversary. 128-bit symmetric security is still considered strong by current cryptographic standards â€” NIST continues to recommend AES-256 as quantum-safe for symmetric encryption. AES-128 would be reduced to 64-bit effective security against Grover, which is too marginal; OVNEX's choice of AES-256 is intentional.</p>
+        <p style="color:var(--text-secondary);font-size:.9rem;">Grover's algorithm gives a quadratic speedup for brute-force search over symmetric keys. Applied to AES-256, this reduces the effective security from 256 bits to approximately 128 bits against a quantum adversary. 128-bit symmetric security is still considered strong by current cryptographic standards — NIST continues to recommend AES-256 as quantum-safe for symmetric encryption. AES-128 would be reduced to 64-bit effective security against Grover, which is too marginal; OVNEX's choice of AES-256 is intentional.</p>
 
         <!-- OVNEX usage -->
         <h2>How OVNEX Uses AES-256</h2>
@@ -115,7 +115,7 @@
         </div>
 
         <div style="margin-top:2.5rem;">
-          <p style="font-size:.8rem;color:var(--text-muted);">Reference: <a href="https://doi.org/10.6028/NIST.FIPS.197-upd1" target="_blank" rel="noopener" style="color:var(--cyan-dim);">NIST FIPS 197 â€” Advanced Encryption Standard</a></p>
+          <p style="font-size:.8rem;color:var(--text-muted);">Reference: <a href="https://doi.org/10.6028/NIST.FIPS.197-upd1" target="_blank" rel="noopener" style="color:var(--cyan-dim);">NIST FIPS 197 — Advanced Encryption Standard</a></p>
         </div>
 
       </div>
@@ -123,9 +123,9 @@
   </main>
 
   <div id="footer-slot"></div>
-  <script src="/assets/js/nav-inject.js?v=faz21" ></script>
-  <script src="/assets/js/i18n.js?v=faz21" ></script>
-  <script src="/assets/js/ovnex-fx.js?v=faz21" ></script>
+  <script src="/assets/js/nav-inject.js?v=faz22" ></script>
+  <script src="/assets/js/i18n.js?v=faz22" ></script>
+  <script src="/assets/js/ovnex-fx.js?v=faz22" ></script>
   <script>
     if (typeof injectNav === 'function') injectNav();
     if (typeof injectFooter === 'function') injectFooter();
