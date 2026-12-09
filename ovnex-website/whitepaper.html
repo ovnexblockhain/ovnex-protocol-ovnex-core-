@@ -1,9 +1,9 @@
-Ôªø<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Technical Whitepaper ‚Äî OVNEX Protocol</title>
+  <title>Technical Whitepaper ó OVNEX Protocol</title>
   <meta name="description" content="The OVNEX technical whitepaper: architecture, cryptographic foundations, consensus mechanism, privacy model, and post-quantum research roadmap." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://ovnex.io/whitepaper" />
@@ -12,7 +12,7 @@
   <meta property="og:image" content="https://ovnex.io/ovnex_logo.png" />
   <meta property="og:url" content="https://ovnex.io/whitepaper" />
   <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-  <link rel="stylesheet" href="/assets/css/ovnex-theme.css?v=faz21" />
+  <link rel="stylesheet" href="/assets/css/ovnex-theme.css?v=faz22" />
   <style>
     .wp-toc { background: var(--bg-700); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem 2rem; margin-bottom: 2.5rem; }
     .wp-toc ol { padding-left: 1.5rem; }
@@ -45,10 +45,10 @@
 
         <p class="section-label">DOCUMENTATION</p>
         <h1>Technical Whitepaper</h1>
-        <p style="color:var(--text-secondary);margin:.75rem 0 1.5rem;">OVNEX Protocol ‚Äî Version 1.5 &nbsp;¬∑&nbsp; December 2026</p>
+        <p style="color:var(--text-secondary);margin:.75rem 0 1.5rem;">OVNEX Protocol ó Version 1.5 &nbsp;∑&nbsp; December 2026</p>
 
         <div class="callout warning">
-          <strong>Scope notice:</strong> This document describes the current mainnet implementation and active research directions. Claims about post-quantum features describe a research roadmap, not deployed protocol guarantees. <strong>STATUS: Research Phase ‚Äî not yet quantum-proof.</strong>
+          <strong>Scope notice:</strong> This document describes the current mainnet implementation and active research directions. Claims about post-quantum features describe a research roadmap, not deployed protocol guarantees. <strong>STATUS: Research Phase ó not yet quantum-proof.</strong>
         </div>
 
         <!-- TOC -->
@@ -58,8 +58,8 @@
             <li><a href="#abstract">Abstract</a></li>
             <li><a href="#introduction">Introduction &amp; Problem Statement</a></li>
             <li><a href="#protocol-specs">Protocol Specifications</a></li>
-            <li><a href="#consensus">Consensus Mechanism ‚Äî RandomX PoW</a></li>
-            <li><a href="#privacy">Privacy Model ‚Äî RingCT &amp; Stealth Addresses</a></li>
+            <li><a href="#consensus">Consensus Mechanism ó RandomX PoW</a></li>
+            <li><a href="#privacy">Privacy Model ó RingCT &amp; Stealth Addresses</a></li>
             <li><a href="#cryptography">Cryptographic Primitives</a></li>
             <li><a href="#wallet">Wallet Architecture &amp; Key Derivation</a></li>
             <li><a href="#economics">Token Economics</a></li>
@@ -79,7 +79,7 @@
         <!-- 2. Introduction -->
         <div class="wp-section" id="introduction">
           <h2>2. Introduction &amp; Problem Statement</h2>
-          <p>Financial privacy is a fundamental right. Transparent public ledgers expose transaction graphs to passive surveillance. While zero-knowledge and confidential-transaction techniques exist, many are complex to implement correctly or rely on trusted setups. The CryptoNote model ‚Äî ring signatures, key images, and RingCT ‚Äî offers a battle-tested privacy layer with no trusted setup.</p>
+          <p>Financial privacy is a fundamental right. Transparent public ledgers expose transaction graphs to passive surveillance. While zero-knowledge and confidential-transaction techniques exist, many are complex to implement correctly or rely on trusted setups. The CryptoNote model ó ring signatures, key images, and RingCT ó offers a battle-tested privacy layer with no trusted setup.</p>
           <p>Simultaneously, the emergence of large-scale quantum computing poses a credible long-term threat to the elliptic-curve discrete logarithm problem (ECDLP) underlying current blockchain key schemes. NIST completed post-quantum cryptography standardisation in 2024. A responsible Layer-1 project should acknowledge this trajectory and plan a migration path rather than dismiss it.</p>
           <p>OVNEX addresses both concerns: strong on-chain privacy today, with an honest, evidence-based roadmap toward post-quantum resilience.</p>
         </div>
@@ -101,7 +101,7 @@
               <tr><td>RPC Port</td><td>28081</td><td>Restricted by default</td></tr>
               <tr><td>ZMQ Port</td><td>28082</td><td>Optional publisher</td></tr>
               <tr><td>Address prefix</td><td>OV (CryptoNote base58)</td><td></td></tr>
-              <tr><td>Atomic unit</td><td>1 picoOVNX = 10‚Åª¬π¬≤</td><td></td></tr>
+              <tr><td>Atomic unit</td><td>1 picoOVNX = 10?π≤</td><td></td></tr>
               <tr><td>Ring size</td><td>11 (default)</td><td>Minimum decoy requirement</td></tr>
               <tr><td>Codebase</td><td>Zephyr/Monero fork (C++17)</td><td>Oracle/Djed removed</td></tr>
             </tbody>
@@ -110,11 +110,11 @@
 
         <!-- 4. Consensus -->
         <div class="wp-section" id="consensus">
-          <h2>4. Consensus Mechanism ‚Äî RandomX PoW</h2>
+          <h2>4. Consensus Mechanism ó RandomX PoW</h2>
           <p>OVNEX uses RandomX, a proof-of-work algorithm designed to be efficiently run on commodity CPUs and to be significantly more expensive on GPUs and ASICs. RandomX executes a randomised program in a virtual machine using floating-point and integer arithmetic, with an internal 2 GB dataset that must be loaded for fast mining.</p>
           <h3 style="margin-top:1.5rem;font-size:1rem;">Why RandomX?</h3>
           <ul style="color:var(--text-secondary);font-size:.9rem;line-height:1.9;">
-            <li>Lowers the barrier to mining ‚Äî any modern CPU can contribute</li>
+            <li>Lowers the barrier to mining ó any modern CPU can contribute</li>
             <li>Prevents ASIC centralisation that has plagued Bitcoin and Litecoin</li>
             <li>Proven in production by Monero since November 2019</li>
             <li>Open-source reference implementation with security audits</li>
@@ -125,7 +125,7 @@
 
         <!-- 5. Privacy -->
         <div class="wp-section" id="privacy">
-          <h2>5. Privacy Model ‚Äî RingCT &amp; Stealth Addresses</h2>
+          <h2>5. Privacy Model ó RingCT &amp; Stealth Addresses</h2>
           <p>OVNEX inherits Monero's battle-tested privacy stack:</p>
           <ul style="color:var(--text-secondary);font-size:.9rem;line-height:1.9;margin:1rem 0;">
             <li><strong style="color:var(--text-primary);">Ring Signatures:</strong> Each input is signed by a ring of 11 possible signers. An observer cannot determine which ring member is the real spender.</li>
@@ -144,13 +144,13 @@
           <div class="spec-table-wrap"><table class="spec-table">
             <thead><tr><th>Primitive</th><th>Algorithm</th><th>Purpose</th><th>Quantum Risk</th></tr></thead>
             <tbody>
-              <tr><td>Signatures</td><td>Ed25519 (Curve25519)</td><td>Transaction signing</td><td>‚ö† Long-term risk (Shor)</td></tr>
-              <tr><td>Key exchange</td><td>ECDH (Curve25519)</td><td>Stealth address derivation</td><td>‚ö† Long-term risk (Shor)</td></tr>
-              <tr><td>Hashing</td><td>Keccak-256 (CryptoNight)</td><td>Address derivation, PoW</td><td>‚úì Moderate Grover impact</td></tr>
-              <tr><td>Commitments</td><td>Pedersen (Ed25519)</td><td>RingCT amount hiding</td><td>‚ö† Long-term risk</td></tr>
-              <tr><td>Range proofs</td><td>Bulletproofs+</td><td>Non-negative amount proof</td><td>‚ö† Long-term risk</td></tr>
-              <tr><td>Wallet encryption</td><td>AES-256-CBC</td><td>Local wallet file encryption</td><td>‚úì Grover reduces to 128-bit equivalent</td></tr>
-              <tr><td>Key derivation</td><td>Scrypt / CryptoNight</td><td>Password ‚Üí encryption key</td><td>‚úì Memory-hard, robust</td></tr>
+              <tr><td>Signatures</td><td>Ed25519 (Curve25519)</td><td>Transaction signing</td><td>? Long-term risk (Shor)</td></tr>
+              <tr><td>Key exchange</td><td>ECDH (Curve25519)</td><td>Stealth address derivation</td><td>? Long-term risk (Shor)</td></tr>
+              <tr><td>Hashing</td><td>Keccak-256 (CryptoNight)</td><td>Address derivation, PoW</td><td>? Moderate Grover impact</td></tr>
+              <tr><td>Commitments</td><td>Pedersen (Ed25519)</td><td>RingCT amount hiding</td><td>? Long-term risk</td></tr>
+              <tr><td>Range proofs</td><td>Bulletproofs+</td><td>Non-negative amount proof</td><td>? Long-term risk</td></tr>
+              <tr><td>Wallet encryption</td><td>AES-256-CBC</td><td>Local wallet file encryption</td><td>? Grover reduces to 128-bit equivalent</td></tr>
+              <tr><td>Key derivation</td><td>Scrypt / CryptoNight</td><td>Password õ encryption key</td><td>? Memory-hard, robust</td></tr>
             </tbody>
           </table></div>
           <div class="callout research">
@@ -166,7 +166,7 @@
             <li><strong style="color:var(--text-primary);">Spend key pair</strong> (private + public): authorises outgoing transactions. Must be kept secret.</li>
             <li><strong style="color:var(--text-primary);">View key pair</strong> (private + public): allows scanning the chain for incoming transactions. Can be shared with auditors without spending capability.</li>
           </ul>
-          <p style="color:var(--text-secondary);font-size:.9rem;">The wallet file on disk is encrypted with AES-256 using a key derived from the user's password via a memory-hard KDF. A strong, unique password is essential ‚Äî AES-256 alone does not compensate for a weak password.</p>
+          <p style="color:var(--text-secondary);font-size:.9rem;">The wallet file on disk is encrypted with AES-256 using a key derived from the user's password via a memory-hard KDF. A strong, unique password is essential ó AES-256 alone does not compensate for a weak password.</p>
           <div class="callout warning">
             <strong>Seed phrase security:</strong> Write your 25-word seed phrase on paper. Never store it digitally. Never photograph it. Never enter it on any website. Recovery from a lost seed phrase is impossible.
           </div>
@@ -175,7 +175,7 @@
         <!-- 8. Economics -->
         <div class="wp-section" id="economics">
           <h2>8. Token Economics</h2>
-          <p>The OVNEX emission curve follows a smooth declining schedule similar to Monero, with a 100M hard cap. The 3% premine was allocated to the genesis block at the founder wallet for development funding. The 5% per-block developer fee is enforced at the protocol level in the C++ source code, not through smart contracts ‚Äî it cannot be bypassed.</p>
+          <p>The OVNEX emission curve follows a smooth declining schedule similar to Monero, with a 100M hard cap. The 3% premine was allocated to the genesis block at the founder wallet for development funding. The 5% per-block developer fee is enforced at the protocol level in the C++ source code, not through smart contracts ó it cannot be bypassed.</p>
           <div class="spec-table-wrap"><table class="spec-table">
             <thead><tr><th>Allocation</th><th>Amount</th><th>Mechanism</th></tr></thead>
             <tbody>
@@ -196,21 +196,21 @@
           <div style="margin-top:1.5rem;">
             <div class="card" style="margin-bottom:1rem;">
               <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:.75rem;">
-                <span class="badge badge-active">Phase 1 ‚Äî Current</span>
+                <span class="badge badge-active">Phase 1 ó Current</span>
                 <strong>Documentation &amp; Algorithm Evaluation</strong>
               </div>
               <p style="font-size:.88rem;color:var(--text-secondary);">Evaluating ML-KEM (FIPS 203), ML-DSA (FIPS 204), and SLH-DSA (FIPS 205) for compatibility with CryptoNote primitives. Reviewing hybrid signature schemes that could allow both legacy and PQC keys during a transition window.</p>
             </div>
             <div class="card" style="margin-bottom:1rem;">
               <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:.75rem;">
-                <span class="badge badge-planned">Phase 2 ‚Äî Planned</span>
+                <span class="badge badge-planned">Phase 2 ó Planned</span>
                 <strong>Testnet Prototype</strong>
               </div>
               <p style="font-size:.88rem;color:var(--text-secondary);">Isolated testnet implementation of hybrid key scheme. Performance and transaction size benchmarking. External cryptography review before any mainnet proposal.</p>
             </div>
             <div class="card">
               <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:.75rem;">
-                <span class="badge badge-research">Phase 3 ‚Äî Research</span>
+                <span class="badge badge-research">Phase 3 ó Research</span>
                 <strong>Migration Proposal &amp; Community Decision</strong>
               </div>
               <p style="font-size:.88rem;color:var(--text-secondary);">Hard fork proposal with full technical specification. Community review period. Coordinated migration requiring user wallet upgrades. No timeline commitment until Phase 2 completes.</p>
@@ -234,16 +234,16 @@
         <div class="wp-section" id="references">
           <h2>11. References</h2>
           <ul style="color:var(--text-secondary);font-size:.88rem;line-height:2;">
-            <li>NIST FIPS 197 ‚Äî Advanced Encryption Standard (AES), 2001</li>
-            <li>NIST FIPS 202 ‚Äî SHA-3 Standard (Keccak), 2015</li>
-            <li>NIST FIPS 203 ‚Äî Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM), 2024</li>
-            <li>NIST FIPS 204 ‚Äî Module-Lattice-Based Digital Signature Standard (ML-DSA), 2024</li>
-            <li>NIST FIPS 205 ‚Äî Stateless Hash-Based Digital Signature Standard (SLH-DSA), 2024</li>
-            <li>Monero Research Lab ‚Äî Ring Signatures and RingCT, various publications</li>
-            <li>Noether, S. ‚Äî Ring Confidential Transactions, Ledger Journal, 2016</li>
-            <li>B√ºnz et al. ‚Äî Bulletproofs: Short Proofs for Confidential Transactions, 2018</li>
-            <li>RandomX ‚Äî CPU-friendly PoW algorithm, github.com/tevador/randomx</li>
-            <li>van Oorschot, Wiener ‚Äî On Diffie-Hellman Key Agreement, 1996</li>
+            <li>NIST FIPS 197 ó Advanced Encryption Standard (AES), 2001</li>
+            <li>NIST FIPS 202 ó SHA-3 Standard (Keccak), 2015</li>
+            <li>NIST FIPS 203 ó Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM), 2024</li>
+            <li>NIST FIPS 204 ó Module-Lattice-Based Digital Signature Standard (ML-DSA), 2024</li>
+            <li>NIST FIPS 205 ó Stateless Hash-Based Digital Signature Standard (SLH-DSA), 2024</li>
+            <li>Monero Research Lab ó Ring Signatures and RingCT, various publications</li>
+            <li>Noether, S. ó Ring Confidential Transactions, Ledger Journal, 2016</li>
+            <li>B¸nz et al. ó Bulletproofs: Short Proofs for Confidential Transactions, 2018</li>
+            <li>RandomX ó CPU-friendly PoW algorithm, github.com/tevador/randomx</li>
+            <li>van Oorschot, Wiener ó On Diffie-Hellman Key Agreement, 1996</li>
           </ul>
         </div>
 
@@ -253,9 +253,9 @@
 
   <div id="footer-slot"></div>
 
-  <script src="/assets/js/nav-inject.js?v=faz21" ></script>
-  <script src="/assets/js/i18n.js?v=faz21" ></script>
-  <script src="/assets/js/ovnex-fx.js?v=faz21" ></script>
+  <script src="/assets/js/nav-inject.js?v=faz22" ></script>
+  <script src="/assets/js/i18n.js?v=faz22" ></script>
+  <script src="/assets/js/ovnex-fx.js?v=faz22" ></script>
   <script>
     if (typeof injectNav === 'function') injectNav();
     if (typeof injectFooter === 'function') injectFooter();
