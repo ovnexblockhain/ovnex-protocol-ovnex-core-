@@ -4,380 +4,426 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Quantum-Ready Roadmap — OVNEX Protocol</title>
-  <meta name="description" content="OVNEX post-quantum cryptography research roadmap. STATUS: Research Phase — mainnet is not yet quantum-proof. ML-KEM, ML-DSA migration planning." />
+  <meta name="description" content="OVNEX post-quantum cryptography roadmap. STATUS: Research Phase — mainnet is NOT yet quantum-proof. ML-KEM, ML-DSA migration planning." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://ovnex.io/quantum" />
-  <meta property="og:title" content="OVNEX Quantum Roadmap — STATUS: Research Phase" />
-  <meta property="og:description" content="OVNEX post-quantum cryptography research roadmap. STATUS: Research Phase — mainnet is not yet quantum-proof. ML-KEM, ML-DSA migration planning." />
+  <meta property="og:title" content="OVNEX Quantum-Ready Roadmap" />
+  <meta property="og:description" content="Post-quantum cryptography research roadmap. STATUS: Research Phase — not yet deployed on mainnet." />
   <meta property="og:url" content="https://ovnex.io/quantum" />
   <meta property="og:image" content="https://ovnex.io/ovnex_logo.png" />
-  <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
-  <!-- OVNEX Design System -->
-  <link rel="stylesheet" href="/assets/css/ovnex-theme.css" />
   <link rel="icon" type="image/x-icon" href="/favicon.ico" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/manifest.json" />
   <meta name="theme-color" content="#02040e" />
+  <link rel="stylesheet" href="/assets/css/ovnex-theme.css" />
+  <style>
+    /* ── Quantum page styles ── */
+    .q-hero {
+      padding: 7rem 0 3rem;
+      text-align: center;
+      background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(155,48,255,0.08) 0%, transparent 70%);
+      border-bottom: 1px solid var(--border);
+    }
+    .q-hero h1 {
+      font-size: clamp(2rem,5vw,3.5rem);
+      background: linear-gradient(135deg, #00f5ff, #9b30ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 1rem;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      background: rgba(255,210,10,0.1);
+      border: 1px solid rgba(255,210,10,0.35);
+      color: #fbbf24;
+      font-size: .78rem;
+      font-family: var(--font-mono,'JetBrains Mono',monospace);
+      font-weight: 700;
+      letter-spacing: .06em;
+      padding: .4rem 1.1rem;
+      border-radius: 20px;
+    }
+    .status-pill::before { content:'⚠'; font-style:normal; }
+
+    /* Algo table */
+    .algo-table { width:100%; border-collapse:collapse; font-size:.9rem; }
+    .algo-table th {
+      background: var(--bg-700);
+      color: var(--text-muted);
+      font-size: .72rem;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+      padding: .75rem 1.25rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    .algo-table td {
+      padding: .85rem 1.25rem;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      color: var(--text-secondary);
+      vertical-align: middle;
+    }
+    .algo-table tr:last-child td { border-bottom:none; }
+    .algo-table td:first-child { font-family: var(--font-mono,'JetBrains Mono',monospace); color: var(--text-primary); font-size: .85rem; }
+    .algo-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+    /* Status badges for algo table */
+    .q-safe { display:inline-flex;align-items:center;gap:.35rem;background:rgba(0,255,136,0.1);border:1px solid rgba(0,255,136,0.3);color:#34d399;font-size:.72rem;font-weight:700;padding:.25rem .75rem;border-radius:20px;white-space:nowrap; }
+    .q-risk { display:inline-flex;align-items:center;gap:.35rem;background:rgba(255,45,120,0.1);border:1px solid rgba(255,45,120,0.3);color:#f87171;font-size:.72rem;font-weight:700;padding:.25rem .75rem;border-radius:20px;white-space:nowrap; }
+    .q-warn { display:inline-flex;align-items:center;gap:.35rem;background:rgba(255,210,10,0.1);border:1px solid rgba(255,210,10,0.3);color:#fbbf24;font-size:.72rem;font-weight:700;padding:.25rem .75rem;border-radius:20px;white-space:nowrap; }
+
+    /* Phase cards */
+    .phase-grid { display:grid; gap:1.5rem; }
+    .phase-card {
+      background: var(--bg-700);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      position: relative;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .phase-card:hover { border-color: rgba(0,245,255,0.2); box-shadow: 0 0 24px rgba(0,245,255,0.05); }
+    .phase-card.active { border-color: rgba(0,245,255,0.25); background: rgba(0,245,255,0.03); }
+    .phase-card.research { border-color: rgba(155,48,255,0.2); }
+    .phase-num {
+      display:inline-flex;align-items:center;justify-content:center;
+      width:2.2rem;height:2.2rem;border-radius:50%;
+      font-family:var(--font-display,'Orbitron',monospace);font-weight:700;font-size:.85rem;
+      margin-bottom:.75rem;
+    }
+    .phase-num.done    { background:rgba(0,255,136,0.15);border:2px solid var(--green);color:var(--green); }
+    .phase-num.active  { background:rgba(0,245,255,0.12);border:2px solid var(--cyan);color:var(--cyan);box-shadow:0 0 12px rgba(0,245,255,0.3); }
+    .phase-num.planned { background:rgba(155,48,255,0.1);border:2px solid var(--purple);color:var(--purple); }
+    .phase-title { font-size:1.05rem;font-weight:600;color:var(--text-primary);margin-bottom:.35rem; }
+    .phase-when { font-size:.75rem;color:var(--text-muted);font-family:var(--font-mono);margin-bottom:.85rem; }
+    .phase-list { list-style:none;padding:0;margin:0; }
+    .phase-list li { font-size:.86rem;color:var(--text-secondary);padding:.28rem 0;padding-left:1.1rem;position:relative; }
+    .phase-list li::before { content:'›';position:absolute;left:0;color:var(--cyan-dim); }
+    .phase-list li.done-item::before { content:'✓';color:var(--green); }
+    .phase-list li.pending-item::before { content:'○';color:var(--text-muted); }
+
+    /* Security rules cards */
+    .rules-grid { display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem;margin-top:1.5rem; }
+    .rule-card {
+      background:var(--bg-700);border:1px solid var(--border);border-radius:var(--radius);
+      padding:1.25rem;display:flex;align-items:flex-start;gap:1rem;
+      transition:border-color .2s;
+    }
+    .rule-card:hover { border-color:rgba(0,245,255,0.2); }
+    .rule-num {
+      flex-shrink:0;width:2rem;height:2rem;background:rgba(0,245,255,0.1);
+      border:1px solid rgba(0,245,255,0.25);border-radius:8px;
+      display:flex;align-items:center;justify-content:center;
+      font-family:var(--font-display);font-weight:700;font-size:.8rem;color:var(--cyan);
+    }
+    .rule-title { font-size:.9rem;font-weight:600;color:var(--text-primary);margin-bottom:.3rem; }
+    .rule-body  { font-size:.82rem;color:var(--text-secondary);line-height:1.6; }
+
+    /* HNDL callout */
+    .hndl-box {
+      background:rgba(155,48,255,0.07);border:1px solid rgba(155,48,255,0.25);
+      border-radius:var(--radius);padding:1.25rem 1.5rem;margin-top:1.5rem;
+    }
+
+    /* Section divider label */
+    .q-section-sep { display:flex;align-items:center;gap:1rem;margin:3rem 0 2rem; }
+    .q-section-sep::before,.q-section-sep::after { content:'';flex:1;height:1px;background:var(--border); }
+    .q-section-sep span { font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--text-muted);white-space:nowrap; }
+
+    @media (max-width:640px) {
+      .algo-table td,.algo-table th { padding:.65rem .75rem; }
+    }
+  </style>
 </head>
 <body>
-
   <div id="nav-slot"></div>
 
+  <main id="main">
 
-  <main id="main" style="padding-top:4.5rem;">
-<!-- NAVBAR -->
-
-
-<!-- HERO -->
-<section class="hero-gradient pt-32 pb-20 px-6 text-center">
-  <div class="max-w-4xl mx-auto">
-    <div class="mb-6">
-      <span class="status-badge status-research">STATUS: RESEARCH PHASE — NOT YET QUANTUM-PROOF</span>
-    </div>
-    <h1 class="font-orbitron text-4xl md:text-5xl font-black mb-6 neon-text">
-      Quantum-Ready Roadmap
-    </h1>
-    <p class="text-slate-300 text-lg max-w-2xl mx-auto leading-relaxed">
-      OVNEX'in amacı: <strong class="text-white">Yüksek Güvenlik + Kuantum Mekaniği Şifreleme</strong> odaklı blockchain.
-      Bu sayfada tehdit modelimizi ve dürüst geçiş planımızı bulabilirsiniz.
-    </p>
-    <p class="mt-4 text-slate-500 text-sm">
-      ⚠️ Hiçbir iddiamız "quantum-proof", "kırılamaz" veya "hacklenemez" değildir.<br/>
-      Dürüst etiketimiz: <code class="text-cyan-400">Quantum-Ready Roadmap — Research Phase</code>
-    </p>
-  </div>
-</section>
-
-<!-- BÖLÜM 1: KRİZ ZAMANÇİZELGESİ -->
-<section class="py-16 px-6">
-  <div class="max-w-4xl mx-auto">
-    <h2 class="font-orbitron text-2xl font-bold mb-10 text-center text-white">
-      Neden Şimdi? — Küresel PQC Aciliyeti
-    </h2>
-    <div class="space-y-6">
-      <div class="timeline-item">
-        <div class="text-xs text-slate-500 mb-1">Kasım 2026</div>
-        <div class="font-semibold text-white">AI Destekli Kriptanalitik İddialar</div>
-        <div class="text-slate-400 text-sm mt-1">
-          Araştırmacılar AI'ın matematiksel zayıflık keşiflerini hızlandırabileceğini raporladı.
-          Bu iddialar bağımsız kaynaklarla doğrulanmaya devam ediyor.
-        </div>
-      </div>
-      <div class="timeline-item">
-        <div class="text-xs text-slate-500 mb-1">Kasım–Aralık 2026</div>
-        <div class="font-semibold text-white">NSA / NIST PQC Geçiş Hızlandırması</div>
-        <div class="text-slate-400 text-sm mt-1">
-          Ulusal güvenlik kurumları PQC geçişini acil olarak önceliklendirdi.
-          NIST FIPS 203, 204, 205 standartları yayınlandı.
-        </div>
-      </div>
-      <div class="timeline-item">
-        <div class="text-xs text-slate-500 mb-1">Piyasa Tepkisi</div>
-        <div class="font-semibold text-white">ECC Tabanlı Zincirlerde Baskı Artışı</div>
-        <div class="text-slate-400 text-sm mt-1">
-          Monero, Dash ve diğer ECC tabanlı zincirlerde "harcama anahtarları kuantum riski"
-          tartışması yoğunlaştı. Zincirler PQC yol haritalarını açıklamaya başladı.
-        </div>
-      </div>
-      <div class="timeline-item">
-        <div class="text-xs text-slate-500 mb-1">OVNEX Yanıtı</div>
-        <div class="font-semibold text-cyan-400">Şeffaflık ve Dürüst Yol Haritası</div>
-        <div class="text-slate-400 text-sm mt-1">
-          Mevcut kriptografik durumu gizlemek yerine açıkça paylaşıyoruz.
-          Araştırma fazından mainnet hard fork'a uzanan somut bir plan sunuyoruz.
+    <!-- ── HERO ──────────────────────────────────────────────────── -->
+    <div class="q-hero">
+      <div class="container" style="max-width:760px;">
+        <p class="section-label">POST-QUANTUM CRYPTOGRAPHY</p>
+        <h1>Quantum-Ready Roadmap</h1>
+        <p style="color:var(--text-secondary);max-width:60ch;margin:.75rem auto 1.5rem;font-size:1.05rem;line-height:1.75;">
+          OVNEX's honest roadmap toward post-quantum security. We document the real threat, the current risk level, and a concrete multi-phase migration plan.
+        </p>
+        <span class="status-pill">STATUS: Research Phase — mainnet is NOT quantum-proof</span>
+        <div style="margin-top:1.5rem;font-size:.88rem;color:var(--text-muted);">
+          We make no claim of being "quantum-proof", "unbreakable", or "hack-proof". The labels below reflect honest engineering status.
         </div>
       </div>
     </div>
-  </div>
-</section>
 
-<!-- BÖLÜM 2: GÜVENLİ / RİSKLİ TABLO -->
-<section class="py-16 px-6 bg-white/[0.02]">
-  <div class="max-w-4xl mx-auto">
-    <h2 class="font-orbitron text-2xl font-bold mb-10 text-center text-white">
-      Mevcut Kriptografik Durum
-    </h2>
-    <div class="card overflow-hidden p-0">
-      <table>
-        <thead>
-          <tr class="bg-white/[0.03]">
-            <th class="text-left">Algoritma</th>
-            <th class="text-left">Kullanım</th>
-            <th class="text-left">Kuantum Durumu</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="font-mono text-sm">Keccak-256</td>
-            <td class="text-slate-300">Blok hash, adres checksum</td>
-            <td><span class="status-badge status-safe">✅ GÜVENLİ</span></td>
-          </tr>
-          <tr>
-            <td class="font-mono text-sm">AES-256-GCM</td>
-            <td class="text-slate-300">Cüzdan vault şifrelemesi</td>
-            <td><span class="status-badge status-safe">✅ GÜVENLİ</span></td>
-          </tr>
-          <tr>
-            <td class="font-mono text-sm">SHA-256</td>
-            <td class="text-slate-300">Çeşitli hash operasyonları</td>
-            <td><span class="status-badge status-safe">✅ GÜVENLİ</span></td>
-          </tr>
-          <tr>
-            <td class="font-mono text-sm">Argon2id/PBKDF2</td>
-            <td class="text-slate-300">Parola türetme</td>
-            <td><span class="status-badge status-safe">✅ GÜVENLİ</span></td>
-          </tr>
-          <tr>
-            <td class="font-mono text-sm">Curve25519/Ed25519</td>
-            <td class="text-slate-300">Spend/view anahtar çiftleri</td>
-            <td><span class="status-badge status-risk">⚠️ KRİTİK RİSK</span></td>
-          </tr>
-          <tr>
-            <td class="font-mono text-sm">CLSAG Ring Sig.</td>
-            <td class="text-slate-300">İşlem imzalama</td>
-            <td><span class="status-badge status-risk">⚠️ KRİTİK RİSK</span></td>
-          </tr>
-          <tr>
-            <td class="font-mono text-sm">CryptoNote Adres</td>
-            <td class="text-slate-300">Public spend key gömülü</td>
-            <td><span class="status-badge status-risk">⚠️ YÜKSEK RİSK</span></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="mt-6 card bg-yellow-500/5 border-yellow-500/20">
-      <p class="text-sm text-yellow-200/80">
-        <strong class="text-yellow-400">Harvest Now, Decrypt Later (HNDL):</strong>
-        Saldırganlar bugün zincir verilerini (adresler, işlemler) toplayabilir ve
-        gelecekte yeterli kuantum kapasitesine ulaştıklarında private key'leri türetmeye çalışabilirler.
-        Public key'ler blockchain üzerinde kalıcıdır — geçiş ertelenmemelidir.
-      </p>
-    </div>
-  </div>
-</section>
+    <!-- ── CURRENT CRYPTOGRAPHIC STATUS TABLE ────────────────────── -->
+    <section class="section" aria-labelledby="algo-heading">
+      <div class="container" style="max-width:860px;">
+        <div class="q-section-sep"><span>Current Algorithm Status</span></div>
+        <h2 id="algo-heading" style="margin-bottom:1.5rem;">Cryptographic Primitives in Use</h2>
 
-<!-- BÖLÜM 3: 3 FAZLI PLAN -->
-<section class="py-16 px-6">
-  <div class="max-w-4xl mx-auto">
-    <h2 class="font-orbitron text-2xl font-bold mb-4 text-center text-white">
-      OVNEX 3-Fazlı Quantum-Ready Planı
-    </h2>
-    <p class="text-center text-slate-400 text-sm mb-10">
-      Tarihler "planlanan" anlamındadır. Taahhüt değildir.
-      Her fazın koşulları bir sonraki faza geçişi belirler.
-    </p>
-    <div class="space-y-6">
-      <!-- FAZ 1 -->
-      <div class="phase-card active">
-        <div class="flex items-start justify-between mb-3">
-          <div>
-            <span class="font-orbitron text-xs text-cyan-400">FAZ 1 — DEVAM EDİYOR</span>
-            <h3 class="text-lg font-semibold text-white mt-1">Araştırma & Belgeleme</h3>
-            <div class="text-slate-400 text-xs mt-0.5">Aralık 2026</div>
+        <div class="table-wrap" style="background:var(--bg-700);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;">
+          <div class="table-scroll" style="overflow-x:auto;">
+            <table class="algo-table">
+              <thead>
+                <tr>
+                  <th>Algorithm</th>
+                  <th>Role in OVNEX</th>
+                  <th>Quantum Threat</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Keccak-256</td>
+                  <td>Block hash, address checksum</td>
+                  <td>Grover → ~128-bit eff. — still adequate</td>
+                  <td><span class="q-safe">✓ LOW RISK</span></td>
+                </tr>
+                <tr>
+                  <td>AES-256-GCM</td>
+                  <td>Wallet file encryption</td>
+                  <td>Grover → ~128-bit eff. — still adequate</td>
+                  <td><span class="q-safe">✓ LOW RISK</span></td>
+                </tr>
+                <tr>
+                  <td>SHA-256</td>
+                  <td>Various hash operations</td>
+                  <td>Grover → ~128-bit eff. — adequate</td>
+                  <td><span class="q-safe">✓ LOW RISK</span></td>
+                </tr>
+                <tr>
+                  <td>Argon2id / PBKDF2</td>
+                  <td>Password key derivation</td>
+                  <td>Memory-hard; Grover impact limited</td>
+                  <td><span class="q-safe">✓ LOW RISK</span></td>
+                </tr>
+                <tr>
+                  <td>RandomX PoW</td>
+                  <td>Proof-of-work consensus</td>
+                  <td>Low — PoW depends on hashing</td>
+                  <td><span class="q-safe">✓ LOW RISK</span></td>
+                </tr>
+                <tr>
+                  <td>Curve25519 / Ed25519</td>
+                  <td>Spend &amp; view key pairs</td>
+                  <td><strong style="color:var(--pink);">Shor's algorithm breaks ECDLP</strong></td>
+                  <td><span class="q-risk">⚠ HIGH RISK</span></td>
+                </tr>
+                <tr>
+                  <td>CLSAG Ring Signatures</td>
+                  <td>Transaction signing</td>
+                  <td>Built on Ed25519 — same ECDLP threat</td>
+                  <td><span class="q-risk">⚠ HIGH RISK</span></td>
+                </tr>
+                <tr>
+                  <td>Pedersen Commitments</td>
+                  <td>RingCT amount hiding</td>
+                  <td>Elliptic-curve based — Shor threat</td>
+                  <td><span class="q-risk">⚠ HIGH RISK</span></td>
+                </tr>
+                <tr>
+                  <td>CryptoNote Address</td>
+                  <td>Stealth address protocol</td>
+                  <td>Public spend key embedded in address</td>
+                  <td><span class="q-warn">⚡ MEDIUM RISK</span></td>
+                </tr>
+              </tbody>
+            </table>
           </div>
-          <span class="status-badge status-research">AKTİF</span>
         </div>
-        <ul class="space-y-2 text-sm text-slate-300">
-          <li class="flex gap-2"><span class="text-green-400">✓</span> Tehdit modeli belgesi hazırlandı</li>
-          <li class="flex gap-2"><span class="text-green-400">✓</span> PQC yol haritası oluşturuldu</li>
-          <li class="flex gap-2"><span class="text-green-400">✓</span> Kullanıcı güvenlik rehberi (bu sayfa)</li>
-          <li class="flex gap-2"><span class="text-yellow-400">○</span> CLSAG / Ring Signature ayrıntılı analizi</li>
-          <li class="flex gap-2"><span class="text-yellow-400">○</span> Hibrit v2 adres formatı araştırması</li>
-        </ul>
-      </div>
-      <!-- FAZ 2 -->
-      <div class="phase-card">
-        <div class="flex items-start justify-between mb-3">
-          <div>
-            <span class="font-orbitron text-xs text-slate-400">FAZ 2 — PLANLANIYOR</span>
-            <h3 class="text-lg font-semibold text-white mt-1">Prototip & Testnet</h3>
-            <div class="text-slate-400 text-xs mt-0.5">Q1–Q2 2027 (planlanan)</div>
-          </div>
-          <span class="status-badge" style="background:rgba(99,102,241,0.1);border:1px solid rgba(99,102,241,0.3);color:#a5b4fc;">PLANLANMIYOR</span>
-        </div>
-        <ul class="space-y-2 text-sm text-slate-400">
-          <li class="flex gap-2"><span>○</span> Ed25519 + ML-DSA hibrit imza prototipi</li>
-          <li class="flex gap-2"><span>○</span> @noble/post-quantum JS modülü entegrasyonu</li>
-          <li class="flex gap-2"><span>○</span> pqc-hybrid araştırma branch'i</li>
-          <li class="flex gap-2"><span>○</span> Testnet hard fork testi</li>
-        </ul>
-        <div class="mt-3 text-xs text-slate-500">
-          Not: ML-DSA-87 pubkey 2,592B, imza 4,627B — blok boyutu ve adres formatı analizi gerekli.
-          ML-KEM anahtar kapsülleme algoritmasıdır; imza için ML-DSA kullanılır.
-        </div>
-      </div>
-      <!-- FAZ 3 -->
-      <div class="phase-card">
-        <div class="flex items-start justify-between mb-3">
-          <div>
-            <span class="font-orbitron text-xs text-slate-400">FAZ 3 — KOŞULLU</span>
-            <h3 class="text-lg font-semibold text-white mt-1">Mainnet Hard Fork</h3>
-            <div class="text-slate-400 text-xs mt-0.5">2027 H2 (koşullu)</div>
-          </div>
-          <span class="status-badge" style="background:rgba(75,85,99,0.2);border:1px solid rgba(75,85,99,0.4);color:#9ca3af;">BEKLEMEDE</span>
-        </div>
-        <ul class="space-y-2 text-sm text-slate-400">
-          <li class="flex gap-2"><span>○</span> Testnet'te 3 ay sorunsuz çalışma</li>
-          <li class="flex gap-2"><span>○</span> Bağımsız kriptografi denetimi</li>
-          <li class="flex gap-2"><span>○</span> Legacy → Hibrit adres migrasyon aracı</li>
-          <li class="flex gap-2"><span>○</span> Topluluk onayı</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
 
-<!-- BÖLÜM 4: OPERASYONEl GÜVENLİK ŞEFFAFLİĞI -->
-<section class="py-16 px-6 bg-white/[0.02]">
-  <div class="max-w-4xl mx-auto">
-    <h2 class="font-orbitron text-2xl font-bold mb-10 text-center text-white">
-      Operasyonel Güvenlik Şeffaflığı
-    </h2>
-    <div id="security-info" class="grid md:grid-cols-2 gap-4">
-      <!-- JS ile dolduruluyor -->
-      <div class="card">
-        <div class="text-xs text-slate-500 mb-1">Release İmzalama</div>
-        <div class="font-semibold text-white">SHA256SUMS.txt</div>
-        <div class="text-slate-400 text-sm mt-1">GitHub Releases + Hostinger üzerinde</div>
-        <a href="https://ovnex.io/downloads/SHA256SUMS.txt" class="text-cyan-400 text-xs mt-2 inline-block hover:underline">SHA256SUMS.txt →</a>
+        <!-- HNDL -->
+        <div class="hndl-box">
+          <strong style="color:var(--purple-dim);">Harvest-Now, Decrypt-Later (HNDL) Threat:</strong>
+          <p style="color:var(--text-secondary);font-size:.88rem;margin:.5rem 0 0;line-height:1.7;">
+            Adversaries can collect blockchain data today (addresses, transactions) and attempt to derive private keys once a Cryptographically Relevant Quantum Computer (CRQC) exists. No CRQC exists yet, but public spend keys on-chain are permanent. This is why migration planning must start now, not when the threat is imminent.
+          </p>
+        </div>
       </div>
-      <div class="card">
-        <div class="text-xs text-slate-500 mb-1">Denetim Durumu</div>
-        <div class="font-semibold text-white">Bağımsız Denetim</div>
-        <div class="text-slate-400 text-sm mt-1">Henüz gerçekleştirilmedi. Q2 2027 planlanıyor.</div>
-      </div>
-      <div class="card">
-        <div class="text-xs text-slate-500 mb-1">Soğuk Depolama</div>
-        <div class="font-semibold text-white">Cold Storage Politikası</div>
-        <div class="text-slate-400 text-sm mt-1">Taslak hazırlandı. Uygulama Q1 2027.</div>
-      </div>
-      <div class="card">
-        <div class="text-xs text-slate-500 mb-1">Olaya Müdahale</div>
-        <div class="font-semibold text-white">info@ovnex.io</div>
-        <div class="text-slate-400 text-sm mt-1">Sorumlu açıklama: 90 gün koordineli.</div>
-      </div>
-    </div>
-    <div id="security-json-data" class="mt-6 card bg-slate-900/50"></div>
-  </div>
-</section>
+    </section>
 
-<!-- BÖLÜM 5: 6 ALTIN KURAL -->
-<section class="py-16 px-6">
-  <div class="max-w-4xl mx-auto">
-    <h2 class="font-orbitron text-2xl font-bold mb-4 text-center text-white">
-      Kullanıcı Güvenliği: 6 Altın Kural
-    </h2>
-    <p class="text-center text-slate-400 text-sm mb-10">
-      Bu kurallar mainnet güvenliğinizi önemli ölçüde artırır.
-    </p>
-    <div class="grid md:grid-cols-2 gap-4">
-      <div class="rule-card">
-        <div class="rule-num">1</div>
-        <div>
-          <div class="font-semibold text-white text-sm">Seed'inizi Kağıda Yazın</div>
-          <div class="text-slate-400 text-xs mt-1">
-            25 kelimelik seed'i fiziksel kağıda saklayın. Dijital fotoğraf, bulut depolama
-            veya şifre yöneticisine KOYMAY­IN.
-          </div>
-        </div>
-      </div>
-      <div class="rule-card">
-        <div class="rule-num">2</div>
-        <div>
-          <div class="font-semibold text-white text-sm">Clipboard Hijack Farkındalığı</div>
-          <div class="text-slate-400 text-xs mt-1">
-            İşlem gönderirken kopyaladığınız adresin değişmediğini doğrulayın.
-            Kötü amaçlı yazılımlar panoyu ele geçirebilir.
-          </div>
-        </div>
-      </div>
-      <div class="rule-card">
-        <div class="rule-num">3</div>
-        <div>
-          <div class="font-semibold text-white text-sm">Sadece Resmi .exe + SHA256</div>
-          <div class="text-slate-400 text-xs mt-1">
-            Wallet'ı yalnızca ovnex.io/wallet.html'den indirin. İndirdikten sonra
-            SHA256 hash'ini SHA256SUMS.txt ile karşılaştırın.
-          </div>
-        </div>
-      </div>
-      <div class="rule-card">
-        <div class="rule-num">4</div>
-        <div>
-          <div class="font-semibold text-white text-sm">Sahte Airdrop / Phishing</div>
-          <div class="text-slate-400 text-xs mt-1">
-            Resmi kanallar: ovnex.io ve GitHub. DM yoluyla gelen "airdrop", "bonus" veya
-            "doğrulama" bağlantılarına tıklamayın.
-          </div>
-        </div>
-      </div>
-      <div class="rule-card">
-        <div class="rule-num">5</div>
-        <div>
-          <div class="font-semibold text-white text-sm">HNDL Farkındalığı</div>
-          <div class="text-slate-400 text-xs mt-1">
-            Mevcut adresiniz (public spend key) blokzincirde görünür ve kalıcıdır.
-            PQC geçişi tamamlandığında adresinizi yenilemek güvenliğinizi artırır.
-          </div>
-        </div>
-      </div>
-      <div class="rule-card">
-        <div class="rule-num">6</div>
-        <div>
-          <div class="font-semibold text-white text-sm">Seed Ekran Görüntüsü Almayın</div>
-          <div class="text-slate-400 text-xs mt-1">
-            Seed gösterilirken ekran görüntüsü almayın, ekran paylaşımı yapmayın.
-            Wallet uygulaması bu ekranda içerik koruması uygular.
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+    <!-- ── WHY NOW ───────────────────────────────────────────────── -->
+    <section class="section" style="background:rgba(255,255,255,0.01);" aria-labelledby="why-heading">
+      <div class="container" style="max-width:860px;">
+        <div class="q-section-sep"><span>Global PQC Context</span></div>
+        <h2 id="why-heading" style="margin-bottom:1.5rem;">Why Act Now?</h2>
 
-<!-- FOOTER -->
-<footer class="py-12 px-6 border-t border-white/5 text-center">
-  <div class="max-w-4xl mx-auto">
-    <div class="font-orbitron font-bold text-xl neon-text mb-3">OVNEX</div>
-    <p class="text-slate-500 text-sm mb-4">
-      Quantum-Ready Roadmap — STATUS: Research Phase — OVNEX mainnet is NOT yet quantum-proof.
-    </p>
-    <div class="flex justify-center gap-6 text-sm text-slate-500">
-      <a href="/" class="hover:text-cyan-400 transition-colors">Home</a>
-      <a href="/whitepaper.html" class="hover:text-cyan-400 transition-colors">Whitepaper</a>
-      <a href="/explorer.html" class="hover:text-cyan-400 transition-colors">Explorer</a>
-      <a href="/wallet.html" class="hover:text-cyan-400 transition-colors">Wallet</a>
-    </div>
-    <p class="text-slate-600 text-xs mt-6">© 2026 OVNEX Protocol. All rights reserved.</p>
-  </div>
-</footer>
-
-<script>
-  // security.json yükle
-  fetch('/api/security.json')
-    .then(r => r.json())
-    .then(data => {
-      const el = document.getElementById('security-json-data');
-      if (el) {
-        el.innerHTML = `
-          <div class="text-xs text-slate-500 mb-2 font-orbitron">CANLI GÜVENLİK DURUMU</div>
-          <div class="grid grid-cols-2 gap-2 text-xs">
-            <div><span class="text-slate-500">PQC Mainnet:</span> <span class="text-yellow-400 font-semibold">${data.pqc_status?.mainnet_pqc ? '✅ Aktif' : '⚠️ Henüz Değil'}</span></div>
-            <div><span class="text-slate-500">Durum:</span> <span class="text-cyan-400">${data.pqc_status?.status_label || 'N/A'}</span></div>
-            <div><span class="text-slate-500">Denetim:</span> <span class="text-slate-300">${data.audit_status?.scope || 'N/A'}</span></div>
-            <div><span class="text-slate-500">Güncelleme:</span> <span class="text-slate-300">${data.last_updated || 'N/A'}</span></div>
+        <div class="grid-auto" style="--min-col:260px;">
+          <div class="card card-glow">
+            <div style="color:var(--cyan);font-size:.75rem;text-transform:uppercase;letter-spacing:.07em;margin-bottom:.5rem;">NIST 2024</div>
+            <h3 style="font-size:.95rem;margin-bottom:.4rem;">PQC Standards Finalised</h3>
+            <p style="font-size:.84rem;color:var(--text-secondary);">NIST published FIPS 203 (ML-KEM), FIPS 204 (ML-DSA), and FIPS 205 (SLH-DSA) — the first standardised post-quantum algorithms.</p>
           </div>
-        `;
-      }
-    })
-    .catch(() => {
-      const el = document.getElementById('security-json-data');
-      if (el) el.innerHTML = '<div class="text-xs text-slate-500">Güvenlik verisi yüklenemedi.</div>';
-    });
-</script>
+          <div class="card card-glow">
+            <div style="color:var(--yellow);font-size:.75rem;text-transform:uppercase;letter-spacing:.07em;margin-bottom:.5rem;">NSA Advisory</div>
+            <h3 style="font-size:.95rem;margin-bottom:.4rem;">Cryptographic Migration Urged</h3>
+            <p style="font-size:.84rem;color:var(--text-secondary);">US national security agencies have prioritised PQC migration timelines. Systems using RSA and ECC should plan transitions.</p>
+          </div>
+          <div class="card card-glow">
+            <div style="color:var(--purple-dim);font-size:.75rem;text-transform:uppercase;letter-spacing:.07em;margin-bottom:.5rem;">ECC Chains</div>
+            <h3 style="font-size:.95rem;margin-bottom:.4rem;">Monero, Dash &amp; Others</h3>
+            <p style="font-size:.84rem;color:var(--text-secondary);">All CryptoNote / ECC-based blockchains share the same long-term Shor vulnerability. OVNEX faces the same challenge and addresses it transparently.</p>
+          </div>
+          <div class="card card-glow" style="border-color:rgba(0,245,255,0.2);">
+            <div style="color:var(--green);font-size:.75rem;text-transform:uppercase;letter-spacing:.07em;margin-bottom:.5rem;">OVNEX Response</div>
+            <h3 style="font-size:.95rem;margin-bottom:.4rem;">Transparency &amp; Honest Roadmap</h3>
+            <p style="font-size:.84rem;color:var(--text-secondary);">We disclose the current risk instead of hiding it. Research is underway; we publish milestones only when they are real, not aspirational.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 3-PHASE PLAN ──────────────────────────────────────────── -->
+    <section class="section" aria-labelledby="phases-heading">
+      <div class="container" style="max-width:860px;">
+        <div class="q-section-sep"><span>Migration Plan</span></div>
+        <h2 id="phases-heading" style="margin-bottom:.5rem;">3-Phase Quantum-Ready Plan</h2>
+        <p style="color:var(--text-secondary);font-size:.9rem;margin-bottom:2rem;">
+          Phases are defined by acceptance criteria, not calendar guarantees. Each phase must complete before the next begins.
+        </p>
+
+        <div class="phase-grid">
+
+          <!-- Phase 1 -->
+          <div class="phase-card active">
+            <div class="phase-num active">1</div>
+            <div style="display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;margin-bottom:.25rem;">
+              <span class="badge" style="background:rgba(0,245,255,0.1);color:var(--cyan);border:1px solid rgba(0,245,255,0.3);font-size:.7rem;">→ In Progress</span>
+              <span class="phase-when">Q4 2026 — Q1 2027</span>
+            </div>
+            <div class="phase-title">Research &amp; Documentation</div>
+            <ul class="phase-list">
+              <li class="done-item">Threat model published</li>
+              <li class="done-item">Algorithm risk table documented</li>
+              <li class="done-item">PQC roadmap page live</li>
+              <li class="done-item">NIST FIPS 203/204/205 evaluated for CryptoNote compatibility</li>
+              <li class="pending-item">CLSAG ring signature detailed PQC impact analysis</li>
+              <li class="pending-item">Hybrid v2 address format research</li>
+              <li class="pending-item">Transaction size impact benchmarks (ML-DSA-87: 4,627B sig)</li>
+            </ul>
+          </div>
+
+          <!-- Phase 2 -->
+          <div class="phase-card research">
+            <div class="phase-num planned">2</div>
+            <div style="display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;margin-bottom:.25rem;">
+              <span class="badge badge-planned" style="font-size:.7rem;">Planned</span>
+              <span class="phase-when">Q2 2027 (conditional on Phase 1)</span>
+            </div>
+            <div class="phase-title">Prototype &amp; Testnet</div>
+            <ul class="phase-list">
+              <li class="pending-item">Ed25519 + ML-DSA hybrid signature scheme prototype</li>
+              <li class="pending-item">Isolated testnet deployment — no mainnet impact</li>
+              <li class="pending-item">Performance and fee-impact benchmarks published</li>
+              <li class="pending-item">External cryptography review of prototype</li>
+              <li class="pending-item">Known attack surface documented</li>
+            </ul>
+            <div style="margin-top:.85rem;font-size:.8rem;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:8px;padding:.6rem .9rem;color:var(--text-muted);">
+              Note: ML-KEM (FIPS 203) is key encapsulation, <em>not</em> a signature algorithm. Transaction signing uses ML-DSA (FIPS 204). This distinction is maintained throughout OVNEX research.
+            </div>
+          </div>
+
+          <!-- Phase 3 -->
+          <div class="phase-card research">
+            <div class="phase-num planned">3</div>
+            <div style="display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;margin-bottom:.25rem;">
+              <span class="badge badge-research" style="font-size:.7rem;">Research</span>
+              <span class="phase-when">H2 2027 — conditional on Phase 2</span>
+            </div>
+            <div class="phase-title">Migration Proposal &amp; Hard Fork</div>
+            <ul class="phase-list">
+              <li class="pending-item">Full technical specification published (90-day community review)</li>
+              <li class="pending-item">Legacy → hybrid address migration tool</li>
+              <li class="pending-item">Independent security audit — full report published</li>
+              <li class="pending-item">Community consensus before any mainnet change</li>
+              <li class="pending-item">Coordinated hard fork with rollback plan</li>
+            </ul>
+            <div style="margin-top:.85rem;padding:.6rem .9rem;background:rgba(255,210,10,0.07);border:1px solid rgba(255,210,10,0.2);border-radius:8px;font-size:.8rem;color:var(--yellow);">
+              No timeline commitment until Phase 2 prototype review completes. No mainnet change without community agreement.
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ── USER SECURITY RULES ───────────────────────────────────── -->
+    <section class="section" style="background:rgba(255,255,255,0.01);" aria-labelledby="rules-heading">
+      <div class="container" style="max-width:960px;">
+        <div class="q-section-sep"><span>User Security</span></div>
+        <h2 id="rules-heading" style="margin-bottom:.5rem;">6 Rules for Mainnet Safety</h2>
+        <p style="color:var(--text-secondary);font-size:.9rem;margin-bottom:0;">These practices substantially improve your security regardless of when PQC migration happens.</p>
+
+        <div class="rules-grid">
+          <div class="rule-card">
+            <div class="rule-num">1</div>
+            <div>
+              <div class="rule-title">Write Your Seed on Paper</div>
+              <div class="rule-body">Write your 25-word seed phrase on physical paper. Never photograph it. Never store it in cloud storage, password managers, or digital notes.</div>
+            </div>
+          </div>
+          <div class="rule-card">
+            <div class="rule-num">2</div>
+            <div>
+              <div class="rule-title">Clipboard Hijack Awareness</div>
+              <div class="rule-body">When sending transactions, verify the destination address has not changed after pasting. Malware can silently replace clipboard contents.</div>
+            </div>
+          </div>
+          <div class="rule-card">
+            <div class="rule-num">3</div>
+            <div>
+              <div class="rule-title">Verify SHA256 Before Running</div>
+              <div class="rule-body">Download wallets only from ovnex.io/wallet. Run <code style="font-family:var(--font-mono);color:var(--cyan-dim);">Get-FileHash</code> (Windows) or <code style="font-family:var(--font-mono);color:var(--cyan-dim);">sha256sum</code> (Linux) and compare against SHA256SUMS.txt.</div>
+            </div>
+          </div>
+          <div class="rule-card">
+            <div class="rule-num">4</div>
+            <div>
+              <div class="rule-title">Avoid Phishing &amp; Fake Airdrops</div>
+              <div class="rule-body">Official channels: ovnex.io and GitHub only. Never click "airdrop", "bonus", or "verify wallet" links sent via DM or email.</div>
+            </div>
+          </div>
+          <div class="rule-card">
+            <div class="rule-num">5</div>
+            <div>
+              <div class="rule-title">HNDL Awareness</div>
+              <div class="rule-body">Your public spend key is permanently on-chain. When PQC migration completes, migrating to a new address format will improve long-term security.</div>
+            </div>
+          </div>
+          <div class="rule-card">
+            <div class="rule-num">6</div>
+            <div>
+              <div class="rule-title">Never Screenshot Your Seed</div>
+              <div class="rule-body">Do not screenshot your seed display screen, share your screen while creating a wallet, or enter your seed on any website.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── LIVE SECURITY STATUS ──────────────────────────────────── -->
+    <section class="section-sm" aria-label="Live security status">
+      <div class="container" style="max-width:860px;">
+        <div class="q-section-sep"><span>Live Security Data</span></div>
+        <div id="sec-cards" class="grid-auto" style="--min-col:200px;"></div>
+        <p id="sec-note" style="font-size:.78rem;color:var(--text-muted);margin-top:.75rem;"></p>
+      </div>
+    </section>
+
+    <!-- ── CTA ───────────────────────────────────────────────────── -->
+    <section class="section-sm" style="text-align:center;">
+      <div class="container">
+        <a href="/post-quantum" class="btn btn-outline" style="margin-right:.75rem;">ML-KEM / ML-DSA Details →</a>
+        <a href="/whitepaper#pqc" class="btn btn-outline">Whitepaper PQC Section →</a>
+        <a href="/roadmap" class="btn btn-primary" style="margin-left:.75rem;">Full Roadmap →</a>
+      </div>
+    </section>
+
   </main>
-
 
   <div id="footer-slot"></div>
 
@@ -388,6 +434,35 @@
     if (typeof injectNav    === 'function') injectNav();
     if (typeof injectFooter === 'function') injectFooter();
     if (typeof initI18n     === 'function') initI18n();
+
+    // Load live security.json
+    (function() {
+      var container = document.getElementById('sec-cards');
+      var note = document.getElementById('sec-note');
+      fetch('/api/security.json', {cache:'no-store'})
+        .then(function(r) { return r.ok ? r.json() : Promise.reject('HTTP '+r.status); })
+        .then(function(d) {
+          if (!container) return;
+          var items = [
+            ['PQC Mainnet', d.pqc_status && d.pqc_status.mainnet_pqc ? 'Active' : 'Research Phase', d.pqc_status && d.pqc_status.mainnet_pqc ? 'q-safe' : 'q-warn'],
+            ['Status Label', (d.pqc_status && d.pqc_status.status_label) || '—', 'q-warn'],
+            ['Audit Status', (d.audit_status && d.audit_status.scope) || 'Not yet conducted', ''],
+            ['Last Updated', d.last_updated || '—', '']
+          ];
+          container.innerHTML = items.map(function(it) {
+            return '<div class="card" style="padding:1rem 1.25rem;">' +
+              '<div class="metric-label" style="font-size:.7rem;margin-bottom:.4rem;">' + it[0] + '</div>' +
+              '<div style="font-size:.95rem;font-weight:600;color:var(--text-primary);">' +
+              (it[2] ? '<span class="' + it[2] + '">' + it[1] + '</span>' : it[1]) +
+              '</div></div>';
+          }).join('');
+          if (note) note.textContent = 'Live data from /api/security.json';
+        })
+        .catch(function() {
+          if (container) container.innerHTML = '<div class="card" style="padding:1rem;color:var(--text-muted);font-size:.88rem;">Security telemetry unavailable — node may be offline.</div>';
+        });
+    })();
   </script>
+
 </body>
 </html>

@@ -236,9 +236,23 @@ a:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-ra
   position: absolute; inset: 0; z-index: 2;
   background: linear-gradient(to bottom, rgba(2,4,14,.4) 0%, rgba(2,4,14,.72) 60%, rgba(2,4,14,.95) 100%);
 }
+/* FAZ 21: hero canvas is now position:fixed via JS, CSS sets opacity only */
 #hex-canvas {
-  position: absolute; inset: 0; z-index: 3;
-  pointer-events: none; opacity: .35;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .35;
+}
+/* Inner-page ambient hex canvas (injected by ovnex-fx.js) */
+#inner-hex-canvas {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .18;
 }
 .hero-content {
   position: relative; z-index: 4;
@@ -660,3 +674,288 @@ a:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-ra
 @media (max-width: 768px) {
   .rh-phase { grid-template-columns: 16px 2px 1fr; gap: 0 .75rem; }
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   FAZ 21: CYBERSECURITY ATMOSPHERE — Neon, Glows, Cipher Hash Bar
+   ═══════════════════════════════════════════════════════════════ */
+
+/* Inner-page content area: z-index above ambient canvas */
+main, .main-content, section, footer.ovnx-footer {
+  position: relative;
+  z-index: 1;
+}
+/* Nav stays on top of everything */
+.ovnx-nav { z-index: 1000; }
+#nav-mobile { z-index: 999; }
+#ovnx-preloader { z-index: 99998; }
+#ovnx-intro { z-index: 999999; }
+
+/* ── Cipher hash scrolling ticker at bottom of inner pages ── */
+.cipher-ticker {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 10;
+  height: 28px;
+  background: rgba(2,4,14,.88);
+  border-top: 1px solid rgba(0,245,255,.12);
+  overflow: hidden;
+  display: flex; align-items: center;
+  pointer-events: none;
+}
+.cipher-ticker-inner {
+  display: flex; align-items: center; gap: 2rem;
+  white-space: nowrap;
+  animation: tickerScroll 24s linear infinite;
+  font-family: var(--font-mono);
+  font-size: .68rem;
+  color: rgba(0,245,255,.45);
+  letter-spacing: .06em;
+  padding-left: 100%;
+}
+@keyframes tickerScroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ── Neon section separator ── */
+.neon-sep {
+  display: flex; align-items: center; gap: 1rem;
+  margin: 3rem 0 2rem;
+}
+.neon-sep::before, .neon-sep::after {
+  content: ''; flex: 1; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0,245,255,.25), transparent);
+}
+.neon-sep span {
+  font-size: .68rem; text-transform: uppercase; letter-spacing: .14em;
+  color: var(--cyan-dim); white-space: nowrap;
+  font-family: var(--font-mono);
+}
+
+/* ── Pulsing status dot ── */
+.pulse-dot {
+  display: inline-block; width: 8px; height: 8px;
+  border-radius: 50%; margin-right: .4rem;
+  animation: pulseDot 2s ease-in-out infinite;
+}
+.pulse-dot.green { background: var(--green); box-shadow: 0 0 6px var(--green); }
+.pulse-dot.cyan  { background: var(--cyan);  box-shadow: 0 0 6px var(--cyan); }
+.pulse-dot.yellow{ background: var(--yellow);box-shadow: 0 0 6px var(--yellow); }
+@keyframes pulseDot {
+  0%,100%{ opacity:1; transform:scale(1); }
+  50%    { opacity:.4; transform:scale(.8); }
+}
+
+/* ── Glassmorphism card variant ── */
+.card-glass {
+  background: rgba(10,17,40,.65);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid rgba(0,245,255,.12);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 0 40px rgba(0,245,255,.04), inset 0 1px 0 rgba(255,255,255,.04);
+}
+.card-glass:hover {
+  border-color: rgba(0,245,255,.22);
+  box-shadow: 0 0 60px rgba(0,245,255,.08), inset 0 1px 0 rgba(255,255,255,.06);
+}
+
+/* ── HUD scanline overlay (optional on hero) ── */
+.hero-scanlines {
+  position: absolute; inset: 0; z-index: 3;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0px, transparent 2px,
+    rgba(0,0,0,.04) 2px, rgba(0,0,0,.04) 4px
+  );
+  pointer-events: none;
+}
+
+/* ── Section with dark cyber overlay ── */
+.section-cyber {
+  position: relative;
+  background: rgba(10,17,40,.5);
+  border-top:    1px solid rgba(0,245,255,.06);
+  border-bottom: 1px solid rgba(0,245,255,.06);
+}
+
+/* ── Encrypted data stream strip (decorative) ── */
+.data-strip {
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: .64rem;
+  color: rgba(0,245,255,.22);
+  letter-spacing: .04em;
+  white-space: nowrap;
+  user-select: none;
+  padding: .35rem 0;
+  border-top: 1px solid rgba(0,245,255,.07);
+  border-bottom: 1px solid rgba(0,245,255,.07);
+}
+.data-strip-inner {
+  display: inline-block;
+  animation: dataScroll 18s linear infinite;
+}
+@keyframes dataScroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ── Page padding for cipher ticker ── */
+body.has-ticker { padding-bottom: 28px; }
+
+/* ── Metric label ── */
+.metric-label {
+  font-family: var(--font-mono); font-size: .7rem;
+  text-transform: uppercase; letter-spacing: .1em;
+  color: var(--text-muted);
+}
+
+/* ── Section label ── */
+.section-label {
+  font-family: var(--font-display); font-size: .72rem;
+  text-transform: uppercase; letter-spacing: .18em;
+  color: var(--cyan-dim);
+  margin-bottom: .75rem;
+}
+
+/* ── Divider ── */
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0,245,255,.12) 20%, rgba(0,245,255,.12) 80%, transparent);
+  margin: 0;
+}
+
+/* ── Skip link ── */
+.skip-link {
+  position: absolute; top: -40px; left: 1rem; z-index: 9999;
+  background: var(--cyan); color: var(--bg-900); padding: .4rem .8rem;
+  border-radius: 4px; font-size: .8rem; font-weight: 700;
+  transition: top .15s;
+}
+.skip-link:focus { top: .5rem; }
+
+/* ── Lang selector ── */
+.lang-selector { position: relative; }
+.lang-btn {
+  display: flex; align-items: center; gap: .4rem;
+  background: rgba(255,255,255,.04); border: 1px solid var(--border);
+  border-radius: 8px; padding: .35rem .8rem;
+  font-size: .78rem; color: var(--text-secondary); cursor: pointer;
+  transition: border-color .2s, color .2s;
+}
+.lang-btn:hover { border-color: var(--border-hover); color: var(--text-primary); }
+.lang-menu {
+  display: none; position: absolute; top: calc(100% + .5rem); right: 0;
+  min-width: 140px; background: var(--bg-700);
+  border: 1px solid var(--border); border-radius: var(--radius);
+  padding: .4rem 0; box-shadow: 0 8px 32px rgba(0,0,0,.5); z-index: 200;
+}
+.lang-menu.open { display: block; }
+.lang-menu button {
+  display: block; width: 100%; text-align: left;
+  padding: .5rem 1rem; background: none; border: none;
+  font-size: .85rem; color: var(--text-secondary); cursor: pointer;
+  transition: color .15s, background .15s;
+}
+.lang-menu button:hover, .lang-menu button.active {
+  color: var(--cyan); background: rgba(0,245,255,.05);
+}
+
+/* ── i18n notice ── */
+.i18n-notice {
+  display: flex; align-items: center; gap: .5rem;
+  background: rgba(255,214,10,.08); border: 1px solid rgba(255,214,10,.25);
+  border-radius: 8px; padding: .5rem 1rem;
+  font-size: .78rem; color: var(--yellow); margin-bottom: 1.5rem;
+}
+
+/* ── Video control ── */
+.video-ctrl {
+  position: absolute; bottom: 1.5rem; right: 1.5rem; z-index: 5;
+  background: rgba(2,4,14,.55); border: 1px solid rgba(255,255,255,.18);
+  color: white; border-radius: 8px; width: 36px; height: 36px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: .9rem; cursor: pointer; transition: background .2s, opacity .2s;
+  opacity: .6;
+}
+.video-ctrl:hover { opacity: 1; background: rgba(2,4,14,.8); }
+
+/* ── Phase line (quantum roadmap) ── */
+.phase-line { display: flex; align-items: flex-start; gap: 1rem; }
+.phase-dot {
+  width: 14px; height: 14px; border-radius: 50%; flex-shrink: 0;
+  margin-top: .95rem;
+  background: rgba(255,255,255,.12); border: 2px solid rgba(255,255,255,.2);
+}
+.phase-dot.done   { background: var(--green); border-color: var(--green); box-shadow: 0 0 10px var(--green); }
+.phase-dot.active { background: var(--cyan);  border-color: var(--cyan);  box-shadow: 0 0 10px var(--cyan); animation: pulseDot 1.6s ease-in-out infinite; }
+
+/* ── Table wrap ── */
+.table-wrap { overflow-x: auto; }
+.table-scroll { overflow-x: auto; }
+
+/* ── Footer ── */
+.ovnx-footer {
+  background: var(--bg-800);
+  border-top: 1px solid var(--border);
+  padding: 4rem 1.5rem 2rem;
+  position: relative; z-index: 2;
+}
+.footer-grid {
+  max-width: 1280px; margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr repeat(4,1fr);
+  gap: 2.5rem;
+}
+.footer-brand .brand-name {
+  font-family: var(--font-display); font-size: 1.5rem;
+  font-weight: 900; color: var(--cyan);
+  letter-spacing: .08em; text-shadow: var(--glow-cyan);
+  margin-bottom: .4rem;
+}
+.footer-brand .brand-tagline { font-size: .84rem; color: var(--text-secondary); }
+.footer-col h5 {
+  font-family: var(--font-display); font-size: .68rem;
+  letter-spacing: .15em; text-transform: uppercase;
+  color: var(--text-muted); margin-bottom: 1rem;
+}
+.footer-col a {
+  display: block; font-size: .84rem; color: var(--text-secondary);
+  padding: .2rem 0; transition: color .2s;
+}
+.footer-col a:hover { color: var(--cyan); }
+.footer-bottom {
+  max-width: 1280px; margin: 2.5rem auto 0;
+  padding-top: 1.5rem; border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: .75rem;
+  font-size: .78rem; color: var(--text-muted);
+}
+.footer-disclaimer { color: var(--yellow); opacity: .7; }
+@media (max-width: 1024px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px)  { .footer-grid { grid-template-columns: 1fr; } .footer-bottom { flex-direction: column; text-align: center; } }
+
+/* ── Stats bar ── */
+.stats-bar {
+  display: flex; flex-wrap: wrap; gap: 1px;
+  background: var(--border); border: 1px solid var(--border);
+  border-radius: var(--radius); overflow: hidden;
+}
+.stat-item {
+  flex: 1; min-width: 110px;
+  display: flex; flex-direction: column; align-items: center;
+  padding: 1.1rem .75rem; background: var(--bg-700);
+  transition: background .2s;
+}
+.stat-item:hover { background: var(--bg-card-hover); }
+.stat-num { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; color: var(--cyan); }
+.stat-label { font-size: .68rem; color: var(--text-muted); letter-spacing: .08em; margin-top: .25rem; text-transform: uppercase; }
+.text-center { text-align: center; }
+
+/* ── Hero content ── */
+.hero-title  { font-family: var(--font-display); font-size: clamp(2.8rem,8vw,5.5rem); font-weight: 900; line-height: 1.0; letter-spacing: .04em; color: var(--text-primary); text-shadow: 0 0 60px rgba(0,245,255,.25); }
+.hero-eyebrow{ font-size: .72rem; letter-spacing: .22em; text-transform: uppercase; color: var(--cyan-dim); font-family: var(--font-mono); margin-bottom: 1.25rem; }
+.hero-sub    { font-size: clamp(1rem,2.2vw,1.2rem); color: var(--text-secondary); max-width: 60ch; margin: 1.5rem auto; line-height: 1.75; }
+.hero-actions{ display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 2rem; }
+.hero-disclaimer{ font-size: .8rem; color: var(--text-muted); margin-top: 1.5rem; }
+
+/* ══ END FAZ 21 STYLES ══════════════════════════════════════════ */

@@ -1,195 +1,195 @@
-{
-    "current_phase": "PHASE_FAZ17_SECURITY_PQC",
-    "last_updated": "2026-12-06T12:30:00Z",
-    "PHASE_STATUS": "FAZ 17 TAMAMLANDI: Zincir yedeklendi, stats.json otomatik sync kuruldu, PQC yol haritasi hazırlandi, quantum.html+security.json yayinda",
-    "latest_commit": "5838a4a",
-    "SUMMARY": "FAZ 17: blockchain_backup/data.mdb (h=3937, 6.5MB, SHA256:02AE4EBF...), quantum.html + api/security.json Hostinger'da canli, PQC dokumanlar docs/security/ altinda, stats.json otomatik sync (AlwaysData pusher aktif), desktop wallet POOL_URL guncellendi",
-    "github_url": "https://github.com/ovnexblockhain/ovnex-protocol-ovnex-core-",
-    "github_branch": "main",
-    "latest_release": "v1.5.0",
-    "presale_wallets": {
-        "EVM_BSC_ETH": "0x26E373ef5F237443A2eBEfa496805332763dce21",
-        "TRON_TRC20": "TWMJCcXQSccTXtN4k3fZaBuWTyJT1QDtAM",
-        "SOLANA": "9Hy9GiMV2J1WK8Bxjk3nXamLRGAVXmn7N96eRtGPYS2k",
-        "private_keys": "GIZLI_PRESALE_CUZDAN_SEED.txt (lokal, gitignore)"
-    },
-    "blockchain_backup": {
-        "file": "C:\\Ovnex_Blockhain\\blockchain_backup\\data.mdb",
-        "size_bytes": 6815744,
-        "size_mb": 6.5,
-        "sha256": "02AE4EBF561215AE43AE89B7013856C0A6D2CF14C77908748205C96F2F867F07",
-        "source": "Instabox (ibssh_xjnfvpbpzjsk3w3hpuaglc5hv4@ssh.instabox.sh)",
-        "height": 3937,
-        "date": "2026-12-06",
-        "manifest": "C:\\Ovnex_Blockhain\\blockchain_backup\\backup_manifest.json"
-    },
-    "auto_stats_sync": {
-        "method_1_instabox_pusher": {
-            "script": "/data/instabox_stats_pusher.sh",
-            "target": "https://ovnex.io/api/update_stats.php",
-            "api_key_ref": "ovnex_telemetry_7x9k2m4p",
-            "cron": "NOT INSTALLED (crontab not available in container)",
-            "last_test": "OK h=3937 (2026-12-06)"
-        },
-        "method_2_alwaysdata_pusher": {
-            "script": "/home/ovnex/ovnex/stats_pusher.py",
-            "target": "https://ovnex.io/api/update_stats.php",
-            "cron": "NOT INSTALLED (crontab blocked for ovnex user)",
-            "last_test": "OK h=3937 (2026-12-06)"
-        },
-        "method_3_hostinger_php": {
-            "script": "/home/u389331892/stats_pusher.php",
-            "cron": "NOT INSTALLED (crontab not in PATH via SSH, use control panel)",
-            "note": "Hostinger panel > Cron jobs > php /home/u389331892/stats_pusher.php"
-        },
-        "method_4_manual": {
-            "script": "C:\\Ovnex_Blockhain\\update_stats_now.py",
-            "command": "python update_stats_now.py",
-            "last_run": "2026-12-06T12:13:57Z"
-        },
-        "stats_json_live": "https://ovnex.io/api/stats.json HTTP 200"
-    },
-    "quantum_ready_program": {
-        "status": "RESEARCH PHASE",
-        "quantum_html": "https://ovnex.io/quantum.html HTTP 200",
-        "security_json": "https://ovnex.io/api/security.json HTTP 200",
-        "docs": {
-            "THREAT_MODEL": "docs/security/THREAT_MODEL.md",
-            "PQC_ROADMAP": "docs/security/PQC_ROADMAP.md",
-            "COLD_STORAGE": "docs/security/cold_storage_policy.md",
-            "SUPPLY_CHAIN": "docs/security/supply_chain.md"
-        },
-        "mainnet_pqc": false,
-        "label": "Quantum-Ready Roadmap - STATUS: Research Phase - NOT yet quantum-proof"
-    },
-    "gitignore_audit": {
-        "date": "2026-12-06",
-        "GIZLI_KURUCU_CUZDAN_SEED.txt": "NOT in git history - OK",
-        "GIZLI_PRESALE_CUZDAN_SEED.txt": "NOT in git history - OK",
-        ".ovnex_secrets.json": "NOT in git history - OK",
-        "ADMIN_CREDENTIALS.txt": "NOT in git history - OK",
-        "ovnex_key.pem": "NOT in git history - OK"
-    },
-    "desktop_wallet_exe": {
-        "filename": "OVNEX-Desktop-Wallet-Setup-v1.2.0.exe",
-        "size_bytes": 77167725,
-        "sha256": "0591D55C3E8AF9DD05941D2AEBA1EA72CCB988DF2F1D27CF408F15F89AC0AE18",
-        "hostinger_url": "https://ovnex.io/downloads/OVNEX-Desktop-Wallet-Setup-v1.2.0.exe",
-        "hostinger_http": "200",
-        "github_release": "https://github.com/ovnexblockhain/ovnex-protocol-ovnex-core-/releases/tag/v1.5.0",
-        "pool_url_updated": "172.174.131.15:3333 -> 146.0.233.226:3333 (Instabox)",
-        "note": "POOL_URL guncellendi, rebuild gerekiyor. Mevcut .exe onceki pool URL ile."
-    },
-    "live_urls": {
-        "home": "https://ovnex.io/ -> 200",
-        "quantum": "https://ovnex.io/quantum.html -> 200",
-        "security_json": "https://ovnex.io/api/security.json -> 200",
-        "stats_json": "https://ovnex.io/api/stats.json -> 200",
-        "explorer": "https://ovnex.io/explorer.html -> 200",
-        "pool": "https://ovnex.io/pool.html -> 200",
-        "presale": "https://ovnex.io/presale.html -> 200",
-        "bridge": "https://ovnex.io/bridge.html -> 200",
-        "whitepaper": "https://ovnex.io/whitepaper.html -> 200",
-        "wallet": "https://ovnex.io/wallet.html -> 200",
-        "exe_v120": "https://ovnex.io/downloads/OVNEX-Desktop-Wallet-Setup-v1.2.0.exe -> 200 (75MB)",
-        "exe_v110": "https://ovnex.io/downloads/OVNEX-Desktop-Wallet-Setup-v1.1.0.exe -> 200"
-    },
-    "machines": {
-        "azure": {
-            "host": "172.174.131.15",
-            "user": "azureuser",
-            "pem": "C:\\Ovnex_Blockhain\\ovnex_key.pem",
-            "role": "ESKİ Ana Mainnet Seed Node",
-            "status": "SSH TIMEOUT - Port 22 TCP acik ama baglanti kopuyor. Load:8.43 (yuksek). RPC 28081 disaridan KAPALI.",
-            "last_connected": "2026-12-06 kisa sureli erisim, komut sonucu alamadik"
-        },
-        "instabox": {
-            "host": "ssh.instabox.sh",
-            "port": 2222,
-            "user": "ibssh_xjnfvpbpzjsk3w3hpuaglc5hv4",
-            "public_ip": "146.0.233.226",
-            "role": "ANA Seed Node (en yuksek zincir h=3937)",
-            "status": "ACTIVE - h=3937, synchronized=true, peers=0, 3+ gun uptime",
-            "docker": "ovnex-node2 UP, ports 28080-28081 exposed",
-            "rpc_loopback": "http://127.0.0.1:28081",
-            "external_rpc": "KAPALI (restricted-rpc, disaridan erisip bilmiyor)",
-            "config_note": "--add-exclusive-node 172.174.131.15:28080 (Azure timeout yapiyor -> peers=0)",
-            "disk": "/data 20GB (4.4GB kullanildi)",
-            "stats_pusher": "/data/instabox_stats_pusher.sh (cron yok, manuel)"
-        },
-        "alwaysdata": {
-            "host": "ssh-ovnex.alwaysdata.net",
-            "user": "ovnex",
-            "role": "API Relay / Stats Pusher (node olarak kullanilamiyor)",
-            "status": "SSH ACIK, ovnexd CALISIMIYOR (CommitLimit asimi - kalici sorun)",
-            "stats_pusher": "/home/ovnex/ovnex/stats_pusher.py CALISIYOR (test OK)",
-            "disk": "534GB bos, Python 3.14, curl mevcut",
-            "cron": "crontab engellenmis (web panel gereki)"
-        },
-        "daytona": {
-            "host": "ssh.app.daytona.io",
-            "user": "BXlRV9PFpaNORwHM8xfmjWwxovALdKXu",
-            "role": "Test ortami (tmpfs, restart'ta zincir kaybolur)",
-            "status": "BAGLANTI KAPANDI - Token degismis olabilir",
-            "note": "Yeni Daytona user: BXlRV9PFpaNORwHM8xfmjWwxovALdKXu (mesajdaki)"
-        },
-        "environment_sh": {
-            "host": "ssh.environment.sh",
-            "port": 2222,
-            "user": "addade16934e",
-            "password": "connect_ssh.py icinde",
-            "role": "5. SSH Makinesi",
-            "status": "PORT ACIK (TCP test OK), FAZ 17'de test edilmedi"
-        }
-    },
-    "security": {
-        "genesis_wallet_info_wiped": true,
-        "gitignore_audit_faz17": "TAMAMLANDI - tum gizli dosyalar git history'de YOK",
-        "blockchain_backup_faz17": "TAMAMLANDI - data.mdb yerel PC'de",
-        "alwaysdata_binary": "ovnexd.bak (temiz, patch edilmemis) MEVCUT",
-        "known_burned_addresses": "KNOWN_BURNED_ADDRESSES.md (committed)"
-    },
-    "founder_wallet": {
-        "address": "WtTSWhEYRkhMtke2ZgvYEn6HuDDPy33C1NCs3R9xxjx2KyNP2HNsk8w4T1AvV2AGbvRbmEUdFaoSvBvGsehieLA821Qd2KsEHn",
-        "note": "Bu adres public blockchain verisi - seed/key bu dosyada YOK",
-        "wallet_file": "/home/azureuser/ovnex/wallet/founder_v5.wallet (Azure SSH intermittent)"
-    },
-    "address_format": {
-        "prefix": "Wt",
-        "length": 98,
-        "encoding": "Base58 (CryptoNote)",
-        "network_byte": "0x2C (44 decimal)"
-    },
-    "next_steps": [
-        "P0: Instabox exclusive-node config guncelle (--add-exclusive-node KALDIR veya dogru IP gir) -> peers>=1 hedefi",
-        "P0: Hostinger cron panel uzerinden stats_pusher.php aktive et (her 2 dakika)",
-        "P1: Yeni acik portlu VPS SSH bilgisi al -> mainnet ikinci node",
-        "P1: Azure SSH intermittent sorunu - gerçek durum belirle",
-        "P1: Desktop wallet v1.2.0 rebuild (POOL_URL degisikligi icin)",
-        "P1: Chrome Extension RPC endpoint dogrulamasi",
-        "P2: AlwaysData crontab -> web panel uzerinden aktive et",
-        "P2: docs/security/ iceriklerini GitHub'a commit et",
-        "P2: Whitepaper'a PQC bolumu ekle",
-        "P3: PQC prototip research/pqc_hybrid_test.js olustur"
-    ],
-    "docs": {
-        "HANDOVER_LOG": "C:/Ovnex_Blockhain/HANDOVER_LOG.md",
-        "THREAT_MODEL": "C:/Ovnex_Blockhain/docs/security/THREAT_MODEL.md",
-        "PQC_ROADMAP": "C:/Ovnex_Blockhain/docs/security/PQC_ROADMAP.md",
-        "COLD_STORAGE": "C:/Ovnex_Blockhain/docs/security/cold_storage_policy.md",
-        "SUPPLY_CHAIN": "C:/Ovnex_Blockhain/docs/security/supply_chain.md",
-        "KNOWN_BURNED_ADDRESSES": "C:/Ovnex_Blockhain/KNOWN_BURNED_ADDRESSES.md"
-    },
-    "crypto_engine": {
-        "file": "ovnex-desktop-wallet/ovnex_crypto.js",
-        "version": "v4 - Zero external deps, inline Keccak-256 (js-sha3 unrolled)",
-        "reference_vector_match": "TRUE (address + view_secret)",
-        "keccak256_empty": "c5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470 MATCH"
-    },
-    "chrome_extension": {
-        "version": "0.2.0",
-        "sha256": "1ED9634B97E157174A6DD9D641DFFE34A94BD167E60070C759A5BE8345347225",
-        "zip_url": "https://ovnex.io/downloads/ovnex-chrome-wallet-beta.zip HTTP 200",
-        "e2e_test": "PASSED (Playwright, address: WtTSHLf..., 98 chars, 0 console errors)"
-    }
+﻿{
+    "current_phase":  "PHASE_FAZ21_CYBERSECURITY_REDESIGN_DEPLOYED",
+    "last_updated":  "2026-12-09T13:30:00Z",
+    "PHASE_STATUS":  "FAZ 21 TAMAMLANDI: Cipher-Decrypt intro animasyonu, tam-ekran fixed canvas (DPR dogru), ic sayfalara ambient hex canvas, cipher ticker, Tailwind=0, Turkce=0, 8/8 sayfa HTTP 200.",
+    "latest_commit":  "PENDING_FAZ21",
+    "SUMMARY":  "FAZ 21: ovnex-fx.js v4.0 (cipher-decrypt intro 1.5s, skip btn, position:fixed canvas DPR-aware, inner-page ambient canvas, heading decrypt on scroll), ovnex-theme.css (+cybersecurity katman: cipher-ticker, glassmorphism, neon-sep, pulse-dot, data-strip), nav-inject.js (cipher ticker inject on inner pages). quantum.html eski Turkce versiyondan yeni Ingilizce versiyona guncellendi (26KB). 4 dosya Hostinger deploy OK. Canli dogrulama: 8/8 HTTP 200, Tailwind=0, Turkce=0, API OK.",
+    "github_url":  "https://github.com/ovnexblockhain/ovnex-protocol-ovnex-core-",
+    "github_branch":  "main",
+    "latest_release":  "v1.5.0",
+    "presale_wallets":  {
+                            "EVM_BSC_ETH":  "0x26E373ef5F237443A2eBEfa496805332763dce21",
+                            "TRON_TRC20":  "TWMJCcXQSccTXtN4k3fZaBuWTyJT1QDtAM",
+                            "SOLANA":  "9Hy9GiMV2J1WK8Bxjk3nXamLRGAVXmn7N96eRtGPYS2k",
+                            "private_keys":  "GIZLI_PRESALE_CUZDAN_SEED.txt (lokal, gitignore)"
+                        },
+    "blockchain_backup":  {
+                              "file":  "C:\\Ovnex_Blockhain\\blockchain_backup\\data.mdb",
+                              "size_bytes":  6815744,
+                              "size_mb":  6.5,
+                              "sha256":  "02AE4EBF561215AE43AE89B7013856C0A6D2CF14C77908748205C96F2F867F07",
+                              "source":  "Instabox (ibssh_xjnfvpbpzjsk3w3hpuaglc5hv4@ssh.instabox.sh)",
+                              "height":  3937,
+                              "date":  "2026-12-06",
+                              "manifest":  "C:\\Ovnex_Blockhain\\blockchain_backup\\backup_manifest.json"
+                          },
+    "auto_stats_sync":  {
+                            "method_1_instabox_pusher":  {
+                                                             "script":  "/data/instabox_stats_pusher.sh",
+                                                             "target":  "https://ovnex.io/api/update_stats.php",
+                                                             "api_key_ref":  "ovnex_telemetry_7x9k2m4p",
+                                                             "cron":  "NOT INSTALLED (crontab not available in container)",
+                                                             "last_test":  "OK h=3937 (2026-12-06)"
+                                                         },
+                            "method_2_alwaysdata_pusher":  {
+                                                               "script":  "/home/ovnex/ovnex/stats_pusher.py",
+                                                               "target":  "https://ovnex.io/api/update_stats.php",
+                                                               "cron":  "NOT INSTALLED (crontab blocked for ovnex user)",
+                                                               "last_test":  "OK h=3937 (2026-12-06)"
+                                                           },
+                            "method_3_hostinger_php":  {
+                                                           "script":  "/home/u389331892/stats_pusher.php",
+                                                           "cron":  "NOT INSTALLED (crontab not in PATH via SSH, use control panel)",
+                                                           "note":  "Hostinger panel \u003e Cron jobs \u003e php /home/u389331892/stats_pusher.php"
+                                                       },
+                            "method_4_manual":  {
+                                                    "script":  "C:\\Ovnex_Blockhain\\update_stats_now.py",
+                                                    "command":  "python update_stats_now.py",
+                                                    "last_run":  "2026-12-06T12:13:57Z"
+                                                },
+                            "stats_json_live":  "https://ovnex.io/api/stats.json HTTP 200"
+                        },
+    "quantum_ready_program":  {
+                                  "status":  "RESEARCH PHASE",
+                                  "quantum_html":  "https://ovnex.io/quantum.html HTTP 200",
+                                  "security_json":  "https://ovnex.io/api/security.json HTTP 200",
+                                  "docs":  {
+                                               "THREAT_MODEL":  "docs/security/THREAT_MODEL.md",
+                                               "PQC_ROADMAP":  "docs/security/PQC_ROADMAP.md",
+                                               "COLD_STORAGE":  "docs/security/cold_storage_policy.md",
+                                               "SUPPLY_CHAIN":  "docs/security/supply_chain.md"
+                                           },
+                                  "mainnet_pqc":  false,
+                                  "label":  "Quantum-Ready Roadmap - STATUS: Research Phase - NOT yet quantum-proof"
+                              },
+    "gitignore_audit":  {
+                            "date":  "2026-12-06",
+                            "GIZLI_KURUCU_CUZDAN_SEED.txt":  "NOT in git history - OK",
+                            "GIZLI_PRESALE_CUZDAN_SEED.txt":  "NOT in git history - OK",
+                            ".ovnex_secrets.json":  "NOT in git history - OK",
+                            "ADMIN_CREDENTIALS.txt":  "NOT in git history - OK",
+                            "ovnex_key.pem":  "NOT in git history - OK"
+                        },
+    "desktop_wallet_exe":  {
+                               "filename":  "OVNEX-Desktop-Wallet-Setup-v1.2.0.exe",
+                               "size_bytes":  77167725,
+                               "sha256":  "0591D55C3E8AF9DD05941D2AEBA1EA72CCB988DF2F1D27CF408F15F89AC0AE18",
+                               "hostinger_url":  "https://ovnex.io/downloads/OVNEX-Desktop-Wallet-Setup-v1.2.0.exe",
+                               "hostinger_http":  "200",
+                               "github_release":  "https://github.com/ovnexblockhain/ovnex-protocol-ovnex-core-/releases/tag/v1.5.0",
+                               "pool_url_updated":  "172.174.131.15:3333 -\u003e 146.0.233.226:3333 (Instabox)",
+                               "note":  "POOL_URL guncellendi, rebuild gerekiyor. Mevcut .exe onceki pool URL ile."
+                           },
+    "live_urls":  {
+                      "home":  "https://ovnex.io/ -\u003e 200",
+                      "quantum":  "https://ovnex.io/quantum.html -\u003e 200",
+                      "security_json":  "https://ovnex.io/api/security.json -\u003e 200",
+                      "stats_json":  "https://ovnex.io/api/stats.json -\u003e 200",
+                      "explorer":  "https://ovnex.io/explorer.html -\u003e 200",
+                      "pool":  "https://ovnex.io/pool.html -\u003e 200",
+                      "presale":  "https://ovnex.io/presale.html -\u003e 200",
+                      "bridge":  "https://ovnex.io/bridge.html -\u003e 200",
+                      "whitepaper":  "https://ovnex.io/whitepaper.html -\u003e 200",
+                      "wallet":  "https://ovnex.io/wallet.html -\u003e 200",
+                      "exe_v120":  "https://ovnex.io/downloads/OVNEX-Desktop-Wallet-Setup-v1.2.0.exe -\u003e 200 (75MB)",
+                      "exe_v110":  "https://ovnex.io/downloads/OVNEX-Desktop-Wallet-Setup-v1.1.0.exe -\u003e 200"
+                  },
+    "machines":  {
+                     "azure":  {
+                                   "host":  "172.174.131.15",
+                                   "user":  "azureuser",
+                                   "pem":  "C:\\Ovnex_Blockhain\\ovnex_key.pem",
+                                   "role":  "ESKÄ° Ana Mainnet Seed Node",
+                                   "status":  "SSH TIMEOUT - Port 22 TCP acik ama baglanti kopuyor. Load:8.43 (yuksek). RPC 28081 disaridan KAPALI.",
+                                   "last_connected":  "2026-12-06 kisa sureli erisim, komut sonucu alamadik"
+                               },
+                     "instabox":  {
+                                      "host":  "ssh.instabox.sh",
+                                      "port":  2222,
+                                      "user":  "ibssh_xjnfvpbpzjsk3w3hpuaglc5hv4",
+                                      "public_ip":  "146.0.233.226",
+                                      "role":  "ANA Seed Node (en yuksek zincir h=3937)",
+                                      "status":  "ACTIVE - h=3937, synchronized=true, peers=0, 3+ gun uptime",
+                                      "docker":  "ovnex-node2 UP, ports 28080-28081 exposed",
+                                      "rpc_loopback":  "http://127.0.0.1:28081",
+                                      "external_rpc":  "KAPALI (restricted-rpc, disaridan erisip bilmiyor)",
+                                      "config_note":  "--add-exclusive-node 172.174.131.15:28080 (Azure timeout yapiyor -\u003e peers=0)",
+                                      "disk":  "/data 20GB (4.4GB kullanildi)",
+                                      "stats_pusher":  "/data/instabox_stats_pusher.sh (cron yok, manuel)"
+                                  },
+                     "alwaysdata":  {
+                                        "host":  "ssh-ovnex.alwaysdata.net",
+                                        "user":  "ovnex",
+                                        "role":  "API Relay / Stats Pusher (node olarak kullanilamiyor)",
+                                        "status":  "SSH ACIK, ovnexd CALISIMIYOR (CommitLimit asimi - kalici sorun)",
+                                        "stats_pusher":  "/home/ovnex/ovnex/stats_pusher.py CALISIYOR (test OK)",
+                                        "disk":  "534GB bos, Python 3.14, curl mevcut",
+                                        "cron":  "crontab engellenmis (web panel gereki)"
+                                    },
+                     "daytona":  {
+                                     "host":  "ssh.app.daytona.io",
+                                     "user":  "BXlRV9PFpaNORwHM8xfmjWwxovALdKXu",
+                                     "role":  "Test ortami (tmpfs, restart\u0027ta zincir kaybolur)",
+                                     "status":  "BAGLANTI KAPANDI - Token degismis olabilir",
+                                     "note":  "Yeni Daytona user: BXlRV9PFpaNORwHM8xfmjWwxovALdKXu (mesajdaki)"
+                                 },
+                     "environment_sh":  {
+                                            "host":  "ssh.environment.sh",
+                                            "port":  2222,
+                                            "user":  "addade16934e",
+                                            "password":  "connect_ssh.py icinde",
+                                            "role":  "5. SSH Makinesi",
+                                            "status":  "PORT ACIK (TCP test OK), FAZ 17\u0027de test edilmedi"
+                                        }
+                 },
+    "security":  {
+                     "genesis_wallet_info_wiped":  true,
+                     "gitignore_audit_faz17":  "TAMAMLANDI - tum gizli dosyalar git history\u0027de YOK",
+                     "blockchain_backup_faz17":  "TAMAMLANDI - data.mdb yerel PC\u0027de",
+                     "alwaysdata_binary":  "ovnexd.bak (temiz, patch edilmemis) MEVCUT",
+                     "known_burned_addresses":  "KNOWN_BURNED_ADDRESSES.md (committed)"
+                 },
+    "founder_wallet":  {
+                           "address":  "WtTSWhEYRkhMtke2ZgvYEn6HuDDPy33C1NCs3R9xxjx2KyNP2HNsk8w4T1AvV2AGbvRbmEUdFaoSvBvGsehieLA821Qd2KsEHn",
+                           "note":  "Bu adres public blockchain verisi - seed/key bu dosyada YOK",
+                           "wallet_file":  "/home/azureuser/ovnex/wallet/founder_v5.wallet (Azure SSH intermittent)"
+                       },
+    "address_format":  {
+                           "prefix":  "Wt",
+                           "length":  98,
+                           "encoding":  "Base58 (CryptoNote)",
+                           "network_byte":  "0x2C (44 decimal)"
+                       },
+    "next_steps":  [
+                       "P0: Instabox exclusive-node config guncelle (--add-exclusive-node KALDIR veya dogru IP gir) -\u003e peers\u003e=1 hedefi",
+                       "P0: Hostinger cron panel uzerinden stats_pusher.php aktive et (her 2 dakika)",
+                       "P1: Yeni acik portlu VPS SSH bilgisi al -\u003e mainnet ikinci node",
+                       "P1: Azure SSH intermittent sorunu - gerÃ§ek durum belirle",
+                       "P1: Desktop wallet v1.2.0 rebuild (POOL_URL degisikligi icin)",
+                       "P1: Chrome Extension RPC endpoint dogrulamasi",
+                       "P2: AlwaysData crontab -\u003e web panel uzerinden aktive et",
+                       "P2: docs/security/ iceriklerini GitHub\u0027a commit et",
+                       "P2: Whitepaper\u0027a PQC bolumu ekle",
+                       "P3: PQC prototip research/pqc_hybrid_test.js olustur"
+                   ],
+    "docs":  {
+                 "HANDOVER_LOG":  "C:/Ovnex_Blockhain/HANDOVER_LOG.md",
+                 "THREAT_MODEL":  "C:/Ovnex_Blockhain/docs/security/THREAT_MODEL.md",
+                 "PQC_ROADMAP":  "C:/Ovnex_Blockhain/docs/security/PQC_ROADMAP.md",
+                 "COLD_STORAGE":  "C:/Ovnex_Blockhain/docs/security/cold_storage_policy.md",
+                 "SUPPLY_CHAIN":  "C:/Ovnex_Blockhain/docs/security/supply_chain.md",
+                 "KNOWN_BURNED_ADDRESSES":  "C:/Ovnex_Blockhain/KNOWN_BURNED_ADDRESSES.md"
+             },
+    "crypto_engine":  {
+                          "file":  "ovnex-desktop-wallet/ovnex_crypto.js",
+                          "version":  "v4 - Zero external deps, inline Keccak-256 (js-sha3 unrolled)",
+                          "reference_vector_match":  "TRUE (address + view_secret)",
+                          "keccak256_empty":  "c5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470 MATCH"
+                      },
+    "chrome_extension":  {
+                             "version":  "0.2.0",
+                             "sha256":  "1ED9634B97E157174A6DD9D641DFFE34A94BD167E60070C759A5BE8345347225",
+                             "zip_url":  "https://ovnex.io/downloads/ovnex-chrome-wallet-beta.zip HTTP 200",
+                             "e2e_test":  "PASSED (Playwright, address: WtTSHLf..., 98 chars, 0 console errors)"
+                         }
 }

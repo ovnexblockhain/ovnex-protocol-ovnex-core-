@@ -139,13 +139,46 @@
   </div>
 </footer>`;
 
+  // Cipher hash ticker HTML (injected on inner pages)
+  const TICKER_CONTENT = 'Keccak-256 • RandomX • RingCT • ML-DSA (Research) • AES-256-GCM • Ed25519 • CLSAG • Pedersen Commitments • FIPS-204 • SHA-256 • Curve25519 • PQC Research Phase • OVNEX Protocol';
+  const TICKER_HTML = `
+<div class="cipher-ticker" aria-hidden="true">
+  <div class="cipher-ticker-inner">
+    ${TICKER_CONTENT} &nbsp;•&nbsp; ${TICKER_CONTENT} &nbsp;•&nbsp; ${TICKER_CONTENT}
+  </div>
+</div>`;
+
   // Inject into page if placeholder elements exist
   document.addEventListener('DOMContentLoaded', function() {
     const navSlot = document.getElementById('nav-slot');
     if (navSlot) navSlot.outerHTML = NAV_HTML;
 
     const footerSlot = document.getElementById('footer-slot');
-    if (footerSlot) footerSlot.outerHTML = FOOTER_HTML;
+    if (footerSlot) {
+      footerSlot.outerHTML = FOOTER_HTML;
+    }
+
+    // Add cipher ticker to inner pages (not homepage which has hero)
+    if (!document.getElementById('hero-video') && !document.querySelector('.cipher-ticker')) {
+      document.body.insertAdjacentHTML('beforeend', TICKER_HTML);
+      document.body.classList.add('has-ticker');
+    }
+
+    // Language selector logic
+    const btn = document.getElementById('lang-selector-btn');
+    const menu = document.getElementById('lang-menu');
+    if (btn && menu) {
+      btn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        const open = menu.classList.contains('open');
+        menu.classList.toggle('open', !open);
+        btn.setAttribute('aria-expanded', !open);
+      });
+      document.addEventListener('click', function() {
+        menu.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+      });
+    }
   });
 
   // Export for direct use
