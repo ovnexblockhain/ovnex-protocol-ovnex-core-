@@ -1,5 +1,5 @@
-/**
- * OVNEX FX Engine v4.0 — FAZ 21
+﻿/**
+ * OVNEX FX Engine v4.0 â€” FAZ 21
  * Features:
  *   1. Cipher-Decrypt Intro Overlay (1.5s, skip on second visit)
  *   2. Full-viewport hex/cipher rain canvas (position:fixed, correct DPR)
@@ -11,22 +11,41 @@
  * No external dependencies. Pure vanilla JS. requestAnimationFrame-based.
  */
 
-/* ══════════════════════════════════════════════════════════════════
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    0. SHARED CONSTANTS
-══════════════════════════════════════════════════════════════════ */
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 var HEX_CHARS   = '0123456789ABCDEF';
 var CIPHER_POOL = '0123456789ABCDEFabcdef#@%&!?*^~<>[]{}|\\/$+=-_.,:;';
 var OVNEX_GLYPHS = ['0xKECCAK','ML-DSA','RANDOMX','RINGCT','AES256','ED25519','CLSAG','PBKDF2','FIPS204','SHA256','CURVE25519','PQC'];
 var BRAND_COLORS = ['#00f5ff','#9b30ff','#00f5ff','#00ff88','#00f5ff'];
 
-/* ══════════════════════════════════════════════════════════════════
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+   BOOT: Run immediately on script load (before DOMContentLoaded)
+   This ensures intro + preloader are injected ASAP
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+(function bootEarly() {
+  // We need body to exist â€” if not, wait for it
+  function waitForBody(cb) {
+    if (document.body) { cb(); return; }
+    var obs = new MutationObserver(function() {
+      if (document.body) { obs.disconnect(); cb(); }
+    });
+    obs.observe(document.documentElement, { childList: true });
+  }
+  waitForBody(function() {
+    initCipherIntro();
+    initPreloader();
+  });
+})();
+
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    1. CIPHER-DECRYPT INTRO OVERLAY
    - Only shown on first visit per session
-   - 1.5s total (0.8s cipher scramble → 0.5s logo reveal → 0.2s fade out)
+   - 1.5s total (0.8s cipher scramble â†’ 0.5s logo reveal â†’ 0.2s fade out)
    - "Skip" button always available
    - NEVER blocks page content after fade-out
-══════════════════════════════════════════════════════════════════ */
-(function initCipherIntro() {
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+function initCipherIntro() {
   // Skip on return visits in same session
   if (sessionStorage.getItem('ovnx_intro_seen')) return;
   sessionStorage.setItem('ovnx_intro_seen', '1');
@@ -58,7 +77,7 @@ var BRAND_COLORS = ['#00f5ff','#9b30ff','#00f5ff','#00ff88','#00f5ff'];
     '  <div id="intro-cipher" aria-live="off" aria-hidden="true"></div>',
     '  <div id="intro-tagline">ENCRYPTING THE FUTURE</div>',
     '</div>',
-    '<button id="intro-skip" aria-label="Skip intro">SKIP ›</button>'
+    '<button id="intro-skip" aria-label="Skip intro">SKIP â€º</button>'
   ].join('');
   document.body.insertBefore(el, document.body.firstChild);
 
@@ -90,7 +109,7 @@ var BRAND_COLORS = ['#00f5ff','#9b30ff','#00f5ff','#00ff88','#00f5ff'];
     })();
   }
 
-  // Cipher scramble → target text animation
+  // Cipher scramble â†’ target text animation
   var TARGET = 'OVNEX PROTOCOL';
   var cipherEl = document.getElementById('intro-cipher');
   var logoEl = document.getElementById('intro-logo');
@@ -162,12 +181,12 @@ var BRAND_COLORS = ['#00f5ff','#9b30ff','#00f5ff','#00ff88','#00f5ff'];
     clearInterval(revealInterval);
     closeIntro();
   }, 2500);
-})();
+} // end initCipherIntro
 
-/* ══════════════════════════════════════════════════════════════════
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    2. PRELOADER  (shown while page assets load, after intro)
-══════════════════════════════════════════════════════════════════ */
-(function initPreloader() {
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+function initPreloader() {
   if (!document.getElementById('ovnx-preloader')) {
     var pl = document.createElement('div');
     pl.id = 'ovnx-preloader';
@@ -263,14 +282,39 @@ var BRAND_COLORS = ['#00f5ff','#9b30ff','#00f5ff','#00ff88','#00f5ff'];
     window.addEventListener('load', function() { setTimeout(tryClose, alreadySeen ? 150 : 400); });
     setTimeout(closePl, maxWait);
   }
+} // end initPreloader
+
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+   After DOM is ready: start remaining FX (canvas, video, nav, etc.)
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+(function initAllFX() {
+  function run() {
+    initHexRain();
+    initInnerPageAmbient();
+    initVideoCtrl();
+    initMobileNav();
+    initDropdowns();
+    initStats();
+    initScrollReveal();
+    initHeadingDecrypt();
+    markActiveNav();
+    initGlossarySearch();
+    initSecurityCards();
+    initSmoothScroll();
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', run);
+  } else {
+    run();
+  }
 })();
 
-/* ══════════════════════════════════════════════════════════════════
-   3. HEX RAIN — HERO CANVAS (index.html full-viewport fixed layer)
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+   3. HEX RAIN â€” HERO CANVAS (index.html full-viewport fixed layer)
    Canvas is position:fixed to cover entire viewport including navbar.
    Uses devicePixelRatio for crisp rendering.
-══════════════════════════════════════════════════════════════════ */
-(function initHexRain() {
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+function initHexRain() {
   var canvas = document.getElementById('hex-canvas');
   if (!canvas) return;
   if (window.matchMedia('(prefers-reduced-motion:reduce)').matches) {
@@ -278,7 +322,7 @@ var BRAND_COLORS = ['#00f5ff','#9b30ff','#00f5ff','#00ff88','#00f5ff'];
     return;
   }
 
-  // Force correct positioning — full fixed viewport
+  // Force correct positioning â€” full fixed viewport
   canvas.style.cssText = 'position:fixed!important;top:0!important;left:0!important;width:100vw!important;height:100vh!important;z-index:0!important;pointer-events:none!important;';
 
   var ctx = canvas.getContext('2d');
@@ -336,15 +380,15 @@ var BRAND_COLORS = ['#00f5ff','#9b30ff','#00f5ff','#00ff88','#00f5ff'];
   document.addEventListener('visibilitychange', function() { paused = document.hidden; });
 
   setTimeout(function() { resize(); draw(); }, 120);
-})();
+} // end initHexRain
 
-/* ══════════════════════════════════════════════════════════════════
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    4. INNER-PAGE AMBIENT HEX CANVAS
    Injected into pages that have no #hex-canvas but have class="inner-page"
    or any inner page (pool, wallet, presale, bridge, quantum, explorer, etc.)
-   Creates a subtle fixed background — doesn't overwhelm text content.
-══════════════════════════════════════════════════════════════════ */
-(function initInnerPageAmbient() {
+   Creates a subtle fixed background â€” doesn't overwhelm text content.
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+function initInnerPageAmbient() {
   // Run only on inner pages (no hero video), skip homepage
   if (document.getElementById('hex-canvas')) return; // already has hero canvas
   if (window.matchMedia('(prefers-reduced-motion:reduce)').matches) return;
@@ -406,12 +450,12 @@ var BRAND_COLORS = ['#00f5ff','#9b30ff','#00f5ff','#00ff88','#00f5ff'];
   document.addEventListener('visibilitychange', function() { paused = document.hidden; });
 
   setTimeout(function() { resize(); draw(); }, 150);
-})();
+} // end initInnerPageAmbient
 
-/* ══════════════════════════════════════════════════════════════════
-   5. HERO VIDEO — ROBUST AUTOPLAY
-══════════════════════════════════════════════════════════════════ */
-(function initVideoCtrl() {
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+   5. HERO VIDEO â€” ROBUST AUTOPLAY
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+function initVideoCtrl() {
   var video = document.getElementById('hero-video');
   var btn   = document.getElementById('video-ctrl-btn');
   if (!video) return;
@@ -424,7 +468,7 @@ var BRAND_COLORS = ['#00f5ff','#9b30ff','#00f5ff','#00ff88','#00f5ff'];
     var p = video.play();
     if (p && p.catch) {
       p.catch(function() {
-        if (btn) { btn.textContent='▶'; btn.setAttribute('aria-label','Play background video'); btn.style.opacity='1'; }
+        if (btn) { btn.textContent='â–¶'; btn.setAttribute('aria-label','Play background video'); btn.style.opacity='1'; }
       });
     }
   }
@@ -447,18 +491,18 @@ var BRAND_COLORS = ['#00f5ff','#9b30ff','#00f5ff','#00ff88','#00f5ff'];
   function updateBtn() {
     var pl=video.paused;
     btn.setAttribute('aria-label', pl?'Play background video':'Pause background video');
-    btn.textContent = pl?'▶':'⏸';
+    btn.textContent = pl?'â–¶':'â¸';
   }
   btn.addEventListener('click', function() { if(video.paused){tryPlay();}else{video.pause();} setTimeout(updateBtn,50); });
   video.addEventListener('play', updateBtn);
   video.addEventListener('pause', updateBtn);
   updateBtn();
-})();
+} // end initVideoCtrl
 
-/* ══════════════════════════════════════════════════════════════════
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    6. MOBILE NAV
-══════════════════════════════════════════════════════════════════ */
-(function initMobileNav() {
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+function initMobileNav() {
   var hamburger = document.getElementById('nav-hamburger');
   var mobileNav = document.getElementById('nav-mobile');
   var closeBtn  = document.getElementById('nav-mobile-close');
@@ -470,12 +514,12 @@ var BRAND_COLORS = ['#00f5ff','#9b30ff','#00f5ff','#00ff88','#00f5ff'];
   if (closeBtn) closeBtn.addEventListener('click', closeNav);
   mobileNav.addEventListener('click', function(e) { if(e.target===mobileNav) closeNav(); });
   document.addEventListener('keydown', function(e) { if(e.key==='Escape') closeNav(); });
-})();
+} // end initMobileNav
 
-/* ══════════════════════════════════════════════════════════════════
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    7. DROPDOWN NAV
-══════════════════════════════════════════════════════════════════ */
-(function initDropdowns() {
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+function initDropdowns() {
   document.querySelectorAll('.nav-dropdown').forEach(function(dd) {
     var btn  = dd.querySelector('.nav-dropdown-btn');
     var menu = dd.querySelector('.nav-dropdown-menu');
@@ -491,12 +535,12 @@ var BRAND_COLORS = ['#00f5ff','#9b30ff','#00f5ff','#00ff88','#00f5ff'];
   document.addEventListener('click', function() {
     document.querySelectorAll('.nav-dropdown-menu.open').forEach(function(m){m.classList.remove('open');});
   });
-})();
+} // end named function
 
-/* ══════════════════════════════════════════════════════════════════
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    8. LIVE STATS
-══════════════════════════════════════════════════════════════════ */
-(function initStats() {
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+function initStats() {
   var els = {
     height:   document.getElementById('stat-height'),
     hashrate: document.getElementById('stat-hashrate'),
@@ -522,16 +566,16 @@ var BRAND_COLORS = ['#00f5ff','#9b30ff','#00f5ff','#00ff88','#00f5ff'];
     .catch(showUnavailable);
 
   function showUnavailable() {
-    Object.values(els).forEach(function(el){if(el)el.textContent='—';});
+    Object.values(els).forEach(function(el){if(el)el.textContent='â€”';});
     var note=document.getElementById('stats-note');
     if(note) note.textContent='Network telemetry unavailable';
   }
-})();
+} // end named function
 
-/* ══════════════════════════════════════════════════════════════════
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    9. SCROLL REVEAL
-══════════════════════════════════════════════════════════════════ */
-(function initScrollReveal() {
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+function initScrollReveal() {
   if (window.matchMedia('(prefers-reduced-motion:reduce)').matches) return;
   if (!window.IntersectionObserver) return;
 
@@ -559,13 +603,13 @@ var BRAND_COLORS = ['#00f5ff','#9b30ff','#00f5ff','#00ff88','#00f5ff'];
   }
   if (document.readyState==='loading') { document.addEventListener('DOMContentLoaded',applyReveal); }
   else { applyReveal(); }
-})();
+} // end named function
 
-/* ══════════════════════════════════════════════════════════════════
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    10. CIPHER-DECODE SCROLL REVEAL for headings
    When a heading enters viewport, it scrambles then decodes to real text.
-══════════════════════════════════════════════════════════════════ */
-(function initHeadingDecrypt() {
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+function initHeadingDecrypt() {
   if (window.matchMedia('(prefers-reduced-motion:reduce)').matches) return;
   if (!window.IntersectionObserver) return;
 
@@ -604,34 +648,35 @@ var BRAND_COLORS = ['#00f5ff','#9b30ff','#00f5ff','#00ff88','#00f5ff'];
   }
   if (document.readyState==='loading') { document.addEventListener('DOMContentLoaded',attachDecrypt); }
   else { attachDecrypt(); }
-})();
+} // end named function
 
-/* ══════════════════════════════════════════════════════════════════
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    11. ACTIVE NAV LINK
-══════════════════════════════════════════════════════════════════ */
-(function markActiveNav() {
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+function markActiveNav() {
   var path = location.pathname.replace(/\/$/, '') || '/';
   document.querySelectorAll('.nav-link').forEach(function(a) {
     var href=(a.getAttribute('href')||'').replace(/\/$/, '');
     if (href && href!=='' && path===href) a.classList.add('active');
   });
-})();
+} // end named function
 
-/* ══════════════════════════════════════════════════════════════════
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    12. SMOOTH SCROLL
-══════════════════════════════════════════════════════════════════ */
-document.querySelectorAll('a[href^="#"]').forEach(function(a) {
-  a.addEventListener('click', function(e) {
-    var id=a.getAttribute('href').slice(1);
-    var target=document.getElementById(id);
-    if(target){e.preventDefault();target.scrollIntoView({behavior:'smooth',block:'start'});}
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+function initSmoothScroll() {
+  document.querySelectorAll('a[href^="#"]').forEach(function(a) {
+    a.addEventListener('click', function(e) {
+      var id=a.getAttribute('href').slice(1);
+      var target=document.getElementById(id);
+      if(target){e.preventDefault();target.scrollIntoView({behavior:'smooth',block:'start'});}
+    });
   });
-});
-
-/* ══════════════════════════════════════════════════════════════════
+}
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    13. GLOSSARY SEARCH
-══════════════════════════════════════════════════════════════════ */
-(function initGlossarySearch() {
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+function initGlossarySearch() {
   var input=document.getElementById('glossary-search');
   if (!input) return;
   var terms=document.querySelectorAll('[data-term]');
@@ -642,12 +687,12 @@ document.querySelectorAll('a[href^="#"]').forEach(function(a) {
       el.style.display=match?'':'none';
     });
   });
-})();
+} // end named function
 
-/* ══════════════════════════════════════════════════════════════════
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    14. LIVE SECURITY.JSON (quantum page)
-══════════════════════════════════════════════════════════════════ */
-(function initSecurityCards() {
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+function initSecurityCards() {
   var container = document.getElementById('sec-cards');
   if (!container) return;
   var note = document.getElementById('sec-note');
@@ -657,9 +702,9 @@ document.querySelectorAll('a[href^="#"]').forEach(function(a) {
     .then(function(d){
       var items = [
         ['PQC Mainnet', d.pqc_status&&d.pqc_status.mainnet_pqc?'Active':'Research Phase', d.pqc_status&&d.pqc_status.mainnet_pqc?'q-safe':'q-warn'],
-        ['Status Label', (d.pqc_status&&d.pqc_status.status_label)||'—', 'q-warn'],
+        ['Status Label', (d.pqc_status&&d.pqc_status.status_label)||'â€”', 'q-warn'],
         ['Audit Status', (d.audit_status&&d.audit_status.scope)||'Not yet conducted', ''],
-        ['Last Updated', d.last_updated||'—', '']
+        ['Last Updated', d.last_updated||'â€”', '']
       ];
       container.innerHTML = items.map(function(it){
         return '<div class="card" style="padding:1rem 1.25rem;">'+
@@ -671,6 +716,6 @@ document.querySelectorAll('a[href^="#"]').forEach(function(a) {
       if (note) note.textContent='Live data from /api/security.json';
     })
     .catch(function(){
-      if (container) container.innerHTML='<div class="card" style="padding:1rem;color:var(--text-muted);font-size:.88rem;">Security telemetry unavailable — node may be offline.</div>';
+      if (container) container.innerHTML='<div class="card" style="padding:1rem;color:var(--text-muted);font-size:.88rem;">Security telemetry unavailable â€” node may be offline.</div>';
     });
-})();
+} // end named function
