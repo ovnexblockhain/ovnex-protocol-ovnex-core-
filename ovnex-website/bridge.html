@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bridge &amp; DEX — OVNEX Protocol</title>
+  <title>Bridge &amp; DEX � OVNEX Protocol</title>
   <meta name="description" content="Bridge OVNX to wOVNX (BEP-20/ERC-20) and use the DEX. Cross-chain transfer between OVNEX mainnet and EVM networks." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://ovnex.io/bridge" />
-  <meta property="og:title" content="OVNEX Bridge — Cross-Chain OVNX Transfer" />
+  <meta property="og:title" content="OVNEX Bridge � Cross-Chain OVNX Transfer" />
   <meta property="og:url" content="https://ovnex.io/bridge" />
   <meta property="og:image" content="https://ovnex.io/ovnex_logo.png" />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/x-icon" href="/favicon.ico" />
   <link rel="manifest" href="/manifest.json" />
   <meta name="theme-color" content="#02040e" />
-  <link rel="stylesheet" href="/assets/css/ovnex-theme.css?v=faz21" />
+  <link rel="stylesheet" href="/assets/css/ovnex-theme.css?v=faz22" />
   <style>
     .bridge-flow {
       display: grid;
@@ -69,8 +69,8 @@
 
   <main id="main">
 
-    <!-- ── HERO ─────────────────────────────────────────────── -->
-    <section class="page-header" aria-labelledby="bridge-heading">
+    <!-- �� HERO ����������������������������������������������� -->
+    <section class="page-header ambient-particle-bg" aria-labelledby="bridge-heading">
       <div class="container">
         <div style="display:inline-flex;align-items:center;gap:.5rem;background:rgba(155,48,255,0.08);border:1px solid rgba(155,48,255,0.3);border-radius:999px;padding:.35rem 1rem;font-size:.8rem;color:var(--purple);font-family:var(--font-mono);margin-bottom:1.5rem;">
           <span style="width:.6rem;height:.6rem;border-radius:50%;background:var(--purple);display:inline-block;"></span>
@@ -89,10 +89,10 @@
     <section class="section-sm">
       <div class="container" style="max-width:720px;">
         <div class="alert alert-warn" role="alert">
-          <span class="alert-icon">🚧</span>
+          <span class="alert-icon">??</span>
           <div>
-            <strong>Bridge — Under Development</strong><br>
-            The native OVNX ↔ wOVNX bridge is currently in design phase.
+            <strong>Bridge � Under Development</strong><br>
+            The native OVNX - wOVNX bridge is currently in design phase.
             A smart contract security audit, relayer infrastructure and reserve proof mechanism
             are required before any real funds can be bridged.
             <strong>Do not send funds to any bridge address at this time.</strong>
@@ -103,7 +103,7 @@
 
     <div class="divider"></div>
 
-    <!-- ── HOW IT WORKS ────────────────────────────────────── -->
+    <!-- �� HOW IT WORKS �������������������������������������� -->
     <section class="section-sm" aria-labelledby="how-heading">
       <div class="container" style="max-width:860px;">
 
@@ -120,13 +120,13 @@
 
           <div class="bridge-arrows" style="display:flex;flex-direction:column;align-items:center;gap:.5rem;">
             <div style="background:var(--bg-700);border:1px solid var(--border);border-radius:var(--radius);padding:.5rem 1rem;text-align:center;min-width:120px;">
-              <div style="font-family:var(--font-mono);font-size:.72rem;color:var(--green);margin-bottom:.2rem;">OVNX → wOVNX</div>
-              <div style="font-size:.72rem;color:var(--text-muted);">Lock on L1 → Mint on EVM</div>
+              <div style="font-family:var(--font-mono);font-size:.72rem;color:var(--green);margin-bottom:.2rem;">OVNX � wOVNX</div>
+              <div style="font-size:.72rem;color:var(--text-muted);">Lock on L1 � Mint on EVM</div>
             </div>
-            <div style="color:var(--text-muted);font-size:1.2rem;">⇅</div>
+            <div style="color:var(--text-muted);font-size:1.2rem;">?</div>
             <div style="background:var(--bg-700);border:1px solid var(--border);border-radius:var(--radius);padding:.5rem 1rem;text-align:center;min-width:120px;">
-              <div style="font-family:var(--font-mono);font-size:.72rem;color:var(--purple);margin-bottom:.2rem;">wOVNX → OVNX</div>
-              <div style="font-size:.72rem;color:var(--text-muted);">Burn on EVM → Release on L1</div>
+              <div style="font-family:var(--font-mono);font-size:.72rem;color:var(--purple);margin-bottom:.2rem;">wOVNX � OVNX</div>
+              <div style="font-size:.72rem;color:var(--text-muted);">Burn on EVM � Release on L1</div>
             </div>
           </div>
 
@@ -143,7 +143,7 @@
 
     <div class="divider"></div>
 
-    <!-- ── BRIDGE INTERFACE (coming soon) ──────────────────── -->
+    <!-- �� BRIDGE INTERFACE (coming soon) �������������������� -->
     <section class="section-sm" aria-labelledby="bridge-ui-heading">
       <div class="container" style="max-width:520px;">
 
@@ -156,11 +156,11 @@
           <div style="display:flex;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-bottom:1.5rem;">
             <button id="btnWrap" onclick="setDir('wrap')"
               style="flex:1;padding:.7rem;font-family:var(--font-display);font-size:.8rem;font-weight:700;cursor:pointer;transition:.2s;background:rgba(0,245,255,0.1);border:none;color:var(--cyan);">
-              OVNX → wOVNX
+              OVNX � wOVNX
             </button>
             <button id="btnUnwrap" onclick="setDir('unwrap')"
               style="flex:1;padding:.7rem;font-family:var(--font-display);font-size:.8rem;font-weight:700;cursor:pointer;transition:.2s;background:none;border:none;color:var(--text-muted);">
-              wOVNX → OVNX
+              wOVNX � OVNX
             </button>
           </div>
 
@@ -185,12 +185,12 @@
           <!-- Submit -->
           <button id="bridgeBtn" onclick="initBridge()"
             class="btn btn-outline w-full" style="border-color:rgba(155,48,255,0.4);color:var(--purple);">
-            🔗 Initiate Bridge
+            ?? Initiate Bridge
           </button>
 
           <div id="bridgeStatus" class="hidden" style="margin-top:1rem;text-align:center;">
             <div class="alert alert-warn" style="margin:0;">
-              <span class="alert-icon">⚠️</span>
+              <span class="alert-icon">??</span>
               <div>Bridge is not yet live. Launches after OVNEX mainnet infrastructure is complete.</div>
             </div>
           </div>
@@ -201,7 +201,7 @@
 
     <div class="divider"></div>
 
-    <!-- ── CONTRACT DETAILS ────────────────────────────────── -->
+    <!-- �� CONTRACT DETAILS ���������������������������������� -->
     <section class="section-sm" aria-labelledby="contract-heading">
       <div class="container" style="max-width:860px;">
 
@@ -216,7 +216,7 @@
             <div class="contract-row"><span class="key">Symbol</span><span class="val" style="color:var(--cyan);">wOVNX</span></div>
             <div class="contract-row"><span class="key">Decimals</span><span class="val">18</span></div>
             <div class="contract-row"><span class="key">Max Supply</span><span class="val">100,000,000</span></div>
-            <div class="contract-row"><span class="key">Contract</span><span class="val" style="color:var(--yellow);">Deploying…</span></div>
+            <div class="contract-row"><span class="key">Contract</span><span class="val" style="color:var(--yellow);">Deploying�</span></div>
           </div>
 
           <div class="card" style="border-color:rgba(155,48,255,0.3);">
@@ -225,13 +225,13 @@
             <div class="contract-row"><span class="key">Symbol</span><span class="val" style="color:var(--purple);">wOVNX</span></div>
             <div class="contract-row"><span class="key">Decimals</span><span class="val">18</span></div>
             <div class="contract-row"><span class="key">Max Supply</span><span class="val">100,000,000</span></div>
-            <div class="contract-row"><span class="key">Contract</span><span class="val" style="color:var(--yellow);">Deploying…</span></div>
+            <div class="contract-row"><span class="key">Contract</span><span class="val" style="color:var(--yellow);">Deploying�</span></div>
           </div>
 
         </div>
 
         <div class="alert alert-info" style="margin-top:1.5rem;">
-          <span class="alert-icon">ℹ️</span>
+          <span class="alert-icon">??</span>
           <div>
             Contract addresses will be published here after a full security audit.
             Only trust addresses listed on this official page and the
@@ -246,9 +246,9 @@
 
   <div id="footer-slot"></div>
 
-  <script src="/assets/js/nav-inject.js?v=faz21" ></script>
-  <script src="/assets/js/ovnex-fx.js?v=faz21" ></script>
-  <script src="/assets/js/i18n.js?v=faz21" ></script>
+  <script src="/assets/js/nav-inject.js?v=faz22" ></script>
+  <script src="/assets/js/ovnex-fx.js?v=faz22" ></script>
+  <script src="/assets/js/i18n.js?v=faz22" ></script>
 
   <script>
   var currentDir = 'wrap';
