@@ -1,16 +1,16 @@
-ï»¿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Seed Phrase Security â€” OVNEX</title>
+  <title>Seed Phrase Security — OVNEX</title>
   <meta name="description" content="25-word OVNEX seed phrase guide: generate offline, write on paper, no photos, no cloud, no password managers. Recovery process, what happens if seed is lost or stolen." />
   <link rel="canonical" href="https://ovnex.io/seed-security" />
-  <meta property="og:title" content="Seed Phrase Security â€” OVNEX" />
+  <meta property="og:title" content="Seed Phrase Security — OVNEX" />
   <meta property="og:description" content="How to protect your 25-word OVNEX seed phrase and what to do if it's compromised." />
   <meta property="og:image" content="https://ovnex.io/ovnex_logo.png" />
   <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-  <link rel="stylesheet" href="/assets/css/ovnex-theme.css?v=faz21" />
+  <link rel="stylesheet" href="/assets/css/ovnex-theme.css?v=faz22" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
@@ -41,9 +41,9 @@
     .dont-box h4 { color:#ff6b6b; font-family:'Orbitron',sans-serif; font-size:0.9rem; margin-bottom:1rem; }
     .do-box ul,.dont-box ul { list-style:none; padding:0; }
     .do-box li { color:var(--text-secondary); padding:0.4rem 0; border-bottom:1px solid #4ade8020; font-size:0.9rem; }
-    .do-box li::before { content:'âœ“ '; color:#4ade80; }
+    .do-box li::before { content:'? '; color:#4ade80; }
     .dont-box li { color:var(--text-secondary); padding:0.4rem 0; border-bottom:1px solid #ff3b3b20; font-size:0.9rem; }
-    .dont-box li::before { content:'âœ— '; color:#ff6b6b; }
+    .dont-box li::before { content:'? '; color:#ff6b6b; }
     .related-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:1rem; margin-top:1rem; }
     .related-card { background:#ffffff08; border:1px solid #ffffff15; border-radius:10px; padding:1rem 1.2rem; text-decoration:none; transition:border-color 0.2s,background 0.2s; }
     .related-card:hover { border-color:var(--cyan); background:#00f5ff08; }
@@ -57,13 +57,13 @@
 
   <main style="padding-top:7rem;">
     <div class="learn-breadcrumb">
-      <a href="/">Home</a> â€º <a href="/security">Security</a> â€º Seed Security
+      <a href="/">Home</a> › <a href="/security">Security</a> › Seed Security
     </div>
 
     <div class="page-hero">
       <h1>Seed Phrase Security</h1>
       <p style="color:var(--text-secondary);font-size:1.1rem;line-height:1.7;">
-        Your 25-word seed phrase is the master key to your entire OVNEX wallet. Whoever has the seed phrase controls all funds â€” forever. No customer support, no reset, no recovery. These 25 words require more security attention than your bank password, your house key, and your passport combined.
+        Your 25-word seed phrase is the master key to your entire OVNEX wallet. Whoever has the seed phrase controls all funds — forever. No customer support, no reset, no recovery. These 25 words require more security attention than your bank password, your house key, and your passport combined.
       </p>
     </div>
 
@@ -71,14 +71,14 @@
 
       <h2>What the 25-Word Seed Phrase Is</h2>
       <p>
-        OVNEX follows the CryptoNote / Monero 25-word seed standard. The first 24 words encode 256 bits of entropy â€” your master private key. The 25th word is a checksum word that confirms you've written the other 24 correctly.
+        OVNEX follows the CryptoNote / Monero 25-word seed standard. The first 24 words encode 256 bits of entropy — your master private key. The 25th word is a checksum word that confirms you've written the other 24 correctly.
       </p>
       <p>
-        These 25 words are mathematically equivalent to your private spend key. The derivation is deterministic: given the same 25 words, you will always recover the exact same wallet â€” same addresses, same transaction history, same funds. There is no server, no account, no recovery email. The words are the wallet.
+        These 25 words are mathematically equivalent to your private spend key. The derivation is deterministic: given the same 25 words, you will always recover the exact same wallet — same addresses, same transaction history, same funds. There is no server, no account, no recovery email. The words are the wallet.
       </p>
 
       <div class="warn-box">
-        <p><strong>If you lose the seed phrase and your wallet file, your funds are unrecoverable.</strong> No amount of support, no blockchain analysis, no court order can recover funds from a lost seed. OVNEX transactions are mathematically private â€” even OVNEX developers cannot access your wallet without the seed.</p>
+        <p><strong>If you lose the seed phrase and your wallet file, your funds are unrecoverable.</strong> No amount of support, no blockchain analysis, no court order can recover funds from a lost seed. OVNEX transactions are mathematically private — even OVNEX developers cannot access your wallet without the seed.</p>
       </div>
 
       <h2>How to Generate a Seed Safely</h2>
@@ -86,17 +86,17 @@
         Seed generation is the most security-critical moment in wallet setup. Compromise here means compromise of everything derived from it.
       </p>
       <ul>
-        <li><strong>Generate offline.</strong> The best practice is to generate on an air-gapped machine â€” a computer that has never been online. If using an internet-connected machine, disconnect from the internet before running the wallet software. The OVNEX CLI wallet uses the operating system's CSPRNG (getrandom on Linux, CryptGenRandom on Windows) for entropy.</li>
+        <li><strong>Generate offline.</strong> The best practice is to generate on an air-gapped machine — a computer that has never been online. If using an internet-connected machine, disconnect from the internet before running the wallet software. The OVNEX CLI wallet uses the operating system's CSPRNG (getrandom on Linux, CryptGenRandom on Windows) for entropy.</li>
         <li><strong>Write on paper immediately.</strong> As soon as the seed displays, write every word by hand on paper. Number them. Confirm each word before closing the display.</li>
         <li><strong>Verify by restoring.</strong> After writing, restore the wallet from the words you wrote down. If the restored wallet shows the same address, your backup is correct. Do this before sending any funds.</li>
-        <li><strong>Understand the 25th word.</strong> The 25th word is a CryptoNote checksum calculated from the first 24 words modulo the word list. The wallet will warn you if the 25th word is wrong. If it warns you, your first 24 words may contain an error â€” do not proceed until you have a valid 25-word set.</li>
+        <li><strong>Understand the 25th word.</strong> The 25th word is a CryptoNote checksum calculated from the first 24 words modulo the word list. The wallet will warn you if the 25th word is wrong. If it warns you, your first 24 words may contain an error — do not proceed until you have a valid 25-word set.</li>
       </ul>
 
       <h2>Seed Storage: Do and Don't</h2>
 
       <div class="do-dont">
         <div class="do-box">
-          <h4>âœ“ DO</h4>
+          <h4>? DO</h4>
           <ul>
             <li>Write on paper with a ballpoint pen</li>
             <li>Store in a fireproof, waterproof container</li>
@@ -107,7 +107,7 @@
           </ul>
         </div>
         <div class="dont-box">
-          <h4>âœ— DON'T</h4>
+          <h4>? DON'T</h4>
           <ul>
             <li>Store in a password manager</li>
             <li>Keep in email, cloud notes, or Telegram</li>
@@ -124,7 +124,7 @@
         In December 2022, LastPass disclosed a breach where attackers stole encrypted password vault files. While LastPass claimed vaults were encrypted, researchers subsequently found that the master password could be brute-forced if it was weak, and that many vault entries (URLs, usernames, metadata) were stored unencrypted.
       </p>
       <p>
-        More fundamentally: any service that stores your secrets is an attack target. Cloud password managers are designed for password storage, not seed phrase storage. The economic value of a password manager full of crypto seed phrases is orders of magnitude higher than typical business passwords â€” making it a high-value target. Additionally, password manager master passwords are typically weaker than the cryptographic randomness of a well-generated seed phrase.
+        More fundamentally: any service that stores your secrets is an attack target. Cloud password managers are designed for password storage, not seed phrase storage. The economic value of a password manager full of crypto seed phrases is orders of magnitude higher than typical business passwords — making it a high-value target. Additionally, password manager master passwords are typically weaker than the cryptographic randomness of a well-generated seed phrase.
       </p>
       <p>
         The only secure location for a seed phrase is offline physical storage that you control.
@@ -134,7 +134,7 @@
 
       <h3>If Your Seed Is Lost</h3>
       <p>
-        If you lose your seed phrase and your wallet file (or your wallet file password), your funds are permanently inaccessible. The OVNEX blockchain does not store funds in accounts â€” it stores them in UTXOs controlled by cryptographic keys. Without the key, the UTXO cannot be spent by anyone, including you. The funds will remain on-chain, locked, indefinitely.
+        If you lose your seed phrase and your wallet file (or your wallet file password), your funds are permanently inaccessible. The OVNEX blockchain does not store funds in accounts — it stores them in UTXOs controlled by cryptographic keys. Without the key, the UTXO cannot be spent by anyone, including you. The funds will remain on-chain, locked, indefinitely.
       </p>
       <p>
         This is not a bug. This is an intentional property of trustless financial systems: no central authority can reset or recover your wallet, which also means no central authority can freeze, seize, or access it.
@@ -142,7 +142,7 @@
 
       <h3>If Your Seed Is Stolen</h3>
       <p>
-        If someone obtains your seed phrase, they have complete, irrevocable control over all funds in your wallet â€” both current holdings and any future funds sent to your existing addresses. They can:
+        If someone obtains your seed phrase, they have complete, irrevocable control over all funds in your wallet — both current holdings and any future funds sent to your existing addresses. They can:
       </p>
       <ul>
         <li>Immediately sweep all funds to their own wallet</li>
@@ -155,7 +155,7 @@
       <ol>
         <li><strong>Generate a new wallet</strong> on a secure, clean machine (ideally air-gapped)</li>
         <li><strong>Record the new seed</strong> securely</li>
-        <li><strong>Immediately transfer all funds</strong> from the compromised wallet to the new wallet â€” do not delay</li>
+        <li><strong>Immediately transfer all funds</strong> from the compromised wallet to the new wallet — do not delay</li>
         <li><strong>Abandon the compromised wallet entirely.</strong> Do not send new funds to old addresses. Consider the old seed permanently compromised.</li>
       </ol>
 
@@ -165,10 +165,10 @@
 
       <h2>Passphrase Extension (Optional)</h2>
       <p>
-        OVNEX CLI supports an optional 25th-word passphrase override â€” sometimes called a "wallet password" at the seed level (not the same as the wallet file encryption password). This extends the seed with an extra passphrase that is not stored anywhere, producing a different wallet from the same 25 words.
+        OVNEX CLI supports an optional 25th-word passphrase override — sometimes called a "wallet password" at the seed level (not the same as the wallet file encryption password). This extends the seed with an extra passphrase that is not stored anywhere, producing a different wallet from the same 25 words.
       </p>
       <p>
-        This provides one layer of protection against seed theft: an attacker who finds only the 25 words cannot access funds if a passphrase was used. However, this passphrase must be memorised perfectly (or stored securely separately). Forgetting the passphrase is indistinguishable from losing the seed â€” the funds become permanently inaccessible.
+        This provides one layer of protection against seed theft: an attacker who finds only the 25 words cannot access funds if a passphrase was used. However, this passphrase must be memorised perfectly (or stored securely separately). Forgetting the passphrase is indistinguishable from losing the seed — the funds become permanently inaccessible.
       </p>
 
       <h2>Related Topics</h2>
@@ -184,9 +184,9 @@
   </main>
 
   <div id="footer-slot"></div>
-  <script src="/assets/js/nav-inject.js?v=faz21" ></script>
-  <script src="/assets/js/i18n.js?v=faz21" ></script>
-  <script src="/assets/js/ovnex-fx.js?v=faz21" ></script>
+  <script src="/assets/js/nav-inject.js?v=faz22" ></script>
+  <script src="/assets/js/i18n.js?v=faz22" ></script>
+  <script src="/assets/js/ovnex-fx.js?v=faz22" ></script>
   <script>
     if (typeof injectNav === 'function') injectNav();
     if (typeof injectFooter === 'function') injectFooter();
