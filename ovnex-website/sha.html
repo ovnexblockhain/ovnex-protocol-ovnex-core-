@@ -1,16 +1,16 @@
-Ôªø<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SHA-2 Hash Family ‚Äî OVNEX</title>
-  <meta name="description" content="SHA-256 and SHA-512 deep dive: Merkle-Damg√•rd construction, compression function, length extension attacks, and Grover's algorithm quantum impact on hash preimage resistance." />
+  <title>SHA-2 Hash Family ó OVNEX</title>
+  <meta name="description" content="SHA-256 and SHA-512 deep dive: Merkle-DamgÂrd construction, compression function, length extension attacks, and Grover's algorithm quantum impact on hash preimage resistance." />
   <link rel="canonical" href="https://ovnex.io/sha" />
-  <meta property="og:title" content="SHA-2 Hash Family ‚Äî OVNEX" />
-  <meta property="og:description" content="How SHA-256 and SHA-512 work, Merkle-Damg√•rd construction, and their quantum security analysis." />
+  <meta property="og:title" content="SHA-2 Hash Family ó OVNEX" />
+  <meta property="og:description" content="How SHA-256 and SHA-512 work, Merkle-DamgÂrd construction, and their quantum security analysis." />
   <meta property="og:image" content="https://ovnex.io/ovnex_logo.png" />
   <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-  <link rel="stylesheet" href="/assets/css/ovnex-theme.css?v=faz21" />
+  <link rel="stylesheet" href="/assets/css/ovnex-theme.css?v=faz22" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
@@ -50,14 +50,14 @@
 
   <main style="padding-top:7rem;">
     <div class="learn-breadcrumb">
-      <a href="/">Home</a> ‚Ä∫ <a href="/learn">Learn</a> ‚Ä∫ <a href="/cryptography">Cryptography</a> ‚Ä∫ SHA-2
+      <a href="/">Home</a> õ <a href="/learn">Learn</a> õ <a href="/cryptography">Cryptography</a> õ SHA-2
     </div>
 
     <div class="page-hero">
-      <div class="status-badge">‚úì Quantum-Adequate (256/512-bit output)</div>
+      <div class="status-badge">? Quantum-Adequate (256/512-bit output)</div>
       <h1>SHA-2 Hash Family</h1>
       <p style="color:var(--text-secondary);font-size:1.1rem;line-height:1.7;">
-        SHA-256 and SHA-512 are the backbone of modern blockchain integrity. Understanding their construction reveals both their strengths and their subtle vulnerabilities ‚Äî particularly the length extension attack that HMAC exists to prevent.
+        SHA-256 and SHA-512 are the backbone of modern blockchain integrity. Understanding their construction reveals both their strengths and their subtle vulnerabilities ó particularly the length extension attack that HMAC exists to prevent.
       </p>
     </div>
 
@@ -69,19 +69,19 @@
       </p>
       <ul>
         <li><strong>Preimage resistance:</strong> Given H(m), it must be infeasible to find any m' such that H(m') = H(m). This protects stored password hashes and digital signatures.</li>
-        <li><strong>Second preimage resistance:</strong> Given m, it must be infeasible to find m' ‚â† m such that H(m') = H(m). This prevents forgery of content with a known hash.</li>
-        <li><strong>Collision resistance:</strong> It must be infeasible to find any pair (m, m') where m ‚â† m' and H(m) = H(m'). By the birthday paradox, collisions become likely around 2<sup>n/2</sup> trials for n-bit output.</li>
+        <li><strong>Second preimage resistance:</strong> Given m, it must be infeasible to find m' ? m such that H(m') = H(m). This prevents forgery of content with a known hash.</li>
+        <li><strong>Collision resistance:</strong> It must be infeasible to find any pair (m, m') where m ? m' and H(m) = H(m'). By the birthday paradox, collisions become likely around 2<sup>n/2</sup> trials for n-bit output.</li>
       </ul>
 
-      <h2>Merkle-Damg√•rd Construction</h2>
+      <h2>Merkle-DamgÂrd Construction</h2>
       <p>
-        SHA-256 and SHA-512 both use the Merkle-Damg√•rd construction, which turns a fixed-size compression function into a hash of arbitrary-length input.
+        SHA-256 and SHA-512 both use the Merkle-DamgÂrd construction, which turns a fixed-size compression function into a hash of arbitrary-length input.
       </p>
       <p>
         The process works as follows:
       </p>
       <ol>
-        <li><strong>Padding:</strong> The message is padded to a multiple of the block size. The padding appends a single 1-bit, then zeros, then encodes the original message length as a 64-bit big-endian integer (SHA-256) or 128-bit (SHA-512). This length encoding is Merkle-Damg√•rd strengthening ‚Äî it prevents certain length extension attacks on naive constructions.</li>
+        <li><strong>Padding:</strong> The message is padded to a multiple of the block size. The padding appends a single 1-bit, then zeros, then encodes the original message length as a 64-bit big-endian integer (SHA-256) or 128-bit (SHA-512). This length encoding is Merkle-DamgÂrd strengthening ó it prevents certain length extension attacks on naive constructions.</li>
         <li><strong>Block splitting:</strong> The padded message is split into 512-bit blocks (SHA-256) or 1024-bit blocks (SHA-512).</li>
         <li><strong>Compression:</strong> Starting from a fixed initial value (IV), each block is fed through the compression function: H_i = compress(H_{i-1}, block_i). The initial value is derived from the fractional parts of the square roots of the first 8 primes.</li>
         <li><strong>Output:</strong> The final compression output is the hash.</li>
@@ -89,19 +89,19 @@
 
       <h2>SHA-256 Compression Function</h2>
       <p>
-        SHA-256's compression function takes a 256-bit state (8 √ó 32-bit words: a,b,c,d,e,f,g,h) and a 512-bit message block, and produces a new 256-bit state. It runs for 64 rounds.
+        SHA-256's compression function takes a 256-bit state (8 ◊ 32-bit words: a,b,c,d,e,f,g,h) and a 512-bit message block, and produces a new 256-bit state. It runs for 64 rounds.
       </p>
       <p>
         The key operations in each round use bitwise functions:
       </p>
       <pre>Ch(e,f,g)   = (e AND f) XOR (NOT e AND g)      -- choice
 Maj(a,b,c)  = (a AND b) XOR (a AND c) XOR (b AND c)  -- majority
-Œ£0(a)       = ROTR¬≤(a) XOR ROTR¬π¬≥(a) XOR ROTR¬≤¬≤(a)
-Œ£1(e)       = ROTR‚Å∂(e) XOR ROTR¬π¬π(e) XOR ROTR¬≤‚Åµ(e)
-œÉ0(w)       = ROTR‚Å∑(w) XOR ROTR¬π‚Å∏(w) XOR SHR¬≥(w)
-œÉ1(w)       = ROTR¬π‚Å∑(w) XOR ROTR¬π‚Åπ(w) XOR SHR¬π‚Å∞(w)</pre>
+?0(a)       = ROTR≤(a) XOR ROTRπ≥(a) XOR ROTR≤≤(a)
+?1(e)       = ROTR6(e) XOR ROTRππ(e) XOR ROTR≤5(e)
+?0(w)       = ROTR7(w) XOR ROTRπ8(w) XOR SHR≥(w)
+?1(w)       = ROTRπ7(w) XOR ROTRπ?(w) XOR SHRπ∞(w)</pre>
       <p>
-        The 512-bit message block is expanded into 64 √ó 32-bit words using the message schedule (œÉ functions). Round constants K[0..63] are derived from the cube roots of the first 64 primes. Each round updates the state with additions modulo 2<sup>32</sup> (no carry). After 64 rounds, the initial state is added to the compressed state word-by-word (Davies-Meyer feed-forward), preventing the compression from being trivially invertible.
+        The 512-bit message block is expanded into 64 ◊ 32-bit words using the message schedule (? functions). Round constants K[0..63] are derived from the cube roots of the first 64 primes. Each round updates the state with additions modulo 2<sup>32</sup> (no carry). After 64 rounds, the initial state is added to the compressed state word-by-word (Davies-Meyer feed-forward), preventing the compression from being trivially invertible.
       </p>
 
       <h3>SHA-512 Differences</h3>
@@ -111,19 +111,19 @@ Maj(a,b,c)  = (a AND b) XOR (a AND c) XOR (b AND c)  -- majority
 
       <h2>The Length Extension Attack</h2>
       <p>
-        Merkle-Damg√•rd construction has a structural weakness: if you know H(m), you can compute H(m ‚Äñ padding ‚Äñ m') for any m' ‚Äî without knowing m. This is because the hash state at the end of processing m is exactly what SHA-256 would use as its starting state for processing m'.
+        Merkle-DamgÂrd construction has a structural weakness: if you know H(m), you can compute H(m ? padding ? m') for any m' ó without knowing m. This is because the hash state at the end of processing m is exactly what SHA-256 would use as its starting state for processing m'.
       </p>
 
       <div class="warn-box">
-        <p><strong>Never use SHA-256(secret ‚Äñ message) as a MAC.</strong> An attacker who knows H(secret ‚Äñ message) can forge H(secret ‚Äñ message ‚Äñ padding ‚Äñ extra_data) without knowing the secret. Use HMAC instead: HMAC-SHA256 is immune because of its double-hash structure.</p>
+        <p><strong>Never use SHA-256(secret ? message) as a MAC.</strong> An attacker who knows H(secret ? message) can forge H(secret ? message ? padding ? extra_data) without knowing the secret. Use HMAC instead: HMAC-SHA256 is immune because of its double-hash structure.</p>
       </div>
 
       <h3>HMAC Resists Length Extension</h3>
       <pre>HMAC-SHA256(key, message) = SHA256(
-  (key XOR opad) ‚Äñ SHA256((key XOR ipad) ‚Äñ message)
+  (key XOR opad) ? SHA256((key XOR ipad) ? message)
 )</pre>
       <p>
-        The outer SHA256 means an attacker cannot extend the inner hash without knowing the key. HMAC is the standard MAC construction for Merkle-Damg√•rd hashes. SHA-3 / Keccak is immune to length extension attacks by design ‚Äî but that doesn't mean Keccak-based MACs don't require careful construction.
+        The outer SHA256 means an attacker cannot extend the inner hash without knowing the key. HMAC is the standard MAC construction for Merkle-DamgÂrd hashes. SHA-3 / Keccak is immune to length extension attacks by design ó but that doesn't mean Keccak-based MACs don't require careful construction.
       </p>
 
       <h2>SHA-256 vs SHA-512: When to Use Which</h2>
@@ -150,10 +150,10 @@ Maj(a,b,c)  = (a AND b) XOR (a AND c) XOR (b AND c)  -- majority
         <li><strong>Classical preimage search (SHA-256):</strong> 2<sup>256</sup> hash evaluations on average</li>
         <li><strong>Quantum preimage search (SHA-256):</strong> ~2<sup>128</sup> quantum operations (Grover)</li>
         <li><strong>Classical collision search (SHA-256):</strong> ~2<sup>128</sup> evaluations (birthday attack)</li>
-        <li><strong>Quantum collision search (SHA-256):</strong> ~2<sup>85</sup> quantum operations (Brassard-H√∏yer-Tapp algorithm)</li>
+        <li><strong>Quantum collision search (SHA-256):</strong> ~2<sup>85</sup> quantum operations (Brassard-H¯yer-Tapp algorithm)</li>
       </ul>
       <p>
-        2<sup>128</sup> operations on a quantum computer remains computationally infeasible for any foreseeable quantum hardware. Even at 10<sup>18</sup> quantum gates per second (far beyond any prototype), 2<sup>128</sup> operations would require ~10<sup>20</sup> seconds ‚Äî vastly longer than the age of the universe.
+        2<sup>128</sup> operations on a quantum computer remains computationally infeasible for any foreseeable quantum hardware. Even at 10<sup>18</sup> quantum gates per second (far beyond any prototype), 2<sup>128</sup> operations would require ~10<sup>20</sup> seconds ó vastly longer than the age of the universe.
       </p>
 
       <div class="info-box">
@@ -168,16 +168,16 @@ Maj(a,b,c)  = (a AND b) XOR (a AND c) XOR (b AND c)  -- majority
         <li><strong>Block hashing:</strong> Each block header is SHA-256 hashed as part of RandomX's block verification step</li>
         <li><strong>Transaction IDs:</strong> SHA-256 of the transaction prefix produces the transaction hash</li>
         <li><strong>Merkle trees:</strong> The transaction Merkle root uses SHA-256 pairwise hashing, same pattern as Bitcoin</li>
-        <li><strong>File integrity:</strong> SHA-256 checksums are provided for all OVNEX binary releases ‚Äî see the <a href="/supply-chain" style="color:var(--cyan);">Supply Chain Security</a> page for verification instructions</li>
+        <li><strong>File integrity:</strong> SHA-256 checksums are provided for all OVNEX binary releases ó see the <a href="/supply-chain" style="color:var(--cyan);">Supply Chain Security</a> page for verification instructions</li>
       </ul>
       <p>
-        Keccak-256 (not SHA-256) is used for address derivation and key derivation. The distinction matters ‚Äî see the <a href="/keccak" style="color:var(--cyan);">Keccak-256 page</a> for details on why they are different algorithms despite both being described as "SHA-3-like."
+        Keccak-256 (not SHA-256) is used for address derivation and key derivation. The distinction matters ó see the <a href="/keccak" style="color:var(--cyan);">Keccak-256 page</a> for details on why they are different algorithms despite both being described as "SHA-3-like."
       </p>
 
       <h2>Related Topics</h2>
       <div class="related-grid">
         <a href="/keccak" class="related-card"><span>Keccak-256</span><p>The sponge-based alternative used in OVNEX address derivation</p></a>
-        <a href="/post-quantum" class="related-card"><span>Post-Quantum</span><p>Grover vs Shor ‚Äî why hashes survive quantum era</p></a>
+        <a href="/post-quantum" class="related-card"><span>Post-Quantum</span><p>Grover vs Shor ó why hashes survive quantum era</p></a>
         <a href="/supply-chain" class="related-card"><span>Supply Chain</span><p>How to verify SHA-256 checksums of OVNEX downloads</p></a>
         <a href="/randomx" class="related-card"><span>RandomX</span><p>Mining algorithm that uses SHA-256 in block verification</p></a>
         <a href="/ringct" class="related-card"><span>RingCT</span><p>How hashes protect key images and bulletproofs</p></a>
@@ -187,9 +187,9 @@ Maj(a,b,c)  = (a AND b) XOR (a AND c) XOR (b AND c)  -- majority
   </main>
 
   <div id="footer-slot"></div>
-  <script src="/assets/js/nav-inject.js?v=faz21" ></script>
-  <script src="/assets/js/i18n.js?v=faz21" ></script>
-  <script src="/assets/js/ovnex-fx.js?v=faz21" ></script>
+  <script src="/assets/js/nav-inject.js?v=faz22" ></script>
+  <script src="/assets/js/i18n.js?v=faz22" ></script>
+  <script src="/assets/js/ovnex-fx.js?v=faz22" ></script>
   <script>
     if (typeof injectNav === 'function') injectNav();
     if (typeof injectFooter === 'function') injectFooter();
