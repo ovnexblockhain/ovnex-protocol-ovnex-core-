@@ -1,16 +1,16 @@
-Ôªø<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Keccak-256 ‚Äî OVNEX</title>
+  <title>Keccak-256 ó OVNEX</title>
   <meta name="description" content="Keccak-256 sponge construction, the critical padding difference between Keccak-256 (0x01) and NIST SHA3-256 (0x06), OVNEX address derivation, and Grover's algorithm quantum analysis." />
   <link rel="canonical" href="https://ovnex.io/keccak" />
-  <meta property="og:title" content="Keccak-256 ‚Äî OVNEX" />
+  <meta property="og:title" content="Keccak-256 ó OVNEX" />
   <meta property="og:description" content="Keccak-256 vs SHA3-256: sponge construction, padding differences, and OVNEX address derivation." />
   <meta property="og:image" content="https://ovnex.io/ovnex_logo.png" />
   <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-  <link rel="stylesheet" href="/assets/css/ovnex-theme.css?v=faz21" />
+  <link rel="stylesheet" href="/assets/css/ovnex-theme.css?v=faz22" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
@@ -58,14 +58,14 @@
 
   <main style="padding-top:7rem;">
     <div class="learn-breadcrumb">
-      <a href="/">Home</a> ‚Ä∫ <a href="/learn">Learn</a> ‚Ä∫ <a href="/cryptography">Cryptography</a> ‚Ä∫ Keccak-256
+      <a href="/">Home</a> õ <a href="/learn">Learn</a> õ <a href="/cryptography">Cryptography</a> õ Keccak-256
     </div>
 
     <div class="page-hero">
-      <div class="status-badge">‚úì Quantum-Adequate (256-bit output)</div>
+      <div class="status-badge">? Quantum-Adequate (256-bit output)</div>
       <h1>Keccak-256</h1>
       <p style="color:var(--text-secondary);font-size:1.1rem;line-height:1.7;">
-        Keccak-256 is the hash function at the heart of OVNEX address derivation and Ethereum addresses. It is <strong>not</strong> the same as NIST SHA3-256 ‚Äî a critical distinction for anyone verifying cross-chain compatibility or implementing cryptographic tools.
+        Keccak-256 is the hash function at the heart of OVNEX address derivation and Ethereum addresses. It is <strong>not</strong> the same as NIST SHA3-256 ó a critical distinction for anyone verifying cross-chain compatibility or implementing cryptographic tools.
       </p>
     </div>
 
@@ -73,17 +73,17 @@
 
       <h2>The Keccak Sponge Construction</h2>
       <p>
-        Unlike SHA-1 and SHA-2 which use Merkle-Damg√•rd construction, Keccak uses a sponge construction. The sponge has two phases: absorbing and squeezing.
+        Unlike SHA-1 and SHA-2 which use Merkle-DamgÂrd construction, Keccak uses a sponge construction. The sponge has two phases: absorbing and squeezing.
       </p>
       <p>
-        The core permutation is Keccak-f[1600], operating on a 5√ó5√ó64 bit state (1600 bits total). The state is manipulated by five sub-steps in each round (there are 24 rounds for Keccak-256):
+        The core permutation is Keccak-f[1600], operating on a 5◊5◊64 bit state (1600 bits total). The state is manipulated by five sub-steps in each round (there are 24 rounds for Keccak-256):
       </p>
       <ul>
-        <li><strong>Œ∏ (theta):</strong> XOR each bit with the parity of two adjacent columns</li>
-        <li><strong>œÅ (rho):</strong> Rotate each of the 25 lanes by a fixed offset</li>
-        <li><strong>œÄ (pi):</strong> Permute the positions of the 25 lanes</li>
-        <li><strong>œá (chi):</strong> The non-linear step ‚Äî XOR each bit with a function of two neighbouring bits in the same row</li>
-        <li><strong>Œπ (iota):</strong> XOR the first lane with a round constant (breaks symmetry, prevents slide attacks)</li>
+        <li><strong>? (theta):</strong> XOR each bit with the parity of two adjacent columns</li>
+        <li><strong>? (rho):</strong> Rotate each of the 25 lanes by a fixed offset</li>
+        <li><strong>? (pi):</strong> Permute the positions of the 25 lanes</li>
+        <li><strong>? (chi):</strong> The non-linear step ó XOR each bit with a function of two neighbouring bits in the same row</li>
+        <li><strong>? (iota):</strong> XOR the first lane with a round constant (breaks symmetry, prevents slide attacks)</li>
       </ul>
 
       <h3>Rate and Capacity</h3>
@@ -92,10 +92,10 @@
       </p>
       <ul>
         <li><strong>Rate (r) = 1088 bits:</strong> The portion that absorbs message blocks and from which output is squeezed</li>
-        <li><strong>Capacity (c) = 512 bits:</strong> The portion that never directly absorbs input or produces output ‚Äî this is where the security margin lives</li>
+        <li><strong>Capacity (c) = 512 bits:</strong> The portion that never directly absorbs input or produces output ó this is where the security margin lives</li>
       </ul>
       <p>
-        Security level is c/2 = 256 bits against collision attacks. This equals AES-256's security level, which is why 256-bit Keccak output is considered "quantum-adequate" ‚Äî Grover's algorithm halves the effective preimage security to 128 bits, still considered adequate.
+        Security level is c/2 = 256 bits against collision attacks. This equals AES-256's security level, which is why 256-bit Keccak output is considered "quantum-adequate" ó Grover's algorithm halves the effective preimage security to 128 bits, still considered adequate.
       </p>
 
       <h3>Absorbing Phase</h3>
@@ -142,7 +142,7 @@ SHA3-256(""):  [NIST FIPS 202]
   a7ffc6f8bf1ed76651c14756a061d662f580ff4de43b49fa82d80a4b80f8434a</pre>
 
       <p>
-        These are entirely different hashes. Code that uses a library's SHA3-256 will produce the wrong result for Ethereum addresses or OVNEX address verification. Always check which variant a library implements ‚Äî look for explicit "Keccak" naming or test against the known empty-string vectors above.
+        These are entirely different hashes. Code that uses a library's SHA3-256 will produce the wrong result for Ethereum addresses or OVNEX address verification. Always check which variant a library implements ó look for explicit "Keccak" naming or test against the known empty-string vectors above.
       </p>
 
       <h2>OVNEX Address Derivation</h2>
@@ -151,19 +151,19 @@ SHA3-256(""):  [NIST FIPS 202]
       </p>
       <pre>Step 1: Generate seed
   - 25-word mnemonic (256-bit entropy + 1 checksum word)
-  - Keccak-256(mnemonic bytes) ‚Üí 32-byte seed
+  - Keccak-256(mnemonic bytes) õ 32-byte seed
 
 Step 2: Derive private spend key
-  - seed ‚Üí scalar reduction mod l (Ed25519 group order)
+  - seed õ scalar reduction mod l (Ed25519 group order)
   - private_spend_key = reduce_sc(seed)
 
 Step 3: Derive private view key
-  - Keccak-256(private_spend_key) ‚Üí 32 bytes
+  - Keccak-256(private_spend_key) õ 32 bytes
   - private_view_key = reduce_sc(keccak256(private_spend_key))
 
 Step 4: Compute public keys
-  - public_spend_key = private_spend_key √ó G  (Ed25519 base point)
-  - public_view_key  = private_view_key  √ó G
+  - public_spend_key = private_spend_key ◊ G  (Ed25519 base point)
+  - public_view_key  = private_view_key  ◊ G
 
 Step 5: Construct address payload
   - [network_prefix (1 byte)] + [public_spend_key (32 bytes)] + [public_view_key (32 bytes)]
@@ -173,14 +173,14 @@ Step 6: Compute checksum
   - checksum = Keccak-256(payload)[0:4]  (first 4 bytes)
 
 Step 7: Base58 encode
-  - Base58(payload + checksum) ‚Üí 95-character address</pre>
+  - Base58(payload + checksum) õ 95-character address</pre>
 
       <h2>Quantum Resistance Analysis</h2>
       <p>
         Hash functions like Keccak-256 are affected by Grover's algorithm, not Shor's. The difference matters:
       </p>
       <ul>
-        <li><strong>Shor's algorithm</strong> breaks integer factorisation and discrete logarithms in polynomial time ‚Äî a catastrophic speedup. It breaks RSA and ECC entirely.</li>
+        <li><strong>Shor's algorithm</strong> breaks integer factorisation and discrete logarithms in polynomial time ó a catastrophic speedup. It breaks RSA and ECC entirely.</li>
         <li><strong>Grover's algorithm</strong> provides a quadratic speedup for unstructured search. For a 256-bit preimage search requiring 2<sup>256</sup> operations classically, Grover reduces this to 2<sup>128</sup> operations on a quantum computer.</li>
       </ul>
       <p>
@@ -188,17 +188,17 @@ Step 7: Base58 encode
       </p>
 
       <div class="info-box">
-        <p><strong>Summary:</strong> Keccak-256 addresses do not need to be changed in a post-quantum migration. The hash function component of OVNEX's cryptographic stack is quantum-adequate. The elliptic curve components (spend key, view key, stealth addresses, ring signatures) are not ‚Äî see the <a href="/post-quantum" style="color:var(--cyan);">Post-Quantum page</a>.</p>
+        <p><strong>Summary:</strong> Keccak-256 addresses do not need to be changed in a post-quantum migration. The hash function component of OVNEX's cryptographic stack is quantum-adequate. The elliptic curve components (spend key, view key, stealth addresses, ring signatures) are not ó see the <a href="/post-quantum" style="color:var(--cyan);">Post-Quantum page</a>.</p>
       </div>
 
       <h2>Keccak-256 in Context</h2>
       <table class="key-table">
         <thead><tr><th>Hash Function</th><th>Output Bits</th><th>Construction</th><th>Quantum Security</th><th>Used In</th></tr></thead>
         <tbody>
-          <tr><td>MD5</td><td>128</td><td>Merkle-Damg√•rd</td><td>Broken (classical)</td><td>Legacy only</td></tr>
-          <tr><td>SHA-1</td><td>160</td><td>Merkle-Damg√•rd</td><td>Broken (classical)</td><td>Legacy/deprecated</td></tr>
-          <tr><td>SHA-256</td><td>256</td><td>Merkle-Damg√•rd</td><td>~128-bit (Grover)</td><td>Bitcoin, TLS, etc.</td></tr>
-          <tr><td>SHA-512</td><td>512</td><td>Merkle-Damg√•rd</td><td>~256-bit (Grover)</td><td>Ed25519 internally</td></tr>
+          <tr><td>MD5</td><td>128</td><td>Merkle-DamgÂrd</td><td>Broken (classical)</td><td>Legacy only</td></tr>
+          <tr><td>SHA-1</td><td>160</td><td>Merkle-DamgÂrd</td><td>Broken (classical)</td><td>Legacy/deprecated</td></tr>
+          <tr><td>SHA-256</td><td>256</td><td>Merkle-DamgÂrd</td><td>~128-bit (Grover)</td><td>Bitcoin, TLS, etc.</td></tr>
+          <tr><td>SHA-512</td><td>512</td><td>Merkle-DamgÂrd</td><td>~256-bit (Grover)</td><td>Ed25519 internally</td></tr>
           <tr><td>Keccak-256</td><td>256</td><td>Sponge</td><td>~128-bit (Grover)</td><td>Ethereum, OVNEX</td></tr>
           <tr><td>SHA3-256</td><td>256</td><td>Sponge (0x06)</td><td>~128-bit (Grover)</td><td>NIST-compliant apps</td></tr>
           <tr><td>BLAKE3</td><td>256+</td><td>Merkle tree</td><td>~128-bit (Grover)</td><td>Modern systems</td></tr>
@@ -207,10 +207,10 @@ Step 7: Base58 encode
 
       <h2>Related Topics</h2>
       <div class="related-grid">
-        <a href="/sha" class="related-card"><span>SHA-2 Family</span><p>Merkle-Damg√•rd construction, compression function, length extension</p></a>
+        <a href="/sha" class="related-card"><span>SHA-2 Family</span><p>Merkle-DamgÂrd construction, compression function, length extension</p></a>
         <a href="/ecc" class="related-card"><span>ECC / Ed25519</span><p>The elliptic curve keys that Keccak-256 helps derive</p></a>
         <a href="/base58" class="related-card"><span>Base58</span><p>Final encoding step in OVNEX address generation</p></a>
-        <a href="/post-quantum" class="related-card"><span>Post-Quantum</span><p>Grover vs Shor ‚Äî why hashes survive but ECC doesn't</p></a>
+        <a href="/post-quantum" class="related-card"><span>Post-Quantum</span><p>Grover vs Shor ó why hashes survive but ECC doesn't</p></a>
         <a href="/ringct" class="related-card"><span>RingCT</span><p>How hashing integrates with OVNEX privacy layer</p></a>
       </div>
 
@@ -218,9 +218,9 @@ Step 7: Base58 encode
   </main>
 
   <div id="footer-slot"></div>
-  <script src="/assets/js/nav-inject.js?v=faz21" ></script>
-  <script src="/assets/js/i18n.js?v=faz21" ></script>
-  <script src="/assets/js/ovnex-fx.js?v=faz21" ></script>
+  <script src="/assets/js/nav-inject.js?v=faz22" ></script>
+  <script src="/assets/js/i18n.js?v=faz22" ></script>
+  <script src="/assets/js/ovnex-fx.js?v=faz22" ></script>
   <script>
     if (typeof injectNav === 'function') injectNav();
     if (typeof injectFooter === 'function') injectFooter();
