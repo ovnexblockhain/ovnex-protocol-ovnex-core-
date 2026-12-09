@@ -1,14 +1,14 @@
-ï»¿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Quantum-Ready Roadmap â€” OVNEX Protocol</title>
-  <meta name="description" content="OVNEX post-quantum cryptography roadmap. STATUS: Research Phase â€” mainnet is NOT yet quantum-proof. ML-KEM, ML-DSA migration planning." />
+  <title>Quantum-Ready Roadmap — OVNEX Protocol</title>
+  <meta name="description" content="OVNEX post-quantum cryptography roadmap. STATUS: Research Phase — mainnet is NOT yet quantum-proof. ML-KEM, ML-DSA migration planning." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://ovnex.io/quantum" />
   <meta property="og:title" content="OVNEX Quantum-Ready Roadmap" />
-  <meta property="og:description" content="Post-quantum cryptography research roadmap. STATUS: Research Phase â€” not yet deployed on mainnet." />
+  <meta property="og:description" content="Post-quantum cryptography research roadmap. STATUS: Research Phase — not yet deployed on mainnet." />
   <meta property="og:url" content="https://ovnex.io/quantum" />
   <meta property="og:image" content="https://ovnex.io/ovnex_logo.png" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -16,9 +16,9 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/manifest.json" />
   <meta name="theme-color" content="#02040e" />
-  <link rel="stylesheet" href="/assets/css/ovnex-theme.css?v=faz21" />
+  <link rel="stylesheet" href="/assets/css/ovnex-theme.css?v=faz22" />
   <style>
-    /* â”€â”€ Quantum page styles â”€â”€ */
+    /* ¦¦ Quantum page styles ¦¦ */
     .q-hero {
       padding: 7rem 0 3rem;
       text-align: center;
@@ -47,7 +47,7 @@
       padding: .4rem 1.1rem;
       border-radius: 20px;
     }
-    .status-pill::before { content:'âš '; font-style:normal; }
+    .status-pill::before { content:'?'; font-style:normal; }
 
     /* Algo table */
     .algo-table { width:100%; border-collapse:collapse; font-size:.9rem; }
@@ -102,9 +102,9 @@
     .phase-when { font-size:.75rem;color:var(--text-muted);font-family:var(--font-mono);margin-bottom:.85rem; }
     .phase-list { list-style:none;padding:0;margin:0; }
     .phase-list li { font-size:.86rem;color:var(--text-secondary);padding:.28rem 0;padding-left:1.1rem;position:relative; }
-    .phase-list li::before { content:'â€º';position:absolute;left:0;color:var(--cyan-dim); }
-    .phase-list li.done-item::before { content:'âœ“';color:var(--green); }
-    .phase-list li.pending-item::before { content:'â—‹';color:var(--text-muted); }
+    .phase-list li::before { content:'›';position:absolute;left:0;color:var(--cyan-dim); }
+    .phase-list li.done-item::before { content:'?';color:var(--green); }
+    .phase-list li.pending-item::before { content:'0';color:var(--text-muted); }
 
     /* Security rules cards */
     .rules-grid { display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem;margin-top:1.5rem; }
@@ -144,22 +144,22 @@
 
   <main id="main">
 
-    <!-- â”€â”€ HERO â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
-    <div class="q-hero">
+    <!-- ¦¦ HERO ¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦ -->
+    <div class="q-hero ambient-particle-bg">
       <div class="container" style="max-width:760px;">
         <p class="section-label">POST-QUANTUM CRYPTOGRAPHY</p>
         <h1>Quantum-Ready Roadmap</h1>
         <p style="color:var(--text-secondary);max-width:60ch;margin:.75rem auto 1.5rem;font-size:1.05rem;line-height:1.75;">
           OVNEX's honest roadmap toward post-quantum security. We document the real threat, the current risk level, and a concrete multi-phase migration plan.
         </p>
-        <span class="status-pill">STATUS: Research Phase â€” mainnet is NOT quantum-proof</span>
+        <span class="status-pill">STATUS: Research Phase — mainnet is NOT quantum-proof</span>
         <div style="margin-top:1.5rem;font-size:.88rem;color:var(--text-muted);">
           We make no claim of being "quantum-proof", "unbreakable", or "hack-proof". The labels below reflect honest engineering status.
         </div>
       </div>
     </div>
 
-    <!-- â”€â”€ CURRENT CRYPTOGRAPHIC STATUS TABLE â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
+    <!-- ¦¦ CURRENT CRYPTOGRAPHIC STATUS TABLE ¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦ -->
     <section class="section" aria-labelledby="algo-heading">
       <div class="container" style="max-width:860px;">
         <div class="q-section-sep"><span>Current Algorithm Status</span></div>
@@ -180,56 +180,56 @@
                 <tr>
                   <td>Keccak-256</td>
                   <td>Block hash, address checksum</td>
-                  <td>Grover â†’ ~128-bit eff. â€” still adequate</td>
-                  <td><span class="q-safe">âœ“ LOW RISK</span></td>
+                  <td>Grover › ~128-bit eff. — still adequate</td>
+                  <td><span class="q-safe">? LOW RISK</span></td>
                 </tr>
                 <tr>
                   <td>AES-256-GCM</td>
                   <td>Wallet file encryption</td>
-                  <td>Grover â†’ ~128-bit eff. â€” still adequate</td>
-                  <td><span class="q-safe">âœ“ LOW RISK</span></td>
+                  <td>Grover › ~128-bit eff. — still adequate</td>
+                  <td><span class="q-safe">? LOW RISK</span></td>
                 </tr>
                 <tr>
                   <td>SHA-256</td>
                   <td>Various hash operations</td>
-                  <td>Grover â†’ ~128-bit eff. â€” adequate</td>
-                  <td><span class="q-safe">âœ“ LOW RISK</span></td>
+                  <td>Grover › ~128-bit eff. — adequate</td>
+                  <td><span class="q-safe">? LOW RISK</span></td>
                 </tr>
                 <tr>
                   <td>Argon2id / PBKDF2</td>
                   <td>Password key derivation</td>
                   <td>Memory-hard; Grover impact limited</td>
-                  <td><span class="q-safe">âœ“ LOW RISK</span></td>
+                  <td><span class="q-safe">? LOW RISK</span></td>
                 </tr>
                 <tr>
                   <td>RandomX PoW</td>
                   <td>Proof-of-work consensus</td>
-                  <td>Low â€” PoW depends on hashing</td>
-                  <td><span class="q-safe">âœ“ LOW RISK</span></td>
+                  <td>Low — PoW depends on hashing</td>
+                  <td><span class="q-safe">? LOW RISK</span></td>
                 </tr>
                 <tr>
                   <td>Curve25519 / Ed25519</td>
                   <td>Spend &amp; view key pairs</td>
                   <td><strong style="color:var(--pink);">Shor's algorithm breaks ECDLP</strong></td>
-                  <td><span class="q-risk">âš  HIGH RISK</span></td>
+                  <td><span class="q-risk">? HIGH RISK</span></td>
                 </tr>
                 <tr>
                   <td>CLSAG Ring Signatures</td>
                   <td>Transaction signing</td>
-                  <td>Built on Ed25519 â€” same ECDLP threat</td>
-                  <td><span class="q-risk">âš  HIGH RISK</span></td>
+                  <td>Built on Ed25519 — same ECDLP threat</td>
+                  <td><span class="q-risk">? HIGH RISK</span></td>
                 </tr>
                 <tr>
                   <td>Pedersen Commitments</td>
                   <td>RingCT amount hiding</td>
-                  <td>Elliptic-curve based â€” Shor threat</td>
-                  <td><span class="q-risk">âš  HIGH RISK</span></td>
+                  <td>Elliptic-curve based — Shor threat</td>
+                  <td><span class="q-risk">? HIGH RISK</span></td>
                 </tr>
                 <tr>
                   <td>CryptoNote Address</td>
                   <td>Stealth address protocol</td>
                   <td>Public spend key embedded in address</td>
-                  <td><span class="q-warn">âš¡ MEDIUM RISK</span></td>
+                  <td><span class="q-warn">? MEDIUM RISK</span></td>
                 </tr>
               </tbody>
             </table>
@@ -246,7 +246,7 @@
       </div>
     </section>
 
-    <!-- â”€â”€ WHY NOW â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
+    <!-- ¦¦ WHY NOW ¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦ -->
     <section class="section" style="background:rgba(255,255,255,0.01);" aria-labelledby="why-heading">
       <div class="container" style="max-width:860px;">
         <div class="q-section-sep"><span>Global PQC Context</span></div>
@@ -256,7 +256,7 @@
           <div class="card card-glow">
             <div style="color:var(--cyan);font-size:.75rem;text-transform:uppercase;letter-spacing:.07em;margin-bottom:.5rem;">NIST 2024</div>
             <h3 style="font-size:.95rem;margin-bottom:.4rem;">PQC Standards Finalised</h3>
-            <p style="font-size:.84rem;color:var(--text-secondary);">NIST published FIPS 203 (ML-KEM), FIPS 204 (ML-DSA), and FIPS 205 (SLH-DSA) â€” the first standardised post-quantum algorithms.</p>
+            <p style="font-size:.84rem;color:var(--text-secondary);">NIST published FIPS 203 (ML-KEM), FIPS 204 (ML-DSA), and FIPS 205 (SLH-DSA) — the first standardised post-quantum algorithms.</p>
           </div>
           <div class="card card-glow">
             <div style="color:var(--yellow);font-size:.75rem;text-transform:uppercase;letter-spacing:.07em;margin-bottom:.5rem;">NSA Advisory</div>
@@ -277,7 +277,7 @@
       </div>
     </section>
 
-    <!-- â”€â”€ 3-PHASE PLAN â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
+    <!-- ¦¦ 3-PHASE PLAN ¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦ -->
     <section class="section" aria-labelledby="phases-heading">
       <div class="container" style="max-width:860px;">
         <div class="q-section-sep"><span>Migration Plan</span></div>
@@ -292,8 +292,8 @@
           <div class="phase-card active">
             <div class="phase-num active">1</div>
             <div style="display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;margin-bottom:.25rem;">
-              <span class="badge" style="background:rgba(0,245,255,0.1);color:var(--cyan);border:1px solid rgba(0,245,255,0.3);font-size:.7rem;">â†’ In Progress</span>
-              <span class="phase-when">Q4 2026 â€” Q1 2027</span>
+              <span class="badge" style="background:rgba(0,245,255,0.1);color:var(--cyan);border:1px solid rgba(0,245,255,0.3);font-size:.7rem;">› In Progress</span>
+              <span class="phase-when">Q4 2026 — Q1 2027</span>
             </div>
             <div class="phase-title">Research &amp; Documentation</div>
             <ul class="phase-list">
@@ -317,7 +317,7 @@
             <div class="phase-title">Prototype &amp; Testnet</div>
             <ul class="phase-list">
               <li class="pending-item">Ed25519 + ML-DSA hybrid signature scheme prototype</li>
-              <li class="pending-item">Isolated testnet deployment â€” no mainnet impact</li>
+              <li class="pending-item">Isolated testnet deployment — no mainnet impact</li>
               <li class="pending-item">Performance and fee-impact benchmarks published</li>
               <li class="pending-item">External cryptography review of prototype</li>
               <li class="pending-item">Known attack surface documented</li>
@@ -332,13 +332,13 @@
             <div class="phase-num planned">3</div>
             <div style="display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;margin-bottom:.25rem;">
               <span class="badge badge-research" style="font-size:.7rem;">Research</span>
-              <span class="phase-when">H2 2027 â€” conditional on Phase 2</span>
+              <span class="phase-when">H2 2027 — conditional on Phase 2</span>
             </div>
             <div class="phase-title">Migration Proposal &amp; Hard Fork</div>
             <ul class="phase-list">
               <li class="pending-item">Full technical specification published (90-day community review)</li>
-              <li class="pending-item">Legacy â†’ hybrid address migration tool</li>
-              <li class="pending-item">Independent security audit â€” full report published</li>
+              <li class="pending-item">Legacy › hybrid address migration tool</li>
+              <li class="pending-item">Independent security audit — full report published</li>
               <li class="pending-item">Community consensus before any mainnet change</li>
               <li class="pending-item">Coordinated hard fork with rollback plan</li>
             </ul>
@@ -351,7 +351,7 @@
       </div>
     </section>
 
-    <!-- â”€â”€ USER SECURITY RULES â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
+    <!-- ¦¦ USER SECURITY RULES ¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦ -->
     <section class="section" style="background:rgba(255,255,255,0.01);" aria-labelledby="rules-heading">
       <div class="container" style="max-width:960px;">
         <div class="q-section-sep"><span>User Security</span></div>
@@ -405,7 +405,7 @@
       </div>
     </section>
 
-    <!-- â”€â”€ LIVE SECURITY STATUS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
+    <!-- ¦¦ LIVE SECURITY STATUS ¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦ -->
     <section class="section-sm" aria-label="Live security status">
       <div class="container" style="max-width:860px;">
         <div class="q-section-sep"><span>Live Security Data</span></div>
@@ -414,12 +414,12 @@
       </div>
     </section>
 
-    <!-- â”€â”€ CTA â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
+    <!-- ¦¦ CTA ¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦ -->
     <section class="section-sm" style="text-align:center;">
       <div class="container">
-        <a href="/post-quantum" class="btn btn-outline" style="margin-right:.75rem;">ML-KEM / ML-DSA Details â†’</a>
-        <a href="/whitepaper#pqc" class="btn btn-outline">Whitepaper PQC Section â†’</a>
-        <a href="/roadmap" class="btn btn-primary" style="margin-left:.75rem;">Full Roadmap â†’</a>
+        <a href="/post-quantum" class="btn btn-outline" style="margin-right:.75rem;">ML-KEM / ML-DSA Details ›</a>
+        <a href="/whitepaper#pqc" class="btn btn-outline">Whitepaper PQC Section ›</a>
+        <a href="/roadmap" class="btn btn-primary" style="margin-left:.75rem;">Full Roadmap ›</a>
       </div>
     </section>
 
@@ -427,9 +427,9 @@
 
   <div id="footer-slot"></div>
 
-  <script src="/assets/js/nav-inject.js?v=faz21" ></script>
-  <script src="/assets/js/i18n.js?v=faz21" ></script>
-  <script src="/assets/js/ovnex-fx.js?v=faz21" ></script>
+  <script src="/assets/js/nav-inject.js?v=faz22" ></script>
+  <script src="/assets/js/i18n.js?v=faz22" ></script>
+  <script src="/assets/js/ovnex-fx.js?v=faz22" ></script>
   <script>
     if (typeof injectNav    === 'function') injectNav();
     if (typeof injectFooter === 'function') injectFooter();
@@ -445,9 +445,9 @@
           if (!container) return;
           var items = [
             ['PQC Mainnet', d.pqc_status && d.pqc_status.mainnet_pqc ? 'Active' : 'Research Phase', d.pqc_status && d.pqc_status.mainnet_pqc ? 'q-safe' : 'q-warn'],
-            ['Status Label', (d.pqc_status && d.pqc_status.status_label) || 'â€”', 'q-warn'],
+            ['Status Label', (d.pqc_status && d.pqc_status.status_label) || '—', 'q-warn'],
             ['Audit Status', (d.audit_status && d.audit_status.scope) || 'Not yet conducted', ''],
-            ['Last Updated', d.last_updated || 'â€”', '']
+            ['Last Updated', d.last_updated || '—', '']
           ];
           container.innerHTML = items.map(function(it) {
             return '<div class="card" style="padding:1rem 1.25rem;">' +
@@ -459,7 +459,7 @@
           if (note) note.textContent = 'Live data from /api/security.json';
         })
         .catch(function() {
-          if (container) container.innerHTML = '<div class="card" style="padding:1rem;color:var(--text-muted);font-size:.88rem;">Security telemetry unavailable â€” node may be offline.</div>';
+          if (container) container.innerHTML = '<div class="card" style="padding:1rem;color:var(--text-muted);font-size:.88rem;">Security telemetry unavailable — node may be offline.</div>';
         });
     })();
   </script>
