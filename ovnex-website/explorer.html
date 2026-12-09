@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Block Explorer — OVNEX Protocol</title>
-  <meta name="description" content="OVNEX Block Explorer — Browse live blocks, transactions, network hashrate and difficulty on the OVNX blockchain." />
+  <title>Block Explorer � OVNEX Protocol</title>
+  <meta name="description" content="OVNEX Block Explorer � Browse live blocks, transactions, network hashrate and difficulty on the OVNX blockchain." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://ovnex.io/explorer" />
   <meta property="og:title" content="OVNEX Block Explorer" />
@@ -18,11 +18,11 @@
   <link rel="manifest" href="/manifest.json" />
   <meta name="theme-color" content="#02040e" />
 
-  <!-- Design system — the ONLY stylesheet -->
-  <link rel="stylesheet" href="/assets/css/ovnex-theme.css?v=faz21" />
+  <!-- Design system � the ONLY stylesheet -->
+  <link rel="stylesheet" href="/assets/css/ovnex-theme.css?v=faz22" />
 
   <style>
-    /* ── Explorer-specific styles ── */
+    /* �� Explorer-specific styles �� */
     .explorer-hero {
       padding: 7rem 0 2rem;
       background: linear-gradient(180deg, rgba(0,245,255,0.03) 0%, transparent 100%);
@@ -203,8 +203,8 @@
 
   <main id="main">
 
-    <!-- ── HERO HEADER ──────────────────────────────────────────── -->
-    <div class="explorer-hero">
+    <!-- �� HERO HEADER �������������������������������������������� -->
+    <div class="explorer-hero ambient-particle-bg">
       <div class="container">
         <p class="section-label" data-i18n="explorer_label">BLOCK EXPLORER</p>
         <h1 data-i18n="explorer_heading">OVNEX Blockchain Explorer</h1>
@@ -237,7 +237,7 @@
       </div>
     </div>
 
-    <!-- ── METRIC CARDS ─────────────────────────────────────────── -->
+    <!-- �� METRIC CARDS ������������������������������������������� -->
     <section class="section-sm" aria-label="Network statistics">
       <div class="container">
         <div class="metric-grid">
@@ -282,7 +282,7 @@
 
     <div class="divider"></div>
 
-    <!-- ── LATEST BLOCKS ────────────────────────────────────────── -->
+    <!-- �� LATEST BLOCKS ������������������������������������������ -->
     <section class="section-sm" aria-label="Latest blocks">
       <div class="container">
         <div class="data-section">
@@ -314,7 +314,7 @@
           </div>
         </div>
 
-        <!-- ── LATEST TRANSACTIONS ────────────────────────────────── -->
+        <!-- �� LATEST TRANSACTIONS ���������������������������������� -->
         <div class="data-section" style="margin-top:2.5rem;">
           <h3>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 014-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg>
@@ -352,10 +352,10 @@
   <!-- Footer -->
   <div id="footer-slot"></div>
 
-  <!-- Scripts — same order as every other page -->
-  <script src="/assets/js/nav-inject.js?v=faz21" ></script>
-  <script src="/assets/js/i18n.js?v=faz21" ></script>
-  <script src="/assets/js/ovnex-fx.js?v=faz21" ></script>
+  <!-- Scripts � same order as every other page -->
+  <script src="/assets/js/nav-inject.js?v=faz22" ></script>
+  <script src="/assets/js/i18n.js?v=faz22" ></script>
+  <script src="/assets/js/ovnex-fx.js?v=faz22" ></script>
   <script>
     if (typeof injectNav    === 'function') injectNav();
     if (typeof injectFooter === 'function') injectFooter();
@@ -377,7 +377,7 @@
     }
 
     function fmt(n) {
-      if (n == null) return '—';
+      if (n == null) return '�';
       n = Number(n);
       if (n >= 1e9) return (n/1e9).toFixed(2)+'B';
       if (n >= 1e6) return (n/1e6).toFixed(2)+'M';
@@ -392,7 +392,7 @@
       return h+' H/s';
     }
     function timeAgo(ts) {
-      if (!ts) return '—';
+      if (!ts) return '�';
       var d = Math.floor((Date.now()/1000) - ts);
       if (d < 60) return d+'s ago';
       if (d < 3600) return Math.floor(d/60)+'m ago';
@@ -401,23 +401,23 @@
     }
     function truncHash(h, len) {
       len = len || 16;
-      if (!h || h.length <= len*2) return h||'—';
-      return h.slice(0,len)+'…'+h.slice(-6);
+      if (!h || h.length <= len*2) return h||'�';
+      return h.slice(0,len)+'�'+h.slice(-6);
     }
 
     function setText(id, val) {
       var el = document.getElementById(id);
-      if (el) el.textContent = val || '—';
+      if (el) el.textContent = val || '�';
     }
 
     function renderBlocksEmpty() {
       document.getElementById('blocks-tbody').innerHTML =
-        '<tr><td colspan="6"><div class="empty-state"><div class="empty-icon">⬛</div><p>No block data available yet. The explorer will update automatically.</p></div></td></tr>';
+        '<tr><td colspan="6"><div class="empty-state"><div class="empty-icon">?</div><p>No block data available yet. The explorer will update automatically.</p></div></td></tr>';
       document.getElementById('blocks-status').textContent = 'No data';
     }
     function renderTxsEmpty() {
       document.getElementById('txs-tbody').innerHTML =
-        '<tr><td colspan="6"><div class="empty-state"><div class="empty-icon">🔄</div><p>No transaction data available. Transactions will appear once blocks are mined.</p></div></td></tr>';
+        '<tr><td colspan="6"><div class="empty-state"><div class="empty-icon">??</div><p>No transaction data available. Transactions will appear once blocks are mined.</p></div></td></tr>';
       document.getElementById('txs-status').textContent = 'No data';
     }
 
@@ -429,7 +429,7 @@
           '<td><a href="/explorer?block='+b.height+'">'+b.height+'</a></td>' +
           '<td>'+timeAgo(b.timestamp)+'</td>' +
           '<td>'+( b.tx_count||b.num_txes||0)+'</td>' +
-          '<td>'+(b.block_size?(Math.round(b.block_size/1024)+'KB'):'—')+'</td>' +
+          '<td>'+(b.block_size?(Math.round(b.block_size/1024)+'KB'):'�')+'</td>' +
           '<td class="ltr-force">'+((b.reward||0)/1e12).toFixed(4)+'</td>' +
           '<td class="hash-cell ltr-force"><a href="/explorer?block='+b.height+'">'+truncHash(b.hash,14)+'</a></td>' +
           '</tr>';
@@ -445,8 +445,8 @@
           '<td class="hash-cell ltr-force"><a href="/explorer?tx='+t.tx_hash+'">'+truncHash(t.tx_hash,14)+'</a></td>' +
           '<td>'+( t.block_height||'mempool')+'</td>' +
           '<td>'+timeAgo(t.timestamp)+'</td>' +
-          '<td>'+(t.inputs||'—')+'</td>' +
-          '<td>'+(t.outputs||'—')+'</td>' +
+          '<td>'+(t.inputs||'�')+'</td>' +
+          '<td>'+(t.outputs||'�')+'</td>' +
           '<td class="ltr-force">'+((t.fee||0)/1e12).toFixed(6)+'</td>' +
           '</tr>';
       }).join('');
@@ -464,12 +464,12 @@
           setText('ex-diff',     fmt(d.difficulty||0));
           setText('ex-txpool',   fmt(d.tx_pool_size||0));
           setText('ex-supply',   fmt(3000000+(d.height||0)*50));
-          setStatus('online', 'Node connected — Block #'+fmt(d.height));
+          setStatus('online', 'Node connected � Block #'+fmt(d.height));
         })
         .catch(function(e) {
-          setText('ex-height', '—'); setText('ex-hashrate', '—');
-          setText('ex-diff', '—'); setText('ex-txpool', '—'); setText('ex-supply', '—');
-          setStatus('offline', 'Node data unavailable — will retry');
+          setText('ex-height', '�'); setText('ex-hashrate', '�');
+          setText('ex-diff', '�'); setText('ex-txpool', '�'); setText('ex-supply', '�');
+          setStatus('offline', 'Node data unavailable � will retry');
         });
     }
 
@@ -543,7 +543,7 @@
           }
         })
         .catch(function() {
-          searchResult.innerHTML = '<p style="color:var(--text-muted);font-size:.9rem;">Search unavailable — node may be offline.</p>';
+          searchResult.innerHTML = '<p style="color:var(--text-muted);font-size:.9rem;">Search unavailable � node may be offline.</p>';
         });
     }
 
