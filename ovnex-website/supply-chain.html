@@ -1,16 +1,16 @@
-ï»¿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Supply Chain Security â€” OVNEX</title>
+  <title>Supply Chain Security — OVNEX</title>
   <meta name="description" content="Software supply chain security for OVNEX: SHA-256 checksum verification tutorial, Subresource Integrity (SRI), signed releases, and step-by-step PowerShell and bash commands to verify OVNEX downloads." />
   <link rel="canonical" href="https://ovnex.io/supply-chain" />
-  <meta property="og:title" content="Supply Chain Security â€” OVNEX" />
+  <meta property="og:title" content="Supply Chain Security — OVNEX" />
   <meta property="og:description" content="How to verify OVNEX downloads using SHA-256 checksums and signed releases." />
   <meta property="og:image" content="https://ovnex.io/ovnex_logo.png" />
   <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-  <link rel="stylesheet" href="/assets/css/ovnex-theme.css?v=faz21" />
+  <link rel="stylesheet" href="/assets/css/ovnex-theme.css?v=faz22" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
@@ -55,13 +55,13 @@
 
   <main style="padding-top:7rem;">
     <div class="learn-breadcrumb">
-      <a href="/">Home</a> â€º <a href="/security">Security</a> â€º Supply Chain
+      <a href="/">Home</a> › <a href="/security">Security</a> › Supply Chain
     </div>
 
     <div class="page-hero">
       <h1>Supply Chain Security</h1>
       <p style="color:var(--text-secondary);font-size:1.1rem;line-height:1.7;">
-        Downloading and running a trojaned wallet binary is the fastest way to lose everything. Supply chain attacks â€” tampering with software between the developer and you â€” are a documented real-world threat. Checksum verification is the technical control that catches it.
+        Downloading and running a trojaned wallet binary is the fastest way to lose everything. Supply chain attacks — tampering with software between the developer and you — are a documented real-world threat. Checksum verification is the technical control that catches it.
       </p>
     </div>
 
@@ -83,14 +83,14 @@
 
       <h2>How SHA-256 Checksums Work</h2>
       <p>
-        A SHA-256 checksum is a 64-character hexadecimal string that uniquely fingerprints a file. Any modification to the file â€” even a single bit â€” produces a completely different SHA-256 hash (the avalanche effect). If the hash of your download matches the hash published on the official release page, the file is byte-for-byte identical to what the developer published.
+        A SHA-256 checksum is a 64-character hexadecimal string that uniquely fingerprints a file. Any modification to the file — even a single bit — produces a completely different SHA-256 hash (the avalanche effect). If the hash of your download matches the hash published on the official release page, the file is byte-for-byte identical to what the developer published.
       </p>
       <p>
         The key requirement: the expected hash must come from a trusted source (the official GitHub release page, the official website) over HTTPS. A download page that also hosts the checksums can be compromised to serve both a modified binary and a modified checksum. Cross-reference checksums from at least two independent sources when possible.
       </p>
 
       <div class="info-box">
-        <p><strong>SHA-256 is the standard for release verification.</strong> SHA-256 produces a 256-bit (64 hex character) digest. It is collision-resistant: no attacker can produce a modified file with the same SHA-256 hash as the legitimate file. MD5 and SHA-1 checksums in download verification are inadequate â€” both have demonstrated collision attacks.</p>
+        <p><strong>SHA-256 is the standard for release verification.</strong> SHA-256 produces a 256-bit (64 hex character) digest. It is collision-resistant: no attacker can produce a modified file with the same SHA-256 hash as the legitimate file. MD5 and SHA-1 checksums in download verification are inadequate — both have demonstrated collision attacks.</p>
       </div>
 
       <h2>Verifying OVNEX Downloads</h2>
@@ -182,7 +182,7 @@ sha256sum: WARNING: 1 computed checksum did NOT match</span></pre>
 <span class="output">gpg: Good signature from "OVNEX Release Signing Key"</span>
 <span class="output">Primary key fingerprint: [matches key from README]</span></pre>
       <p>
-        GPG signature verification is stronger than checksum-only verification because it proves the hash file was signed by the private key holder â€” an attacker who compromised only the release hosting cannot create a valid signature without the private key.
+        GPG signature verification is stronger than checksum-only verification because it proves the hash file was signed by the private key holder — an attacker who compromised only the release hosting cannot create a valid signature without the private key.
       </p>
 
       <h2>Download Checklist</h2>
@@ -209,9 +209,9 @@ sha256sum: WARNING: 1 computed checksum did NOT match</span></pre>
   </main>
 
   <div id="footer-slot"></div>
-  <script src="/assets/js/nav-inject.js?v=faz21" ></script>
-  <script src="/assets/js/i18n.js?v=faz21" ></script>
-  <script src="/assets/js/ovnex-fx.js?v=faz21" ></script>
+  <script src="/assets/js/nav-inject.js?v=faz22" ></script>
+  <script src="/assets/js/i18n.js?v=faz22" ></script>
+  <script src="/assets/js/ovnex-fx.js?v=faz22" ></script>
   <script>
     if (typeof injectNav === 'function') injectNav();
     if (typeof injectFooter === 'function') injectFooter();
