@@ -1,16 +1,16 @@
-ï»¿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cold Storage Guide â€” OVNEX</title>
+  <title>Cold Storage Guide — OVNEX</title>
   <meta name="description" content="OVNEX cold storage guide: air-gapped wallet creation, paper backups, hardware wallet concepts, what cold storage protects against and what it doesn't protect against." />
   <link rel="canonical" href="https://ovnex.io/cold-storage" />
-  <meta property="og:title" content="Cold Storage Guide â€” OVNEX" />
+  <meta property="og:title" content="Cold Storage Guide — OVNEX" />
   <meta property="og:description" content="How to set up air-gapped cold storage for OVNEX and understand its limitations." />
   <meta property="og:image" content="https://ovnex.io/ovnex_logo.png" />
   <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-  <link rel="stylesheet" href="/assets/css/ovnex-theme.css?v=faz21" />
+  <link rel="stylesheet" href="/assets/css/ovnex-theme.css?v=faz22" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
@@ -46,8 +46,8 @@
     .protects-box.no h4 { color:#ff6b6b; }
     .protects-box ul { list-style:none; padding:0; }
     .protects-box li { padding:0.4rem 0; border-bottom:1px solid #ffffff08; color:var(--text-secondary); font-size:0.9rem; }
-    .protects-box.yes li::before { content:'âœ“ '; color:#4ade80; }
-    .protects-box.no li::before { content:'âœ— '; color:#ff6b6b; }
+    .protects-box.yes li::before { content:'? '; color:#4ade80; }
+    .protects-box.no li::before { content:'? '; color:#ff6b6b; }
     .related-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:1rem; margin-top:1rem; }
     .related-card { background:#ffffff08; border:1px solid #ffffff15; border-radius:10px; padding:1rem 1.2rem; text-decoration:none; transition:border-color 0.2s,background 0.2s; }
     .related-card:hover { border-color:var(--cyan); background:#00f5ff08; }
@@ -61,13 +61,13 @@
 
   <main style="padding-top:7rem;">
     <div class="learn-breadcrumb">
-      <a href="/">Home</a> â€º <a href="/security">Security</a> â€º Cold Storage
+      <a href="/">Home</a> › <a href="/security">Security</a> › Cold Storage
     </div>
 
     <div class="page-hero">
       <h1>Cold Storage Guide</h1>
       <p style="color:var(--text-secondary);font-size:1.1rem;line-height:1.7;">
-        Cold storage means keeping your OVNEX private keys on a device that has never been connected to the internet. It eliminates the entire category of remote attacks â€” no malware, no server breach, no clipboard hijack can compromise keys that never touched a network. What cold storage doesn't protect against is equally important to understand.
+        Cold storage means keeping your OVNEX private keys on a device that has never been connected to the internet. It eliminates the entire category of remote attacks — no malware, no server breach, no clipboard hijack can compromise keys that never touched a network. What cold storage doesn't protect against is equally important to understand.
       </p>
     </div>
 
@@ -77,7 +77,7 @@
 
       <div class="protects-grid">
         <div class="protects-box yes">
-          <h4>âœ“ Cold Storage Protects Against</h4>
+          <h4>? Cold Storage Protects Against</h4>
           <ul>
             <li>Remote malware exfiltrating private keys</li>
             <li>Clipboard hijacking attacks</li>
@@ -89,7 +89,7 @@
           </ul>
         </div>
         <div class="protects-box no">
-          <h4>âœ— Cold Storage Does NOT Protect Against</h4>
+          <h4>? Cold Storage Does NOT Protect Against</h4>
           <ul>
             <li>Physical theft of the seed phrase or backup</li>
             <li>Physical coercion (someone forcing you to reveal the seed)</li>
@@ -103,12 +103,12 @@
       </div>
 
       <div class="warn-box">
-        <p><strong>Cold storage shifts the threat model, it doesn't eliminate it.</strong> You trade remote theft risk for physical security risk. If someone physically obtains your paper seed backup, they own your funds entirely â€” no password required. Physical security of the seed backup is now your most critical responsibility.</p>
+        <p><strong>Cold storage shifts the threat model, it doesn't eliminate it.</strong> You trade remote theft risk for physical security risk. If someone physically obtains your paper seed backup, they own your funds entirely — no password required. Physical security of the seed backup is now your most critical responsibility.</p>
       </div>
 
       <h2>Air-Gapped Wallet Creation</h2>
       <p>
-        An air-gapped machine is a computer that has never been connected to any network, and ideally was never connected to any network â€” not just disconnected. Wi-Fi, Bluetooth, and cellular radios should be physically disabled or absent.
+        An air-gapped machine is a computer that has never been connected to any network, and ideally was never connected to any network — not just disconnected. Wi-Fi, Bluetooth, and cellular radios should be physically disabled or absent.
       </p>
 
       <ul class="step-list">
@@ -121,7 +121,7 @@
         <li>
           <div class="step-content">
             <strong>Install a minimal operating system from verified USB</strong>
-            <p>Download a Linux ISO on a separate machine. Verify its SHA-256 hash against the official checksum. Boot from USB, do not install to disk if possible (live session). Tails OS is purpose-built for this use case â€” it leaves no traces on the host machine.</p>
+            <p>Download a Linux ISO on a separate machine. Verify its SHA-256 hash against the official checksum. Boot from USB, do not install to disk if possible (live session). Tails OS is purpose-built for this use case — it leaves no traces on the host machine.</p>
           </div>
         </li>
         <li>
@@ -139,7 +139,7 @@
         <li>
           <div class="step-content">
             <strong>Record the 25-word seed phrase</strong>
-            <p>Write every word carefully, in order, on paper. Use a ballpoint pen (not pencil â€” it fades). Check each word against the display twice before closing the wallet. This paper is now the most critical security item you own.</p>
+            <p>Write every word carefully, in order, on paper. Use a ballpoint pen (not pencil — it fades). Check each word against the display twice before closing the wallet. This paper is now the most critical security item you own.</p>
           </div>
         </li>
         <li>
@@ -151,7 +151,7 @@
         <li>
           <div class="step-content">
             <strong>Record your wallet address (for receiving)</strong>
-            <p>Write your primary OVNEX wallet address on a separate piece of paper (or display it on the air-gap machine to transcribe). This is your public address â€” safe to share. You will use this for receiving funds without ever reconnecting the cold machine.</p>
+            <p>Write your primary OVNEX wallet address on a separate piece of paper (or display it on the air-gap machine to transcribe). This is your public address — safe to share. You will use this for receiving funds without ever reconnecting the cold machine.</p>
           </div>
         </li>
         <li>
@@ -166,9 +166,9 @@
       <ul>
         <li><strong>Use archival-quality paper and ink.</strong> Regular printer paper degrades within decades. Acid-free paper lasts longer. Lamination adds some water resistance. Metal seed plates (Cryptosteel, Bilodeau) resist fire and water completely.</li>
         <li><strong>Never store seed digitally.</strong> Not in a password manager, not in a note app, not in a photo, not in email. Digital storage is online storage, eventually. The 2022 LastPass breach demonstrated that even encrypted vaults can be stolen and cracked offline.</li>
-        <li><strong>No photos of the seed.</strong> Photos sync to cloud services by default on most phones. iCloud, Google Photos, Samsung Cloud â€” your seed is uploaded within seconds of the photo being taken.</li>
+        <li><strong>No photos of the seed.</strong> Photos sync to cloud services by default on most phones. iCloud, Google Photos, Samsung Cloud — your seed is uploaded within seconds of the photo being taken.</li>
         <li><strong>Test recovery before depositing significant funds.</strong> Verify the seed restores correctly on the offline machine before sending any significant amount to the cold wallet address.</li>
-        <li><strong>Label the backup clearly but securely.</strong> Write "OVNEX Cold Wallet Seed â€” 25 words" on the envelope but keep the seed inside separate from the label. Someone who finds the labeled envelope but not the inner content doesn't gain access.</li>
+        <li><strong>Label the backup clearly but securely.</strong> Write "OVNEX Cold Wallet Seed — 25 words" on the envelope but keep the seed inside separate from the label. Someone who finds the labeled envelope but not the inner content doesn't gain access.</li>
       </ul>
 
       <h2>Spending from Cold Storage</h2>
@@ -199,9 +199,9 @@
   </main>
 
   <div id="footer-slot"></div>
-  <script src="/assets/js/nav-inject.js?v=faz21" ></script>
-  <script src="/assets/js/i18n.js?v=faz21" ></script>
-  <script src="/assets/js/ovnex-fx.js?v=faz21" ></script>
+  <script src="/assets/js/nav-inject.js?v=faz22" ></script>
+  <script src="/assets/js/i18n.js?v=faz22" ></script>
+  <script src="/assets/js/ovnex-fx.js?v=faz22" ></script>
   <script>
     if (typeof injectNav === 'function') injectNav();
     if (typeof injectFooter === 'function') injectFooter();
