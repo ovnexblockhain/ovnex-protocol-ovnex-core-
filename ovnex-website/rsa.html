@@ -1,16 +1,16 @@
-Ôªø<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RSA &amp; Shor's Algorithm ‚Äî OVNEX</title>
+  <title>RSA &amp; Shor's Algorithm ó OVNEX</title>
   <meta name="description" content="RSA public-key cryptography, integer factorisation, Shor's quantum algorithm as an existential threat, Harvest-Now-Decrypt-Later explained, and why migration urgency is real." />
   <link rel="canonical" href="https://ovnex.io/rsa" />
-  <meta property="og:title" content="RSA &amp; Shor's Algorithm ‚Äî OVNEX" />
+  <meta property="og:title" content="RSA &amp; Shor's Algorithm ó OVNEX" />
   <meta property="og:description" content="How RSA works, why quantum computers threaten it, and why the HNDL threat is already active." />
   <meta property="og:image" content="https://ovnex.io/ovnex_logo.png" />
   <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-  <link rel="stylesheet" href="/assets/css/ovnex-theme.css?v=faz21" />
+  <link rel="stylesheet" href="/assets/css/ovnex-theme.css?v=faz22" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
@@ -55,14 +55,14 @@
 
   <main style="padding-top:7rem;">
     <div class="learn-breadcrumb">
-      <a href="/">Home</a> ‚Ä∫ <a href="/learn">Learn</a> ‚Ä∫ <a href="/cryptography">Cryptography</a> ‚Ä∫ RSA
+      <a href="/">Home</a> õ <a href="/learn">Learn</a> õ <a href="/cryptography">Cryptography</a> õ RSA
     </div>
 
     <div class="page-hero">
-      <div class="status-badge">‚ö° Existential Quantum Threat ‚Äî Migration Required</div>
+      <div class="status-badge">? Existential Quantum Threat ó Migration Required</div>
       <h1>RSA &amp; Shor's Algorithm</h1>
       <p style="color:var(--text-secondary);font-size:1.1rem;line-height:1.7;">
-        RSA is the most widely deployed public-key algorithm in history. It secures TLS, PGP, SSH, and certificate authorities. It also faces an existential threat from quantum computing ‚Äî not theoretical, but a matter of timing.
+        RSA is the most widely deployed public-key algorithm in history. It secures TLS, PGP, SSH, and certificate authorities. It also faces an existential threat from quantum computing ó not theoretical, but a matter of timing.
       </p>
     </div>
 
@@ -70,20 +70,20 @@
 
       <h2>Integer Factorisation: The Hard Problem</h2>
       <p>
-        RSA's security rests on a simple asymmetry: multiplying two large prime numbers is easy, but factoring the product back into those two primes is computationally hard. Given primes <em>p</em> and <em>q</em>, computing <em>n = p √ó q</em> takes microseconds. Given only <em>n</em>, recovering <em>p</em> and <em>q</em> takes the best classical algorithm (the General Number Field Sieve) sub-exponential but still practically infeasible time for large enough <em>n</em>.
+        RSA's security rests on a simple asymmetry: multiplying two large prime numbers is easy, but factoring the product back into those two primes is computationally hard. Given primes <em>p</em> and <em>q</em>, computing <em>n = p ◊ q</em> takes microseconds. Given only <em>n</em>, recovering <em>p</em> and <em>q</em> takes the best classical algorithm (the General Number Field Sieve) sub-exponential but still practically infeasible time for large enough <em>n</em>.
       </p>
       <p>
-        For RSA-2048, the best known classical attack would require on the order of 10<sup>18</sup> operations ‚Äî roughly equivalent to running every computer on Earth for years. For RSA-4096, the number is astronomically larger.
+        For RSA-2048, the best known classical attack would require on the order of 10<sup>18</sup> operations ó roughly equivalent to running every computer on Earth for years. For RSA-4096, the number is astronomically larger.
       </p>
 
       <h2>How RSA Works</h2>
 
       <h3>Key Generation</h3>
       <pre>1. Choose two large primes p and q (each ~1024 bits for RSA-2048)
-2. n = p √ó q           (the modulus, public)
-3. œÜ(n) = (p-1)(q-1)  (Euler's totient, kept secret)
-4. Choose e such that gcd(e, œÜ(n)) = 1  (usually 65537)
-5. d = e‚Åª¬π mod œÜ(n)   (modular inverse, the private key)
+2. n = p ◊ q           (the modulus, public)
+3. ?(n) = (p-1)(q-1)  (Euler's totient, kept secret)
+4. Choose e such that gcd(e, ?(n)) = 1  (usually 65537)
+5. d = e?π mod ?(n)   (modular inverse, the private key)
 
 Public key:  (n, e)
 Private key: (n, d)   [equivalent: p, q, d, plus CRT components]</pre>
@@ -106,19 +106,19 @@ Decrypt:  M = C^d mod n</pre>
         <tbody>
           <tr><td>RSA-1024</td><td>~80 bits</td><td>Deprecated</td><td>Factored in practice; don't use</td></tr>
           <tr><td>RSA-2048</td><td>~112 bits</td><td>~2030 (classical)</td><td>Current minimum; quantum threat</td></tr>
-          <tr><td>RSA-3072</td><td>~128 bits</td><td>~2030‚Äì2040</td><td>NIST recommendation for new systems</td></tr>
+          <tr><td>RSA-3072</td><td>~128 bits</td><td>~2030ñ2040</td><td>NIST recommendation for new systems</td></tr>
           <tr><td>RSA-4096</td><td>~140 bits</td><td>Longer (classical)</td><td>Still vulnerable to Shor's algorithm</td></tr>
           <tr><td>Any RSA</td><td>0 bits</td><td>Quantum era</td><td>Shor's breaks all RSA key sizes</td></tr>
         </tbody>
       </table>
 
       <div class="warn-box">
-        <p><strong>Critical point:</strong> No RSA key size survives Shor's algorithm. RSA-16384 falls as quickly as RSA-2048 on a sufficiently powerful quantum computer. The difference is only in how large a quantum computer is needed ‚Äî not in whether RSA can be saved.</p>
+        <p><strong>Critical point:</strong> No RSA key size survives Shor's algorithm. RSA-16384 falls as quickly as RSA-2048 on a sufficiently powerful quantum computer. The difference is only in how large a quantum computer is needed ó not in whether RSA can be saved.</p>
       </div>
 
       <h2>Shor's Algorithm: The Existential Threat</h2>
       <p>
-        In 1994, mathematician Peter Shor published an algorithm that runs on a quantum computer and factors large integers in polynomial time. For an n-bit integer, Shor's algorithm requires O(n¬≥) quantum gate operations ‚Äî a staggering reduction from the sub-exponential cost required classically.
+        In 1994, mathematician Peter Shor published an algorithm that runs on a quantum computer and factors large integers in polynomial time. For an n-bit integer, Shor's algorithm requires O(n≥) quantum gate operations ó a staggering reduction from the sub-exponential cost required classically.
       </p>
       <p>
         Shor's algorithm exploits quantum superposition and interference to find the period of a function <em>f(x) = a<sup>x</sup> mod n</em>. The period reveals the factorisation of <em>n</em>. This same period-finding approach also breaks the discrete logarithm problem, which is the foundation of ECC (see the ECC page).
@@ -129,24 +129,24 @@ Decrypt:  M = C^d mod n</pre>
         <li>A fault-tolerant quantum computer with roughly 4,000 logical qubits to break RSA-2048</li>
         <li>Each logical qubit requires hundreds to thousands of physical qubits for error correction</li>
         <li>Total physical qubits needed: estimates range from 4 million to 20 million, depending on architecture</li>
-        <li>Current largest quantum computers (2024): ~1,000‚Äì2,000 physical qubits, far from fault-tolerant</li>
+        <li>Current largest quantum computers (2024): ~1,000ñ2,000 physical qubits, far from fault-tolerant</li>
       </ul>
       <p>
-        A cryptographically relevant quantum computer (CRQC) does not exist today. The timeline is genuinely uncertain ‚Äî estimates range from 10 to 30 years. What is certain is that the transition away from RSA needs to begin now, because of the Harvest-Now-Decrypt-Later threat.
+        A cryptographically relevant quantum computer (CRQC) does not exist today. The timeline is genuinely uncertain ó estimates range from 10 to 30 years. What is certain is that the transition away from RSA needs to begin now, because of the Harvest-Now-Decrypt-Later threat.
       </p>
 
       <h2>Harvest-Now-Decrypt-Later (HNDL)</h2>
       <p>
-        HNDL is not a future threat ‚Äî it is an active threat right now. The strategy works like this:
+        HNDL is not a future threat ó it is an active threat right now. The strategy works like this:
       </p>
 
       <div class="timeline">
         <div class="timeline-item">
-          <strong>Today (2024‚Äì2025)</strong>
-          <p>Nation-state adversaries intercept and store encrypted traffic ‚Äî TLS sessions, VPN tunnels, encrypted email. The data is unreadable now. Storage is cheap.</p>
+          <strong>Today (2024ñ2025)</strong>
+          <p>Nation-state adversaries intercept and store encrypted traffic ó TLS sessions, VPN tunnels, encrypted email. The data is unreadable now. Storage is cheap.</p>
         </div>
         <div class="timeline-item">
-          <strong>Year ~2030‚Äì2040 (estimated)</strong>
+          <strong>Year ~2030ñ2040 (estimated)</strong>
           <p>A CRQC becomes available. The adversary runs Shor's algorithm on the stored RSA ciphertext and recovers the AES session keys from the RSA handshake.</p>
         </div>
         <div class="timeline-item">
@@ -156,7 +156,7 @@ Decrypt:  M = C^d mod n</pre>
       </div>
 
       <p>
-        For blockchain specifically, HNDL has a different character. Blockchain transactions are public by design ‚Äî the ciphertext is already on a public ledger. For privacy coins like OVNEX that use RingCT, the anonymity depends on the hardness of the ECDLP. If a future quantum computer can solve ECDLP, it could deanonymise historical transactions. See the ECC page for the full analysis.
+        For blockchain specifically, HNDL has a different character. Blockchain transactions are public by design ó the ciphertext is already on a public ledger. For privacy coins like OVNEX that use RingCT, the anonymity depends on the hardness of the ECDLP. If a future quantum computer can solve ECDLP, it could deanonymise historical transactions. See the ECC page for the full analysis.
       </p>
 
       <div class="warn-box">
@@ -168,9 +168,9 @@ Decrypt:  M = C^d mod n</pre>
         OVNEX does not use RSA in its blockchain protocol. The base cryptographic stack uses:
       </p>
       <ul>
-        <li><strong>Ed25519</strong> for transaction signatures ‚Äî elliptic curve based, also threatened by Shor's algorithm but with much smaller key sizes and faster operations</li>
-        <li><strong>Keccak-256</strong> for address derivation and block hashing ‚Äî hash functions resist Shor's algorithm (Grover's applies but only gives quadratic speedup)</li>
-        <li><strong>AES-256</strong> for local wallet file encryption ‚Äî symmetric, resists Shor's algorithm (Grover halves effective bits from 256 to 128)</li>
+        <li><strong>Ed25519</strong> for transaction signatures ó elliptic curve based, also threatened by Shor's algorithm but with much smaller key sizes and faster operations</li>
+        <li><strong>Keccak-256</strong> for address derivation and block hashing ó hash functions resist Shor's algorithm (Grover's applies but only gives quadratic speedup)</li>
+        <li><strong>AES-256</strong> for local wallet file encryption ó symmetric, resists Shor's algorithm (Grover halves effective bits from 256 to 128)</li>
       </ul>
       <p>
         The post-quantum migration path under research at OVNEX focuses on replacing Ed25519 with ML-DSA (FIPS 204) for signatures and potentially ML-KEM (FIPS 203) for key encapsulation in network-layer cryptography. See the Post-Quantum page for the full roadmap.
@@ -190,9 +190,9 @@ Decrypt:  M = C^d mod n</pre>
 
       <h2>Related Topics</h2>
       <div class="related-grid">
-        <a href="/ecc" class="related-card"><span>ECC / Ed25519</span><p>The elliptic curve alternative to RSA ‚Äî also faces quantum risk</p></a>
+        <a href="/ecc" class="related-card"><span>ECC / Ed25519</span><p>The elliptic curve alternative to RSA ó also faces quantum risk</p></a>
         <a href="/post-quantum" class="related-card"><span>Post-Quantum</span><p>NIST PQC standards that replace RSA and ECC</p></a>
-        <a href="/keccak" class="related-card"><span>Keccak-256</span><p>Hash functions ‚Äî quantum-resistant via Grover analysis</p></a>
+        <a href="/keccak" class="related-card"><span>Keccak-256</span><p>Hash functions ó quantum-resistant via Grover analysis</p></a>
         <a href="/threat-model" class="related-card"><span>Threat Model</span><p>HNDL and other threats in context</p></a>
         <a href="/ringct" class="related-card"><span>RingCT</span><p>OVNEX privacy layer and its elliptic components</p></a>
       </div>
@@ -201,9 +201,9 @@ Decrypt:  M = C^d mod n</pre>
   </main>
 
   <div id="footer-slot"></div>
-  <script src="/assets/js/nav-inject.js?v=faz21" ></script>
-  <script src="/assets/js/i18n.js?v=faz21" ></script>
-  <script src="/assets/js/ovnex-fx.js?v=faz21" ></script>
+  <script src="/assets/js/nav-inject.js?v=faz22" ></script>
+  <script src="/assets/js/i18n.js?v=faz22" ></script>
+  <script src="/assets/js/ovnex-fx.js?v=faz22" ></script>
   <script>
     if (typeof injectNav === 'function') injectNav();
     if (typeof injectFooter === 'function') injectFooter();
