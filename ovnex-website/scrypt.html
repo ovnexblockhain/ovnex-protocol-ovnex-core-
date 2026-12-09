@@ -1,16 +1,16 @@
-ï»¿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>scrypt &amp; Key Derivation Functions â€” OVNEX</title>
+  <title>scrypt &amp; Key Derivation Functions — OVNEX</title>
   <meta name="description" content="Key derivation functions explained: why hashing passwords directly is wrong, scrypt N/r/p parameters, Argon2id as a modern alternative, memory-hard resistance, and how OVNEX wallet uses KDF for password-to-AES-key derivation." />
   <link rel="canonical" href="https://ovnex.io/scrypt" />
-  <meta property="og:title" content="scrypt &amp; KDFs â€” OVNEX" />
+  <meta property="og:title" content="scrypt &amp; KDFs — OVNEX" />
   <meta property="og:description" content="How scrypt and Argon2id protect wallet passwords and why plain SHA-256 is never enough." />
   <meta property="og:image" content="https://ovnex.io/ovnex_logo.png" />
   <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-  <link rel="stylesheet" href="/assets/css/ovnex-theme.css?v=faz21" />
+  <link rel="stylesheet" href="/assets/css/ovnex-theme.css?v=faz22" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
@@ -55,14 +55,14 @@
 
   <main style="padding-top:7rem;">
     <div class="learn-breadcrumb">
-      <a href="/">Home</a> â€º <a href="/learn">Learn</a> â€º <a href="/cryptography">Cryptography</a> â€º scrypt / KDFs
+      <a href="/">Home</a> › <a href="/learn">Learn</a> › <a href="/cryptography">Cryptography</a> › scrypt / KDFs
     </div>
 
     <div class="page-hero">
-      <div class="status-badge">âœ“ Wallet Encryption Standard</div>
+      <div class="status-badge">? Wallet Encryption Standard</div>
       <h1>scrypt &amp; Key Derivation Functions</h1>
       <p style="color:var(--text-secondary);font-size:1.1rem;line-height:1.7;">
-        A wallet password is not an encryption key. It's a low-entropy string chosen by a human. A Key Derivation Function (KDF) bridges that gap â€” deliberately slow and memory-intensive â€” making brute-force attacks economically infeasible even against weak passwords.
+        A wallet password is not an encryption key. It's a low-entropy string chosen by a human. A Key Derivation Function (KDF) bridges that gap — deliberately slow and memory-intensive — making brute-force attacks economically infeasible even against weak passwords.
       </p>
     </div>
 
@@ -73,7 +73,7 @@
         A naive approach to wallet encryption: take the user's password, hash it with SHA-256 to get 32 bytes, use those as the AES-256 key. This seems reasonable. It is a serious security mistake.
       </p>
       <p>
-        SHA-256 is designed to be fast â€” a modern CPU can compute billions of SHA-256 hashes per second, and a GPU can compute trillions. An attacker who steals an encrypted wallet file can test passwords at GPU speed:
+        SHA-256 is designed to be fast — a modern CPU can compute billions of SHA-256 hashes per second, and a GPU can compute trillions. An attacker who steals an encrypted wallet file can test passwords at GPU speed:
       </p>
       <ul>
         <li>An RTX 4090 computes ~22 billion SHA-256 hashes per second</li>
@@ -91,7 +91,7 @@
         A good KDF for password hashing must be:
       </p>
       <ul>
-        <li><strong>Slow by design:</strong> Takes 100msâ€“1s on the legitimate user's machine â€” unnoticeable on login, but devastating for brute-force (1,000Ã— to 10,000Ã— slowdown)</li>
+        <li><strong>Slow by design:</strong> Takes 100ms–1s on the legitimate user's machine — unnoticeable on login, but devastating for brute-force (1,000× to 10,000× slowdown)</li>
         <li><strong>Memory-hard:</strong> Requires a large amount of RAM. GPUs have high compute parallelism but limited per-core memory bandwidth. Memory-hardness negates GPU advantage.</li>
         <li><strong>Parallelism-resistant:</strong> Can't be efficiently run across many cores simultaneously (limits ASIC and FPGA advantage)</li>
         <li><strong>Parameterised:</strong> Can be tuned to become slower as hardware improves, without changing the algorithm</li>
@@ -106,7 +106,7 @@
       <div class="param-grid">
         <div class="param-card">
           <div class="param-name">N (cost)</div>
-          <div class="param-desc">CPU/memory cost parameter. Must be a power of 2. Memory used = 128 Ã— N Ã— r bytes. Doubling N doubles time and memory.</div>
+          <div class="param-desc">CPU/memory cost parameter. Must be a power of 2. Memory used = 128 × N × r bytes. Doubling N doubles time and memory.</div>
         </div>
         <div class="param-card">
           <div class="param-name">r (block size)</div>
@@ -119,23 +119,23 @@
       </div>
 
       <h3>Memory Usage Formula</h3>
-      <pre>Memory = 128 Ã— N Ã— r bytes
+      <pre>Memory = 128 × N × r bytes
 
 Examples:
-  N=2^14, r=8, p=1  â†’ 128 Ã— 16384 Ã— 8 = 16 MB   (interactive login, low security)
-  N=2^18, r=8, p=1  â†’ 128 Ã— 262144 Ã— 8 = 256 MB  (wallet encryption, recommended)
-  N=2^20, r=8, p=1  â†’ 128 Ã— 1048576 Ã— 8 = 1 GB   (high-security key material)</pre>
+  N=2^14, r=8, p=1  › 128 × 16384 × 8 = 16 MB   (interactive login, low security)
+  N=2^18, r=8, p=1  › 128 × 262144 × 8 = 256 MB  (wallet encryption, recommended)
+  N=2^20, r=8, p=1  › 128 × 1048576 × 8 = 1 GB   (high-security key material)</pre>
 
       <h3>scrypt Internal Structure</h3>
       <pre>scrypt(password, salt, N, r, p, dkLen):
-  1. B = PBKDF2-HMAC-SHA256(password, salt, 1, 128 Ã— r Ã— p)
-     Split B into p blocks of 128Ã—r bytes
+  1. B = PBKDF2-HMAC-SHA256(password, salt, 1, 128 × r × p)
+     Split B into p blocks of 128×r bytes
 
   2. For each block B_i in parallel:
      B_i = ROMix(B_i, N)
 
      ROMix creates N scratch entries, then pseudorandomly
-     reads and mixes them â€” requiring O(NÃ—r) memory
+     reads and mixes them — requiring O(N×r) memory
 
   3. result = PBKDF2-HMAC-SHA256(password, B, 1, dkLen)
      Final PBKDF2 uses the mixed B as the salt</pre>
@@ -146,12 +146,12 @@ Examples:
       </p>
       <ol>
         <li>Generates a random 32-byte salt (stored in the wallet file header)</li>
-        <li>Runs <code>scrypt(password, salt, N=2^18, r=8, p=1)</code> â€” takes ~1â€“2 seconds on modern hardware</li>
+        <li>Runs <code>scrypt(password, salt, N=2^18, r=8, p=1)</code> — takes ~1–2 seconds on modern hardware</li>
         <li>Uses the 32-byte output as the AES-256-CBC key</li>
         <li>Encrypts the wallet key data (private spend key, etc.) with AES-256</li>
       </ol>
       <p>
-        The salt ensures two users with the same password have different derived keys. An attacker who steals your wallet file cannot use a precomputed table of password â†’ key mappings (rainbow table attack). They must compute scrypt fresh for every password guess, with each guess taking ~1 second.
+        The salt ensures two users with the same password have different derived keys. An attacker who steals your wallet file cannot use a precomputed table of password › key mappings (rainbow table attack). They must compute scrypt fresh for every password guess, with each guess taking ~1 second.
       </p>
 
       <div class="info-box">
@@ -165,13 +165,13 @@ Examples:
       <ul>
         <li><strong>Side-channel resistance (Argon2i variant):</strong> Uses data-independent memory access patterns, defending against cache timing attacks on systems where an attacker can measure cache misses</li>
         <li><strong>Better GPU resistance (Argon2d variant):</strong> Uses data-dependent memory access patterns, maximising resistance against GPU-based attacks</li>
-        <li><strong>Argon2id:</strong> Hybrid â€” first half uses data-independent, second half data-dependent. Best of both worlds. Recommended for general password hashing.</li>
+        <li><strong>Argon2id:</strong> Hybrid — first half uses data-independent, second half data-dependent. Best of both worlds. Recommended for general password hashing.</li>
         <li><strong>Explicit parallelism parameter:</strong> Can utilise multiple CPU cores on the legitimate machine, raising the work for the user while keeping memory per thread high</li>
       </ul>
 
       <h3>Argon2id Parameters</h3>
       <pre>Argon2id(password, salt, m, t, p, dkLen):
-  m = memory in KB (e.g. 64Ã—1024 = 64 MB)
+  m = memory in KB (e.g. 64×1024 = 64 MB)
   t = number of passes (time cost, e.g. 3)
   p = degree of parallelism (threads, e.g. 4)
 
@@ -204,9 +204,9 @@ OWASP recommended minimum (2024):
   </main>
 
   <div id="footer-slot"></div>
-  <script src="/assets/js/nav-inject.js?v=faz21" ></script>
-  <script src="/assets/js/i18n.js?v=faz21" ></script>
-  <script src="/assets/js/ovnex-fx.js?v=faz21" ></script>
+  <script src="/assets/js/nav-inject.js?v=faz22" ></script>
+  <script src="/assets/js/i18n.js?v=faz22" ></script>
+  <script src="/assets/js/ovnex-fx.js?v=faz22" ></script>
   <script>
     if (typeof injectNav === 'function') injectNav();
     if (typeof injectFooter === 'function') injectFooter();
