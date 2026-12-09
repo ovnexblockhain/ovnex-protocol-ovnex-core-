@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
@@ -8,448 +8,589 @@
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://ovnex.io/presale" />
   <meta property="og:title" content="OVNEX Presale — Buy OVNX Early" />
-  <meta property="og:description" content="Join the OVNEX presale. Buy OVNX tokens at pre-market pricing with BNB, ETH, TRX, or SOL." />
+  <meta property="og:description" content="Join the OVNEX presale. Buy OVNX tokens at pre-market pricing." />
   <meta property="og:url" content="https://ovnex.io/presale" />
   <meta property="og:image" content="https://ovnex.io/ovnex_logo.png" />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
-  <!-- OVNEX Design System -->
-  <link rel="stylesheet" href="/assets/css/ovnex-theme.css" />
   <link rel="icon" type="image/x-icon" href="/favicon.ico" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/manifest.json" />
   <meta name="theme-color" content="#02040e" />
+  <link rel="stylesheet" href="/assets/css/ovnex-theme.css?v=faz21" />
+  <style>
+    /* Presale-specific */
+    .ps-countdown {
+      display: flex; gap: 1rem; justify-content: center;
+      flex-wrap: wrap; margin: 1.5rem 0 .5rem;
+    }
+    .ps-cnt-box {
+      background: var(--bg-700); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: .75rem 1.25rem; text-align: center;
+      min-width: 72px;
+    }
+    .ps-cnt-box .num {
+      font-family: var(--font-display); font-size: 1.75rem; font-weight: 900;
+      color: var(--yellow); display: block;
+    }
+    .ps-cnt-box .lbl { font-size: .68rem; color: var(--text-muted); letter-spacing: .08em; }
+
+    .ps-progress-bar {
+      width: 100%; height: 8px; background: rgba(255,255,255,0.08);
+      border-radius: 999px; overflow: hidden; margin: .6rem 0;
+    }
+    .ps-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--yellow), var(--pink));
+      border-radius: 999px; transition: width .4s;
+    }
+
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem; margin-bottom: 2rem;
+    }
+    .tier-card {
+      background: var(--bg-700); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 1.25rem;
+      position: relative; overflow: hidden;
+    }
+    .tier-card.active { border-color: rgba(255,165,0,0.5); background: rgba(255,165,0,0.04); }
+    .tier-card.inactive { opacity: .6; }
+    .tier-badge {
+      position: absolute; top: 0; right: 0;
+      background: rgba(255,165,0,0.2); color: #fbbf24;
+      font-size: .68rem; font-weight: 700; padding: .3rem .75rem;
+      border-bottom-left-radius: var(--radius); font-family: var(--font-display);
+    }
+    .tier-label { font-family: var(--font-display); font-size: .72rem; letter-spacing: .08em; color: var(--yellow); margin-bottom: .4rem; }
+    .tier-price {
+      font-family: var(--font-display); font-size: 1.75rem; font-weight: 900;
+      color: var(--text-primary); margin-bottom: .2rem;
+    }
+    .tier-price span { font-size: .88rem; font-weight: 400; color: var(--text-secondary); }
+
+    .ps-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    @media (min-width: 860px) {
+      .ps-layout { grid-template-columns: 3fr 2fr; }
+    }
+
+    .ps-tabs {
+      display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1.25rem;
+    }
+    .ps-tab {
+      padding: .45rem 1rem; border-radius: var(--radius);
+      font-family: var(--font-display); font-size: .72rem; font-weight: 700;
+      letter-spacing: .05em; cursor: pointer; border: 1px solid var(--border);
+      background: none; color: var(--text-muted); transition: .2s;
+    }
+    .ps-tab.active {
+      background: rgba(255,165,0,0.12); border-color: rgba(255,165,0,0.5); color: var(--yellow);
+    }
+
+    .ps-input {
+      width: 100%; background: rgba(0,0,0,0.3); border: 1px solid var(--border);
+      border-radius: var(--radius); color: var(--text-primary);
+      padding: .75rem 1rem; font-family: var(--font-mono); font-size: .9rem;
+      outline: none; transition: border-color .2s;
+    }
+    .ps-input:focus { border-color: var(--cyan); }
+    .ps-input::placeholder { color: var(--text-muted); }
+
+    .ps-output-box {
+      background: rgba(255,165,0,0.06); border: 1px solid rgba(255,165,0,0.3);
+      border-radius: var(--radius); padding: 1.25rem;
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 1.25rem;
+    }
+    .ps-output-num {
+      font-family: var(--font-display); font-size: 2rem; font-weight: 900; color: var(--yellow);
+    }
+
+    .ps-step { display: flex; gap: 1rem; align-items: flex-start; }
+    .ps-step-num {
+      width: 1.75rem; height: 1.75rem; border-radius: 50%;
+      background: rgba(0,245,255,0.1); border: 2px solid var(--cyan);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display); font-size: .78rem; font-weight: 900; color: var(--cyan);
+      flex-shrink: 0;
+    }
+
+    .addr-box {
+      background: rgba(0,0,0,0.4); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: .85rem 1rem;
+      font-family: var(--font-mono); font-size: .82rem; color: var(--cyan);
+      word-break: break-all; margin-bottom: .75rem;
+    }
+
+    .form-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem; margin-bottom: 1.25rem;
+    }
+    .form-label {
+      display: block; font-size: .72rem; color: var(--text-secondary);
+      letter-spacing: .06em; margin-bottom: .4rem; font-family: var(--font-mono);
+    }
+
+    details summary { cursor: pointer; list-style: none; }
+    details summary::-webkit-details-marker { display: none; }
+    .faq-card { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+    .faq-card summary { padding: 1rem 1.25rem; font-weight: 600; color: var(--text-primary); }
+    .faq-card[open] summary { color: var(--cyan); }
+    .faq-body { padding: .75rem 1.25rem 1rem; color: var(--text-secondary); font-size: .9rem; border-top: 1px solid var(--border); }
+
+    #toast {
+      position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%) translateY(80px);
+      background: rgba(0,245,255,0.15); border: 1px solid var(--cyan);
+      color: var(--cyan); padding: .6rem 1.5rem; border-radius: var(--radius);
+      font-family: var(--font-mono); font-size: .82rem; z-index: 9999;
+      transition: transform .3s; pointer-events: none;
+    }
+    #toast.show { transform: translateX(-50%) translateY(0); }
+  </style>
 </head>
 <body>
-
   <div id="nav-slot"></div>
 
+  <main id="main">
 
-  <main id="main" style="padding-top:4.5rem;">
-<!-- NAVBAR -->
-  
-
-  <div class="relative z-10 pt-28 pb-20 px-6">
-    <div class="max-w-5xl mx-auto">
-
-      <!-- Hero -->
-      <div class="text-center mb-12 fade-in">
-        <div class="flex justify-center mb-4">
-          <span class="ticker-badge">🔥 GENESIS OTC PRESALE — LIMITED ALLOCATION</span>
+    <!-- ── HERO ─────────────────────────────────────────────── -->
+    <section class="page-header" aria-labelledby="presale-heading">
+      <div class="container">
+        <div style="display:inline-flex;align-items:center;gap:.5rem;background:rgba(255,165,0,0.1);border:1px solid rgba(255,165,0,0.4);border-radius:999px;padding:.35rem 1rem;font-size:.8rem;color:var(--yellow);font-family:var(--font-mono);margin-bottom:1.25rem;">
+          🔥 GENESIS OTC PRESALE — LIMITED ALLOCATION
         </div>
-        <h1 class="font-orbitron font-black text-5xl md:text-6xl text-white mb-4">
-          Buy <span class="text-orange-400 glow-orange">OVNX</span>
-        </h1>
-        <p class="text-slate-300 text-lg max-w-2xl mx-auto leading-relaxed">
-          Get OVNEX at genesis price before it hits exchanges. CPU-mineable Layer-1 — the first fair-launch RandomX coin of 2026.
-        </p>
+        <h1 id="presale-heading">Buy <span style="background:linear-gradient(135deg,var(--yellow),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">OVNX</span></h1>
+        <p class="lead">Get OVNEX at genesis price before it hits exchanges. CPU-mineable Layer-1 — fair-launch RandomX.</p>
 
-        <!-- Urgency counter -->
-        <div class="mt-6 flex justify-center gap-6">
-          <div class="card rounded-xl px-6 py-3 text-center">
-            <div class="font-orbitron font-black text-2xl text-orange-400" id="cntDays">—</div>
-            <div class="text-xs text-slate-500 uppercase tracking-wider">Days</div>
-          </div>
-          <div class="card rounded-xl px-6 py-3 text-center">
-            <div class="font-orbitron font-black text-2xl text-orange-400" id="cntHrs">—</div>
-            <div class="text-xs text-slate-500 uppercase tracking-wider">Hours</div>
-          </div>
-          <div class="card rounded-xl px-6 py-3 text-center">
-            <div class="font-orbitron font-black text-2xl text-orange-400" id="cntMin">—</div>
-            <div class="text-xs text-slate-500 uppercase tracking-wider">Minutes</div>
-          </div>
-          <div class="card rounded-xl px-6 py-3 text-center">
-            <div class="font-orbitron font-black text-2xl text-orange-400" id="cntSec">—</div>
-            <div class="text-xs text-slate-500 uppercase tracking-wider">Seconds</div>
-          </div>
+        <!-- Countdown -->
+        <div class="ps-countdown" role="timer" aria-label="Time until presale ends">
+          <div class="ps-cnt-box"><span class="num" id="cntDays">—</span><span class="lbl">DAYS</span></div>
+          <div class="ps-cnt-box"><span class="num" id="cntHrs">—</span><span class="lbl">HOURS</span></div>
+          <div class="ps-cnt-box"><span class="num" id="cntMin">—</span><span class="lbl">MINUTES</span></div>
+          <div class="ps-cnt-box"><span class="num" id="cntSec">—</span><span class="lbl">SECONDS</span></div>
         </div>
-        <p class="text-xs text-slate-500 mt-2">Presale ends: <span class="text-orange-400">December 31, 2026 23:59 UTC</span></p>
+        <p style="font-size:.78rem;color:var(--text-muted);">Presale ends: <span style="color:var(--yellow);">December 31, 2026 23:59 UTC</span></p>
       </div>
+    </section>
 
-      <!-- Presale progress -->
-      <div class="card-fire rounded-2xl p-6 mb-8 fade-in">
-        <div class="flex justify-between items-center mb-3">
-          <span class="font-orbitron font-bold text-orange-300 text-sm">PRESALE PROGRESS</span>
-          <span class="font-mono-code text-sm text-orange-400"><span id="soldPct">12</span>% sold</span>
-        </div>
-        <div class="w-full bg-slate-800 rounded-full h-2 mb-3">
-          <div class="progress-bar" id="progressBar" style="width: 12%"></div>
-        </div>
-        <div class="flex justify-between text-xs text-slate-400 font-mono-code">
-          <span><span id="soldOvnx">360,000</span> OVNX sold</span>
-          <span>Total: 3,000,000 OVNX</span>
-        </div>
-        <p class="text-xs text-slate-500 mt-3">
-          Presale tokens come from the 3% genesis premine allocation (3,000,000 OVNX). 
-          Remaining OVNX is mined at 17.59 OVNX/block by the community.
-        </p>
-      </div>
+    <div class="divider"></div>
 
-      <!-- Pricing Tiers -->
-      <div class="grid md:grid-cols-3 gap-4 mb-10 fade-in">
-        <div class="card rounded-2xl p-5 border-orange-400/40 relative overflow-hidden">
-          <div class="absolute top-0 right-0 bg-orange-500/20 text-orange-300 text-xs font-bold px-3 py-1 rounded-bl-xl">ACTIVE</div>
-          <div class="font-orbitron font-bold text-orange-300 text-sm mb-1">TIER 1 — GENESIS</div>
-          <div class="font-orbitron font-black text-3xl text-white mb-1">$0.015 <span class="text-sm text-slate-400 font-normal">/OVNX</span></div>
-          <div class="text-xs text-slate-400 mb-3">1 USDT = 66.67 OVNX</div>
-          <div class="text-xs text-orange-200/70">Min: 50 USDT · Max: 5,000 USDT</div>
-          <div class="text-xs text-slate-500 mt-1">0 – 1,000,000 OVNX sold</div>
-        </div>
-        <div class="card rounded-2xl p-5 opacity-70">
-          <div class="font-orbitron font-bold text-cyan-300 text-sm mb-1">TIER 2 — EARLY</div>
-          <div class="font-orbitron font-black text-3xl text-white mb-1">$0.025 <span class="text-sm text-slate-400 font-normal">/OVNX</span></div>
-          <div class="text-xs text-slate-400 mb-3">1 USDT = 40 OVNX</div>
-          <div class="text-xs text-slate-500">1,000,001 – 2,000,000 OVNX</div>
-        </div>
-        <div class="card rounded-2xl p-5 opacity-50">
-          <div class="font-orbitron font-bold text-purple-300 text-sm mb-1">TIER 3 — PUBLIC</div>
-          <div class="font-orbitron font-black text-3xl text-white mb-1">$0.05 <span class="text-sm text-slate-400 font-normal">/OVNX</span></div>
-          <div class="text-xs text-slate-400 mb-3">1 USDT = 20 OVNX</div>
-          <div class="text-xs text-slate-500">2,000,001 – 3,000,000 OVNX</div>
-        </div>
-      </div>
+    <!-- ── PRESALE PROGRESS ────────────────────────────────── -->
+    <section class="section-sm">
+      <div class="container" style="max-width:860px;">
 
-      <!-- Main buy panel -->
-      <div class="grid md:grid-cols-5 gap-6">
-
-        <!-- Left: Calculator -->
-        <div class="md:col-span-3 card rounded-2xl p-6 fade-in">
-          <h2 class="font-orbitron font-bold text-white text-lg mb-6 flex items-center gap-2">
-            <span class="text-orange-400">⚡</span> Live Calculator
-          </h2>
-
-          <!-- Payment method tabs -->
-          <div class="flex gap-2 mb-6 flex-wrap">
-            <button class="tab-btn tab-active" onclick="selectTab(this,'usdt-bep20')">USDT BEP-20</button>
-            <button class="tab-btn tab-inactive" onclick="selectTab(this,'usdt-trc20')">USDT TRC-20</button>
-            <button class="tab-btn tab-inactive" onclick="selectTab(this,'usdt-erc20')">USDT ERC-20</button>
-            <button class="tab-btn tab-inactive" onclick="selectTab(this,'bnb')">BNB</button>
-            <button class="tab-btn tab-inactive" onclick="selectTab(this,'sol')">SOL</button>
+        <div class="card" style="border-color:rgba(255,165,0,0.3);">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.6rem;">
+            <span style="font-family:var(--font-display);font-size:.78rem;color:var(--yellow);">PRESALE PROGRESS</span>
+            <span style="font-family:var(--font-mono);font-size:.82rem;color:var(--yellow);"><span id="soldPct">12</span>% sold</span>
           </div>
-
-          <!-- Input -->
-          <div class="mb-4">
-            <label class="text-xs text-slate-400 uppercase tracking-wider mb-2 block">You Pay</label>
-            <div class="relative">
-              <input type="number" id="amountIn" value="100" min="50" step="10"
-                class="input-field pr-20" oninput="calcOVNX()" placeholder="Enter amount"/>
-              <span id="currencyLabel" class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 font-mono-code text-sm">USDT</span>
-            </div>
-            <p class="text-xs text-orange-400/80 mt-1">Minimum: 50 USDT equivalent</p>
+          <div class="ps-progress-bar">
+            <div class="ps-progress-fill" id="progressBar" style="width:12%;"></div>
           </div>
-
-          <div class="flex items-center justify-center my-4">
-            <div class="flex-1 h-px bg-slate-700"></div>
-            <div class="mx-4 text-slate-400 text-lg">↓</div>
-            <div class="flex-1 h-px bg-slate-700"></div>
+          <div style="display:flex;justify-content:space-between;font-size:.75rem;color:var(--text-muted);font-family:var(--font-mono);">
+            <span><span id="soldOvnx">360,000</span> OVNX sold</span>
+            <span>Total: 3,000,000 OVNX</span>
           </div>
-
-          <!-- Output -->
-          <div class="mb-6">
-            <label class="text-xs text-slate-400 uppercase tracking-wider mb-2 block">You Receive</label>
-            <div class="card-fire rounded-xl p-4 flex items-center justify-between">
-              <div>
-                <div class="font-orbitron font-black text-3xl text-orange-300" id="amountOut">6,667</div>
-                <div class="text-xs text-slate-400 mt-1">OVNX @ Tier 1 price ($0.015)</div>
-              </div>
-              <div class="text-right">
-                <div class="text-xs text-green-400 font-mono-code">≈ $<span id="usdValue">100.00</span></div>
-                <div class="text-xs text-slate-500">Market est.</div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Submit button -->
-          <button class="btn-buy w-full py-4 text-base" onclick="showPayment()">
-            🔥 Buy OVNX Now
-          </button>
-          <p class="text-xs text-slate-500 text-center mt-3">
-            Manual OTC — funds received → OVNX sent within 24h to your OVNEX address
+          <p style="font-size:.75rem;color:var(--text-muted);margin-top:.6rem;">
+            Presale tokens come from the 3% genesis premine allocation (3,000,000 OVNX).
+            Remaining OVNX is mined at 17.59 OVNX/block by the community.
           </p>
         </div>
 
-        <!-- Right: How it works -->
-        <div class="md:col-span-2 flex flex-col gap-4">
-          <div class="card rounded-2xl p-5 fade-in">
-            <h3 class="font-orbitron font-bold text-white text-sm mb-4">HOW IT WORKS</h3>
-            <div class="space-y-4">
-              <div class="flex gap-3">
-                <div class="step-num">1</div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ── PRICING TIERS ───────────────────────────────────── -->
+    <section class="section-sm" aria-labelledby="tiers-heading">
+      <div class="container" style="max-width:860px;">
+
+        <p class="section-label text-center">PRICING</p>
+        <h2 id="tiers-heading" class="text-center" style="margin-bottom:1.5rem;">Presale Tiers</h2>
+
+        <div class="tier-grid">
+          <div class="tier-card active">
+            <div class="tier-badge">ACTIVE</div>
+            <div class="tier-label">TIER 1 — GENESIS</div>
+            <div class="tier-price">$0.015 <span>/ OVNX</span></div>
+            <div style="font-size:.78rem;color:var(--text-secondary);margin-bottom:.5rem;">1 USDT = 66.67 OVNX</div>
+            <div style="font-size:.75rem;color:var(--yellow);">Min: 50 USDT · Max: 5,000 USDT</div>
+            <div style="font-size:.72rem;color:var(--text-muted);margin-top:.3rem;">0 – 1,000,000 OVNX sold</div>
+          </div>
+          <div class="tier-card inactive">
+            <div class="tier-label" style="color:var(--cyan);">TIER 2 — EARLY</div>
+            <div class="tier-price">$0.025 <span>/ OVNX</span></div>
+            <div style="font-size:.78rem;color:var(--text-secondary);margin-bottom:.5rem;">1 USDT = 40 OVNX</div>
+            <div style="font-size:.72rem;color:var(--text-muted);">1,000,001 – 2,000,000 OVNX</div>
+          </div>
+          <div class="tier-card inactive" style="opacity:.4;">
+            <div class="tier-label" style="color:var(--purple);">TIER 3 — PUBLIC</div>
+            <div class="tier-price">$0.05 <span>/ OVNX</span></div>
+            <div style="font-size:.78rem;color:var(--text-secondary);margin-bottom:.5rem;">1 USDT = 20 OVNX</div>
+            <div style="font-size:.72rem;color:var(--text-muted);">2,000,001 – 3,000,000 OVNX</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ── BUY PANEL ───────────────────────────────────────── -->
+    <section class="section-sm" aria-labelledby="buy-heading">
+      <div class="container" style="max-width:980px;">
+
+        <p class="section-label text-center">BUY OVNX</p>
+        <h2 id="buy-heading" class="text-center" style="margin-bottom:2rem;">Live Calculator</h2>
+
+        <div class="ps-layout">
+
+          <!-- Left: Calculator -->
+          <div class="card">
+            <!-- Payment method tabs -->
+            <div class="ps-tabs" role="tablist">
+              <button class="ps-tab active" role="tab" onclick="selectTab(this,'usdt-bep20')">USDT BEP-20</button>
+              <button class="ps-tab" role="tab" onclick="selectTab(this,'usdt-trc20')">USDT TRC-20</button>
+              <button class="ps-tab" role="tab" onclick="selectTab(this,'usdt-erc20')">USDT ERC-20</button>
+              <button class="ps-tab" role="tab" onclick="selectTab(this,'bnb')">BNB</button>
+              <button class="ps-tab" role="tab" onclick="selectTab(this,'sol')">SOL</button>
+            </div>
+
+            <!-- Input -->
+            <div style="margin-bottom:1rem;">
+              <label class="form-label" for="amountIn">YOU PAY</label>
+              <div style="position:relative;">
+                <input type="number" id="amountIn" value="100" min="50" step="10" class="ps-input"
+                       style="padding-right:4.5rem;" oninput="calcOVNX()" />
+                <span id="currencyLabel"
+                  style="position:absolute;right:1rem;top:50%;transform:translateY(-50%);
+                         font-family:var(--font-mono);font-size:.85rem;color:var(--text-secondary);">USDT</span>
+              </div>
+              <p style="font-size:.75rem;color:var(--yellow);margin-top:.35rem;">Minimum: 50 USDT equivalent</p>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:.75rem;margin:.75rem 0;">
+              <div style="flex:1;height:1px;background:var(--border);"></div>
+              <span style="color:var(--text-muted);">↓</span>
+              <div style="flex:1;height:1px;background:var(--border);"></div>
+            </div>
+
+            <!-- Output -->
+            <div style="margin-bottom:1.25rem;">
+              <label class="form-label">YOU RECEIVE</label>
+              <div class="ps-output-box">
                 <div>
-                  <div class="text-sm text-white font-semibold">Calculate & Send</div>
-                  <div class="text-xs text-slate-400 mt-0.5">Use the calculator, then send payment to our deposit address.</div>
+                  <div class="ps-output-num" id="amountOut">6,667</div>
+                  <div style="font-size:.75rem;color:var(--text-secondary);margin-top:.2rem;">OVNX @ Tier 1 price ($0.015)</div>
+                </div>
+                <div style="text-align:right;">
+                  <div style="font-size:.82rem;color:var(--green);font-family:var(--font-mono);">≈ $<span id="usdValue">100.00</span></div>
+                  <div style="font-size:.72rem;color:var(--text-muted);">Market est.</div>
                 </div>
               </div>
-              <div class="flex gap-3">
-                <div class="step-num">2</div>
-                <div>
-                  <div class="text-sm text-white font-semibold">Submit TXID</div>
-                  <div class="text-xs text-slate-400 mt-0.5">Fill in the form with your TXID and OVNEX wallet address.</div>
+            </div>
+
+            <button class="btn btn-primary w-full" onclick="showPayment()"
+              style="background:linear-gradient(135deg,var(--yellow),var(--pink));color:var(--bg-900);">
+              🔥 Buy OVNX Now
+            </button>
+            <p style="font-size:.75rem;color:var(--text-muted);text-align:center;margin-top:.75rem;">
+              Manual OTC — funds received → OVNX sent within 24h to your OVNEX address
+            </p>
+          </div>
+
+          <!-- Right: Info panels -->
+          <div style="display:flex;flex-direction:column;gap:1rem;">
+
+            <div class="card">
+              <h3 style="margin-bottom:1rem;font-size:.88rem;">HOW IT WORKS</h3>
+              <div style="display:flex;flex-direction:column;gap:1rem;">
+                <div class="ps-step">
+                  <div class="ps-step-num">1</div>
+                  <div>
+                    <div style="font-size:.88rem;font-weight:600;color:var(--text-primary);margin-bottom:.2rem;">Calculate &amp; Send</div>
+                    <div style="font-size:.82rem;color:var(--text-secondary);">Use the calculator, then send payment to our deposit address.</div>
+                  </div>
+                </div>
+                <div class="ps-step">
+                  <div class="ps-step-num">2</div>
+                  <div>
+                    <div style="font-size:.88rem;font-weight:600;color:var(--text-primary);margin-bottom:.2rem;">Submit TXID</div>
+                    <div style="font-size:.82rem;color:var(--text-secondary);">Fill in the form with your TXID and OVNEX wallet address.</div>
+                  </div>
+                </div>
+                <div class="ps-step">
+                  <div class="ps-step-num">3</div>
+                  <div>
+                    <div style="font-size:.88rem;font-weight:600;color:var(--text-primary);margin-bottom:.2rem;">Receive OVNX</div>
+                    <div style="font-size:.82rem;color:var(--text-secondary);">We verify on-chain and send OVNX within 24h.</div>
+                  </div>
                 </div>
               </div>
-              <div class="flex gap-3">
-                <div class="step-num">3</div>
+            </div>
+
+            <div class="card">
+              <h3 style="margin-bottom:.75rem;font-size:.88rem;">OVNX HIGHLIGHTS</h3>
+              <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.5rem;">
+                <li style="font-size:.85rem;color:var(--text-secondary);"><span style="color:var(--green);margin-right:.5rem;">✓</span>CPU-only RandomX mining</li>
+                <li style="font-size:.85rem;color:var(--text-secondary);"><span style="color:var(--green);margin-right:.5rem;">✓</span>Max supply: 100,000,000 OVNX</li>
+                <li style="font-size:.85rem;color:var(--text-secondary);"><span style="color:var(--green);margin-right:.5rem;">✓</span>Block time: 60 seconds</li>
+                <li style="font-size:.85rem;color:var(--text-secondary);"><span style="color:var(--green);margin-right:.5rem;">✓</span>No VC / no pre-sale rug risk</li>
+                <li style="font-size:.85rem;color:var(--text-secondary);"><span style="color:var(--green);margin-right:.5rem;">✓</span>wOVNX ERC-20 bridge planned</li>
+                <li style="font-size:.85rem;color:var(--text-secondary);"><span style="color:var(--green);margin-right:.5rem;">✓</span>DEX listing after presale ends</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <h3 style="margin-bottom:.5rem;font-size:.88rem;">CONTACT</h3>
+              <p style="font-size:.82rem;color:var(--text-secondary);margin-bottom:.4rem;">Questions? Email us directly:</p>
+              <a href="mailto:info@ovnex.io" style="font-family:var(--font-mono);color:var(--cyan);">info@ovnex.io</a>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ── PAYMENT PANEL ── -->
+        <div id="paymentPanel" class="hidden" style="margin-top:2rem;">
+          <div class="card" style="border-color:rgba(255,165,0,0.35);">
+            <h2 style="color:var(--yellow);margin-bottom:1.5rem;text-align:center;">💸 Payment Instructions</h2>
+
+            <div style="margin-bottom:1.5rem;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem;">
+                <span style="font-size:.88rem;color:var(--text-secondary);">
+                  Send <strong style="color:var(--yellow);" id="payAmt"></strong>
+                  <strong style="color:var(--yellow);" id="payCurrency"></strong> to:
+                </span>
+                <button class="btn btn-ghost btn-sm" onclick="copyAddr()">Copy Address</button>
+              </div>
+              <div class="addr-box" id="depositAddr">Loading…</div>
+              <p style="font-size:.75rem;color:var(--yellow);margin-top:.4rem;">
+                ⚠ Send ONLY the specified network. Wrong network = unrecoverable loss.
+              </p>
+            </div>
+
+            <div style="border-top:1px solid var(--border);padding-top:1.5rem;">
+              <h3 style="margin-bottom:1rem;font-size:.88rem;">Step 2 — Submit Your Transaction</h3>
+              <div class="form-grid">
                 <div>
-                  <div class="text-sm text-white font-semibold">Receive OVNX</div>
-                  <div class="text-xs text-slate-400 mt-0.5">We verify on-chain and send OVNX within 24h.</div>
+                  <label class="form-label" for="txidInput">YOUR TXID (TRANSACTION HASH)</label>
+                  <input type="text" id="txidInput" class="ps-input" placeholder="0x... or abc123..." />
+                </div>
+                <div>
+                  <label class="form-label" for="ovnexAddrInput">YOUR OVNEX WALLET ADDRESS</label>
+                  <input type="text" id="ovnexAddrInput" class="ps-input" placeholder="Wt... (from ovnex-wallet-cli)" />
+                </div>
+                <div>
+                  <label class="form-label" for="sentAmtInput">AMOUNT SENT</label>
+                  <input type="text" id="sentAmtInput" class="ps-input" placeholder="e.g. 100" />
+                </div>
+                <div>
+                  <label class="form-label" for="emailInput">YOUR EMAIL (FOR CONFIRMATION)</label>
+                  <input type="email" id="emailInput" class="ps-input" placeholder="you@example.com" />
                 </div>
               </div>
+              <button id="submitBtn" class="btn btn-primary w-full" onclick="submitOrder()"
+                style="background:linear-gradient(135deg,var(--yellow),var(--pink));color:var(--bg-900);">
+                ✓ Submit Order — Notify Team
+              </button>
+              <div id="claimResult"></div>
+              <p style="font-size:.75rem;color:var(--text-muted);text-align:center;margin-top:.75rem;">
+                Submitting sends an email to info@ovnex.io with your order details. We respond within 24 hours.
+              </p>
             </div>
           </div>
-
-          <div class="card rounded-2xl p-5 fade-in">
-            <h3 class="font-orbitron font-bold text-white text-sm mb-3">OVNX HIGHLIGHTS</h3>
-            <ul class="space-y-2 text-xs text-slate-300">
-              <li class="flex items-center gap-2"><span class="text-green-400">✓</span> CPU-only RandomX mining</li>
-              <li class="flex items-center gap-2"><span class="text-green-400">✓</span> Max supply: 100,000,000 OVNX</li>
-              <li class="flex items-center gap-2"><span class="text-green-400">✓</span> Block time: 60 seconds</li>
-              <li class="flex items-center gap-2"><span class="text-green-400">✓</span> No VC / No pre-sale rug risk</li>
-              <li class="flex items-center gap-2"><span class="text-green-400">✓</span> wOVNX ERC-20 bridge ready</li>
-              <li class="flex items-center gap-2"><span class="text-green-400">✓</span> DEX listing after presale ends</li>
-            </ul>
-          </div>
-
-          <div class="card rounded-2xl p-5 fade-in">
-            <h3 class="font-orbitron font-bold text-white text-sm mb-2">CONTACT</h3>
-            <p class="text-xs text-slate-400 mb-2">Questions? Email us directly:</p>
-            <a href="mailto:info@ovnex.io" class="text-cyan-400 text-sm hover:underline font-mono-code">info@ovnex.io</a>
-          </div>
         </div>
+
       </div>
+    </section>
 
-      <!-- Payment modal (hidden by default) -->
-      <div id="paymentPanel" class="hidden mt-8 card-fire rounded-2xl p-6 fade-in">
-        <h2 class="font-orbitron font-bold text-orange-300 text-lg mb-6 text-center">💸 Payment Instructions</h2>
+    <div class="divider"></div>
 
-        <div class="mb-6">
-          <div class="flex justify-between items-center mb-2">
-            <span class="text-sm text-slate-300">Send <span id="payAmt" class="text-orange-400 font-bold"></span> <span id="payCurrency" class="text-orange-400 font-bold"></span> to:</span>
-            <button class="btn-copy" onclick="copyAddr()" id="copyBtn">Copy</button>
-          </div>
-          <div class="addr-box" id="depositAddr">Loading...</div>
-          <p class="text-xs text-orange-300/70 mt-2">⚠ Send ONLY the specified network. Wrong network = unrecoverable loss.</p>
+    <!-- ── FAQ ────────────────────────────────────────────── -->
+    <section class="section-sm" aria-labelledby="ps-faq-heading">
+      <div class="container" style="max-width:720px;">
+
+        <p class="section-label text-center">FAQ</p>
+        <h2 id="ps-faq-heading" class="text-center" style="margin-bottom:1.5rem;">Presale FAQ</h2>
+
+        <div style="display:flex;flex-direction:column;gap:.75rem;">
+
+          <details class="faq-card">
+            <summary>When will I receive my OVNX?</summary>
+            <div class="faq-body">Within 24 hours of payment confirmation. We manually verify each transaction on-chain before sending OVNX.</div>
+          </details>
+
+          <details class="faq-card">
+            <summary>What wallet do I need to receive OVNX?</summary>
+            <div class="faq-body">
+              Download <code>ovnex-wallet-cli</code> from our
+              <a href="https://github.com/ovnexblockhain/ovnex-protocol-ovnex-core-/releases" target="_blank" rel="noopener">GitHub Releases</a> page.
+              Run <code>./ovnex-wallet-cli --generate-new-wallet mywallet</code> to create your wallet address.
+            </div>
+          </details>
+
+          <details class="faq-card">
+            <summary>Is this safe? What if you don't send my OVNX?</summary>
+            <div class="faq-body">
+              This is a manual OTC presale directly with the founding team. We publish every transaction on-chain.
+              Contact <a href="mailto:info@ovnex.io">info@ovnex.io</a> immediately if there is an issue.
+            </div>
+          </details>
+
+          <details class="faq-card">
+            <summary>Can I mine OVNX instead of buying?</summary>
+            <div class="faq-body">
+              Absolutely. OVNEX is CPU-mineable with RandomX.
+              See our <a href="/pool">Mining Guide</a> — any CPU works, no GPU required.
+            </div>
+          </details>
+
+          <details class="faq-card">
+            <summary>Will OVNX be listed on exchanges?</summary>
+            <div class="faq-body">
+              We are applying to TradeOgre, XeggeX, SafeTrade, and DEX listings (via wOVNX ERC-20 bridge).
+              Exchange listings are planned post-presale.
+            </div>
+          </details>
+
         </div>
 
-        <!-- Verification form -->
-        <div class="border-t border-orange-400/10 pt-6">
-          <h3 class="font-orbitron text-sm text-white mb-4">Step 2 — Submit Your Transaction</h3>
-          <div class="grid md:grid-cols-2 gap-4 mb-4">
-            <div>
-              <label class="text-xs text-slate-400 uppercase tracking-wider mb-1 block">Your TXID (Transaction Hash)</label>
-              <input type="text" id="txidInput" class="input-field font-mono-code text-xs" placeholder="0x... or abc123..."/>
-            </div>
-            <div>
-              <label class="text-xs text-slate-400 uppercase tracking-wider mb-1 block">Your OVNEX Wallet Address</label>
-              <input type="text" id="ovnexAddrInput" class="input-field font-mono-code text-xs" placeholder="W... (from ovnex-wallet-cli)"/>
-            </div>
-            <div>
-              <label class="text-xs text-slate-400 uppercase tracking-wider mb-1 block">Amount Sent</label>
-              <input type="text" id="sentAmtInput" class="input-field" placeholder="e.g. 100"/>
-            </div>
-            <div>
-              <label class="text-xs text-slate-400 uppercase tracking-wider mb-1 block">Your Email (for confirmation)</label>
-              <input type="email" id="emailInput" class="input-field" placeholder="you@example.com"/>
-            </div>
-          </div>
-          <button id="submitBtn" class="btn-buy w-full py-3 text-sm" onclick="submitOrder()">
-            ✓ Submit Order — Notify Team
-          </button>
-          <div id="claimResult"></div>
-          <p class="text-xs text-slate-500 text-center mt-2">
-            Submitting sends an email to info@ovnex.io with your order details. We respond within 24 hours.
-          </p>
-        </div>
+        <p style="font-size:.75rem;color:var(--text-muted);text-align:center;margin-top:1.5rem;">
+          © 2026 OVNEX Protocol — <a href="https://ovnex.io/">ovnex.io</a> —
+          <a href="mailto:info@ovnex.io">info@ovnex.io</a><br>
+          OVNX is a mineable cryptocurrency, not a security. Presale tokens are from the genesis premine. DYOR.
+        </p>
+
       </div>
+    </section>
 
-      <!-- FAQ -->
-      <div class="mt-12 fade-in">
-        <h2 class="font-orbitron font-bold text-white text-xl mb-6 text-center">FAQ</h2>
-        <div class="space-y-3 max-w-2xl mx-auto">
-          <details class="card rounded-xl p-5 cursor-pointer">
-            <summary class="text-sm font-semibold text-white">When will I receive my OVNX?</summary>
-            <p class="text-sm text-slate-400 mt-3">Within 24 hours of payment confirmation. We manually verify each transaction on-chain before sending OVNX.</p>
-          </details>
-          <details class="card rounded-xl p-5 cursor-pointer">
-            <summary class="text-sm font-semibold text-white">What wallet do I need to receive OVNX?</summary>
-            <p class="text-sm text-slate-400 mt-3">Download <code class="font-mono-code text-cyan-300 text-xs">ovnex-wallet-cli</code> from our <a href="https://github.com/ovnexblockhain/ovnex-protocol-ovnex-core-/releases" class="text-cyan-400 hover:underline">GitHub Releases</a> page. Run <code class="font-mono-code text-cyan-300 text-xs">./ovnex-wallet-cli --generate-new-wallet mywallet</code> to create your wallet address.</p>
-          </details>
-          <details class="card rounded-xl p-5 cursor-pointer">
-            <summary class="text-sm font-semibold text-white">Is this safe? What if you don't send my OVNX?</summary>
-            <p class="text-sm text-slate-400 mt-3">This is a manual OTC presale directly with the founding team. We publish every transaction on-chain (blockchain is transparent). Our identity is tied to this project — we have every reason to fulfill orders. Contact info@ovnex.io immediately if there's an issue.</p>
-          </details>
-          <details class="card rounded-xl p-5 cursor-pointer">
-            <summary class="text-sm font-semibold text-white">Can I mine OVNX instead of buying?</summary>
-            <p class="text-sm text-slate-400 mt-3">Absolutely. OVNEX is CPU-mineable with RandomX. See our <a href="/pool.html" class="text-cyan-400 hover:underline">Mining Guide</a> — any CPU works, no GPU required.</p>
-          </details>
-          <details class="card rounded-xl p-5 cursor-pointer">
-            <summary class="text-sm font-semibold text-white">Will OVNX be listed on exchanges?</summary>
-            <p class="text-sm text-slate-400 mt-3">We are applying to TradeOgre, XeggeX, SafeTrade, and DEX listings (via wOVNX ERC-20 bridge). Exchange listings are planned post-presale.</p>
-          </details>
-        </div>
-      </div>
+  </main>
 
-    </div>
-  </div>
+  <div id="footer-slot"></div>
+  <div id="toast">✓ Copied!</div>
 
-  <!-- Footer -->
-  <footer class="relative z-10 border-t border-cyan-400/10 py-8 px-6 text-center">
-    <p class="text-slate-500 text-xs font-mono-code">© 2026 OVNEX Protocol — <a href="https://ovnex.io/" class="text-cyan-400 hover:underline">ovnex.io</a> — <a href="mailto:info@ovnex.io" class="text-cyan-400 hover:underline">info@ovnex.io</a></p>
-    <p class="text-slate-600 text-xs mt-2">OVNX is a mineable cryptocurrency, not a security. Presale tokens are from the genesis premine. DYOR.</p>
-  </footer>
-
-  <div id="toast">✓ Copied to clipboard!</div>
+  <script src="/assets/js/nav-inject.js?v=faz21" ></script>
+  <script src="/assets/js/ovnex-fx.js?v=faz21" ></script>
+  <script src="/assets/js/i18n.js?v=faz21" ></script>
 
   <script>
-    // ─── PAYMENT ADDRESSES ──────────────────────────────────────────────────
-    const PAYMENT_ADDRS = {
-      "usdt-bep20": { label: "USDT (BEP-20 / BSC)", currency: "USDT", network: "BSC", addr: "0x26E373ef5F237443A2eBEfa496805332763dce21" },
-      "usdt-trc20": { label: "USDT (TRC-20 / TRON)", currency: "USDT", network: "TRC20", addr: "TWMJCcXQSccTXtN4k3fZaBuWTyJT1QDtAM" },
-      "usdt-erc20": { label: "USDT (ERC-20 / ETH)", currency: "USDT", network: "ERC20", addr: "0x26E373ef5F237443A2eBEfa496805332763dce21" },
-      "bnb":        { label: "BNB (BEP-20)", currency: "BNB", network: "BSC", addr: "0x26E373ef5F237443A2eBEfa496805332763dce21" },
-      "sol":        { label: "SOL (Solana)", currency: "SOL", network: "SOL", addr: "9Hy9GiMV2J1WK8Bxjk3nXamLRGAVXmn7N96eRtGPYS2k" },
+    var PAYMENT_ADDRS = {
+      "usdt-bep20": { label: "USDT (BEP-20 / BSC)",   currency: "USDT", network: "BSC",   addr: "0x26E373ef5F237443A2eBEfa496805332763dce21" },
+      "usdt-trc20": { label: "USDT (TRC-20 / TRON)",  currency: "USDT", network: "TRC20", addr: "TWMJCcXQSccTXtN4k3fZaBuWTyJT1QDtAM" },
+      "usdt-erc20": { label: "USDT (ERC-20 / ETH)",   currency: "USDT", network: "ERC20", addr: "0x26E373ef5F237443A2eBEfa496805332763dce21" },
+      "bnb":        { label: "BNB (BEP-20)",           currency: "BNB",  network: "BSC",   addr: "0x26E373ef5F237443A2eBEfa496805332763dce21" },
+      "sol":        { label: "SOL (Solana)",           currency: "SOL",  network: "SOL",   addr: "9Hy9GiMV2J1WK8Bxjk3nXamLRGAVXmn7N96eRtGPYS2k" }
     };
-
-    // Live rates (approximate — replace with real API in production)
-    const RATES_TO_USD = { "usdt-bep20": 1, "usdt-trc20": 1, "usdt-erc20": 1, "bnb": 630, "sol": 165 };
-
-    const TIER1_PRICE = 0.015;   // $0.015/OVNX
-    const PRESALE_DEADLINE = new Date("2026-12-31T23:59:00Z");
-
-    let currentTab = "usdt-bep20";
+    var RATES_TO_USD  = { "usdt-bep20": 1, "usdt-trc20": 1, "usdt-erc20": 1, "bnb": 630, "sol": 165 };
+    var TIER1_PRICE   = 0.015;
+    var PRESALE_END   = new Date("2026-12-31T23:59:00Z");
+    var currentTab    = "usdt-bep20";
 
     function selectTab(el, tabId) {
-      document.querySelectorAll(".tab-btn").forEach(b => {
-        b.className = "tab-btn tab-inactive";
-      });
-      el.className = "tab-btn tab-active";
+      document.querySelectorAll(".ps-tab").forEach(function(b) { b.classList.remove("active"); });
+      el.classList.add("active");
       currentTab = tabId;
-      const info = PAYMENT_ADDRS[tabId];
+      var info = PAYMENT_ADDRS[tabId];
       document.getElementById("currencyLabel").textContent = info.currency;
-      document.getElementById("depositAddr").textContent = info.addr;
+      var da = document.getElementById("depositAddr");
+      if (da) da.textContent = info.addr;
       calcOVNX();
     }
 
     function calcOVNX() {
-      const amt = parseFloat(document.getElementById("amountIn").value) || 0;
-      const usd = amt * RATES_TO_USD[currentTab];
-      const ovnx = Math.floor(usd / TIER1_PRICE);
+      var amt  = parseFloat(document.getElementById("amountIn").value) || 0;
+      var usd  = amt * RATES_TO_USD[currentTab];
+      var ovnx = Math.floor(usd / TIER1_PRICE);
       document.getElementById("amountOut").textContent = ovnx.toLocaleString();
-      document.getElementById("usdValue").textContent = usd.toFixed(2);
+      document.getElementById("usdValue").textContent  = usd.toFixed(2);
     }
 
     function showPayment() {
-      const panel = document.getElementById("paymentPanel");
+      var panel = document.getElementById("paymentPanel");
       panel.classList.remove("hidden");
-      const info = PAYMENT_ADDRS[currentTab];
-      const amt = document.getElementById("amountIn").value;
-      document.getElementById("payAmt").textContent = amt;
+      var info = PAYMENT_ADDRS[currentTab];
+      var amt  = document.getElementById("amountIn").value;
+      document.getElementById("payAmt").textContent      = amt + " ";
       document.getElementById("payCurrency").textContent = info.currency + " (" + info.network + ")";
       document.getElementById("depositAddr").textContent = info.addr;
       panel.scrollIntoView({ behavior: "smooth" });
     }
 
     function copyAddr() {
-      const addr = document.getElementById("depositAddr").textContent;
-      navigator.clipboard.writeText(addr).then(() => {
-        const t = document.getElementById("toast");
+      var addr = document.getElementById("depositAddr").textContent;
+      navigator.clipboard.writeText(addr).then(function() {
+        var t = document.getElementById("toast");
         t.classList.add("show");
-        setTimeout(() => t.classList.remove("show"), 2000);
+        setTimeout(function() { t.classList.remove("show"); }, 2000);
       });
     }
 
-    async function submitOrder() {
-      const txid   = document.getElementById("txidInput").value.trim();
-      const wallet = document.getElementById("ovnexAddrInput").value.trim();
-      const amt    = document.getElementById("sentAmtInput").value.trim();
-      const email  = document.getElementById("emailInput").value.trim();
-
-      if (!txid || !wallet) {
-        alert("Please fill in your TXID and OVNEX wallet address.");
-        return;
-      }
+    function submitOrder() {
+      var txid   = document.getElementById("txidInput").value.trim();
+      var wallet = document.getElementById("ovnexAddrInput").value.trim();
+      var amt    = document.getElementById("sentAmtInput").value.trim();
+      var email  = document.getElementById("emailInput").value.trim();
+      if (!txid || !wallet) { alert("Please fill in your TXID and OVNEX wallet address."); return; }
       if (!wallet.startsWith("Wt") || wallet.length < 90) {
-        alert("Invalid OVNEX address. It must start with 'Wt' and be ~95 characters.");
+        alert("Invalid OVNEX address. Must start with 'Wt' and be ~95 characters.");
         return;
       }
-
-      const info = PAYMENT_ADDRS[currentTab];
-      const btn  = document.getElementById("submitBtn");
-      btn.disabled = true;
-      btn.textContent = "⏳ Submitting...";
-
-      try {
-        const r = await fetch("/api/presale_claim.php", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            network:     info.network,
-            txid:        txid,
-            ovnex_addr:  wallet,
-            amount_sent: amt,
-            email:       email
-          })
-        });
-        const d = await r.json();
+      var info = PAYMENT_ADDRS[currentTab];
+      var btn  = document.getElementById("submitBtn");
+      btn.disabled = true; btn.textContent = "⏳ Submitting...";
+      fetch("/api/presale_claim.php", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ network: info.network, txid: txid, ovnex_addr: wallet, amount_sent: amt, email: email })
+      })
+      .then(function(r) { return r.json(); })
+      .then(function(d) {
         if (d.success) {
           document.getElementById("claimResult").innerHTML =
-            `<div style="background:rgba(0,255,100,0.08);border:1px solid rgba(0,255,100,0.3);border-radius:12px;padding:20px;margin-top:16px;">
-              <p style="color:#4ade80;font-family:'Orbitron',sans-serif;font-size:14px;font-weight:700;margin:0 0 8px;">✓ CLAIM SUBMITTED!</p>
-              <p style="font-size:13px;color:#94a3b8;margin:4px 0;">Reference: <span style="color:#00f5ff;font-family:monospace;">${d.ref_code}</span></p>
-              <p style="font-size:13px;color:#94a3b8;margin:4px 0;">OVNX will be sent to your address within 24h after verification.</p>
-              <p style="font-size:12px;color:#64748b;margin:4px 0;">Save your reference code! Support: <a href="mailto:info@ovnex.io" style="color:#00f5ff;">info@ovnex.io</a></p>
-            </div>`;
+            '<div class="alert alert-success" style="margin-top:1rem;"><span class="alert-icon">✅</span><div>' +
+            '<strong>Claim Submitted!</strong><br>Reference: <span style="font-family:var(--font-mono);color:var(--cyan);">' + d.ref_code + '</span><br>' +
+            'OVNX will be sent to your address within 24h after verification.</div></div>';
           btn.textContent = "✓ Submitted";
         } else {
           alert("Error: " + (d.error || "Unknown error"));
-          btn.disabled = false;
-          btn.textContent = "Submit & Claim OVNX";
+          btn.disabled = false; btn.textContent = "✓ Submit Order";
         }
-      } catch (e) {
-        // Fallback: open mailto
-        const ovnx    = document.getElementById("amountOut").textContent;
-        const subject = encodeURIComponent("OVNX Presale Order — " + ovnx + " OVNX");
-        const body    = encodeURIComponent(
-          "OVNEX Presale Order\n\nPayment: " + info.label +
-          "\nTXID: " + txid + "\nAmount: " + amt + " " + info.currency +
-          "\nOVNX Requested: " + ovnx +
+      })
+      .catch(function() {
+        var ovnx    = document.getElementById("amountOut").textContent;
+        var subject = encodeURIComponent("OVNX Presale Order — " + ovnx + " OVNX");
+        var body    = encodeURIComponent(
+          "OVNEX Presale Order\n\nPayment: " + info.label + "\nTXID: " + txid +
+          "\nAmount: " + amt + " " + info.currency + "\nOVNX Requested: " + ovnx +
           "\nOVNEX Address: " + wallet + "\nEmail: " + email
         );
-        window.location.href = `mailto:info@ovnex.io?subject=${subject}&body=${body}`;
-        btn.disabled = false;
-        btn.textContent = "Submit & Claim OVNX";
-      }
+        window.location.href = "mailto:info@ovnex.io?subject=" + subject + "&body=" + body;
+        btn.disabled = false; btn.textContent = "✓ Submit Order";
+      });
     }
 
-    // ─── COUNTDOWN ──────────────────────────────────────────────────────────
+    /* Countdown */
     function updateCountdown() {
-      const diff = PRESALE_DEADLINE - new Date();
-      if (diff <= 0) { return; }
-      const d = Math.floor(diff / 86400000);
-      const h = Math.floor((diff % 86400000) / 3600000);
-      const m = Math.floor((diff % 3600000) / 60000);
-      const s = Math.floor((diff % 60000) / 1000);
+      var diff = PRESALE_END - new Date();
+      if (diff <= 0) return;
+      var d = Math.floor(diff / 86400000);
+      var h = Math.floor((diff % 86400000) / 3600000);
+      var m = Math.floor((diff % 3600000) / 60000);
+      var s = Math.floor((diff % 60000) / 1000);
       document.getElementById("cntDays").textContent = String(d).padStart(2,"0");
       document.getElementById("cntHrs").textContent  = String(h).padStart(2,"0");
       document.getElementById("cntMin").textContent  = String(m).padStart(2,"0");
       document.getElementById("cntSec").textContent  = String(s).padStart(2,"0");
     }
-
     setInterval(updateCountdown, 1000);
     updateCountdown();
     calcOVNX();
-  </script>
-  </main>
-
-
-  <div id="footer-slot"></div>
-
-  <script src="/assets/js/nav-inject.js"></script>
-  <script src="/assets/js/i18n.js"></script>
-  <script src="/assets/js/ovnex-fx.js"></script>
-  <script>
-    if (typeof injectNav    === 'function') injectNav();
-    if (typeof injectFooter === 'function') injectFooter();
-    if (typeof initI18n     === 'function') initI18n();
   </script>
 </body>
 </html>
