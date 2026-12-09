@@ -7,6 +7,9 @@
 Options -Indexes
 Options +FollowSymLinks
 
+# ── Force index.html as the default document (prevents Hostinger default page) ─
+DirectoryIndex index.html index.htm
+
 # ── Character encoding ──────────────────────────────────────────
 AddDefaultCharset UTF-8
 
