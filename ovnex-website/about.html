@@ -1,16 +1,16 @@
-ï»¿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>About OVNEX â€” OVNEX</title>
+  <title>About OVNEX — OVNEX</title>
   <meta name="description" content="About OVNEX: project overview, Zephyr/Monero fork codebase in C++17, key differences from Zephyr (oracle removed, 100M cap, CPU-only), GitHub link, open-source ethos." />
   <link rel="canonical" href="https://ovnex.io/about" />
   <meta property="og:title" content="About OVNEX" />
   <meta property="og:description" content="OVNEX project history, codebase, and open-source development approach." />
   <meta property="og:image" content="https://ovnex.io/ovnex_logo.png" />
   <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-  <link rel="stylesheet" href="/assets/css/ovnex-theme.css?v=faz21" />
+  <link rel="stylesheet" href="/assets/css/ovnex-theme.css?v=faz22" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
@@ -57,7 +57,7 @@
 
   <main style="padding-top:7rem;">
     <div class="learn-breadcrumb">
-      <a href="/">Home</a> â€º About
+      <a href="/">Home</a> › About
     </div>
 
     <div class="page-hero">
@@ -115,12 +115,12 @@
           <tr>
             <td>Network Ports</td>
             <td>Zephyr ports</td>
-            <td>28080 (P2P), 28081 (RPC), 28082 (ZMQ) â€” distinct from Monero and Zephyr</td>
+            <td>28080 (P2P), 28081 (RPC), 28082 (ZMQ) — distinct from Monero and Zephyr</td>
           </tr>
           <tr>
             <td>Stablecoin Assets</td>
             <td>ZEPH, ZEPHUSD, ZEPHRSV</td>
-            <td>OVNX only â€” single asset design</td>
+            <td>OVNX only — single asset design</td>
           </tr>
         </tbody>
       </table>
@@ -128,17 +128,17 @@
       <h2>Technology Stack</h2>
       <div class="tech-grid">
         <div class="tech-card"><div class="tname">Language</div><p>C++17. Portable across Linux, Windows, macOS. Statically linked binaries available.</p></div>
-        <div class="tech-card"><div class="tname">Proof of Work</div><p>RandomX â€” CPU-optimised, 2 GB dataset, ASIC-resistant virtual machine PoW.</p></div>
+        <div class="tech-card"><div class="tname">Proof of Work</div><p>RandomX — CPU-optimised, 2 GB dataset, ASIC-resistant virtual machine PoW.</p></div>
         <div class="tech-card"><div class="tname">Privacy Layer</div><p>RingCT: MLSAG ring signatures (11 members), stealth addresses, Pedersen commitments, Bulletproofs+.</p></div>
         <div class="tech-card"><div class="tname">Cryptography</div><p>Ed25519 signatures, Curve25519 DH, Keccak-256, SHA-256, AES-256, scrypt KDF.</p></div>
-        <div class="tech-card"><div class="tname">Difficulty</div><p>LWMA â€” 60-block window, responsive to hashrate changes within 3â€“5 blocks.</p></div>
+        <div class="tech-card"><div class="tname">Difficulty</div><p>LWMA — 60-block window, responsive to hashrate changes within 3–5 blocks.</p></div>
         <div class="tech-card"><div class="tname">Addresses</div><p>95-character Base58Check, CryptoNote format. Spend key + view key public pair.</p></div>
       </div>
 
       <h2>Open Source</h2>
 
       <div class="github-box">
-        <div class="gh-icon">â¬¡</div>
+        <div class="gh-icon">?</div>
         <div>
           <h3>OVNEX Core Repository</h3>
           <a href="https://github.com/ovnexblockhain/ovnex-protocol-ovnex-core-">github.com/ovnexblockhain/ovnex-protocol-ovnex-core-</a>
@@ -150,12 +150,12 @@
         OVNEX is fully open-source under the MIT licence. The codebase, build instructions, cryptographic specifications, and release binaries are all publicly available. Anyone can audit the code, build from source, run a node, or contribute.
       </p>
       <p>
-        Open-source is not just a development model for OVNEX â€” it is a security requirement. Cryptographic systems that cannot be independently audited require trust in the developers. "Trust the math, not the team" only holds if the math is public and verifiable.
+        Open-source is not just a development model for OVNEX — it is a security requirement. Cryptographic systems that cannot be independently audited require trust in the developers. "Trust the math, not the team" only holds if the math is public and verifiable.
       </p>
 
       <h2>No Premine</h2>
       <p>
-        OVNEX has no premine. Zero coins were minted before the genesis block was opened to public mining. The 5% developer fee is an ongoing, transparent protocol allocation in every block â€” it is not a founder allocation, not a venture capital allocation, and not a reserve. It is funded continuously by the protocol and is auditable on-chain at any time.
+        OVNEX has no premine. Zero coins were minted before the genesis block was opened to public mining. The 5% developer fee is an ongoing, transparent protocol allocation in every block — it is not a founder allocation, not a venture capital allocation, and not a reserve. It is funded continuously by the protocol and is auditable on-chain at any time.
       </p>
 
       <div class="info-box">
@@ -167,10 +167,10 @@
         OVNEX acknowledges its limitations as an active, developing project:
       </p>
       <ul>
-        <li>Post-quantum cryptography: Research Phase â€” no mainnet PQC today</li>
+        <li>Post-quantum cryptography: Research Phase — no mainnet PQC today</li>
         <li>No formal cryptographic audit has been completed (inherits Monero's audit history, but OVNEX-specific changes have not been independently audited)</li>
         <li>No bug bounty programme is currently funded or active</li>
-        <li>Network security grows with hashrate â€” early-stage networks have lower 51% attack cost</li>
+        <li>Network security grows with hashrate — early-stage networks have lower 51% attack cost</li>
       </ul>
       <p>
         These limitations are stated clearly so users can make informed decisions about how they use OVNEX and what amounts they hold.
@@ -189,9 +189,9 @@
   </main>
 
   <div id="footer-slot"></div>
-  <script src="/assets/js/nav-inject.js?v=faz21" ></script>
-  <script src="/assets/js/i18n.js?v=faz21" ></script>
-  <script src="/assets/js/ovnex-fx.js?v=faz21" ></script>
+  <script src="/assets/js/nav-inject.js?v=faz22" ></script>
+  <script src="/assets/js/i18n.js?v=faz22" ></script>
+  <script src="/assets/js/ovnex-fx.js?v=faz22" ></script>
   <script>
     if (typeof injectNav === 'function') injectNav();
     if (typeof injectFooter === 'function') injectFooter();
