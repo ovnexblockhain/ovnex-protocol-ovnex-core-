@@ -1,16 +1,16 @@
-Ôªø<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RandomX Mining Algorithm ‚Äî OVNEX</title>
+  <title>RandomX Mining Algorithm ó OVNEX</title>
   <meta name="description" content="RandomX algorithm deep dive: VM-based proof of work, random program execution, 2GB dataset, ASIC resistance, CPU-only mining, OVNEX pool address, and LWMA difficulty adjustment." />
   <link rel="canonical" href="https://ovnex.io/randomx" />
-  <meta property="og:title" content="RandomX ‚Äî OVNEX" />
+  <meta property="og:title" content="RandomX ó OVNEX" />
   <meta property="og:description" content="How RandomX achieves CPU-only mining and why it matters for decentralization." />
   <meta property="og:image" content="https://ovnex.io/ovnex_logo.png" />
   <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-  <link rel="stylesheet" href="/assets/css/ovnex-theme.css?v=faz21" />
+  <link rel="stylesheet" href="/assets/css/ovnex-theme.css?v=faz22" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
@@ -54,14 +54,14 @@
 
   <main style="padding-top:7rem;">
     <div class="learn-breadcrumb">
-      <a href="/">Home</a> ‚Ä∫ <a href="/learn">Learn</a> ‚Ä∫ <a href="/mining">Mining</a> ‚Ä∫ RandomX
+      <a href="/">Home</a> õ <a href="/learn">Learn</a> õ <a href="/mining">Mining</a> õ RandomX
     </div>
 
     <div class="page-hero">
-      <div class="status-badge">‚õè CPU-Only Proof of Work</div>
+      <div class="status-badge">? CPU-Only Proof of Work</div>
       <h1>RandomX</h1>
       <p style="color:var(--text-secondary);font-size:1.1rem;line-height:1.7;">
-        RandomX is a proof-of-work algorithm designed from the ground up to be CPU-friendly and ASIC-hostile. By executing randomly generated programs on a virtual machine with a large 2GB dataset, it makes custom hardware economically impractical ‚Äî keeping mining accessible to ordinary computers.
+        RandomX is a proof-of-work algorithm designed from the ground up to be CPU-friendly and ASIC-hostile. By executing randomly generated programs on a virtual machine with a large 2GB dataset, it makes custom hardware economically impractical ó keeping mining accessible to ordinary computers.
       </p>
     </div>
 
@@ -69,7 +69,7 @@
 
       <h2>Why CPU-Only Mining Matters</h2>
       <p>
-        Bitcoin's SHA-256 proof of work is now mined almost exclusively by dedicated ASICs (Application-Specific Integrated Circuits) that are 100,000√ó more efficient than a CPU. This concentrates mining power in large data centres, undermines geographic distribution, and creates supply chain dependencies on a small number of chip manufacturers.
+        Bitcoin's SHA-256 proof of work is now mined almost exclusively by dedicated ASICs (Application-Specific Integrated Circuits) that are 100,000◊ more efficient than a CPU. This concentrates mining power in large data centres, undermines geographic distribution, and creates supply chain dependencies on a small number of chip manufacturers.
       </p>
       <p>
         OVNEX uses RandomX specifically to prevent this outcome. CPU-based mining means anyone with a standard computer participates on roughly equal footing. No specialised hardware advantage exists. The network hash rate is distributed across thousands of independent miners rather than concentrated in a handful of industrial farms.
@@ -82,14 +82,14 @@
         RandomX executes programs on a custom virtual machine with:
       </p>
       <ul>
-        <li>8 √ó 64-bit integer registers (R0‚ÄìR7)</li>
-        <li>8 √ó 64-bit IEEE 754 floating-point registers (F0‚ÄìF7)</li>
-        <li>8 √ó 64-bit conditional registers (E0‚ÄìE7) for memory addressing</li>
+        <li>8 ◊ 64-bit integer registers (R0ñR7)</li>
+        <li>8 ◊ 64-bit IEEE 754 floating-point registers (F0ñF7)</li>
+        <li>8 ◊ 64-bit conditional registers (E0ñE7) for memory addressing</li>
         <li>256 KB scratchpad (L3 cache working set)</li>
         <li>An instruction set of 29 operations including integer arithmetic, bit shifts, multiplication, division, and floating-point operations</li>
       </ul>
       <p>
-        A new, random program of 256 instructions is derived from the block header data being hashed. The randomness of the program is what defeats ASICs ‚Äî a chip optimised to run one fixed set of operations efficiently cannot run all possible 256-instruction random programs efficiently.
+        A new, random program of 256 instructions is derived from the block header data being hashed. The randomness of the program is what defeats ASICs ó a chip optimised to run one fixed set of operations efficiently cannot run all possible 256-instruction random programs efficiently.
       </p>
 
       <h3>The Dataset (2 GB)</h3>
@@ -100,7 +100,7 @@
         The 2 GB size is carefully chosen because:
       </p>
       <ul>
-        <li>DRAM bandwidth is the bottleneck on CPUs (they have 2‚Äì4 GB memory channels)</li>
+        <li>DRAM bandwidth is the bottleneck on CPUs (they have 2ñ4 GB memory channels)</li>
         <li>ASICs cannot integrate 2 GB of fast memory on-chip (SRAM at that scale costs thousands of dollars per chip)</li>
         <li>GPUs have high memory bandwidth but their SIMD architecture is a poor match for the branching, non-uniform instruction sequences RandomX executes</li>
         <li>Standard CPUs with DDR4/DDR5 get maximum performance because the dataset fits in addressable NUMA memory</li>
@@ -108,7 +108,7 @@
 
       <h3>Program Execution and Chaining</h3>
       <p>
-        A single RandomX hash executes 8 chained programs, each 256 instructions. The scratchpad is modified and re-read across all 8 iterations. The chaining ensures the full scratchpad must be read and written repeatedly ‚Äî preventing an attacker from using a small cache with repeated reads.
+        A single RandomX hash executes 8 chained programs, each 256 instructions. The scratchpad is modified and re-read across all 8 iterations. The chaining ensures the full scratchpad must be read and written repeatedly ó preventing an attacker from using a small cache with repeated reads.
       </p>
       <pre>seed = block_header + nonce
 program_seed = Blake2b(seed)
@@ -123,8 +123,8 @@ result = Keccak-256(scratchpad_final)</pre>
         RandomX has two operating modes:
       </p>
       <ul>
-        <li><strong>Fast mode:</strong> Requires the full 2 GB dataset loaded in RAM. Achieves peak performance (~6,000‚Äì10,000 H/s on modern desktop CPUs). Recommended for mining.</li>
-        <li><strong>Light mode:</strong> Does not require the 2 GB dataset ‚Äî computes dataset values on demand from the 256 KB seed. Performance is roughly 10‚Äì20√ó slower than fast mode (~300‚Äì800 H/s). Suitable for nodes that need to verify PoW without committing 2 GB of RAM.</li>
+        <li><strong>Fast mode:</strong> Requires the full 2 GB dataset loaded in RAM. Achieves peak performance (~6,000ñ10,000 H/s on modern desktop CPUs). Recommended for mining.</li>
+        <li><strong>Light mode:</strong> Does not require the 2 GB dataset ó computes dataset values on demand from the 256 KB seed. Performance is roughly 10ñ20◊ slower than fast mode (~300ñ800 H/s). Suitable for nodes that need to verify PoW without committing 2 GB of RAM.</li>
       </ul>
 
       <h2>ASIC Resistance in Detail</h2>
@@ -135,7 +135,7 @@ result = Keccak-256(scratchpad_final)</pre>
         RandomX defeats this because:
       </p>
       <ul>
-        <li><strong>Random instruction sequences</strong> mean every block candidate exercises a different computational path. An ASIC would need to implement every possible instruction at full speed ‚Äî which is just a CPU.</li>
+        <li><strong>Random instruction sequences</strong> mean every block candidate exercises a different computational path. An ASIC would need to implement every possible instruction at full speed ó which is just a CPU.</li>
         <li><strong>Memory latency requirement</strong> means the bottleneck is DRAM bandwidth, not compute throughput. ASICs cannot have fast DRAM on-chip at 2 GB scale.</li>
         <li><strong>Floating-point operations</strong> require IEEE 754 compliance, which is expensive in silicon and not needed for typical cryptocurrency ASIC designs.</li>
         <li><strong>Branch prediction</strong> affects performance because the generated programs include conditional branches. CPUs have sophisticated branch predictors. ASICs optimised for data-parallel work handle branches poorly.</li>
@@ -178,7 +178,7 @@ result = Keccak-256(scratchpad_final)</pre>
 
       <h3>Performance Tips</h3>
       <ul>
-        <li><strong>Enable huge pages (Linux):</strong> <code>sudo sh -c 'echo madvise > /sys/kernel/mm/transparent_hugepage/enabled'</code> ‚Äî reduces TLB misses and can improve hashrate 15‚Äì20%</li>
+        <li><strong>Enable huge pages (Linux):</strong> <code>sudo sh -c 'echo madvise > /sys/kernel/mm/transparent_hugepage/enabled'</code> ó reduces TLB misses and can improve hashrate 15ñ20%</li>
         <li><strong>Disable NUMA if single-socket:</strong> improves memory locality</li>
         <li><strong>Thread count:</strong> start with one thread per physical core (not logical/HT). Hyperthreading often hurts RandomX performance due to L3 cache contention</li>
         <li><strong>Memory speed:</strong> faster DDR4/DDR5 speeds give meaningful gains because RandomX is memory-bandwidth-bound</li>
@@ -191,17 +191,17 @@ result = Keccak-256(scratchpad_final)</pre>
 
       <h3>How LWMA Works</h3>
       <p>
-        LWMA assigns larger weight to recent blocks in the solve-time window. For a window of N blocks (OVNEX: N = 60, one window ‚âà 1 hour):
+        LWMA assigns larger weight to recent blocks in the solve-time window. For a window of N blocks (OVNEX: N = 60, one window ? 1 hour):
       </p>
-      <pre>LWMA = (‚àë i √ó solveTime_i) / (‚àë i)    for i = 1 to N (most recent = N)
-nextDifficulty = targetTime √ó hashrate_estimate / LWMA</pre>
+      <pre>LWMA = (? i ◊ solveTime_i) / (? i)    for i = 1 to N (most recent = N)
+nextDifficulty = targetTime ◊ hashrate_estimate / LWMA</pre>
       <p>
         Properties of LWMA:
       </p>
       <ul>
-        <li>Responds within 3‚Äì5 blocks to sudden hashrate changes (vs 72+ blocks for a simple 72-block window)</li>
+        <li>Responds within 3ñ5 blocks to sudden hashrate changes (vs 72+ blocks for a simple 72-block window)</li>
         <li>Resistant to timestamp manipulation because outlier block times have diminished weight</li>
-        <li>Smooth ‚Äî doesn't oscillate like oscillating difficulty algorithms can</li>
+        <li>Smooth ó doesn't oscillate like oscillating difficulty algorithms can</li>
         <li>Prevents "selfish mining" amplification through difficulty, since difficulty adjusts before large reward windows accumulate</li>
       </ul>
 
@@ -231,9 +231,9 @@ nextDifficulty = targetTime √ó hashrate_estimate / LWMA</pre>
   </main>
 
   <div id="footer-slot"></div>
-  <script src="/assets/js/nav-inject.js?v=faz21" ></script>
-  <script src="/assets/js/i18n.js?v=faz21" ></script>
-  <script src="/assets/js/ovnex-fx.js?v=faz21" ></script>
+  <script src="/assets/js/nav-inject.js?v=faz22" ></script>
+  <script src="/assets/js/i18n.js?v=faz22" ></script>
+  <script src="/assets/js/ovnex-fx.js?v=faz22" ></script>
   <script>
     if (typeof injectNav === 'function') injectNav();
     if (typeof injectFooter === 'function') injectFooter();
