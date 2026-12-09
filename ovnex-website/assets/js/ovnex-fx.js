@@ -37,101 +37,20 @@ var INTRO_KEY = 'ovnx_v8_intro';
    Plays once per session, replay button in nav after
    ============================================================= */
 function initCinematicIntro() {
+  /* Overlay already in HTML ? if already seen or not in DOM, skip */
   if (sessionStorage.getItem(INTRO_KEY)) return;
+  var oi = document.getElementById('oi');
+  if (!oi || oi.style.display === 'none') return;
+  /* Mark as seen */
   sessionStorage.setItem(INTRO_KEY, '1');
 
-  /* ---- Inject CSS ---- */
+    /* ---- DOM already exists inline in HTML ? just get references ---- */
+  /* Add replay button style */
   var s = document.createElement('style');
   s.textContent =
-    /* Overlay */
-    '#oi{position:fixed;inset:0;z-index:999999;background:#000;overflow:hidden;font-family:monospace;}' +
-    /* Curtain panels */
-    '#ot,#ob{position:absolute;left:0;right:0;background:#000;z-index:8;transition:transform .9s cubic-bezier(.87,0,.13,1);}' +
-    '#ot{top:0;height:50%;transform-origin:top;}' +
-    '#ob{bottom:0;height:50%;transform-origin:bottom;}' +
-    '#ot.gone{transform:translateY(-100%);}' +
-    '#ob.gone{transform:translateY(100%);}' +
-    /* Canvas */
-    '#oc{position:absolute;inset:0;width:100%;height:100%;}' +
-    /* Center stage */
-    '#occ{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;z-index:3;pointer-events:none;}' +
-    /* Big OVNEX title */
-    '#otl{font-family:Orbitron,monospace;font-size:clamp(3.5rem,10vw,8rem);font-weight:900;' +
-      'letter-spacing:.2em;color:#00f5ff;position:relative;text-align:center;' +
-      'text-shadow:0 0 20px rgba(0,245,255,.8),0 0 60px rgba(0,245,255,.4),0 0 120px rgba(0,245,255,.2);' +
-      'opacity:0;transform:scale(1.15);transition:opacity .5s,transform .5s;}' +
-    '#otl.show{opacity:1;transform:scale(1);}' +
-    /* Logo */
-    '#olog{width:70px;height:70px;object-fit:contain;opacity:0;transform:translateY(-30px);' +
-      'filter:drop-shadow(0 0 20px rgba(0,245,255,1)) drop-shadow(0 0 40px rgba(155,48,255,.7));' +
-      'transition:opacity .5s,transform .5s cubic-bezier(.34,1.56,.64,1);}' +
-    '#olog.show{opacity:1;transform:translateY(0);}' +
-    /* Neon line */
-    '#oline{height:1px;width:0;background:linear-gradient(90deg,transparent,#00f5ff,#9b30ff,transparent);' +
-      'box-shadow:0 0 8px #00f5ff;transition:width .8s ease;margin:0 auto;}' +
-    '#oline.show{width:min(500px,80vw);}' +
-    /* Tagline */
-    '#otag{font-size:clamp(.6rem,1.8vw,.85rem);letter-spacing:.4em;color:rgba(0,245,255,.9);' +
-      'text-transform:uppercase;min-height:1.4em;text-shadow:0 0 10px rgba(0,245,255,.5);}' +
-    /* Tech labels row */
-    '#olabs{display:flex;gap:clamp(.4rem,1.5vw,1rem);flex-wrap:wrap;justify-content:center;' +
-      'opacity:0;transition:opacity .4s .2s;margin-top:.3rem;}' +
-    '#olabs.show{opacity:1;}' +
-    '.olab{font-size:clamp(.45rem,1.1vw,.62rem);letter-spacing:.12em;padding:.25rem .6rem;' +
-      'border:1px solid rgba(0,245,255,.2);color:rgba(0,245,255,.45);border-radius:3px;}' +
-    /* Skip */
-    '#oskip{position:absolute;bottom:1.5rem;right:1.5rem;z-index:10;pointer-events:all;' +
-      'background:rgba(0,245,255,.07);border:1px solid rgba(0,245,255,.25);' +
-      'color:rgba(0,245,255,.6);font-family:monospace;font-size:.7rem;letter-spacing:.1em;' +
-      'padding:.4rem 1rem;border-radius:5px;cursor:pointer;transition:all .2s;}' +
-    '#oskip:hover{background:rgba(0,245,255,.15);color:#00f5ff;}' +
-    /* Scanlines overlay */
-    '#oscn{position:absolute;inset:0;z-index:2;pointer-events:none;' +
-      'background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.08) 2px,rgba(0,0,0,.08) 4px);}' +
-    /* Boot text top-left */
-    '#oboot{position:absolute;top:1.4rem;left:1.6rem;z-index:4;font-size:.6rem;' +
-      'color:rgba(0,245,255,.35);letter-spacing:.05em;line-height:1.8;}' +
-    /* Corners */
-    '.ocnr{position:absolute;width:28px;height:28px;z-index:4;}' +
-    '.ocnr.tl{top:1.2rem;left:1.2rem;border-top:1px solid rgba(0,245,255,.4);border-left:1px solid rgba(0,245,255,.4);}' +
-    '.ocnr.tr{top:1.2rem;right:1.2rem;border-top:1px solid rgba(0,245,255,.4);border-right:1px solid rgba(0,245,255,.4);}' +
-    '.ocnr.bl{bottom:1.2rem;left:1.2rem;border-bottom:1px solid rgba(155,48,255,.4);border-left:1px solid rgba(155,48,255,.4);}' +
-    '.ocnr.br{bottom:1.2rem;right:1.2rem;border-bottom:1px solid rgba(155,48,255,.4);border-right:1px solid rgba(155,48,255,.4);}' +
-    /* Replay btn */
-    '.orpl{background:transparent;border:1px solid rgba(0,245,255,.2);color:rgba(0,245,255,.45);' +
-      'font-family:monospace;font-size:.6rem;letter-spacing:.1em;padding:.25rem .7rem;' +
-      'border-radius:4px;cursor:pointer;transition:all .2s;margin-left:.5rem;}' +
+    '.orpl{background:transparent;border:1px solid rgba(0,245,255,.2);color:rgba(0,245,255,.45);font-family:monospace;font-size:.6rem;letter-spacing:.1em;padding:.25rem .7rem;border-radius:4px;cursor:pointer;transition:all .2s;margin-left:.5rem;}' +
     '.orpl:hover{color:#00f5ff;border-color:rgba(0,245,255,.5);}';
   document.head.appendChild(s);
-
-  /* ---- Build DOM ---- */
-  var oi = document.createElement('div'); oi.id = 'oi';
-  oi.innerHTML =
-    '<div id="ot"></div>' +
-    '<div id="ob"></div>' +
-    '<canvas id="oc"></canvas>' +
-    '<div id="oscn"></div>' +
-    '<div id="oboot">OVNEX PROTOCOL v2.0<br>INITIALIZING CRYPTOGRAPHIC ENGINE...<br>RandomX OK &gt; RingCT OK &gt; AES-256 OK</div>' +
-    '<div id="occ">' +
-      '<img id="olog" src="/ovnex_logo.png" alt="" width="70" height="70" loading="eager" />' +
-      '<div id="otl">OVNEX</div>' +
-      '<div id="oline"></div>' +
-      '<div id="otag"></div>' +
-      '<div id="olabs">' +
-        '<span class="olab">KECCAK-256</span>' +
-        '<span class="olab">RANDOMX</span>' +
-        '<span class="olab">RINGCT</span>' +
-        '<span class="olab">ML-DSA</span>' +
-        '<span class="olab">AES-256</span>' +
-        '<span class="olab">ED25519</span>' +
-      '</div>' +
-    '</div>' +
-    '<div class="ocnr tl"></div>' +
-    '<div class="ocnr tr"></div>' +
-    '<div class="ocnr bl"></div>' +
-    '<div class="ocnr br"></div>' +
-    '<button id="oskip">SKIP &#8250;</button>';
-  document.body.insertBefore(oi, document.body.firstChild);
 
   /* ---- Canvas: cipher rain + particle bursts ---- */
   var cvs = document.getElementById('oc');
