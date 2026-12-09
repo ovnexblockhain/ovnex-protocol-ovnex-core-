@@ -959,3 +959,9 @@ body.has-ticker { padding-bottom: 28px; }
 .hero-disclaimer{ font-size: .8rem; color: var(--text-muted); margin-top: 1.5rem; }
 
 /* ══ END FAZ 21 STYLES ══════════════════════════════════════════ */
+
+/* ══ FAZ 21 MOBILE OVERFLOW GUARD ══════════════════════════════ */
+html, body { overflow-x: hidden; max-width: 100%; }
+pre, code { overflow-x: auto; max-width: 100%; word-break: break-word; white-space: pre-wrap; }
+table { max-width: 100%; }
+img, video, canvas { max-width: 100%; }
