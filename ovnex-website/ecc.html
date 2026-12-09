@@ -1,16 +1,16 @@
-ï»¿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Elliptic Curve Cryptography â€” OVNEX</title>
+  <title>Elliptic Curve Cryptography — OVNEX</title>
   <meta name="description" content="Elliptic curve cryptography, the ECDLP problem, Curve25519 and Ed25519, how OVNEX uses spend and view keys, and honest quantum risk assessment for ECC." />
   <link rel="canonical" href="https://ovnex.io/ecc" />
-  <meta property="og:title" content="Elliptic Curve Cryptography â€” OVNEX" />
+  <meta property="og:title" content="Elliptic Curve Cryptography — OVNEX" />
   <meta property="og:description" content="ECC fundamentals, ECDLP, Ed25519, OVNEX key architecture, and quantum risk." />
   <meta property="og:image" content="https://ovnex.io/ovnex_logo.png" />
   <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-  <link rel="stylesheet" href="/assets/css/ovnex-theme.css?v=faz21" />
+  <link rel="stylesheet" href="/assets/css/ovnex-theme.css?v=faz22" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
@@ -54,14 +54,14 @@
 
   <main style="padding-top:7rem;">
     <div class="learn-breadcrumb">
-      <a href="/">Home</a> â€º <a href="/learn">Learn</a> â€º <a href="/cryptography">Cryptography</a> â€º ECC / Ed25519
+      <a href="/">Home</a> › <a href="/learn">Learn</a> › <a href="/cryptography">Cryptography</a> › ECC / Ed25519
     </div>
 
     <div class="page-hero">
-      <div class="status-badge">âš  Research Phase â€” PQC Migration Under Study</div>
+      <div class="status-badge">? Research Phase — PQC Migration Under Study</div>
       <h1>Elliptic Curve Cryptography</h1>
       <p style="color:var(--text-secondary);font-size:1.1rem;line-height:1.7;">
-        ECC provides RSA-equivalent security with dramatically smaller keys â€” a 256-bit ECC key matches the security of a 3072-bit RSA key. OVNEX uses Ed25519 and Curve25519 throughout its cryptographic stack. ECC also faces quantum risk from Shor's algorithm, and we address that honestly.
+        ECC provides RSA-equivalent security with dramatically smaller keys — a 256-bit ECC key matches the security of a 3072-bit RSA key. OVNEX uses Ed25519 and Curve25519 throughout its cryptographic stack. ECC also faces quantum risk from Shor's algorithm, and we address that honestly.
       </p>
     </div>
 
@@ -69,7 +69,7 @@
 
       <h2>What Is an Elliptic Curve?</h2>
       <p>
-        An elliptic curve over a finite field is defined by the equation <em>yÂ² = xÂ³ + ax + b (mod p)</em>, where <em>p</em> is a large prime. The curve consists of all points <em>(x, y)</em> satisfying this equation, plus a special "point at infinity" that acts as the identity element.
+        An elliptic curve over a finite field is defined by the equation <em>y² = x³ + ax + b (mod p)</em>, where <em>p</em> is a large prime. The curve consists of all points <em>(x, y)</em> satisfying this equation, plus a special "point at infinity" that acts as the identity element.
       </p>
       <p>
         Crucially, you can define an addition operation on these points. Adding two points P and Q involves drawing the line through them, finding the third intersection with the curve, and reflecting over the x-axis. Point doubling (P + P) uses the tangent at P. This "geometric" addition extends to scalar multiplication: multiplying a point G by an integer k computes G + G + ... + G (k times), written kG.
@@ -80,47 +80,47 @@
         The security of ECC rests on the ECDLP: given a base point G (public) and the result Q = kG (public), find k (the private key). Scalar multiplication is easy in one direction and believed computationally hard to reverse.
       </p>
       <p>
-        The best classical algorithm for ECDLP is Pollard's rho, which runs in O(âˆšn) time where n is the group order. For a 256-bit curve, this requires roughly 2<sup>128</sup> operations â€” the same effective security as AES-128 or SHA-256. This is why 256-bit ECC competes with 3072-bit RSA, not 256-bit RSA.
+        The best classical algorithm for ECDLP is Pollard's rho, which runs in O(?n) time where n is the group order. For a 256-bit curve, this requires roughly 2<sup>128</sup> operations — the same effective security as AES-128 or SHA-256. This is why 256-bit ECC competes with 3072-bit RSA, not 256-bit RSA.
       </p>
 
       <h2>Curve25519 and Ed25519</h2>
       <p>
-        Curve25519 is a Montgomery curve defined over the prime field GF(2<sup>255</sup> - 19), designed by Daniel J. Bernstein in 2005. Its defining equation is <em>yÂ² = xÂ³ + 486662xÂ² + x</em>. The name comes from the prime: 2<sup>255</sup> - 19.
+        Curve25519 is a Montgomery curve defined over the prime field GF(2<sup>255</sup> - 19), designed by Daniel J. Bernstein in 2005. Its defining equation is <em>y² = x³ + 486662x² + x</em>. The name comes from the prime: 2<sup>255</sup> - 19.
       </p>
       <p>
         Ed25519 is a signature scheme built on the twisted Edwards form of Curve25519 (Edwards25519). It uses the Schnorr signature framework and the SHA-512 hash function internally. Key properties:
       </p>
       <ul>
-        <li>32-byte private keys, 32-byte public keys â€” compact and fast to transmit</li>
+        <li>32-byte private keys, 32-byte public keys — compact and fast to transmit</li>
         <li>64-byte signatures</li>
-        <li>Constant-time signing â€” resistant to timing side-channel attacks by design</li>
-        <li>No random number required at signing time â€” deterministic (unlike ECDSA, which needs a good RNG per signature)</li>
+        <li>Constant-time signing — resistant to timing side-channel attacks by design</li>
+        <li>No random number required at signing time — deterministic (unlike ECDSA, which needs a good RNG per signature)</li>
         <li>~100,000 signature verifications per second on a modern CPU</li>
         <li>Resistant to small subgroup attacks by cofactor handling</li>
       </ul>
 
       <div class="info-box">
-        <p><strong>Why not secp256k1 (Bitcoin's curve)?</strong> Bitcoin and Ethereum use secp256k1. OVNEX inherits Monero/CryptoNote's choice of Ed25519 for spend key signing and Curve25519 for Diffie-Hellman key exchange in stealth address generation. Ed25519 has stronger implementation safety guarantees â€” particularly the absence of per-signature randomness, which makes it immune to the class of Sony PS3-style private key recovery attacks that broke ECDSA implementations using weak RNG.</p>
+        <p><strong>Why not secp256k1 (Bitcoin's curve)?</strong> Bitcoin and Ethereum use secp256k1. OVNEX inherits Monero/CryptoNote's choice of Ed25519 for spend key signing and Curve25519 for Diffie-Hellman key exchange in stealth address generation. Ed25519 has stronger implementation safety guarantees — particularly the absence of per-signature randomness, which makes it immune to the class of Sony PS3-style private key recovery attacks that broke ECDSA implementations using weak RNG.</p>
       </div>
 
       <h2>How OVNEX Uses ECC: Spend Key and View Key</h2>
       <p>
-        Unlike Bitcoin-style wallets that use a single key pair, OVNEX (following CryptoNote) uses two separate key pairs: a spend key and a view key. This separation enables selective transparency â€” you can share the view key to let an auditor see incoming transactions without granting them spending authority.
+        Unlike Bitcoin-style wallets that use a single key pair, OVNEX (following CryptoNote) uses two separate key pairs: a spend key and a view key. This separation enables selective transparency — you can share the view key to let an auditor see incoming transactions without granting them spending authority.
       </p>
 
       <div class="key-diagram">
         <div><span class="label">Seed Phrase (25 words)</span></div>
-        <div class="arrow">â†“ Keccak-256 â†’ 32-byte seed</div>
+        <div class="arrow">v Keccak-256 › 32-byte seed</div>
         <div><span class="label">Private Spend Key (a)</span> <span class="arrow">+</span> <span class="label">Private View Key (b = H(a))</span></div>
-        <div class="arrow">â†“ scalar Ã— basepoint G</div>
+        <div class="arrow">v scalar × basepoint G</div>
         <div><span class="label">Public Spend Key (A = aG)</span> <span class="arrow">+</span> <span class="label">Public View Key (B = bG)</span></div>
-        <div class="arrow">â†“ combined via stealth address protocol</div>
+        <div class="arrow">v combined via stealth address protocol</div>
         <div><span class="label">OVNEX Address</span> (95-char Base58 encoded)</div>
       </div>
 
       <h3>Spend Key</h3>
       <p>
-        The private spend key <em>a</em> is a 256-bit scalar. The corresponding public spend key is <em>A = aG</em> where G is the Ed25519 base point. The spend key authorises outgoing transactions â€” it is the cryptographic equivalent of your private key in a Bitcoin wallet. Anyone who obtains the private spend key can spend all funds.
+        The private spend key <em>a</em> is a 256-bit scalar. The corresponding public spend key is <em>A = aG</em> where G is the Ed25519 base point. The spend key authorises outgoing transactions — it is the cryptographic equivalent of your private key in a Bitcoin wallet. Anyone who obtains the private spend key can spend all funds.
       </p>
 
       <h3>View Key</h3>
@@ -141,7 +141,7 @@ Recipient (spend):    private key for P = H(bR) + a</pre>
       <h2>Honest Quantum Risk Assessment</h2>
 
       <div class="warn-box">
-        <p><strong>ECC is not quantum-safe.</strong> Shor's algorithm solves the discrete logarithm problem on elliptic curves in polynomial time â€” the same algorithm that breaks RSA also breaks ECDLP. A cryptographically relevant quantum computer would break Ed25519 and Curve25519 entirely. OVNEX does not claim quantum resistance for its ECC components.</p>
+        <p><strong>ECC is not quantum-safe.</strong> Shor's algorithm solves the discrete logarithm problem on elliptic curves in polynomial time — the same algorithm that breaks RSA also breaks ECDLP. A cryptographically relevant quantum computer would break Ed25519 and Curve25519 entirely. OVNEX does not claim quantum resistance for its ECC components.</p>
       </div>
 
       <p>
@@ -170,7 +170,7 @@ Recipient (spend):    private key for P = H(bR) + a</pre>
         </tbody>
       </table>
       <p>
-        ECC's advantage over RSA is not quantum safety â€” both are broken by Shor's algorithm. The advantages are key size, signature speed, and implementation safety. For the actual quantum-safe alternative, see ML-DSA (lattice signatures) and SLH-DSA (hash-based signatures) on the Post-Quantum page.
+        ECC's advantage over RSA is not quantum safety — both are broken by Shor's algorithm. The advantages are key size, signature speed, and implementation safety. For the actual quantum-safe alternative, see ML-DSA (lattice signatures) and SLH-DSA (hash-based signatures) on the Post-Quantum page.
       </p>
 
       <h2>Related Topics</h2>
@@ -186,9 +186,9 @@ Recipient (spend):    private key for P = H(bR) + a</pre>
   </main>
 
   <div id="footer-slot"></div>
-  <script src="/assets/js/nav-inject.js?v=faz21" ></script>
-  <script src="/assets/js/i18n.js?v=faz21" ></script>
-  <script src="/assets/js/ovnex-fx.js?v=faz21" ></script>
+  <script src="/assets/js/nav-inject.js?v=faz22" ></script>
+  <script src="/assets/js/i18n.js?v=faz22" ></script>
+  <script src="/assets/js/ovnex-fx.js?v=faz22" ></script>
   <script>
     if (typeof injectNav === 'function') injectNav();
     if (typeof injectFooter === 'function') injectFooter();
