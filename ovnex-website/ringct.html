@@ -1,16 +1,16 @@
-ï»¿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RingCT Privacy â€” OVNEX</title>
+  <title>RingCT Privacy — OVNEX</title>
   <meta name="description" content="RingCT privacy explained: ring signatures with 11-member rings, key images for double-spend prevention, stealth addresses, Pedersen commitments for amount hiding, and Bulletproofs+ range proofs." />
   <link rel="canonical" href="https://ovnex.io/ringct" />
-  <meta property="og:title" content="RingCT â€” OVNEX" />
+  <meta property="og:title" content="RingCT — OVNEX" />
   <meta property="og:description" content="How RingCT hides senders, recipients, and amounts in OVNEX transactions." />
   <meta property="og:image" content="https://ovnex.io/ovnex_logo.png" />
   <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-  <link rel="stylesheet" href="/assets/css/ovnex-theme.css?v=faz21" />
+  <link rel="stylesheet" href="/assets/css/ovnex-theme.css?v=faz22" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
@@ -56,14 +56,14 @@
 
   <main style="padding-top:7rem;">
     <div class="learn-breadcrumb">
-      <a href="/">Home</a> â€º <a href="/learn">Learn</a> â€º <a href="/privacy">Privacy</a> â€º RingCT
+      <a href="/">Home</a> › <a href="/learn">Learn</a> › <a href="/privacy">Privacy</a> › RingCT
     </div>
 
     <div class="page-hero">
-      <div class="status-badge">âš  Elliptic Components Face Quantum Risk</div>
+      <div class="status-badge">? Elliptic Components Face Quantum Risk</div>
       <h1>RingCT Privacy</h1>
       <p style="color:var(--text-secondary);font-size:1.1rem;line-height:1.7;">
-        RingCT â€” Ring Confidential Transactions â€” is OVNEX's privacy layer. It simultaneously hides the sender (ring signatures), recipient (stealth addresses), and transaction amount (Pedersen commitments + Bulletproofs+). No single layer alone is sufficient; RingCT's strength comes from the combination.
+        RingCT — Ring Confidential Transactions — is OVNEX's privacy layer. It simultaneously hides the sender (ring signatures), recipient (stealth addresses), and transaction amount (Pedersen commitments + Bulletproofs+). No single layer alone is sufficient; RingCT's strength comes from the combination.
       </p>
     </div>
 
@@ -83,12 +83,12 @@
         </div>
         <div class="privacy-card">
           <h4>Transaction Amounts</h4>
-          <p>Amounts are encoded as Pedersen commitments â€” cryptographic values that allow verifying conservation (inputs = outputs + fee) without revealing the actual numbers.</p>
+          <p>Amounts are encoded as Pedersen commitments — cryptographic values that allow verifying conservation (inputs = outputs + fee) without revealing the actual numbers.</p>
           <span class="protects">Protected by: Pedersen Commitments</span>
         </div>
         <div class="privacy-card">
           <h4>No Negative Amounts</h4>
-          <p>Bulletproofs+ range proofs ensure each committed amount is between 0 and 2^64 â€” proving legitimacy without revealing the value. This prevents inflation attacks.</p>
+          <p>Bulletproofs+ range proofs ensure each committed amount is between 0 and 2^64 — proving legitimacy without revealing the value. This prevents inflation attacks.</p>
           <span class="protects">Protected by: Bulletproofs+</span>
         </div>
       </div>
@@ -102,7 +102,7 @@
         A ring signature allows a signer to prove that they control one of a set of public keys, without revealing which one. The signer is anonymous within the ring.
       </p>
       <p>
-        OVNEX uses rings of 11 members: 1 real input (the UTXO being spent) and 10 decoys (selected from public outputs on the blockchain). The decoys are real transactions â€” they were actual past transactions, now being used as cover. From an external observer's perspective, any of the 11 ring members could be the spender.
+        OVNEX uses rings of 11 members: 1 real input (the UTXO being spent) and 10 decoys (selected from public outputs on the blockchain). The decoys are real transactions — they were actual past transactions, now being used as cover. From an external observer's perspective, any of the 11 ring members could be the spender.
       </p>
 
       <h3>How Ring Signature Verification Works</h3>
@@ -110,7 +110,7 @@
         OVNEX uses MLSAG (Multilayer Linkable Spontaneous Anonymous Group signatures), a variant that supports multiple inputs and links key images across the ring:
       </p>
       <pre>Transaction signer knows:
-  - Real public key P_i = aÃ—G  (their spend key derivation)
+  - Real public key P_i = a×G  (their spend key derivation)
   - Corresponding private key a_i
 
 Ring signature proves:
@@ -133,42 +133,42 @@ Verifier checks:
       <p>
         Key images solve this. Each UTXO has a unique key image:
       </p>
-      <pre>key_image = a Ã— H_p(P)   where:
+      <pre>key_image = a × H_p(P)   where:
   a   = private spend key (scalar)
   P   = one-time public key of the output
   H_p = hash-to-point function (maps bytes to Ed25519 curve point)</pre>
       <p>
-        The key image is deterministic â€” the same UTXO always produces the same key image â€” but doesn't reveal the private key. The network maintains a set of all seen key images. If a transaction includes a key image that's already in the set, it's a double-spend and is rejected. The signer cannot hide a double-spend because the key image is always the same for a given UTXO, regardless of which decoys are used.
+        The key image is deterministic — the same UTXO always produces the same key image — but doesn't reveal the private key. The network maintains a set of all seen key images. If a transaction includes a key image that's already in the set, it's a double-spend and is rejected. The signer cannot hide a double-spend because the key image is always the same for a given UTXO, regardless of which decoys are used.
       </p>
 
       <h2>Stealth Addresses: One-Time Destinations</h2>
       <p>
-        A Bitcoin address can be reused â€” every payment to it is publicly linked on the blockchain. OVNEX stealth addresses ensure that every payment to your wallet creates a new, unique public key for that specific transaction.
+        A Bitcoin address can be reused — every payment to it is publicly linked on the blockchain. OVNEX stealth addresses ensure that every payment to your wallet creates a new, unique public key for that specific transaction.
       </p>
       <p>
         The sender uses your published address (public spend key A and public view key B) with a fresh random scalar r:
       </p>
       <pre>Sender computes:
-  R = rÃ—G                              (published in tx)
-  shared_secret = rÃ—B                  (Diffie-Hellman, only recipient can compute)
-  P = H(rÃ—B)Ã—G + A                     (one-time destination key)
+  R = r×G                              (published in tx)
+  shared_secret = r×B                  (Diffie-Hellman, only recipient can compute)
+  P = H(r×B)×G + A                     (one-time destination key)
 
 Recipient with view key (b):
-  shared_secret = bÃ—R  (= bÃ—rÃ—G = rÃ—bÃ—G = rÃ—B âœ“)
-  P_check = H(bÃ—R)Ã—G + A
+  shared_secret = b×R  (= b×r×G = r×b×G = r×B ?)
+  P_check = H(b×R)×G + A
   Match! This output belongs to me.
 
 Recipient with spend key (a):
-  private_key_for_P = H(bÃ—R) + a       (can now spend)</pre>
+  private_key_for_P = H(b×R) + a       (can now spend)</pre>
       <p>
-        External observers see R and P, but cannot compute <em>bÃ—R</em> without the private view key. Each transaction to the same wallet generates a different P, so outputs cannot be linked to each other or to the wallet address.
+        External observers see R and P, but cannot compute <em>b×R</em> without the private view key. Each transaction to the same wallet generates a different P, so outputs cannot be linked to each other or to the wallet address.
       </p>
 
       <h2>Pedersen Commitments: Hidden Amounts</h2>
       <p>
         A Pedersen commitment hides a value v while still allowing mathematical proofs about it. The commitment is:
       </p>
-      <pre>C = vÃ—G + rÃ—H   where:
+      <pre>C = v×G + r×H   where:
   v = the amount (integer)
   r = random blinding factor (keeps v secret)
   G, H = two independent elliptic curve base points
@@ -176,7 +176,7 @@ Recipient with spend key (a):
       <p>
         Commitments are homomorphic: <em>C(v1) + C(v2) = C(v1 + v2)</em> (with appropriate blinding factor handling). This means verifiers can check that transaction inputs equal outputs without knowing the actual amounts:
       </p>
-      <pre>Verification: sum(input_commitments) = sum(output_commitments) + feeÃ—G</pre>
+      <pre>Verification: sum(input_commitments) = sum(output_commitments) + fee×G</pre>
       <p>
         If this equation holds, the transaction is balanced. The fee is in plaintext so miners can verify they're being paid correctly.
       </p>
@@ -223,9 +223,9 @@ Recipient with spend key (a):
   </main>
 
   <div id="footer-slot"></div>
-  <script src="/assets/js/nav-inject.js?v=faz21" ></script>
-  <script src="/assets/js/i18n.js?v=faz21" ></script>
-  <script src="/assets/js/ovnex-fx.js?v=faz21" ></script>
+  <script src="/assets/js/nav-inject.js?v=faz22" ></script>
+  <script src="/assets/js/i18n.js?v=faz22" ></script>
+  <script src="/assets/js/ovnex-fx.js?v=faz22" ></script>
   <script>
     if (typeof injectNav === 'function') injectNav();
     if (typeof injectFooter === 'function') injectFooter();
