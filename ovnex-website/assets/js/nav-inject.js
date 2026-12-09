@@ -158,11 +158,13 @@
       footerSlot.outerHTML = FOOTER_HTML;
     }
 
-    // Add cipher ticker to inner pages (not homepage which has hero)
-    if (!document.getElementById('hero-video') && !document.querySelector('.cipher-ticker')) {
-      document.body.insertAdjacentHTML('beforeend', TICKER_HTML);
-      document.body.classList.add('has-ticker');
-    }
+    // Add cipher ticker ONLY to inner pages if explicitly enabled
+    // (FAZ 22: disabled by default to keep inner pages clean)
+    // Uncomment below to re-enable:
+    // if (!document.getElementById('hero-video') && !document.querySelector('.cipher-ticker')) {
+    //   document.body.insertAdjacentHTML('beforeend', TICKER_HTML);
+    //   document.body.classList.add('has-ticker');
+    // }
 
     // Language selector logic
     const btn = document.getElementById('lang-selector-btn');
