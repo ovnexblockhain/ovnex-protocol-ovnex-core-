@@ -1,16 +1,16 @@
-Ôªø<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Security Hub ‚Äî OVNEX</title>
+  <title>Security Hub ó OVNEX</title>
   <meta name="description" content="OVNEX Security Hub: threat model, cold storage, seed security, clipboard safety, supply chain verification. Live network telemetry and responsible disclosure information." />
   <link rel="canonical" href="https://ovnex.io/security" />
-  <meta property="og:title" content="Security Hub ‚Äî OVNEX" />
+  <meta property="og:title" content="Security Hub ó OVNEX" />
   <meta property="og:description" content="All OVNEX security resources: operational guides, threat model, and responsible disclosure." />
   <meta property="og:image" content="https://ovnex.io/ovnex_logo.png" />
   <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-  <link rel="stylesheet" href="/assets/css/ovnex-theme.css?v=faz21" />
+  <link rel="stylesheet" href="/assets/css/ovnex-theme.css?v=faz22" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
@@ -53,7 +53,7 @@
 
   <main style="padding-top:7rem;">
     <div class="learn-breadcrumb">
-      <a href="/">Home</a> ‚Ä∫ Security Hub
+      <a href="/">Home</a> õ Security Hub
     </div>
 
     <div class="page-hero">
@@ -69,37 +69,37 @@
 
       <div class="security-grid">
         <a href="/threat-model" class="security-card">
-          <div class="card-icon">üõ°</div>
+          <div class="card-icon">??</div>
           <h3>Threat Model</h3>
           <p>Operational, cryptographic, and infrastructure threats facing OVNEX users. Impact/Likelihood/Mitigation table for 12 threat categories.</p>
           <div class="tags"><span class="tag">seed-theft</span><span class="tag">clipboard</span><span class="tag">51%-attack</span><span class="tag">HNDL</span></div>
         </a>
         <a href="/cold-storage" class="security-card">
-          <div class="card-icon">‚ùÑ</div>
+          <div class="card-icon">?</div>
           <h3>Cold Storage</h3>
           <p>Air-gapped wallet creation, paper backup procedures, what cold storage protects against and what it doesn't. Step-by-step guide.</p>
           <div class="tags"><span class="tag">air-gap</span><span class="tag">offline</span><span class="tag">backup</span></div>
         </a>
         <a href="/seed-security" class="security-card">
-          <div class="card-icon">üîë</div>
+          <div class="card-icon">??</div>
           <h3>Seed Phrase Security</h3>
           <p>25-word seed phrase generation, storage, and recovery. What happens if it's lost (unrecoverable) or stolen (move funds immediately).</p>
           <div class="tags"><span class="tag">25-words</span><span class="tag">mnemonic</span><span class="tag">recovery</span></div>
         </a>
         <a href="/clipboard-safety" class="security-card">
-          <div class="card-icon">üìã</div>
+          <div class="card-icon">??</div>
           <h3>Clipboard Safety</h3>
-          <p>How clipboard hijacking malware substitutes wallet addresses. Why you must verify the last 4‚Äì5 characters. QR code spoofing explained.</p>
+          <p>How clipboard hijacking malware substitutes wallet addresses. Why you must verify the last 4ñ5 characters. QR code spoofing explained.</p>
           <div class="tags"><span class="tag">malware</span><span class="tag">address-check</span><span class="tag">QR</span></div>
         </a>
         <a href="/supply-chain" class="security-card">
-          <div class="card-icon">üîç</div>
+          <div class="card-icon">??</div>
           <h3>Supply Chain Security</h3>
           <p>SHA-256 checksum verification for OVNEX downloads. PowerShell Get-FileHash and bash sha256sum tutorials. SRI for web resources.</p>
           <div class="tags"><span class="tag">SHA-256</span><span class="tag">checksum</span><span class="tag">GPG</span><span class="tag">SRI</span></div>
         </a>
         <a href="/post-quantum" class="security-card">
-          <div class="card-icon">‚öõ</div>
+          <div class="card-icon">?</div>
           <h3>Post-Quantum Status</h3>
           <p>Honest Research Phase assessment. NIST PQC 2024 standards (ML-KEM, ML-DSA, SLH-DSA). Why OVNEX is not quantum-proof today.</p>
           <div class="tags"><span class="tag">PQC</span><span class="tag">ML-DSA</span><span class="tag">Shor</span><span class="tag">Research</span></div>
@@ -107,38 +107,38 @@
       </div>
 
       <h2>Network Telemetry</h2>
-      <p>Live data fetched from <code>/api/security.json</code>. If the API is unreachable, "Network telemetry unavailable" is displayed ‚Äî no hardcoded values.</p>
+      <p>Live data fetched from <code>/api/security.json</code>. If the API is unreachable, "Network telemetry unavailable" is displayed ó no hardcoded values.</p>
 
       <div class="telemetry-grid" id="telemetry-grid">
         <div class="telemetry-card">
           <div class="t-label">Node Status</div>
-          <div class="t-value" id="tel-node">‚Äî</div>
-          <div class="t-status t-unavail" id="tel-node-st">Fetching‚Ä¶</div>
+          <div class="t-value" id="tel-node">ó</div>
+          <div class="t-status t-unavail" id="tel-node-st">FetchingÖ</div>
         </div>
         <div class="telemetry-card">
           <div class="t-label">Block Height</div>
-          <div class="t-value" id="tel-height">‚Äî</div>
-          <div class="t-status t-unavail" id="tel-height-st">Fetching‚Ä¶</div>
+          <div class="t-value" id="tel-height">ó</div>
+          <div class="t-status t-unavail" id="tel-height-st">FetchingÖ</div>
         </div>
         <div class="telemetry-card">
           <div class="t-label">Network Hashrate</div>
-          <div class="t-value" id="tel-hash">‚Äî</div>
-          <div class="t-status t-unavail" id="tel-hash-st">Fetching‚Ä¶</div>
+          <div class="t-value" id="tel-hash">ó</div>
+          <div class="t-status t-unavail" id="tel-hash-st">FetchingÖ</div>
         </div>
         <div class="telemetry-card">
           <div class="t-label">P2P Peers</div>
-          <div class="t-value" id="tel-peers">‚Äî</div>
-          <div class="t-status t-unavail" id="tel-peers-st">Fetching‚Ä¶</div>
+          <div class="t-value" id="tel-peers">ó</div>
+          <div class="t-status t-unavail" id="tel-peers-st">FetchingÖ</div>
         </div>
         <div class="telemetry-card">
           <div class="t-label">Last Block Time</div>
-          <div class="t-value" id="tel-btime">‚Äî</div>
-          <div class="t-status t-unavail" id="tel-btime-st">Fetching‚Ä¶</div>
+          <div class="t-value" id="tel-btime">ó</div>
+          <div class="t-status t-unavail" id="tel-btime-st">FetchingÖ</div>
         </div>
         <div class="telemetry-card">
           <div class="t-label">Circulating Supply</div>
-          <div class="t-value" id="tel-supply">‚Äî</div>
-          <div class="t-status t-unavail" id="tel-supply-st">Fetching‚Ä¶</div>
+          <div class="t-value" id="tel-supply">ó</div>
+          <div class="t-status t-unavail" id="tel-supply-st">FetchingÖ</div>
         </div>
       </div>
 
@@ -166,15 +166,15 @@
   </main>
 
   <div id="footer-slot"></div>
-  <script src="/assets/js/nav-inject.js?v=faz21" ></script>
-  <script src="/assets/js/i18n.js?v=faz21" ></script>
-  <script src="/assets/js/ovnex-fx.js?v=faz21" ></script>
+  <script src="/assets/js/nav-inject.js?v=faz22" ></script>
+  <script src="/assets/js/i18n.js?v=faz22" ></script>
+  <script src="/assets/js/ovnex-fx.js?v=faz22" ></script>
   <script>
     if (typeof injectNav === 'function') injectNav();
     if (typeof injectFooter === 'function') injectFooter();
     if (typeof initI18n === 'function') initI18n();
 
-    // Fetch live telemetry ‚Äî show "Network telemetry unavailable" on failure
+    // Fetch live telemetry ó show "Network telemetry unavailable" on failure
     async function loadTelemetry() {
       const fields = {
         'tel-node':   ['node_status', 'node_status_note'],
@@ -199,7 +199,7 @@
               st.className = 't-status t-ok';
             }
           } else {
-            el.textContent = '‚Äî';
+            el.textContent = 'ó';
             if (st) { st.textContent = 'Field missing'; st.className = 't-status t-unavail'; }
           }
         }
@@ -207,7 +207,7 @@
         for (const id of Object.keys(fields)) {
           const el = document.getElementById(id);
           const st = document.getElementById(id + '-st');
-          if (el) el.textContent = '‚Äî';
+          if (el) el.textContent = 'ó';
           if (st) { st.textContent = 'Network telemetry unavailable'; st.className = 't-status t-unavail'; }
         }
       }
