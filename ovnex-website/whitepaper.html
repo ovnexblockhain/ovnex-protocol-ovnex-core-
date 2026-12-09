@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
@@ -12,7 +12,7 @@
   <meta property="og:image" content="https://ovnex.io/ovnex_logo.png" />
   <meta property="og:url" content="https://ovnex.io/whitepaper" />
   <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-  <link rel="stylesheet" href="/assets/css/ovnex-theme.css" />
+  <link rel="stylesheet" href="/assets/css/ovnex-theme.css?v=faz21" />
   <style>
     .wp-toc { background: var(--bg-700); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem 2rem; margin-bottom: 2.5rem; }
     .wp-toc ol { padding-left: 1.5rem; }
@@ -29,7 +29,12 @@
     .callout { background: rgba(0,245,255,0.05); border-left: 3px solid var(--cyan); padding: 1rem 1.25rem; border-radius: 0 var(--radius) var(--radius) 0; margin: 1.5rem 0; font-size: .9rem; }
     .callout.warning { background: rgba(255,210,10,0.05); border-left-color: var(--yellow); }
     .callout.research { background: rgba(155,48,255,0.08); border-left-color: var(--purple); }
-  </style>
+      .spec-table-wrap { overflow-x: auto; max-width: 100%; }
+    .spec-table { min-width: 480px; }
+    @media (max-width: 600px) {
+      .spec-table td, .spec-table th { padding: .5rem .6rem; font-size: .78rem; }
+      pre, code { font-size: .75rem; word-break: break-all; white-space: pre-wrap; }
+    }</style>
 </head>
 <body>
   <div id="nav-slot"></div>
@@ -82,7 +87,7 @@
         <!-- 3. Protocol Specs -->
         <div class="wp-section" id="protocol-specs">
           <h2>3. Protocol Specifications</h2>
-          <table class="spec-table">
+          <div class="spec-table-wrap"><table class="spec-table">
             <thead><tr><th>Parameter</th><th>Value</th><th>Notes</th></tr></thead>
             <tbody>
               <tr><td>Ticker</td><td>OVNX</td><td>Native currency</td></tr>
@@ -100,7 +105,7 @@
               <tr><td>Ring size</td><td>11 (default)</td><td>Minimum decoy requirement</td></tr>
               <tr><td>Codebase</td><td>Zephyr/Monero fork (C++17)</td><td>Oracle/Djed removed</td></tr>
             </tbody>
-          </table>
+          </table></div>
         </div>
 
         <!-- 4. Consensus -->
@@ -136,7 +141,7 @@
         <!-- 6. Cryptography -->
         <div class="wp-section" id="cryptography">
           <h2>6. Cryptographic Primitives</h2>
-          <table class="spec-table">
+          <div class="spec-table-wrap"><table class="spec-table">
             <thead><tr><th>Primitive</th><th>Algorithm</th><th>Purpose</th><th>Quantum Risk</th></tr></thead>
             <tbody>
               <tr><td>Signatures</td><td>Ed25519 (Curve25519)</td><td>Transaction signing</td><td>⚠ Long-term risk (Shor)</td></tr>
@@ -147,7 +152,7 @@
               <tr><td>Wallet encryption</td><td>AES-256-CBC</td><td>Local wallet file encryption</td><td>✓ Grover reduces to 128-bit equivalent</td></tr>
               <tr><td>Key derivation</td><td>Scrypt / CryptoNight</td><td>Password → encryption key</td><td>✓ Memory-hard, robust</td></tr>
             </tbody>
-          </table>
+          </table></div>
           <div class="callout research">
             <strong>Research note:</strong> The elliptic-curve primitives (Ed25519, ECDH) are the primary quantum-risk components. ML-KEM and ML-DSA replacement paths are under investigation. See <a href="/post-quantum" style="color:var(--purple-dim);">Post-Quantum Roadmap</a>.
           </div>
@@ -171,7 +176,7 @@
         <div class="wp-section" id="economics">
           <h2>8. Token Economics</h2>
           <p>The OVNEX emission curve follows a smooth declining schedule similar to Monero, with a 100M hard cap. The 3% premine was allocated to the genesis block at the founder wallet for development funding. The 5% per-block developer fee is enforced at the protocol level in the C++ source code, not through smart contracts — it cannot be bypassed.</p>
-          <table class="spec-table">
+          <div class="spec-table-wrap"><table class="spec-table">
             <thead><tr><th>Allocation</th><th>Amount</th><th>Mechanism</th></tr></thead>
             <tbody>
               <tr><td>Premine</td><td>3,000,000 OVNX</td><td>Genesis block, founder wallet</td></tr>
@@ -179,7 +184,7 @@
               <tr><td>Miners</td><td>95% of block reward</td><td>Proof-of-work</td></tr>
               <tr><td>Total cap</td><td>100,000,000 OVNX</td><td>Hard limit</td></tr>
             </tbody>
-          </table>
+          </table></div>
         </div>
 
         <!-- 9. PQC -->
@@ -248,9 +253,9 @@
 
   <div id="footer-slot"></div>
 
-  <script src="/assets/js/nav-inject.js"></script>
-  <script src="/assets/js/i18n.js"></script>
-  <script src="/assets/js/ovnex-fx.js"></script>
+  <script src="/assets/js/nav-inject.js?v=faz21" ></script>
+  <script src="/assets/js/i18n.js?v=faz21" ></script>
+  <script src="/assets/js/ovnex-fx.js?v=faz21" ></script>
   <script>
     if (typeof injectNav === 'function') injectNav();
     if (typeof injectFooter === 'function') injectFooter();
