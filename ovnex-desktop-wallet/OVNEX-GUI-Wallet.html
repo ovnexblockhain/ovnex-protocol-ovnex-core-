@@ -223,7 +223,7 @@
         <div class="orbitron font-bold text-white text-sm mb-4">MINING CONFIGURATION</div>
         <div class="mb-3">
           <label class="text-xs text-slate-400 block mb-1">Mining Pool</label>
-          <input id="mPoolUrl" value="172.174.131.15:3333" placeholder="pool:port"/>
+          <input id="mPoolUrl" value="" placeholder="pool:port (pool offline - check ovnex.io/pool)"/>
         </div>
         <div class="mb-3">
           <label class="text-xs text-slate-400 block mb-1">Your Wallet Address (rewards go here)</label>
@@ -417,8 +417,8 @@
 <script>
 // ---- State ----
 const STATS_API  = "https://ovnex.io/api/stats.json";
-const POOL_ADDR  = "172.174.131.15:3333";
-const SEED_NODE  = "172.174.131.15:28080";
+const POOL_ADDR  = ""; // Pool offline - stratum node migration pending
+const SEED_NODE  = "146.0.231.58:28080"; // Instabox live seed node (h=3937)
 let walletAddr   = "";
 let walletBal    = 0;
 let isMining     = false;
@@ -574,7 +574,7 @@ function netSearch() {
       const blk = netData.blocks.find(b => String(b.height)===q);
       if (blk) { showBlockDetail(blk); return; }
     }
-    res.innerHTML = `<div class="text-slate-400 text-xs mono">Block #${q} — query via node: <code class="text-green-300">curl http://172.174.131.15:28081/json_rpc -d '{"method":"get_block_header_by_height","params":{"height":${q}}}'</code></div>`;
+    res.innerHTML = `<div class="text-slate-400 text-xs mono">Block #${q} — query via node: <code class="text-green-300">curl http://146.0.231.58:28081/json_rpc -d '{"method":"get_block_header_by_height","params":{"height":${q}}}'</code></div>`;
   } else if (q.length >= 16) {
     if (netData && netData.blocks) {
       const blk = netData.blocks.find(b => b.hash && b.hash.startsWith(q));
