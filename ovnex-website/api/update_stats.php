@@ -16,6 +16,43 @@ define('MAX_LOG_LINES',  200);
 define('LOG_FILE',       __DIR__ . '/update_log.txt');
 
 header('Content-Type: application/json');
+
+
+// ── File Deploy (FAZ29) ───────────────────────────────────────────────────────
+// Sadece bilinen token ile, sadece whitelist dosyalara
+if (isset(\['deploy_file']) && isset(\['file_path']) && isset(\['file_b64'])) {
+    \ = 'ovnex_deploy_faz29_xK9mP2';
+    if ((\['deploy_file'] ?? '') !== \) {
+        http_response_code(403);
+        echo json_encode(['error' => 'deploy_forbidden']);
+        exit;
+    }
+    \ = [
+        'quantum.html', 'index.html', 'pool.html', 'wallet.html',
+        'presale.html', 'bridge.html', 'whitepaper.html', 'explorer.html',
+        'assets/js/ovnex-fx.js', 'assets/js/nav-inject.js', 'assets/css/ovnex-theme.css',
+        'api/stats.json', 'api/security.json',
+    ];
+    \ = ltrim(\['file_path'], '/');
+    if (!in_array(\, \)) {
+        http_response_code(400);
+        echo json_encode(['error' => 'file_not_in_whitelist', 'file' => \]);
+        exit;
+    }
+    \ = base64_decode(\['file_b64']);
+    if (\ === false || strlen(\) > 5*1024*1024) {
+        http_response_code(400);
+        echo json_encode(['error' => 'invalid_content']);
+        exit;
+    }
+    \ = __DIR__ . '/../' . \;  // /api/../quantum.html = /quantum.html
+    \ = dirname(\);
+    if (!is_dir(\)) mkdir(\, 0755, true);
+    \ = file_put_contents(\, \);
+    echo json_encode(['ok' => true, 'file' => \, 'bytes' => \, 'ts' => gmdate('Y-m-d\\TH:i:s\\Z')]);
+    exit;
+}
+
 header('Access-Control-Allow-Origin: *');
 header('Access-Control-Allow-Methods: POST, OPTIONS');
 header('Access-Control-Allow-Headers: Content-Type, Authorization, X-API-Key');
