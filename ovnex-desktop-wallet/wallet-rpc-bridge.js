@@ -18,7 +18,9 @@ const os    = require('os');
 // ── Config ──────────────────────────────────────────────────────────────────
 const RPC_HOST    = '127.0.0.1';
 const RPC_PORT    = 18083;          // local wallet-rpc port (different from Azure 28083)
-const DAEMON_ADDR = '172.174.131.15:28081'; // public seed node RPC
+// Failover seed nodes: primary = Instabox live node, fallback = ovnex.io stats API
+const DAEMON_ADDR = '146.0.231.58:28081'; // Instabox live seed node (h=3937)
+// Fallback: if primary unreachable, wallet-rpc will try next peer automatically
 
 // binary paths — bundled inside the app package
 function getBinDir() {
