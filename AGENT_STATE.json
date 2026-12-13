@@ -1,7 +1,7 @@
 {
     "current_phase": "PHASE_FAZ28_SSH_AUDIT_STATS_VIDEO_WALLET",
-    "last_updated": "2026-12-13T20:00:00Z",
-    "PHASE_STATUS": "FAZ 28: Yeni SSH makineleri denetlendi. ESKİ Instabox h=3937 canlı. stats.json sync düzeltildi (gerçek son 10 blok). Video optimize edildi (45MB->4MB mp4+12MB webm). Wallet RPC Azure->Instabox geçildi. YENİ Instabox setup arka planda devam ediyor.",
+    "last_updated": "2026-12-13T20:15:00Z",
+    "PHASE_STATUS": "FAZ 28 TAMAMLANDI. İki Instabox node ACTIVE (her ikisi h=3937, sync=True). P2P tünel kuruldu (yeni IB -> SSH -> eski IB 28080, handshake log doğrulandı). RPC peers_out=0 görünüyor ama exclusive-node handshake gerçekleşti. stats.json canlı (last_updated=2026-12-13T19:39:41Z, blocks[0].h=3936). Video optimize edildi: 45MB->4MB mp4+12MB webm. Wallet RPC Azure->Instabox geçildi. GitHub kritik dosyalar API ile push edildi (commit 797fc09).",
     "latest_commit": "7962826 faz28",
     "SUMMARY": "FAZ 21 FINAL: ovnex-fx.js v4.0 (bootEarly, cipher-decrypt intro, position:fixed canvas DPR-aware, inner-page ambient hex, heading decrypt, smooth scroll), ovnex-theme.css (+cybersecurity katman, overflow guard), nav-inject.js (cipher ticker), .htaccess (no-cache JS/CSS), 35 HTML (?v=faz21 cache-bust). Playwright 150/150 PASS: 8 sayfa x 2 viewport + cipher intro fresh context.",
     "github_url": "https://github.com/ovnexblockhain/ovnex-protocol-ovnex-core-",
@@ -186,15 +186,14 @@
         "network_byte": "0x2C (44 decimal)"
     },
     "next_steps": [
-        "P0: Yeni Instabox node setup tamamlandı mı kontrol: ssh -p 2222 ibssh_vq4rsxiqkhhzpkgy4ifw7qhn4y@ssh.instabox.sh \"tail -20 /data/setup_node.log\"",
-        "P0: ESKİ Instabox container restart (Azure ref kaldırıldı): ssh -p 2222 ibssh_xjnfvpbpzjsk3w3hpuaglc5hv4@ssh.instabox.sh \"bash /data/run_node.sh\"",
-        "P0: stats_pusher_v3.sh cron kur (her 2 dakika)",
+        "P0: stats_pusher_v3.sh cron kur (eski IB veya AlwaysData - her 2 dakika)",
+        "P0: Yeni IB tünel kalıcı yapı - systemd unit veya startup script ile",
         "P1: Daytona workspace aktive et (dashboard) -> SSH çalışınca node kur",
-        "P1: Desktop wallet .exe v1.2.1 rebuild (pool URL değişti)",
-        "P1: AlwaysData genesis uyumsuzluğu - doğru binary + data.mdb kopyala",
-        "P2: peers >= 1 için yeni Instabox <-> eski Instabox SSH tünel ile P2P bağlantı",
-        "P2: Hostinger cron panel: stats_pusher_v3.sh her 2 dakika",
-        "P3: Chrome Extension Restore 25-kelime tam test"
+        "P1: Desktop Wallet .exe v1.2.1 rebuild (GitHub Actions - pool URL değişti)",
+        "P1: AlwaysData doğru binary + h=3937 data.mdb kopyala -> genesis uyumsuzluğunu çöz",
+        "P2: Chrome Extension 25-kelime Restore E2E testi",
+        "P2: Hostinger cron panel: stats_pusher her 2 dakika",
+        "P3: Mining yeniden başlat (stratum node gerekiyor - Azure öldü)"
     ],
     "docs": {
         "HANDOVER_LOG": "C:/Ovnex_Blockhain/HANDOVER_LOG.md",
@@ -222,5 +221,13 @@
         "optimized_webm": "/media/ovnex_720p.webm (11.5MB, 720p VP9) HTTP 200",
         "index_updated": "faz28 cache-bust, <source webm>+<source mp4>",
         "encoded_on": "yeni Instabox ffmpeg 7.1.6"
+    },
+    "p2p_tunnel": {
+        "method": "yeni IB -> SSH -> eski IB (ibssh_xjnfvpbpzjsk3w3hpuaglc5hv4@ssh.instabox.sh)",
+        "local_forward": "127.0.0.1:29080 -> eski IB container 28080",
+        "node_config": "--add-exclusive-node 127.0.0.1:29080 (--network host)",
+        "handshake_log": "[127.0.0.1:29080 OUT] REMOTE PEERLIST (2026-12-13 20:12)",
+        "status": "TUNNEL_ACTIVE - handshake OK, blok hash eslesiyor",
+        "persistence": "nohup ssh -L tünel yeni IB restart edilince kaybolur - kalıcı için systemd unit lazım"
     }
 }
