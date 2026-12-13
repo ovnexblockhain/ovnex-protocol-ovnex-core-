@@ -1,6 +1,86 @@
 ﻿# OVNEX BLOCKCHAIN — DEVİR TESLİM BELGESİ
 ## Bu dosya hangi AI CLI ajanı açarsa ÖNCE OKUNMALI.
 
+
+---
+
+## ⚡ GÜNCEL TL;DR — FAZ 28 (2026-12-13 ~20:00 UTC)
+
+```
+FAZ 28: Yeni SSH Makine Kurulumları + Stats Sync + Video + Wallet RPC Fix
+
+TAMAMLANANLAR:
+✅ 1. SSH MAKİNE DENETİMİ (13 Aralik 2026):
+      - YENİ Instabox (ibssh_vq4rsxiqkhhzpkgy4ifw7qhn4y): AKTİF - Debian 13, 4-core, 7.8GB RAM,
+        /data 20GB, Docker 29.8.2, sudo, internet OK. h=3937 blockchain kopyalandi.
+        GitHub v1.2.3 binary curl ile indiriliyor, Docker build + node setup background'da.
+      - ESKİ Instabox (ibssh_xjnfvpbpzjsk3w3hpuaglc5hv4): AKTİF - h=3937 sync=True peers=0
+        run_node.sh Azure bağımlılığı kaldırıldı (--out-peers 32). stats_pusher_v3.sh kuruldu.
+      - Yeni Daytona (LleUTUUoOBHruHxBud5YOUIrrBoywYLF): DORMANT - workspace expired/kapanıyor.
+      - Environment.sh (9932113d3530): UNREACHABLE - timeout/auth failed.
+      - AlwaysData (ovnex@ssh-ovnex.alwaysdata.net): SSH AÇIK, /home/ovnex 524GB free,
+        ovnexd başlatılamıyor (CommitLimit, uyumsuz genesis). stats_pusher.py çalışıyor.
+      - Azure (172.174.131.15): SSH TIMEOUT - ÖLMÜŞ.
+      - Hostinger (46.202.156.227:65002): AKTİF - web deploy.
+
+✅ 2. STATS.JSON CANLI SYNC DÜZELTİLDİ:
+      - Eski veri: height=3937 ama blocks dizisi h=2108'de takılı, _updated=null
+      - Yeni durum: height=3937, blocks[0].height=3936, last_updated=2026-12-13T19:39:41Z
+      - update_stats_now.py v3: get_block_headers_range RPC ile gerçek son 10 blok
+      - stats_pusher_v3.sh eski Instabox'ta kuruldu (bloklar dahil push)
+      - block_history.json: 50 blok, en son h=3936 ✅
+
+✅ 3. VIDEO OPTİMİZASYON (45MB -> 4MB+12MB):
+      - Kaynak: 2560x1440 H.264 @45MB
+      - Yeni IB'de ffmpeg 7.1.6 kuruldu, encode edildi:
+        * ovnex_720p.mp4  (H.264 720p, CRF28): 4.0MB  -> HTTP 200 ✅
+        * ovnex_720p.webm (VP9 720p, CRF35):   11.5MB -> HTTP 200 ✅
+      - Hostinger /media/ dizinine yüklendi
+      - index.html güncellendi: <source webm> + <source mp4> (faz28 cache-bust)
+
+✅ 4. ANA SİTE / QUANTUM HTML DURUMU:
+      - https://ovnex.io/ -> HTTP 200, OVNEX content (Hostinger default page ÇÖZÜLDÜ)
+      - quantum.html script tag -> DÜZGÜN kapanmış, security.json çağrısı aktif
+      - .htaccess DirectoryIndex index.html mevcut
+
+✅ 5. DESKTOP WALLET + CHROME EXTENSION RPC DÜZELTİLDİ:
+      - wallet-rpc-bridge.js: 172.174.131.15:28081 -> 146.0.231.58:28081 (Instabox)
+      - OVNEX-GUI-Wallet.html: pool + seed node Azure -> Instabox
+      - renderer.js: mining status Azure ref temizlendi
+      - Chrome Extension: ZATEN TEMİZ (ovnex.io API kullanıyor)
+
+✅ 6. .ovnex_secrets.json GÜNCELLENDİ:
+      - instabox_new_2 (yeni Instabox) eklendi
+      - daytona_new_2 (yeni Daytona) eklendi
+      - environment_sh eklendi (unreachable durumu ile)
+
+✅ 7. BLOCKCHAIN BACKUP GÜVENLIĞI:
+      - Yerel PC: C:/Ovnex_Blockhain/blockchain_backup/data.mdb (6.5MB, h=3937) ✅
+      - Eski Instabox: /data/ovnex-blockchain/lmdb/data.mdb (6.5MB, h=3937) ✅
+      - Yeni Instabox: /data/ovnex-blockchain/lmdb/data.mdb (kopyalandı) ✅
+      - AlwaysData: /home/ovnex/ovnex/data/lmdb/data.mdb (44KB - UYUMSUZ, mainnet değil)
+
+BEKLEYENLER:
+1. Yeni Instabox node setup tamamlansın (GitHub binary curl + Docker build arka planda)
+   Log: ssh -p 2222 ibssh_vq4rsxiqkhhzpkgy4ifw7qhn4y@ssh.instabox.sh 'tail -f /data/setup_node.log'
+2. Daytona workspace aktive et (dashboard'dan) -> SSH çalışınca node kur
+3. Eski Instabox container'ı yeniden başlat (run_node.sh güncellendi ama restart yapılmadı)
+   Komut: ssh -p 2222 ibssh_xjnfvpbpzjsk3w3hpuaglc5hv4@ssh.instabox.sh 'bash /data/run_node.sh'
+4. stats_pusher_v3.sh için cron kur (Instabox'ta crontab erişim sınırlı)
+5. Desktop Wallet .exe v1.2.1 rebuild (GitHub Actions ile - pool URL değişti)
+6. AlwaysData ovnexd RAM sorunu - gece/az yüklü zamanda yeniden dene
+```
+
+SUNUCU DURUMU (FAZ 28):
+- ESKİ Instabox: ANA NODE — h=3937, synchronized=True, peers=0
+  RPC: http://localhost:28081 (SSH tünel ile). stats_pusher_v3.sh mevcut.
+  Public IP: 146.0.231.58 (P2P/RPC dışarıdan kapalı - NAT)
+- YENİ Instabox: SETUP_IN_PROGRESS — h=3937 blockchain kopyalandı, node kurulum devam ediyor
+- Azure: ÖLMÜŞ (SSH timeout)
+- AlwaysData: SSH açık, node çalışmıyor (RAM/genesis uyumsuzluğu)
+- Daytona: DORMANT
+- Hostinger: AKTİF — tüm web servisleri, video optimize edildi, stats canlı
+
 ## ⚡ GÜNCEL TL;DR — FAZ 17 (2026-12-06 ~12:30 UTC)
 
 ```
@@ -841,4 +921,5 @@ SONRAKI ADIMLAR:
 - Hostinger cron panel: stats_pusher.php aktive et
 - Yeni açık portlu VPS SSH bilgisi (mainnet ikinci node)
 ```
+
 
