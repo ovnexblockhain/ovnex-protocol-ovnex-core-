@@ -353,7 +353,7 @@ function updateMinerUI(running) {
     btn.textContent = running ? '⏹ Stop Mining' : '⛏ Start Mining';
     btn.className   = running ? 'btn-danger px-6 py-2 rounded-xl font-orbitron font-bold text-sm' : 'btn-cyan px-6 py-2 rounded-xl font-orbitron font-bold text-sm';
   }
-  setElement('mine-status', running ? '🟢 Mining — 172.174.131.15:3333' : '⬜ Not Mining');
+  setElement('mine-status', running ? '🟢 Mining — pool offline (check ovnex.io/pool)' : '⬜ Not Mining');
 }
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
