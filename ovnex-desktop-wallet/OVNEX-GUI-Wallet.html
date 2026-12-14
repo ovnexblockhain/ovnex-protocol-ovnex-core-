@@ -418,7 +418,7 @@
 // ---- State ----
 const STATS_API  = "https://ovnex.io/api/stats.json";
 const POOL_ADDR  = ""; // Pool offline - stratum node migration pending
-const SEED_NODE  = "146.0.231.58:28080"; // Instabox live seed node (h=3937)
+const SEED_NODE  = "134.119.219.122:28080"; // Instabox live seed node (h=3937)
 let walletAddr   = "";
 let walletBal    = 0;
 let isMining     = false;
@@ -574,7 +574,7 @@ function netSearch() {
       const blk = netData.blocks.find(b => String(b.height)===q);
       if (blk) { showBlockDetail(blk); return; }
     }
-    res.innerHTML = `<div class="text-slate-400 text-xs mono">Block #${q} — query via node: <code class="text-green-300">curl http://146.0.231.58:28081/json_rpc -d '{"method":"get_block_header_by_height","params":{"height":${q}}}'</code></div>`;
+    res.innerHTML = `<div class="text-slate-400 text-xs mono">Block #${q} — query via node: <code class="text-green-300">curl http://134.119.219.122:28081/json_rpc -d '{"method":"get_block_header_by_height","params":{"height":${q}}}'</code></div>`;
   } else if (q.length >= 16) {
     if (netData && netData.blocks) {
       const blk = netData.blocks.find(b => b.hash && b.hash.startsWith(q));
