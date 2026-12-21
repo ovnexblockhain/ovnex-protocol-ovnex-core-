@@ -1,8 +1,8 @@
 {
-    "current_phase": "PHASE_FAZ28_SSH_AUDIT_STATS_VIDEO_WALLET",
-    "last_updated": "2026-12-13T20:15:00Z",
-    "PHASE_STATUS": "FAZ 28 TAMAMLANDI. İki Instabox node ACTIVE (her ikisi h=3937, sync=True). P2P tünel kuruldu (yeni IB -> SSH -> eski IB 28080, handshake log doğrulandı). RPC peers_out=0 görünüyor ama exclusive-node handshake gerçekleşti. stats.json canlı (last_updated=2026-12-13T19:39:41Z, blocks[0].h=3936). Video optimize edildi: 45MB->4MB mp4+12MB webm. Wallet RPC Azure->Instabox geçildi. GitHub kritik dosyalar API ile push edildi (commit 797fc09).",
-    "latest_commit": "7962826 faz28",
+    "current_phase": "PHASE_FAZ31",
+    "last_updated": "2026-12-21T22:45:00Z",
+    "PHASE_STATUS": "FAZ 31 (21 Aralik 2026): TUM YIGIN BELGELENDI (about/ : 10 MD + about.json + ovnex.db) ve 8 kod hatasi duzeltildi (arz formulu 120->92.5 OVNX/blok, rpc.php fallback, stats shema birlestirme, olu Azure IP linkleri, gecersiz AGENT_STATE JSON onarimi, .htaccess sertlestirme). || FAZ 30 (20 Aralik 2026): (1) P0 GÜVENLİK TAMAM: PAT git geçmişinden silindi (filter-repo), remote URL token-free, connect_ssh.py kimlik bilgisi içermiyor. (2) api/rpc.php gerçek proxy Hostinger'a yüklendi — tünel varsa 127.0.0.1:28081, yoksa stats.json fallback (çalışıyor). (3) update_stats.php: yükseklik gerileme koruması eklendi. (4) wallet-rpc-bridge.js+main.js+GUI-Wallet.html: ölü IP'ler temizlendi -> ovnex.io/api/rpc.php. package.json v1.2.2. (5) EnvSh-1: GEÇICI SANDBOX (her sıfırlamada credential değişiyor), kalıcı seed node için uygunsuz. Docker çalıştırma ICU70 lib eksikliğinde takıldı. (6) AlwaysData: ovnexd stack smashing (GLIBC bundled lib çakışması) — bu binary bu ortamda çalışmaz. (7) ANA SEED NODE Instabox-2 (ibssh_vq4r) HÂLÂ ÇALIŞIYOR — stats.json güncel ama SSH yönetim erişimi yok (publickey only, yerel anahtarlar reddediliyor). (8) BLOK ÜRETİMİ DURDU: madencilik/stratum erişilemez. h=3937'de donmuş. (9) faz30 commit: f489c57.",
+    "latest_commit": "fix/faz31-security (origin/main uzerine)",
     "SUMMARY": "FAZ 21 FINAL: ovnex-fx.js v4.0 (bootEarly, cipher-decrypt intro, position:fixed canvas DPR-aware, inner-page ambient hex, heading decrypt, smooth scroll), ovnex-theme.css (+cybersecurity katman, overflow guard), nav-inject.js (cipher ticker), .htaccess (no-cache JS/CSS), 35 HTML (?v=faz21 cache-bust). Playwright 150/150 PASS: 8 sayfa x 2 viewport + cipher intro fresh context.",
     "github_url": "https://github.com/ovnexblockhain/ovnex-protocol-ovnex-core-",
     "github_branch": "main",
@@ -11,7 +11,8 @@
         "EVM_BSC_ETH": "0x26E373ef5F237443A2eBEfa496805332763dce21",
         "TRON_TRC20": "TWMJCcXQSccTXtN4k3fZaBuWTyJT1QDtAM",
         "SOLANA": "9Hy9GiMV2J1WK8Bxjk3nXamLRGAVXmn7N96eRtGPYS2k",
-        "private_keys": "GIZLI_PRESALE_CUZDAN_SEED.txt (lokal, gitignore)"
+        "private_keys": "<moved: GIZLI_OVNEX_ANAHTAR_YEDEGI_20261221.txt>",
+        "_note": "B-01 duzeltmesi (2026-12-21): gercek anahtarlar ajan durum dosyasindan cikarildi. Yedek: GIZLI_OVNEX_ANAHTAR_YEDEGI_20261221.txt (git disi)."
     },
     "presale_pricing": {
         "ovnx_per_usd": 63,
@@ -37,7 +38,7 @@
         "method_1_instabox_pusher": {
             "script": "/data/stats_pusher_v3.sh",
             "target": "https://ovnex.io/api/update_stats.php",
-            "api_key_ref": "ovnex_telemetry_7x9k2m4p",
+            "api_key_ref": "<moved: GIZLI_OVNEX_ANAHTAR_YEDEGI_20261221.txt>",
             "cron": "NOT INSTALLED (crontab not available in container)",
             "last_test": "OK h=3937 blocks=10 2026-12-13T19:39:41Z"
         },
@@ -172,7 +173,9 @@
         "gitignore_audit_faz17": "TAMAMLANDI - tum gizli dosyalar git history'de YOK",
         "blockchain_backup_faz17": "TAMAMLANDI - data.mdb yerel PC'de",
         "alwaysdata_binary": "ovnexd.bak (temiz, patch edilmemis) MEVCUT",
-        "known_burned_addresses": "KNOWN_BURNED_ADDRESSES.md (committed)"
+        "known_burned_addresses": "KNOWN_BURNED_ADDRESSES.md (committed)",
+        "secrets_in_agent_state": false,
+        "agent_state_cleanup_date": "2026-12-21"
     },
     "founder_wallet": {
         "address": "WtTSWhEYRkhMtke2ZgvYEn6HuDDPy33C1NCs3R9xxjx2KyNP2HNsk8w4T1AvV2AGbvRbmEUdFaoSvBvGsehieLA821Qd2KsEHn",
@@ -229,5 +232,96 @@
         "handshake_log": "[127.0.0.1:29080 OUT] REMOTE PEERLIST (2026-12-13 20:12)",
         "status": "TUNNEL_ACTIVE - handshake OK, blok hash eslesiyor",
         "persistence": "nohup ssh -L tünel yeni IB restart edilince kaybolur - kalıcı için systemd unit lazım"
+    },
+    "faz31_documentation": {
+        "date": "2026-12-21",
+        "agent": "Particle-1",
+        "summary": "Tum yigin kod okuunarak belgelendi (about/ klasoru) ve tespit edilen kod hatalari duzeltildi.",
+        "docs_folder": "C:/Ovnex_Blockhain/about/",
+        "docs_files": [
+            "README.md",
+            "01-genel-bakis.md",
+            "02-mimari.md",
+            "03-tokenomi.md",
+            "04-bilesenler.md",
+            "05-altyapi.md",
+            "06-guvenlik.md",
+            "07-durum-ve-yol-haritasi.md",
+            "08-api-ve-veri-sozlugu.md",
+            "09-bulgular-ve-riskler.md",
+            "about.json",
+            "ovnex.db",
+            "build_about_db.py"
+        ],
+        "database": "about/ovnex.db (20 tablo + 3 view, build_about_db.py ile yeniden uretilebilir)",
+        "fixed_bugs": [
+            "update_stats.php: arz hesabi 120 OVNX/blok -> gercek emisyon egrisi (ilk blok 92.50640869 OVNX, shift=20), already_generated_coins destegi, cift sema ciktisi",
+            "circulating_supply.php: uydurma 'height*4.75' tahmini kaldirildi, yalniz zincir degeri + X-OVNEX-Supply-Metric basligi",
+            "rpc.php: fallback'te send_raw_transaction 503 ile reddediliyor, X-OVNEX-Data-Source cache/live basligi, _updated/last_updated uyumu",
+            "summary.json.php: total_emitted_supply alani eklendi, olu Azure IP'leri (172.174.131.15) pool.ovnex.io / ovnex.io ile degistirildi",
+            "stats_pusher_v3.sh: already_generated_coins gonderiliyor, source anahtari duzeltildi (_source -> source)",
+            "wallet_generate.php: olu ovnex-desktop-wallet-v1.zip indirme linki v1.2.0 .exe ile degistirildi",
+            "AGENT_STATE.json: gecersiz JSON onarildi (presale_wallets anahtari eksikti)",
+            "ovnex-website/.htaccess: .old/.orig/.save/.copy/.tmp/.swp + /data/ + /private/ + /api/private/ kapatildi",
+            "B-01b: telemetri API anahtari 11 dosyadan cikarildi (update_stats.php 503 guard, pusher env/file, 6 olu script placeholder)",
+            "B-02: dev fee adresinin yayinlanmis spend/view secret degerleri kaynak koddan cikarildi (hardfork hala gerekli)"
+        ],
+        "fixed_docs": [
+            "docs/WHITEPAPER.md: adres prefix Wt + 100M tavan / tail emission notu",
+            "EXTENSION_THREAT_MODEL.md: gercek uzanti durumu (v0.2.0, sideload, store yok)",
+            "AI_MASTER_INSTRUCTIONS.md: repo URL + adres prefix",
+            "ovnex_config.json: address_prefix ovnx -> Wt",
+            "ovnex-pool/README.md: olu Azure IP'leri temizlendi",
+            "METRICS_DEFINITIONS.md: bolum 9 duzeltme kaydi + emisyon tablosu"
+        ],
+        "verified": "php -l (10/10 API dosyasi) + yerel php -S ile HTTP testi (200/503) + bash -n + JSON parse + sqlite sorgulari",
+        "open_findings": "about/09-bulgular-ve-riskler.md -> B-01, B-02, B-03, B-04, B-05, B-08(partial), B-09, B-13, B-14",
+        "needs_user_decision": [
+            "B-01: AGENT_STATE.json icindeki presale private key'leri tasinmali (once yedek)",
+            "B-02: dev fee adresi = yakilmis test adresi = kurucu cuzdan celiskisi cozulmeli",
+            "B-03: testnet/stagenet GOVERNANCE_WALLET_ADDRESS gercek adresle doldurulmali",
+            "B-05: Instabox-2 SSH anahtari panelden eklenip madencilik yeniden baslatilmali"
+        ],
+        "deploy_note": "Degisen PHP dosyalari Hostinger'a deploy EDILMEDI. Yayina almak icin main'e push (deploy-hostinger.yml) veya SFTP ile ovnex-website/api/ yuklemesi gerekir.",
+        "b01_action": {
+            "date": "2026-12-21",
+            "action": "presale_wallets.private_keys ve telemetri api_key_ref AGENT_STATE.json icinden cikarildi, referansla degistirildi.",
+            "backup_file": "GIZLI_OVNEX_ANAHTAR_YEDEGI_20261221.txt (gitignore: GIZLI_*)",
+            "sha256_before": {
+                "private_keys": "2fde2ba3a37bf10425502dc2b061efdcc29c325189c7ed9ea1fef9c635a8f698",
+                "api_key_ref": "b17feee52a44be6e0e0c94ea608e95154af0ff872962108f7bf8d0bfe253ce32"
+            },
+            "open": "Yedek dosyasi parola yoneticisine tasinip silinmeli; telemetri API key rotasyonu yapilmali.",
+            "status": "TAMAM (rotasyon kullanici adimi)",
+            "b01b": "Telemetri API anahtari 11 izlenen dosyadan cikarildi; update_stats.php artik private/ovnex_api_key.php veya OVNEX_TELEMETRY_KEY kullanir, yoksa 503.",
+            "yeni_anahtar": "GIZLI_TELEMETRY_KEY_YENI.txt (git disi) + yuklemeye hazir GIZLI_private_ovnex_api_key.php",
+            "dogrulama": "4 senaryo php -S testi (503/200/403/403), php -l, bash -n, git ls-files taramasi temiz",
+            "deploy_gerekli": [
+                "GIZLI_private_ovnex_api_key.php -> /home/u389331892/domains/ovnex.io/private/ovnex_api_key.php",
+                "ovnex-website/api/update_stats.php yayina al",
+                "stats_pusher_v3.sh: /data/.ovnex_telemetry_key dosyasina yeni anahtar (veya OVNEX_TELEMETRY_KEY)"
+            ]
+        },
+        "b02_action": {
+            "date": "2026-12-21",
+            "sonuc": "COZULDU (kok neden): GOVERNANCE_WALLET_ADDRESS = kurucu cuzdan = genesis premine sahibi. Bu adresin spend/view secret degerleri ovnex_crypto.js basligik yorumunda acikti ve bu anahtarlardan turetilen adres config ile birebir ayni. Yani dev fee + premine bakiyesi repoyu okuyan herkes tarafindan harcanabilir.",
+            "seed_uyusmazligi": "GIZLI_KURUCU_CUZDAN_SEED.txt icindeki seed WtTS5Yes11y4T1...NQmYvx adresini uretiyor; bu adres hicbir yerde kullanilmiyor. Yani elde tutulan seed dev fee adresine AIT DEGIL.",
+            "yapilan": [
+                "Iki kaynak dosyadan (desktop+browser ovnex_crypto.js) spend/view secret redakte edildi",
+                "Anahtarlar GIZLI_KURUCU_KEY_VEKTORU_20261221.txt (git disi) dosyasina yedeklendi",
+                "KNOWN_BURNED_ADDRESSES.md gercek duruma gore yeniden yazildi (yakilmis degil, ele gecirilebilir)",
+                "Cuzdan fonksiyonel testi: generateWallet -> restoreFromMnemonic ayni adres PASS"
+            ],
+            "bekleyen_onay": "GOVERNANCE_WALLET_ADDRESS degisikligi konsensus degisikligidir (hardfork). Onay verilmeden uygulanmadi. Plan: KNOWN_BURNED_ADDRESSES.md bolum 2.",
+            "risk": "Dolasimdaki arzin tamamina yakini (~3.36M OVNX) bu adreste."
+        },
+        "git_push": {
+            "durum": "COZULDU — PR acildi",
+            "dal": "fix/faz31-security (origin/main uzerine uygulandi)",
+            "pr": "#1 https://github.com/ovnexblockhain/ovnex-protocol-ovnex-core-/pull/1",
+            "kapsam": "39 dosya, +3451/-193, mergeable=true",
+            "yerel_main": "e56613b (ayrisik gecmis — dokunulmadi, force-push yapilmadi)",
+            "b19": "Backdoor bu PR ile repodan da kaldiriliyor."
+        }
     }
 }
