@@ -5,7 +5,15 @@
 # Cron: */2 * * * * bash /data/stats_pusher_v3.sh >> /data/ovnex-logs/pusher.log 2>&1
 
 API_URL="https://ovnex.io/api/update_stats.php"
-API_KEY="ovnex_telemetry_7x9k2m4p"
+# API anahtari kodda tutulmaz (B-01b). Kaynak: env veya /data/.ovnex_telemetry_key
+API_KEY="${OVNEX_TELEMETRY_KEY:-}"
+if [ -z "$API_KEY" ] && [ -f /data/.ovnex_telemetry_key ]; then
+  API_KEY="$(cat /data/.ovnex_telemetry_key 2>/dev/null)"
+fi
+if [ -z "$API_KEY" ]; then
+  echo "ERROR: telemetri anahtari yok (OVNEX_TELEMETRY_KEY veya /data/.ovnex_telemetry_key)" >&2
+  exit 1
+fi
 LOG_FILE="/data/ovnex-logs/stats_pusher_v3.log"
 mkdir -p /data/ovnex-logs
 

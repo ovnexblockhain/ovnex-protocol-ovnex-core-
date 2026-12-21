@@ -20,8 +20,8 @@
     "rpc_port": 28081,
     "zmq_port": 28082
   },
-  "address_prefix": "ovnx",
-  "address_prefix_note": "Will be encoded as Base58 prefix in cryptonote_config.h — exact numeric prefix TBD during Task 3",
+  "address_prefix": "Wt",
+  "address_prefix_note": "Uygulanmis deger: Base58 prefix 0x1D7B2 -> 'Wt', 98 karakter, network byte 0x2C (cryptonote_config.h). Eski 'ovnx' ifadesi gecersizdir.",
   "build_strategy": "GitHub Actions CI/CD (Ubuntu 22.04 + Windows MSYS2 + macOS)",
   "build_flags": {
     "cmake_flags": "-DUSE_UPNP=OFF -DBUILD_TESTS=OFF -DCMAKE_BUILD_TYPE=Release",

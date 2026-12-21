@@ -18,8 +18,13 @@ AddDefaultCharset UTF-8
   Header always set X-Content-Type-Options "nosniff"
   Header always set X-Frame-Options "DENY"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
-  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
-  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; media-src 'self'; connect-src 'self'; frame-ancestors 'none';"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  Header always set Cross-Origin-Resource-Policy "same-site"
+  Header always set X-Permitted-Cross-Domain-Policies "none"
+  Header always set X-XSS-Protection "0"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; frame-ancestors 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests;"
 </IfModule>
 
 # ── MIME types ──────────────────────────────────────────────────
@@ -40,7 +45,7 @@ AddDefaultCharset UTF-8
 # ── Cache control — FAZ 21: JS/CSS short TTL for active dev ────
 <IfModule mod_expires.c>
   ExpiresActive On
-  ExpiresByType text/html              "access plus 1 hour"
+  ExpiresByType text/html              "access plus 0 seconds"
   ExpiresByType application/json       "access plus 5 minutes"
   # JS/CSS: 1 hour during active dev (versioned with ?v= in HTML)
   ExpiresByType text/css               "access plus 1 hour"
@@ -54,7 +59,7 @@ AddDefaultCharset UTF-8
 
 # ── Force no-cache for JS/CSS assets (FAZ 21 cache-bust) ───────
 <IfModule mod_headers.c>
-  <FilesMatch "\.(js|css)$">
+  <FilesMatch "\.(js|css|html)$">
     Header set Cache-Control "no-cache, must-revalidate"
     Header unset ETag
     FileETag None
@@ -67,6 +72,14 @@ AddDefaultCharset UTF-8
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
+
+  # ── STEP 0: never serve sensitive/source files ───────────────
+  RewriteRule \.(bak|old|orig|save|copy|tmp|swp|md|log|exp|ini|env|sql|pyc|bak\.[0-9]+)$ - [F,L,NC]
+  RewriteRule ^(ADMIN_CREDENTIALS\.txt|GIZLI_.*|\.ovnex_secrets\.json|ovnex_key\.pem|update_log\.txt|claims_log\.jsonl|txids\.idx)$ - [F,L,NC]
+  RewriteRule ^(ovnex_config\.json|package(-lock)?\.json|README\.md)$ - [F,L,NC]
+  # Faucet/presale talep kayitlari ve dahili veri dizini disariya kapali
+  RewriteRule ^data/ - [F,L,NC]
+  RewriteRule ^(private|api/private)/ - [F,L,NC]
 
   # ── STEP 1: Protect PHP, API, downloads — NEVER rewrite ──────
   RewriteRule ^api/ - [L]

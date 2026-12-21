@@ -19,7 +19,7 @@ echo json_encode([
     'message'     => 'For your security, wallet generation has moved to the desktop app. '
                    . 'The seed phrase must be created on your device only — never on a server.',
     'action'      => 'download_desktop_wallet',
-    'download_url'=> 'https://ovnex.io/downloads/ovnex-desktop-wallet-v1.zip',
+    'download_url'=> 'https://ovnex.io/downloads/OVNEX-Desktop-Wallet-Setup-v1.2.0.exe',
     'docs_url'    => 'https://ovnex.io/wallet.html',
     'reason'      => 'CryptoNote privacy requires the wallet seed to remain exclusively '
                    . 'on the user device. Server-generated seeds compromise spend key security.',

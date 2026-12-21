@@ -1,0 +1,876 @@
+{
+  "meta": {
+    "generated_at": "2026-12-21",
+    "method": "reverse-documented from source tree (read-only)",
+    "root": "C:/Ovnex_Blockhain",
+    "schema_version": "1.0",
+    "language": "tr",
+    "contains_secrets": false,
+    "note": "No credential, token, seed or private key value is included. Secret files are referenced by name only.",
+    "fixes_applied_at": "2026-12-21"
+  },
+  "project": {
+    "name": "OVNEX Blockchain",
+    "ticker": "OVNX",
+    "class": "CPU-mineable Layer-1 blockchain",
+    "consensus": "Proof-of-Work / RandomX",
+    "privacy": "RingCT + stealth addresses + Bulletproofs+",
+    "fork_base": "ZephyrProtocol/zephyr",
+    "lineage": "Monero (CryptoNote) -> Zephyr Protocol -> OVNEX",
+    "license": "BSD-3-Clause",
+    "website": "https://ovnex.io/",
+    "email": "info@ovnex.io",
+    "github": "https://github.com/ovnexblockhain/ovnex-protocol-ovnex-core-",
+    "core_version": "1.0.0",
+    "latest_commit": "2437204",
+    "genesis_timestamp": 1764547200,
+    "genesis_time_utc": "2026-11-22T00:00:00Z",
+    "network_status": {
+      "height": 3937,
+      "frozen": true,
+      "mining_active": false,
+      "peers": 0,
+      "difficulty": 1,
+      "hashrate_hs": 0,
+      "last_stats_update": "2026-12-20T17:06:00Z",
+      "chain_size_mb": 6.5,
+      "block_reward_note": "stats.json icindeki 17.592 degeri bayatti; gercek ilk blok odulu 92.50640869 OVNX"
+    }
+  },
+  "network_params": {
+    "max_supply_ovnx": 100000000,
+    "atomic_units_per_ovnx": 100000000,
+    "decimals": 8,
+    "block_time_seconds": 60,
+    "money_supply_atomic": 10000000000000000,
+    "emission_speed_factor_per_minute": 20,
+    "emission_shift": 20,
+    "final_subsidy_per_minute_atomic": 1000000,
+    "emission_note": "reward = (MONEY_SUPPLY - generated) >> 20 (target_minutes = 60/60 = 1). Tail emission 0.01 OVNX/min.",
+    "premine_percent": 3,
+    "premine_ovnx": 3000000,
+    "premine_atomic": 300000000000000,
+    "premine_outputs_in_genesis": 1,
+    "dev_fee_percent": 5,
+    "miner_percent": 95,
+    "dev_fee_enforced": "consensus (construct_miner_tx + validate_miner_transaction)",
+    "first_post_genesis_block_reward_ovnx": 92.50640869,
+    "unlock_window_blocks": 60,
+    "ports": {
+      "p2p": 28080,
+      "rpc": 28081,
+      "zmq": 28082
+    },
+    "testnet_ports": {
+      "p2p": 38080,
+      "rpc": 38081,
+      "zmq": 38082
+    },
+    "stagenet_ports": {
+      "p2p": 48080,
+      "rpc": 48081,
+      "zmq": 48082
+    },
+    "address": {
+      "prefix_string": "Wt",
+      "length": 98,
+      "encoding": "Base58 (CryptoNote)",
+      "base58_prefix_hex": "0x1D7B2",
+      "network_byte": 44,
+      "integrated_prefix_hex": "0x11D7B2",
+      "subaddress_prefix_hex": "0x21D7B2",
+      "config_json_says": "ovnx",
+      "discrepancy": true
+    },
+    "dev_fee_on_first_block_ovnx": 4.62532043,
+    "miner_reward_on_first_block_ovnx": 87.88108826
+  },
+  "hardforks": {
+    "mainnet": [
+      {
+        "version": 1,
+        "height": 0,
+        "timestamp": 1764547200,
+        "purpose": "Genesis, standard CryptoNote"
+      },
+      {
+        "version": 2,
+        "height": 10,
+        "timestamp": 1764547800,
+        "purpose": "Dev fee + RingCT tx version stabilized"
+      }
+    ],
+    "testnet": [
+      {
+        "version": 1,
+        "height": 1,
+        "timestamp": 1764547200
+      },
+      {
+        "version": 2,
+        "height": 5,
+        "timestamp": 1764547500
+      }
+    ],
+    "stagenet": [
+      {
+        "version": 1,
+        "height": 1,
+        "timestamp": 1764547200
+      },
+      {
+        "version": 2,
+        "height": 5,
+        "timestamp": 1764547500
+      }
+    ],
+    "disabled_versions": {
+      "HF_VERSION_DJED": 99,
+      "HF_VERSION_PR_UPDATE": 99,
+      "HF_VERSION_V5": 99,
+      "HF_VERSION_V6": 99,
+      "HF_VERSION_V7": 99,
+      "HF_VERSION_AUDIT": 99,
+      "HF_VERSION_PAUSE": 99,
+      "HF_VERSION_AUDIT_EXTENSION": 99,
+      "HF_VERSION_V11": 99,
+      "YIELD_FORK_HEIGHT": 99999999,
+      "AUDIT_FORK_HEIGHT": 99999999,
+      "HF_VERSION_V11_FORK_HEIGHT": 99999999
+    }
+  },
+  "tokenomics": {
+    "premine_allocation_plan": [
+      {
+        "purpose": "Initial DEX liquidity (wOVNX bridge)",
+        "percent_of_premine": 40,
+        "ovnx": 1200000
+      },
+      {
+        "purpose": "Bridge seed capital",
+        "percent_of_premine": 30,
+        "ovnx": 900000
+      },
+      {
+        "purpose": "Founder / core team operations",
+        "percent_of_premine": 30,
+        "ovnx": 900000
+      }
+    ],
+    "premine_onchain_enforcement": "none - genesis has a single output",
+    "presale": {
+      "price_usd_per_ovnx": 0.015873,
+      "ovnx_per_usd": 63,
+      "min_usd": 1,
+      "max_usd": 5000,
+      "allocation_ovnx": 3000000,
+      "allocation_value_usd": 47619.05,
+      "ui_network_fee_ovnx": 0.001,
+      "networks": [
+        "EVM (BSC/ETH)",
+        "TRON (TRC-20)",
+        "Solana"
+      ],
+      "fulfillment": "manual review of on-chain TXID claims",
+      "wallets": {
+        "evm": "0x26E373ef5F237443A2eBEfa496805332763dce21",
+        "tron": "TWMJCcXQSccTXtN4k3fZaBuWTyJT1QDtAM",
+        "solana": "9Hy9GiMV2J1WK8Bxjk3nXamLRGAVXmn7N96eRtGPYS2k"
+      }
+    },
+    "faucet": {
+      "limits": "1 per address / 24h, 1 per IP / 24h",
+      "fulfillment": "manual"
+    },
+    "exchange_listing": "none - application drafts only",
+    "wrapped_asset": {
+      "symbol": "wOVNX",
+      "standard": "ERC-20/BEP-20",
+      "decimals": 18,
+      "max_supply": 100000000,
+      "deployed": false
+    }
+  },
+  "components": [
+    {
+      "id": "ovnex-core",
+      "name": "OVNEX Core (C++ daemon)",
+      "path": "ovnex-core/",
+      "language": "C++17",
+      "size_mb": 961,
+      "binaries": [
+        "ovnexd",
+        "ovnex-wallet-cli",
+        "ovnex-wallet-rpc",
+        "ovnex-miner"
+      ],
+      "build": "GitHub Actions (Ubuntu 22.04 + Windows MSYS2), cmake, ccache, -j2",
+      "status": "built and ran mainnet to h=3937",
+      "modified_files": [
+        "src/cryptonote_config.h",
+        "src/cryptonote_core/cryptonote_tx_utils.cpp",
+        "src/cryptonote_core/blockchain.cpp",
+        "src/cryptonote_basic/cryptonote_basic_impl.cpp",
+        "src/hardforks/hardforks.cpp",
+        "src/oracle/* (stub, never called)"
+      ]
+    },
+    {
+      "id": "ovnex-pool",
+      "name": "Stratum mining pool",
+      "path": "ovnex-pool/",
+      "language": "Python 3 asyncio",
+      "ports": {
+        "stratum": 3333,
+        "stats_api": 8080
+      },
+      "pool_fee_percent": 1.0,
+      "share_difficulty": 1000,
+      "template_refresh_seconds": 15,
+      "status": "written, simplified share validation"
+    },
+    {
+      "id": "ovnex-explorer",
+      "name": "Block explorer",
+      "path": "ovnex-explorer/",
+      "language": "HTML + Python",
+      "files": [
+        "explorer.html",
+        "sync_explorer.py",
+        "stats.json.template"
+      ],
+      "status": "live via ovnex.io/explorer.html + api/stats.json"
+    },
+    {
+      "id": "ovnex-website",
+      "name": "ovnex.io website",
+      "path": "ovnex-website/",
+      "language": "PHP + static HTML/JS",
+      "file_count": 117,
+      "pages_estimate": 40,
+      "languages": 20,
+      "api_endpoints_count": 11,
+      "deploy": "FTP to Hostinger via GitHub Action + manual SFTP scripts",
+      "status": "LIVE"
+    },
+    {
+      "id": "ovnex-desktop-wallet",
+      "name": "Electron desktop wallet",
+      "path": "ovnex-desktop-wallet/",
+      "version": "1.2.2",
+      "stack": [
+        "Electron 28",
+        "electron-builder 24",
+        "zero-dependency crypto"
+      ],
+      "crypto_engine": "ovnex_crypto.js v4 (inline Keccak-256, Ed25519, Base58, AES-256-GCM)",
+      "capabilities": [
+        "create/restore wallet",
+        "unlock",
+        "address",
+        "balance",
+        "network stats",
+        "mining start/stop"
+      ],
+      "limitations": [
+        "no outgoing RingCT transactions",
+        "no transfer history"
+      ],
+      "status": "working; version numbering inconsistent"
+    },
+    {
+      "id": "ovnex-browser-wallet",
+      "name": "Chrome MV3 extension",
+      "path": "ovnex-browser-wallet/",
+      "language": "JavaScript (MV3)",
+      "version": "0.2.0",
+      "permissions": [
+        "storage"
+      ],
+      "host_permissions": [
+        "https://ovnex.io/*"
+      ],
+      "capabilities": [
+        "local Wt address generation",
+        "AES-256-GCM vault",
+        "25-word seed backup",
+        "network stats"
+      ],
+      "limitations": [
+        "no RingCT signing",
+        "no balance display"
+      ],
+      "e2e": "Playwright PASSED",
+      "status": "beta, published as zip"
+    },
+    {
+      "id": "ovnex-bridge-dex",
+      "name": "Bridge & DEX contracts",
+      "path": "ovnex-bridge-dex/",
+      "stack": [
+        "Hardhat 2.19",
+        "Solidity ^0.8.20",
+        "OpenZeppelin 5"
+      ],
+      "contracts": [
+        "wOVNX.sol",
+        "contracts/OvnexBridge.sol",
+        "contracts/OvnexPresale.sol"
+      ],
+      "networks": [
+        "bsc",
+        "bsc_testnet",
+        "ethereum"
+      ],
+      "audit": false,
+      "deployed": false,
+      "status": "code complete, never deployed"
+    },
+    {
+      "id": "rust-core",
+      "name": "Rust + PQC modules",
+      "path": "rust-core/",
+      "language": "Rust (drafts)",
+      "modules": [
+        "ovnex-crypto-wasm",
+        "ovnex-indexer-relayer"
+      ],
+      "status": "skeletons only, never compiled",
+      "docs": [
+        "docs/PQC_HYBRID_SPEC.md"
+      ]
+    },
+    {
+      "id": "mainnet-launcher",
+      "name": "Launchers & Linux binaries",
+      "path": "mainnet-launcher/",
+      "language": "Batch + Linux binaries",
+      "size_mb": 593,
+      "launchers": [
+        "1_START_SEED_NODE.bat",
+        "2_OPEN_FOUNDER_WALLET.bat",
+        "3_START_SOLO_MINING.bat"
+      ],
+      "binaries": [
+        "linux-v1.0.0",
+        "linux-v1.0.0-run29",
+        "linux-v1.2.0",
+        "linux-v1.2.0-final"
+      ],
+      "status": "present, binaries untracked since FAZ 28"
+    },
+    {
+      "id": "docs",
+      "name": "Documentation",
+      "path": "docs/",
+      "language": "Markdown",
+      "files": [
+        "WHITEPAPER.md",
+        "MINING_GUIDE.md",
+        "NODE_SETUP.md",
+        "security/THREAT_MODEL.md",
+        "security/PQC_ROADMAP.md",
+        "security/cold_storage_policy.md",
+        "security/supply_chain.md"
+      ]
+    },
+    {
+      "id": "marketing-kit",
+      "name": "Marketing & listing drafts",
+      "path": "marketing-kit/",
+      "language": "Markdown/TXT",
+      "status": "drafts only, no submissions proven"
+    },
+    {
+      "id": "qa",
+      "name": "QA / Playwright",
+      "path": "qa/",
+      "language": "JavaScript (Playwright) + Python",
+      "status": "site smoke tests + visual overflow checks"
+    },
+    {
+      "id": "blockchain_backup",
+      "name": "Chain backup",
+      "path": "blockchain_backup/",
+      "language": "LMDB data",
+      "file": "data.mdb",
+      "size_mb": 6.5,
+      "height": 3937,
+      "sha256": "02AE4EBF561215AE43AE89B7013856C0A6D2CF14C77908748205C96F2F867F07"
+    }
+  ],
+  "infrastructure": {
+    "hostinger": {
+      "role": "web hosting (ovnex.io)",
+      "host": "46.202.156.227",
+      "ssh_port": 65002,
+      "ftp": true,
+      "web_root": "/domains/ovnex.io/public_html",
+      "status": "ACTIVE"
+    },
+    "instabox_2": {
+      "role": "primary seed node",
+      "host": "ssh.instabox.sh",
+      "port": 2222,
+      "public_ip": "134.119.219.122",
+      "os": "Debian 13",
+      "cpu_cores": 4,
+      "ram_gb": 7.8,
+      "data_disk_gb": 20,
+      "status": "running, SSH management blocked (publickey only)"
+    },
+    "instabox_old": {
+      "role": "previous seed node",
+      "status": "auth fail (publickey)"
+    },
+    "instabox_1": {
+      "role": "spare node",
+      "status": "auth fail - key not added to panel"
+    },
+    "daytona_1": {
+      "role": "trial node",
+      "status": "workspace expired"
+    },
+    "daytona_2": {
+      "role": "trial node",
+      "status": "workspace expired"
+    },
+    "environment_sh": {
+      "role": "ephemeral sandbox",
+      "status": "credentials rotate on every reset; unsuitable for permanent seed; ovnexd blocked by ICU/lib mismatch"
+    },
+    "alwaysdata": {
+      "role": "trial node",
+      "host": "ssh-ovnex.alwaysdata.net",
+      "user": "ovnex",
+      "status": "SSH open, ovnexd crashes (stack smashing / GLIBC clash)"
+    },
+    "azure": {
+      "role": "legacy seed node",
+      "host": "172.174.131.15",
+      "status": "DEAD - SSH timeout"
+    }
+  },
+  "api_endpoints": [
+    {
+      "path": "/api/rpc.php",
+      "method": "POST",
+      "purpose": "JSON-RPC proxy with stats fallback",
+      "allowed_methods": 16
+    },
+    {
+      "path": "/api/stats.json",
+      "method": "GET",
+      "purpose": "chain snapshot"
+    },
+    {
+      "path": "/api/update_stats.php",
+      "method": "POST",
+      "purpose": "telemetry receiver (API key)"
+    },
+    {
+      "path": "/api/security.json",
+      "method": "GET",
+      "purpose": "PQC status"
+    },
+    {
+      "path": "/api/summary.json.php",
+      "method": "GET",
+      "purpose": "listing-bot summary"
+    },
+    {
+      "path": "/api/total_supply.php",
+      "method": "GET",
+      "purpose": "max supply"
+    },
+    {
+      "path": "/api/circulating_supply.php",
+      "method": "GET",
+      "purpose": "emitted supply"
+    },
+    {
+      "path": "/api/address_balance.php",
+      "method": "GET/POST",
+      "purpose": "address balance"
+    },
+    {
+      "path": "/api/explorer_search.php",
+      "method": "GET",
+      "purpose": "block/tx/address search"
+    },
+    {
+      "path": "/api/faucet_claim.php",
+      "method": "POST",
+      "purpose": "faucet request"
+    },
+    {
+      "path": "/api/presale_claim.php",
+      "method": "POST",
+      "purpose": "presale claim"
+    },
+    {
+      "path": "/api/presale_stats.json",
+      "method": "GET",
+      "purpose": "presale counters"
+    },
+    {
+      "path": "/api/wallet_generate.php",
+      "method": "POST",
+      "purpose": "web wallet key generation"
+    }
+  ],
+  "wallets": {
+    "governance_dev_fund": "WtTSWhEYRkhMtke2ZgvYEn6HuDDPy33C1NCs3R9xxjx2KyNP2HNsk8w4T1AvV2AGbvRbmEUdFaoSvBvGsehieLA821Qd2KsEHn",
+    "note": "Same string is documented in KNOWN_BURNED_ADDRESSES.md as a burned test address and in AGENT_STATE.json as the founder wallet. See finding B-02.",
+    "secret_files": [
+      "GIZLI_KURUCU_CUZDAN_SEED.txt",
+      "GIZLI_PRESALE_CUZDAN_SEED.txt"
+    ],
+    "dev_fund_key_status": "COMPROMISED - spend/view secrets were published in repo source; git history retains them",
+    "seed_file_mismatch": "GIZLI_KURUCU_CUZDAN_SEED.txt derives WtTS5Yes11...NQmYvx (unused), NOT the governance address",
+    "backup_file_keys": "GIZLI_KURUCU_KEY_VEKTORU_20261221.txt (gitignored)"
+  },
+  "security": {
+    "secrets_in_git": false,
+    "gitignore_audit_date": "2026-12-06",
+    "pat_purged_from_history": true,
+    "remote_url_token_free": true,
+    "known_issues": [
+      "private keys stored in plaintext inside AGENT_STATE.json (B-01)",
+      "dev fee address equals burned test address (B-02)",
+      "legacy API key still present as fallback in update_stats.php",
+      "presale/founder seed files are plaintext in project root"
+    ],
+    "pqc": {
+      "status": "research phase",
+      "mainnet_pqc": false,
+      "docs": [
+        "docs/security/PQC_ROADMAP.md"
+      ]
+    },
+    "secrets_removed_20261221": [
+      "presale_wallets.private_keys (AGENT_STATE.json)",
+      "telemetry API key (11 files)"
+    ],
+    "key_rotation_pending": true,
+    "pending_user_steps": [
+      "move GIZLI_OVNEX_ANAHTAR_YEDEGI_20261221.txt to a password manager and delete it",
+      "rotate presale/EVM/TRON/Solana private keys (they exist in git history)",
+      "upload GIZLI_private_ovnex_api_key.php to /domains/ovnex.io/private/ovnex_api_key.php",
+      "deploy updated api/update_stats.php + stats_pusher_v3.sh",
+      "write the new key to /data/.ovnex_telemetry_key on the node"
+    ]
+  },
+  "phases": [
+    {
+      "id": "FAZ_1",
+      "date": "2026-11-22",
+      "summary": "Bootstrap: memory files, Zephyr fork, config, build.yml"
+    },
+    {
+      "id": "FAZ_5",
+      "date": "2026-11-26",
+      "summary": "v1.2.0 binary deploy, node setup"
+    },
+    {
+      "id": "FAZ_10",
+      "date": "2026-11-29",
+      "summary": "Wallet key generation, explorer, pool, first transfers"
+    },
+    {
+      "id": "FAZ_12",
+      "date": "2026-11-30",
+      "summary": ".exe release, security cleanup, CI fixes"
+    },
+    {
+      "id": "FAZ_16",
+      "date": "2026-12-02",
+      "summary": "Azure dead, Instabox primary, Daytona secondary, stats live"
+    },
+    {
+      "id": "FAZ_17",
+      "date": "2026-12-06",
+      "summary": "Chain backup h=3937, gitignore audit, stats sync, PQC docs, video optimization"
+    },
+    {
+      "id": "FAZ_21",
+      "date": "2026-12-08",
+      "summary": "Website fixes, Playwright QA"
+    },
+    {
+      "id": "FAZ_28",
+      "date": "2026-12-13",
+      "summary": "New Instabox, stats sync fix, video 45MB->4MB+12MB, wallet RPC endpoints"
+    },
+    {
+      "id": "FAZ_29",
+      "date": "2026-12-20",
+      "summary": "Rust-core skeletons, EnvSh/AlwaysData attempts"
+    },
+    {
+      "id": "FAZ_30",
+      "date": "2026-12-20",
+      "summary": "PAT purge, real rpc.php proxy, height-regression guard, wallet v1.2.2 cleanup"
+    }
+  ],
+  "findings": [
+    {
+      "id": "B-01",
+      "severity": "P0",
+      "title": "Private keys were in plaintext inside AGENT_STATE.json",
+      "area": "security",
+      "status": "fixed (key rotation is a user step)"
+    },
+    {
+      "id": "B-02",
+      "severity": "P0",
+      "title": "Dev fee wallet private keys published in wallet source header",
+      "area": "consensus/security",
+      "status": "partial - redacted from source; hardfork approval needed",
+      "evidence": "spend/view secrets in ovnex_crypto.js header derive exactly to GOVERNANCE_WALLET_ADDRESS; GIZLI_KURUCU_CUZDAN_SEED.txt seed derives to a different, unused address WtTS5Yes11...NQmYvx"
+    },
+    {
+      "id": "B-03",
+      "severity": "P1",
+      "title": "Testnet/stagenet governance address is PLACEHOLDER",
+      "area": "consensus",
+      "status": "open"
+    },
+    {
+      "id": "B-04",
+      "severity": "P1",
+      "title": "Premine 40/30/30 split is unverifiable claim",
+      "area": "tokenomics",
+      "status": "open"
+    },
+    {
+      "id": "B-05",
+      "severity": "P1",
+      "title": "Network is effectively single-node (peers=0)",
+      "area": "network",
+      "status": "open (needs access)"
+    },
+    {
+      "id": "B-06",
+      "severity": "P1",
+      "title": "rpc.php returns synthetic data when tunnel down",
+      "area": "api",
+      "status": "fixed"
+    },
+    {
+      "id": "B-07",
+      "severity": "P2",
+      "title": "Stale documentation (6 files)",
+      "area": "docs",
+      "status": "fixed"
+    },
+    {
+      "id": "B-08",
+      "severity": "P2",
+      "title": "Version and distribution confusion",
+      "area": "release",
+      "status": "partial"
+    },
+    {
+      "id": "B-09",
+      "severity": "P2",
+      "title": "Pool share validation simplified",
+      "area": "pool",
+      "status": "open"
+    },
+    {
+      "id": "B-10",
+      "severity": "P2",
+      "title": "100M cap wording vs tail emission",
+      "area": "tokenomics",
+      "status": "fixed"
+    },
+    {
+      "id": "B-11",
+      "severity": "P2",
+      "title": "circulating_supply is actually total emitted supply",
+      "area": "metrics",
+      "status": "fixed"
+    },
+    {
+      "id": "B-12",
+      "severity": "P3",
+      "title": "Debug helpers inside wallet package",
+      "area": "packaging",
+      "status": "mostly fixed already"
+    },
+    {
+      "id": "B-13",
+      "severity": "P3",
+      "title": "Checkpoints empty",
+      "area": "security",
+      "status": "open"
+    },
+    {
+      "id": "B-14",
+      "severity": "P3",
+      "title": "Faucet/presale fulfillment is manual",
+      "area": "operations",
+      "status": "open"
+    },
+    {
+      "id": "B-15",
+      "severity": "P3",
+      "title": ".bak and duplicate files in web root",
+      "area": "web",
+      "status": "fixed (server side)"
+    },
+    {
+      "id": "B-16",
+      "severity": "P1",
+      "title": "Live supply calculation used 120 OVNX/block (real: 92.50640869)",
+      "area": "metrics",
+      "status": "fixed"
+    },
+    {
+      "id": "B-17",
+      "severity": "P1",
+      "title": "Two divergent stats.json schemas written by two producers",
+      "area": "metrics",
+      "status": "fixed"
+    },
+    {
+      "id": "B-01b",
+      "severity": "P0",
+      "title": "Live telemetry API key hardcoded in 11 tracked files (public repo)",
+      "area": "security",
+      "status": "fixed (deploy is a user step)"
+    },
+    {
+      "id": "B-18",
+      "severity": "P2",
+      "title": "Wallet checksum test vectors fail 7/31 (pre-existing)",
+      "area": "wallet",
+      "status": "open"
+    }
+  ],
+  "next_steps": [
+    "P0: add the two SSH public keys to Instabox/Daytona panels",
+    "P0: revoke old GitHub PAT and store the new one only in .ovnex_secrets.json",
+    "P0: move private keys out of AGENT_STATE.json",
+    "P1: resolve the dev fee address contradiction (B-02)",
+    "P1: restart mining on Instabox-2 once SSH works (h=3938+)",
+    "P1: set up reverse SSH tunnel Hostinger 127.0.0.1:28081 -> real node",
+    "P2: build Ubuntu 22.04 compatible ovnexd (Boost 1.74 / ICU 70) for AlwaysData",
+    "P2: trigger wallet v1.2.2 CI and publish a single canonical release",
+    "P2: add at least two more public nodes with open P2P port",
+    "P3: FAZ 31 - ovnex-crypto-wasm MVP (wasm-pack build + keccak/ed25519 tests)"
+  ],
+  "fixes_applied": [
+    {
+      "file": "ovnex-website/api/update_stats.php",
+      "change": "real emission curve, accepts already_generated_coins, dual-schema output",
+      "verified": "php -l + local php -S HTTP test"
+    },
+    {
+      "file": "ovnex-website/api/circulating_supply.php",
+      "change": "removed fabricated estimates; chain value only; supply metric header",
+      "verified": "php -l + 4 schema simulations"
+    },
+    {
+      "file": "ovnex-website/api/rpc.php",
+      "change": "fallback rejects write methods with 503, X-OVNEX-Data-Source header, _updated/last_updated both read",
+      "verified": "php -l + live HTTP test (503 confirmed)"
+    },
+    {
+      "file": "ovnex-website/api/summary.json.php",
+      "change": "total_emitted_supply field, dead Azure IPs replaced",
+      "verified": "php -l + run"
+    },
+    {
+      "file": "ovnex-website/.htaccess",
+      "change": "deny .old/.orig/.save/.copy/.tmp/.swp and /data/, /private/, /api/private/",
+      "verified": "no page references /data/ or /private/"
+    },
+    {
+      "file": "stats_pusher_v3.sh",
+      "change": "sends already_generated_coins, fixed source key",
+      "verified": "bash -n"
+    },
+    {
+      "file": "ovnex_config.json",
+      "change": "address_prefix ovnx -> Wt",
+      "verified": "json parse"
+    },
+    {
+      "file": "AI_MASTER_INSTRUCTIONS.md",
+      "change": "repo URL + address prefix",
+      "verified": "grep"
+    },
+    {
+      "file": "docs/WHITEPAPER.md",
+      "change": "address prefix Wt; 100M cap vs tail emission note",
+      "verified": "read"
+    },
+    {
+      "file": "EXTENSION_THREAT_MODEL.md",
+      "change": "real extension status (v0.2.0)",
+      "verified": "read"
+    },
+    {
+      "file": "ovnex-pool/README.md",
+      "change": "dead Azure IPs removed, correct deploy steps",
+      "verified": "read"
+    },
+    {
+      "file": "METRICS_DEFINITIONS.md",
+      "change": "section 9 fix log with emission table",
+      "verified": "read"
+    },
+    {
+      "file": "AGENT_STATE.json",
+      "change": "presale private_keys + telemetry api_key_ref replaced with references; backup in gitignored GIZLI_* file",
+      "verified": "sha256 absence assert + JSON parse + git ls-files sweep"
+    },
+    {
+      "file": ".gitignore",
+      "change": "added GIZLI_* wildcard rule",
+      "verified": "git check-ignore"
+    },
+    {
+      "file": "ovnex-website/api/update_stats.php",
+      "change": "embedded API key removed; key from private file or OVNEX_TELEMETRY_KEY; 503 guard; empty-key bypass closed",
+      "verified": "4-case php -S test: 503/200/403/403"
+    },
+    {
+      "file": "stats_pusher_v3.sh",
+      "change": "key from env or /data/.ovnex_telemetry_key, fails loudly if missing",
+      "verified": "bash -n"
+    },
+    {
+      "file": "ovnex-website/start_ovnex_node.sh",
+      "change": "key removed from distributed node script; dead Azure seed replaced",
+      "verified": "bash -n"
+    },
+    {
+      "file": "update_stats.php (root copy)",
+      "change": "same env/private-file key loading",
+      "verified": "php -l"
+    },
+    {
+      "file": "azure_complete.py, azure_deploy.py, azure_fast.py, azure_finish.py, session7.py, session7b.py, new_telem.sh",
+      "change": "11 hardcoded key occurrences replaced with __OVNEX_TELEMETRY_KEY__ placeholder",
+      "verified": "git ls-files sweep clean"
+    },
+    {
+      "file": "ovnex-desktop-wallet/ovnex_crypto.js",
+      "change": "published spend/view secrets removed from header comment",
+      "verified": "rederived address still matches; wallet generate/restore test PASS; test_wallet_vectors 13/14 (1 pre-existing)"
+    },
+    {
+      "file": "ovnex-browser-wallet/ovnex_crypto.js",
+      "change": "same redaction",
+      "verified": "grep 0 hex secrets"
+    },
+    {
+      "file": "KNOWN_BURNED_ADDRESSES.md",
+      "change": "rewritten: address is not burned, it is compromised; hardfork plan documented",
+      "verified": "facts re-derived programmatically"
+    }
+  ]
+}

@@ -62,7 +62,7 @@ def http_post(ssh, endpoint, body, port=28081):
 def send_telemetry(height, diff, blocks_data):
     try:
         payload = json.dumps({
-            "api_key": "ovnex_telemetry_7x9k2m4p",
+            "api_key": "__OVNEX_TELEMETRY_KEY__",
             "source":  "instabox-batman",
             "height":  height,
             "difficulty": diff,

@@ -107,3 +107,50 @@ ayrıca `ovnx_txid` alanı doldurulmalıdır.
 CryptoNote gizlilik modelinde bir adresin bakiyesi zincir üzerinden ölçülemez
 (view key olmadan). `address_balance.php` yalnızca ağ durumunu ve pool istatistiklerini
 döndürüyor; gerçek adres bakiyesi değil. Bu sınırlama web sitesinde açıklanmalıdır.
+
+---
+
+## 9. DÜZELTME KAYDI — 2026-12-21 (`circulating_supply` hesap hatası)
+
+`api/update_stats.php` içinde arz hesabı **blok başına 120 OVNX** varsayıyordu:
+
+```php
+$mined_atomic = $height * 120 * 100000000;   // ESKİ (YANLIŞ)
+```
+
+Gerçek emisyon `get_block_reward()` fonksiyonundan gelir:
+
+```
+reward(h) = (MONEY_SUPPLY - already_generated) >> 20     // target_minutes = 1
+alt sınır  = 1.000.000 atom (0.01 OVNX/dk tail emission)
+```
+
+Bu, genesis sonrası ilk blok için **92.50640869 OVNX** demektir (120 değil).
+
+| h | Eski (120 OVNX/blok) | Doğru (eğri) | Fark |
+|---|---|---|---|
+| 1 | 3.000.120 | 3.000.092,51 | +27 OVNX |
+| 3.937 | 3.472.440 | 3.363.515,05 | +108.925 OVNX (%3,2 şişik) |
+| 100.000 | 15.000.000 | 11.823.234,25 | +3,18M OVNX (%27 şişik) |
+
+**Uygulanan düzeltmeler:**
+
+1. `update_stats.php` — emisyon eğrisi birebir hesaplanıyor; pusher
+   `already_generated_coins` gönderirse o değer (zincirin kendi verisi) kullanılıyor.
+   `stats.json` artık **iki şemayı birlikte** yazıyor
+   (`already_generated_coins`, `circulating_supply_ovnx`, `block_reward_ovnx`,
+   `circulating_supply`, `last_updated` + `_updated`).
+2. `circulating_supply.php` — uydurma `height * 4.75` tahmini kaldırıldı;
+   yalnızca zincirin değeri dönüyor, yanıtta
+   `X-OVNEX-Supply-Metric: total_emitted_supply` başlığı var.
+3. `summary.json.php` — `total_emitted_supply` alanı eklendi, ölü Azure IP'leri
+   (`172.174.131.15`) gerçek alan adlarıyla değiştirildi.
+4. `stats_pusher_v3.sh` — `already_generated_coins` gönderiliyor; `source` alanı
+   artık doğru anahtarla (`_source` değil) gidiyor.
+5. `api/rpc.php` — tünel yokken yazma metotları (`send_raw_transaction`) **503**
+   ile reddediliyor, yanıtlara `X-OVNEX-Data-Source: cache|live` başlığı eklendi.
+
+> Kalan iş: `stats.json`'daki `already_generated_coins` değeri h=3937 için uzun süre
+> tam `300000000000000` (yalnızca premine) göründü. Bu, node'un `get_info` değerinin
+> doğru aktarılmadığını düşündürüyor. Pusher yeniden çalıştığında gerçek değer
+> (~336.351.504.760.000) görünmeli; görünmüyorsa `get_info` çıktısı ayrıca incelenmeli.

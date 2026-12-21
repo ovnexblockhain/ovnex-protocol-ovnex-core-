@@ -49,7 +49,7 @@ def mine(ssh, port=28081):
 
 def telem(h, d, blocks):
     try:
-        payload = json.dumps({"api_key":"ovnex_telemetry_7x9k2m4p",
+        payload = json.dumps({"api_key":"__OVNEX_TELEMETRY_KEY__",
             "source":"azure-seed","height":h,"difficulty":d,
             "hashrate":int(d/60) if d else 0,"status":"LIVE","blocks":blocks}).encode()
         req = urllib.request.Request("https://ovnex.io/api/update_stats.php",
@@ -145,7 +145,7 @@ while true; do
   DF=$(echo "$I"|python3 -c "import sys,json;d=json.load(sys.stdin);print(d.get('result',{{}}).get('difficulty',0))" 2>/dev/null||echo 0)
   ST=$(echo "$I"|python3 -c "import sys,json;d=json.load(sys.stdin);print(d.get('result',{{}}).get('status','?'))" 2>/dev/null||echo '?')
   HR=$(( DF / 60 )) 2>/dev/null || HR=0
-  PAYLOAD='{{"api_key":"ovnex_telemetry_7x9k2m4p","source":"azure-seed","height":'$HT',"difficulty":'$DF',"hashrate":'$HR',"status":"'$ST'","blocks":[]}}'
+  PAYLOAD='{{"api_key":"__OVNEX_TELEMETRY_KEY__","source":"azure-seed","height":'$HT',"difficulty":'$DF',"hashrate":'$HR',"status":"'$ST'","blocks":[]}}'
   curl -s --max-time 10 -X POST "https://ovnex.io/api/update_stats.php" -H 'Content-Type: application/json' -d "$PAYLOAD" >>"$LOG" 2>&1 || true
   echo "$(date -u +%H:%M:%S) h=$HT d=$DF" >> "$LOG"
 done

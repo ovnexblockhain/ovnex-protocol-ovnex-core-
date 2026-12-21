@@ -20,7 +20,7 @@ FOUNDER = (
     "V2AGbvRbmEUdFaoSvBvGsehieLA821Qd2KsEHn"
 )
 TELEMETRY_URL = "https://ovnex.io/api/update_stats.php"
-TELEMETRY_KEY = "ovnex_telemetry_7x9k2m4p"
+TELEMETRY_KEY = "__OVNEX_TELEMETRY_KEY__"
 
 with open(SECRETS_PATH, encoding="utf-8") as f:
     sec = json.load(f)
