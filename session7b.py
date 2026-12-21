@@ -57,7 +57,7 @@ def http_post_curl(ssh, endpoint, body_str, port=28081):
 def send_telem(height, diff, blocks):
     try:
         payload = json.dumps({
-            "api_key":"ovnex_telemetry_7x9k2m4p",
+            "api_key":"__OVNEX_TELEMETRY_KEY__",
             "source":"instabox-batman",
             "height":height, "difficulty":diff,
             "hashrate":int(diff/60) if diff else 0,

@@ -20,8 +20,9 @@ FOUNDER_ADDR="WtTSWhEYRkhMtke2ZgvYEn6HuDDPy33C1NCs3R9xxjx2KyNP2HNsk8w4T1AvV2AGbv
 RELEASE_URL="https://github.com/ovnexblockhain/ovnex-protocol-ovnex-core-/releases/download/v1.1.0/ovnex-linux-x64-v1.1.0.tar.gz"
 CHAIN_BACKUP_URL="https://ovnex.io/api/chain_backup.tar.gz"
 STATS_URL="https://ovnex.io/api/update_stats.php"
-STATS_API_KEY="ovnex_telemetry_7x9k2m4p"
-OFFICIAL_SEED_NODE="172.174.131.15:28080"
+# API anahtari kodda tutulmaz (B-01b). Kurulumda OVNEX_TELEMETRY_KEY ile verilir.
+STATS_API_KEY="${OVNEX_TELEMETRY_KEY:-}"
+OFFICIAL_SEED_NODE="ovnex.io:28080"
 OVNEX_DIR="$HOME/ovnex"
 DATA_DIR="$OVNEX_DIR/data"
 BIN_DIR="$OVNEX_DIR/bin"

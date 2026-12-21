@@ -9,7 +9,20 @@
  */
 
 // --- Ayarlar ---
-define('API_KEY',        'ovnex_telemetry_7x9k2m4p');
+// API anahtari kodda tutulmaz (B-01b). private/ovnex_api_key.php veya OVNEX_TELEMETRY_KEY.
+$ovnx_key_file = __DIR__ . '/../private/ovnex_api_key.php';
+$ovnx_api_key  = '';
+if (is_file($ovnx_key_file)) {
+    $ovnx_cfg = include $ovnx_key_file;
+    if (is_array($ovnx_cfg) && !empty($ovnx_cfg['api_key'])) $ovnx_api_key = $ovnx_cfg['api_key'];
+}
+if ($ovnx_api_key === '') { $ovnx_api_key = (string)getenv('OVNEX_TELEMETRY_KEY'); }
+if ($ovnx_api_key === '') {
+    http_response_code(503);
+    echo json_encode(['error' => 'telemetry_not_configured']);
+    exit;
+}
+define('API_KEY',        $ovnx_api_key);
 define('STATS_FILE',     __DIR__ . '/stats.json');
 define('HISTORY_FILE',   __DIR__ . '/block_history.json');
 define('MAX_BLOCKS',     50);

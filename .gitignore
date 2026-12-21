@@ -1,5 +1,6 @@
 # GİZLİ DOSYALAR — asla git'e ekleme
 .ovnex_secrets.json
+GIZLI_*
 GIZLI_KURUCU_CUZDAN_SEED.txt
 ovnex_key.pem
 *.pem

@@ -8,8 +8,8 @@
  *   • Plain Node.js CLI
  *
  * Verified reference vector:
- *   spend_secret = cad0bf9af12b86114fbaa7ca4464615a3c17d9ee5c0c9d4b19f68387a46ffc00
- *   view_secret  = f30089d8f2c141e7a94b253b7c0ca7e4cd64c6afc61499a3e4856f8b6f7f070f
+ *   spend_secret = [REDACTED-2026-12-21]
+ *   view_secret  = [REDACTED-2026-12-21]
  *   address      = WtTSWhEYRkhMtke2ZgvYEn6HuDDPy33C1NCs3R9xxjx2KyNP2HNsk8w4T1AvV2AGbvRbmEUdFaoSvBvGsehieLA821Qd2KsEHn
  */
 

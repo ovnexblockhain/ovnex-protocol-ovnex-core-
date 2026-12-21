@@ -50,7 +50,7 @@ RandomX is an ASIC-resistant proof-of-work algorithm that executes a random prog
 | P2P Port | 28080 |
 | RPC Port | 28081 |
 | ZMQ Port | 28082 |
-| Address Prefix | `ovnx...` |
+| Address Prefix | `Wt...` (98 karakter, Base58, network byte `0x2C`, prefix `0x1D7B2`) |
 | Privacy | RingCT + Stealth Addresses |
 
 ### 2.4 Transaction Model
@@ -76,6 +76,13 @@ Mined Supply: 97,000,000 OVNX (over time, via block rewards)
 ```
 
 Block rewards decrease over time following the CryptoNote emission curve. When the main emission approaches zero, a small constant tail emission per block ensures miner incentives persist indefinitely.
+
+> **Not (tavan ifadesi hakkında):** `100,000,000 OVNX` eğrinin **nominal referans tavanıdır**
+> (`MONEY_SUPPLY`). Kalıcı tail emission (`FINAL_SUBSIDY_PER_MINUTE = 0.01 OVNX/dk`) süresiz
+> devam ettiği için toplam basılmış arz çok uzun vadede bu sayıyı aşabilir. İlk blok ödülü
+> ≈ 92.5064 OVNX'tir ve her blokta azalır.
+>
+> Emisyon: `reward = (MONEY_SUPPLY - already_generated_coins) >> 20`, alt sınır 0.01 OVNX.
 
 ### 3.2 Premine: 3%
 

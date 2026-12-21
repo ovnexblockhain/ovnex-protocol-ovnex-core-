@@ -127,7 +127,7 @@ Bu mekanizma, dış dünyadan fiyat verisi çeken bir **Pricing Oracle** sunucus
 **KURAL: Hangi ajan Task 3'ü uygularsa, bu iki seçenekten birini seçmeli ve AGENT_STATE.json'a kaydetmelidir.**
 
 ### DİĞER ZEPHYR FARKLARI:
-- Coin ismi, ticker, adres prefix tamamen değiştirilecek (OVNX, `ovnx...` prefix)
+- Coin ismi, ticker, adres prefix tamamen değiştirilecek (OVNX, `Wt...` prefix — Base58 0x1D7B2, 98 karakter)
 - Genesis block yeniden oluşturulacak (yeni timestamp, yeni nonce)
 - Zephyr seed node'ları → OVNX seed node'larıyla değiştirilecek
 - Checkpoint'ler sıfırlanacak

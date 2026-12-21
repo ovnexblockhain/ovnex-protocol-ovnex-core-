@@ -1,13 +1,28 @@
 # OVNEX Browser Wallet — Extension Threat Model
-# Status: Architecture document only. No production extension exists yet.
+# Status: Written for the beta extension. Chrome Web Store listing: none.
 
 ---
 
 ## Scope
 
-This document covers the security architecture and threat model for a planned
-OVNEX Manifest V3 browser extension wallet. It is a planning document —
-no code is published, no extension is live in any browser store.
+This document covers the security architecture and threat model for the OVNEX
+Manifest V3 browser extension wallet.
+
+**Current reality (updated 2026-12-21):**
+
+| Item | Status |
+|---|---|
+| Code | `ovnex-browser-wallet/` v0.2.0 — exists, working |
+| Distribution | `ovnex.io/downloads/ovnex-chrome-wallet-beta.zip` (sideload / "Load unpacked") |
+| Chrome Web Store | **Not published** |
+| Capabilities | Local `Wt...` address generation, AES-256-GCM vault, 25-word seed backup, network stats |
+| Not possible | RingCT transaction signing, balance display (amounts are private) |
+| E2E | Playwright test passed (98-char address, 0 console errors) |
+
+Because the extension is distributed as an unpacked sideload (not through the store),
+the "malicious update" threat below is partly mitigated by there being no auto-update
+channel, and partly worsened by users having no signature/ID verification. Users must
+verify the SHA256 of the zip from the official site.
 
 ---
 

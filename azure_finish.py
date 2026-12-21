@@ -51,7 +51,7 @@ def mine_rpc(ssh, port=28081):
 
 def telem(h, d, blocks):
     try:
-        payload = json.dumps({"api_key":"ovnex_telemetry_7x9k2m4p",
+        payload = json.dumps({"api_key":"__OVNEX_TELEMETRY_KEY__",
             "source":"azure-seed","height":h,"difficulty":d,
             "hashrate":int(d/60) if d else 0,"status":"LIVE","blocks":blocks}).encode()
         req = urllib.request.Request("https://ovnex.io/api/update_stats.php",
@@ -128,7 +128,7 @@ telem_sh = (
     "  HT=$(echo \"$I\"|python3 -c \"import sys,json;r=json.load(sys.stdin).get('result',{});print(r.get('height',0))\" 2>/dev/null||echo 0)\n"
     "  DF=$(echo \"$I\"|python3 -c \"import sys,json;r=json.load(sys.stdin).get('result',{});print(r.get('difficulty',0))\" 2>/dev/null||echo 0)\n"
     "  HR=$(python3 -c \"print(int($DF/60) if $DF>0 else 0)\" 2>/dev/null||echo 0)\n"
-    "  P='{\"api_key\":\"ovnex_telemetry_7x9k2m4p\",\"source\":\"azure-seed\",\"height\":'$HT',\"difficulty\":'$DF',\"hashrate\":'$HR',\"status\":\"LIVE\",\"blocks\":[]}'\n"
+    "  P='{\"api_key\":\"__OVNEX_TELEMETRY_KEY__\",\"source\":\"azure-seed\",\"height\":'$HT',\"difficulty\":'$DF',\"hashrate\":'$HR',\"status\":\"LIVE\",\"blocks\":[]}'\n"
     "  curl -s --max-time 10 -X POST https://ovnex.io/api/update_stats.php"
     " -H 'Content-Type: application/json' -d \"$P\" >>\"$LOG\" 2>&1||true\n"
     "  echo \"$(date -u +%%H:%%M:%%S) h=$HT\" >>\"$LOG\"\n"
@@ -337,7 +337,7 @@ state={
     "live_infrastructure":{
         "installer":"https://ovnex.io/start_ovnex_node.sh",
         "telemetry":"https://ovnex.io/api/update_stats.php",
-        "telemetry_key":"ovnex_telemetry_7x9k2m4p",
+        "telemetry_key":"__OVNEX_TELEMETRY_KEY__",
         "chain_backup":"https://ovnex.io/api/chain_backup.tar.gz",
         "miner_kit":"https://ovnex.io/downloads/ovnex-miner-kit-v1.0.zip",
         "lib_bundle":"https://ovnex.io/api/ovnex-libs-ubuntu22.tar.gz",

@@ -3,7 +3,7 @@
 # Artik last_block_age_sec ve server_timestamp da gonderiyor
 # Boylece istemci tarafinda Date.now() fark hesabi yapilmiyor
 
-API_KEY="ovnex_telemetry_7x9k2m4p"
+API_KEY="__OVNEX_TELEMETRY_KEY__"
 RPC_NODE1="http://127.0.0.1:28081"
 POOL_STATS="/home/azureuser/ovnex/pool/pool_stats.json"
 
